@@ -6,6 +6,40 @@
 
 export type JsonMap = Record<string, unknown>;
 
+/**
+ * `matrix.rounds[].task`: the task a round is flown for. Only disciplines with
+ * a task per round (F3K) publish it.
+ */
+export interface PublishedTask {
+  /** The task code, such as `B7`. */
+  code: string;
+  /** The English name, such as `B: Last two flights`. */
+  name: string;
+  /** The FAI task letter; with `variant`, what picks the description. */
+  letter: string;
+  /** The number in the code of a task with variants; null otherwise. */
+  variant: number | null;
+  /** Null for Task C, where every launch has its own window. */
+  working_time_seconds: number | null;
+  /** How many attempts a score may hold. */
+  attempt_count: number;
+  /** The most each attempt can score, by position; null for poker. Task H applies them longest first. */
+  attempt_max_seconds: number[] | null;
+  /** Group launches in Task C; null for every other task. */
+  launches: number | null;
+}
+
+/**
+ * One of `scores[].attempts`, in seconds. `entered` 0 is an attempt that scored
+ * zero; `entered` null was not flown (in poker, a target not met).
+ */
+export interface PublishedAttempt {
+  number: number;
+  entered: number | null;
+  /** What counts: `entered` up to the attempt's maximum; null when not flown. */
+  counted: number | null;
+}
+
 /** One line of `GET /public/publications`. */
 export interface PublicPublicationSummary {
   publication_id: string;

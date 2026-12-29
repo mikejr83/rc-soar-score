@@ -1,7 +1,7 @@
 import { statusOf, venueOf } from "./contest-summary";
 import type { ContestStatus } from "./contest-summary";
 import { label } from "./format";
-import type { JsonMap, PublicPublication } from "./publication";
+import type { JsonMap, PublicPublication, PublishedAttempt, PublishedTask } from "./publication";
 
 /** How the projection labels one raw score field (`calculation.score_fields`). */
 export interface ScoreFieldInfo {
@@ -29,6 +29,25 @@ export class ScoreFields {
     const usable = precision !== undefined && precision >= 0 && precision <= 100;
     return typeof value === "number" && usable ? value.toFixed(precision) : String(value);
   }
+}
+
+/** The task a round is flown for (#1329); only F3K publishes one. See `PublishedTask`. */
+export interface RoundTask {
+  code: string;
+  name: string;
+  letter: string;
+  variant?: number;
+  workingTimeSeconds?: number;
+  attemptCount: number;
+  attemptMaxSeconds?: number[];
+  launches?: number;
+}
+
+/** One attempt of a flight, in seconds. No `entered` means not flown; 0 is a zero attempt. */
+export interface FlightAttempt {
+  number: number;
+  entered?: number;
+  counted?: number;
 }
 
 /** The contest identity the page header shows. */
@@ -147,6 +166,8 @@ export interface FlightScoreRow {
   isGranted: boolean;
   /** Why the flight does or does not count; absent in a publication that predates re-flights. */
   selection?: SelectionReason;
+  /** The attempts, one for each the round's task allows; absent unless the publication has them. */
+  attempts?: FlightAttempt[];
 }
 
 /** One pilot's flights of a round, for the detail view. */
@@ -293,6 +314,7 @@ export class PublishedContest {
   private readonly participants = new Map<string, JsonMap>();
   private readonly scores = new Map<string, JsonMap>();
   private readonly reFlights = new Map<number, JsonMap[]>();
+  private readonly tasks = new Map<number, RoundTask>();
   /** The source group of a re-flight, by round, number and the group it was flown in. */
   private readonly sourceGroups = new Map<string, number>();
   /** Stored groups of drawn re-flights, which fly after every other group of the round. */
@@ -334,6 +356,8 @@ export class PublishedContest {
         if (a.flight_kind !== undefined && a.flight_kind !== "original") continue;
         this.drawnGroupOf.set(`${num(r.round)}:${a.pilot_key}`, a.group);
       }
+      const task = roundTask(r.task);
+      if (task) this.tasks.set(num(r.round), task);
       if (Array.isArray(r.group_order)) this.groupOrders.set(num(r.round), (r.group_order as unknown[]).map(num));
       const list = r.re_flights;
       if (!Array.isArray(list)) continue;
@@ -356,6 +380,11 @@ export class PublishedContest {
   /** True when the contest has teams; the team view redirects otherwise. */
   get hasTeams(): boolean {
     return this.teams.length > 0;
+  }
+
+  /** The task of `round`; undefined when the publication names none. */
+  taskOf(round: number): RoundTask | undefined {
+    return this.tasks.get(round);
   }
 
   /** The rounds that have standings, ascending. */
@@ -586,9 +615,36 @@ export class PublishedContest {
       isClaimed: f.claimed === true,
       isGranted: f.granted === true,
       selection: typeof f.selection === "string" ? (f.selection as SelectionReason) : undefined,
+      attempts: flightAttempts(f.attempts),
     };
   }
 }
+
+const optionalNumber = (v: unknown): number | undefined => (typeof v === "number" ? v : undefined);
+
+function roundTask(v: unknown): RoundTask | undefined {
+  const task = v as Partial<PublishedTask> | null | undefined;
+  if (typeof task?.code !== "string" || typeof task.attempt_count !== "number") return undefined;
+  return {
+    code: task.code,
+    name: str(task.name, task.code),
+    letter: str(task.letter, task.code.charAt(0)),
+    variant: optionalNumber(task.variant),
+    workingTimeSeconds: optionalNumber(task.working_time_seconds),
+    attemptCount: task.attempt_count,
+    attemptMaxSeconds: Array.isArray(task.attempt_max_seconds) ? task.attempt_max_seconds : undefined,
+    launches: optionalNumber(task.launches),
+  };
+}
+
+const flightAttempts = (v: unknown): FlightAttempt[] | undefined =>
+  Array.isArray(v)
+    ? (v as PublishedAttempt[]).map((a) => ({
+        number: a.number,
+        entered: optionalNumber(a.entered),
+        counted: optionalNumber(a.counted),
+      }))
+    : undefined;
 
 const flightKind = (v: unknown): FlightKind => (v === "re_flight" || v === "move_to_group" ? v : "original");
 
