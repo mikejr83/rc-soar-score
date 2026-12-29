@@ -16,7 +16,7 @@ The public web site: product marketing and information, documentation and help, 
 - `components/` — `site-header`, `site-footer`, `theme-toggle`, `brand-logo` (`BrandMark`, `BrandLockup`), `reveal` (IntersectionObserver, sets `data-inview`), `home/*` (hero with the working-time instrument, stations, flight plan, score anatomy, help links, closing panel), `docs/*` (nav, prose, topic cards), `support/*` (the form), `results/*` (contest search, header, round selector, the three tables, not-found, not-visible, states).
   - `docs/figure` — `Figure`, a constrained inline screenshot that opens in a `yet-another-react-lightbox` lightbox on click.
   - `docs/figures` — `Figures`, a group of screenshots as 96px thumbnails that open in one shared `yet-another-react-lightbox` lightbox starting at the clicked image.
-- `lib/site.ts` — site name, external hosts and the primary navigation. `lib/results/` — the port of the Flutter results models: `publication.ts` (API shapes as served, snake_case), `api.ts` (fetch and `ApiHttpError`), `published-contest.ts` (standings, teams, flight groups as of a round), `contest-summary.ts`, `contest-filters.ts`, `contest-load.ts`, `format.ts`, `paths.ts`, with tests and `__fixtures__/fake-publication.ts`.
+- `lib/site.ts` — site name, external hosts and the primary navigation. `lib/results/` — the port of the Flutter results models: `publication.ts` (API shapes as served, snake_case), `api.ts` (fetch and `ApiHttpError`), `published-contest.ts` (standings, teams, flight groups as of a round), `contest-summary.ts`, `contest-filters.ts`, `contest-load.ts`, `format.ts`, `paths.ts`, with tests and `__fixtures__/fake-publication.ts` (F5J) and `__fixtures__/fake-f3k-publication.ts` (F3K, #1329).
 
 ## Search and sharing (#679, #680)
 

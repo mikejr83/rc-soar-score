@@ -56,11 +56,11 @@ void main() {
   });
 
   group('supported (the production wiring)', () {
-    final service = SyncVersions.supported(8);
+    final service = SyncVersions.supported(9);
 
     test('the floor is the protocol contract minimum', () {
       expect(service.minSchemaVersion, SyncProtocol.minSchemaVersion);
-      expect(service.maxSchemaVersion, 8);
+      expect(service.maxSchemaVersion, 9);
     });
 
     test('a schema below the floor is told to update with a 426', () {
@@ -74,14 +74,14 @@ void main() {
     });
 
     test('every schema from the floor to its own passes', () {
-      for (var schema = SyncProtocol.minSchemaVersion; schema <= 8; schema++) {
+      for (var schema = SyncProtocol.minSchemaVersion; schema <= 9; schema++) {
         service.require(protocolVersion: 1, schemaVersion: schema);
       }
     });
 
     test('a schema above it is told to wait with a 409', () {
       expect(
-        () => service.require(protocolVersion: 1, schemaVersion: 9),
+        () => service.require(protocolVersion: 1, schemaVersion: 10),
         refusal('unsupported_protocol_version', 409),
       );
     });
