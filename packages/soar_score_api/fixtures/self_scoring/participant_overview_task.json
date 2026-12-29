@@ -1,0 +1,106 @@
+{
+  "contest": {
+    "contest_id": "0192f6a0-0000-7000-8000-000000000001",
+    "name": "Summer Heater 2026",
+    "discipline_type": "F3K",
+    "lifecycle": "Running",
+    "scoring_access": "open",
+    "round_count": 5,
+    "time_zone": "America/Denver",
+    "public_results_url": "https://rcsoarscore.com/contests/summer-heater-2026"
+  },
+  "participant": {
+    "participation_id": "0192f6a0-0000-7000-8000-000000000002",
+    "pilot_name": "Alex Rivera",
+    "pilot_number": 7,
+    "role": "pilot",
+    "team_name": null
+  },
+  "matrix_revision": 3,
+  "access": {
+    "code": "open",
+    "message": null
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "group": "A",
+      "lane": 3,
+      "task_type": "G",
+      "assignment_id": "0192f6a0-0000-7000-8000-0000000000a1",
+      "state": "submitted",
+      "is_next_to_score": false,
+      "entered_by": "Alex Rivera",
+      "entered_at": "2026-11-07T15:02:11.000Z",
+      "score_revision": 1,
+      "replaced_by_re_flight": false,
+      "re_flights": [],
+      "round_score": null,
+      "round_score_indicator": null,
+      "round_score_preliminary": false,
+      "task": {
+        "code": "G",
+        "name": "G: Five longest flights",
+        "working_time_seconds": 600,
+        "attempt_count": 5,
+        "attempt_max_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "selection": "longest"
+      }
+    },
+    {
+      "round": 2,
+      "group": "B",
+      "lane": 5,
+      "task_type": "K",
+      "assignment_id": "0192f6a0-0000-7000-8000-0000000000a2",
+      "state": "not_entered",
+      "is_next_to_score": true,
+      "entered_by": null,
+      "entered_at": null,
+      "score_revision": 0,
+      "replaced_by_re_flight": false,
+      "re_flights": [],
+      "round_score": null,
+      "round_score_indicator": null,
+      "round_score_preliminary": false,
+      "task": {
+        "code": "K",
+        "name": "K: Big Ladder",
+        "working_time_seconds": 600,
+        "attempt_count": 5,
+        "attempt_max_seconds": [
+          60,
+          90,
+          120,
+          150,
+          180
+        ],
+        "selection": "all"
+      }
+    },
+    {
+      "round": 3,
+      "group": "A",
+      "lane": 1,
+      "task_type": null,
+      "assignment_id": "0192f6a0-0000-7000-8000-0000000000a3",
+      "state": "not_entered",
+      "is_next_to_score": false,
+      "entered_by": null,
+      "entered_at": null,
+      "score_revision": 0,
+      "replaced_by_re_flight": false,
+      "re_flights": [],
+      "round_score": null,
+      "round_score_indicator": null,
+      "round_score_preliminary": false,
+      "task_not_set": true
+    }
+  ]
+}

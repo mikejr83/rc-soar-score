@@ -1,3 +1,5 @@
+import 'round_task.dart';
+
 /// Where a round stands for one pilot on the pilot overview.
 ///
 /// [locked] means the server has closed the round (scoring closed, or the
@@ -109,6 +111,8 @@ class PilotRound {
     required this.group,
     this.lane,
     required this.status,
+    this.task,
+    this.taskNotSet = false,
     this.enteredBy,
     this.enteredAt,
     this.unavailableReason,
@@ -123,6 +127,12 @@ class PilotRound {
   final String group;
   final int? lane;
   final PilotRoundStatus status;
+
+  /// The round's task; null when it has none.
+  final RoundTask? task;
+
+  /// The round still needs a task before it can take scores.
+  final bool taskNotSet;
 
   /// Who entered the score: `You` or a name. Null before a score exists.
   final String? enteredBy;

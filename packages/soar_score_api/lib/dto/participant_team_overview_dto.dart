@@ -2,6 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_results_dto.dart';
+import 'participant_task_dto.dart';
 
 part 'participant_team_overview_dto.g.dart';
 
@@ -29,6 +30,10 @@ class TeamOverviewPilotDto {
     this.upRound,
     this.upGroup,
     this.upLane,
+    this.nextTask,
+    this.nextTaskNotSet,
+    this.upTask,
+    this.upTaskNotSet,
   });
 
   factory TeamOverviewPilotDto.fromJson(Map<String, dynamic> json) =>
@@ -60,6 +65,22 @@ class TeamOverviewPilotDto {
   final int? upRound;
   final String? upGroup;
   final int? upLane;
+
+  /// The task of [nextRound]; absent when it has none.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? nextTask;
+
+  /// True when [nextRound] still needs a task; absent otherwise.
+  @JsonKey(includeIfNull: false)
+  final bool? nextTaskNotSet;
+
+  /// The task of [upRound]; absent when it has none.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? upTask;
+
+  /// True when [upRound] still needs a task; absent otherwise.
+  @JsonKey(includeIfNull: false)
+  final bool? upTaskNotSet;
 
   Map<String, dynamic> toJson() => _$TeamOverviewPilotDtoToJson(this);
 }

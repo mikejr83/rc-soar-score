@@ -57,6 +57,7 @@ export 'dto/participant_retirement_dto.dart';
 export 'dto/director_review_dto.dart';
 export 'dto/participant_review_dto.dart';
 export 'dto/participant_submit_dto.dart';
+export 'dto/participant_task_dto.dart';
 export 'dto/participant_team_overview_dto.dart';
 export 'dto/public_publication_dto.dart';
 export 'dto/public_publication_summary_dto.dart';
@@ -94,6 +95,7 @@ export 'errors/participant_api_error.dart';
 export 'errors/sync_refused_error.dart';
 
 export 'package:soar_score_core/services/calculated_flight.dart';
+export 'package:soar_score_core/scoring/f3k/f3k_task.dart' show F3kSelection;
 export 'package:soar_score_core/services/contest_results.dart';
 export 'package:soar_score_core/services/contest_scores.dart';
 export 'package:soar_score_core/services/landing_entry_input.dart';

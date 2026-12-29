@@ -3,6 +3,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_overview_dto.dart';
 import 'participant_submit_dto.dart';
+import 'participant_task_dto.dart';
 
 part 'participant_entry_dto.g.dart';
 
@@ -113,6 +114,8 @@ class ParticipantEntryContextDto {
     required this.group,
     this.lane,
     this.taskType,
+    this.task,
+    this.taskNotSet,
     required this.matrixRevision,
     required this.scoreRevision,
     required this.rulesVersion,
@@ -142,7 +145,20 @@ class ParticipantEntryContextDto {
   final int? lastOpenRound;
   final String group;
   final int? lane;
+
+  /// The code of [task], or null. Kept for builds that predate [task]: they
+  /// refuse to score a flight that names a task.
   final String? taskType;
+
+  /// The round's task; absent when it has none. A score is sent with its
+  /// code (`task_code`).
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? task;
+
+  /// True when the discipline flies a task each round and this round has
+  /// none yet: [fields] is empty and no score can be sent. Absent otherwise.
+  @JsonKey(includeIfNull: false)
+  final bool? taskNotSet;
   final int matrixRevision;
   final int scoreRevision;
 
@@ -150,6 +166,10 @@ class ParticipantEntryContextDto {
   final String rulesVersion;
   final ParticipantScoreState state;
 
+  /// For a round with a [task] these are its attempts, `attempt_1_time` and
+  /// so on, of type `seconds`: `precision` is the decimals the contest times
+  /// to and `max` the longest time accepted (not the most that counts).
+  ///
   /// The fields the pilot may enter. The server rejects any other key and
   /// never offers the cumulative penalty.
   final List<ScoreFieldDto> fields;

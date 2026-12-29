@@ -16,6 +16,7 @@ import 'auth/auth_session_factory.dart';
 import 'auth/e2e_auth_session.dart';
 import 'bundled_licences.dart';
 import 'data/api_self_score_repository.dart';
+import 'data/f3k_sample_self_score_repository.dart';
 import 'data/sample_self_score_repository.dart';
 import 'data/self_score_repository.dart';
 import 'data/self_score_scope.dart';
@@ -68,9 +69,24 @@ void main() {
     accountTokenProvider: auth.accessToken,
   );
 
-  final SelfScoreRepository repository = useSampleData
+  // With the sample data, `SOAR_SCORE_SAMPLE_F3K=true` serves an F3K contest.
+  // `SOAR_SCORE_SAMPLE_NEXT_ROUND` picks the round to score next, and
+  // `SOAR_SCORE_SAMPLE_TASK_CHANGE=true` refuses the first score of round 4
+  // because its task changed.
+  const sampleF3k = bool.fromEnvironment('SOAR_SCORE_SAMPLE_F3K');
+  final SelfScoreRepository repository = !useSampleData
+      ? ApiSelfScoreRepository(client, sessions)
+      : !sampleF3k
       ? const SampleSelfScoreRepository()
-      : ApiSelfScoreRepository(client, sessions);
+      : F3kSampleSelfScoreRepository(
+          nextRound: const int.fromEnvironment(
+            'SOAR_SCORE_SAMPLE_NEXT_ROUND',
+            defaultValue: 4,
+          ),
+          changesTaskOnSubmit: const bool.fromEnvironment(
+            'SOAR_SCORE_SAMPLE_TASK_CHANGE',
+          ),
+        );
 
   runApp(
     AuthScope(

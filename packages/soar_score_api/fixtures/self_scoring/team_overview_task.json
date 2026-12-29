@@ -1,0 +1,75 @@
+{
+  "team_name": "Team Kestrel",
+  "pilots": [
+    {
+      "participation_id": "0192f6a0-0000-7000-8000-000000000002",
+      "pilot_name": "Jane Smith",
+      "pilot_number": 12,
+      "indicator": "upNow",
+      "is_retired": false,
+      "just_flown": false,
+      "next_round": 4,
+      "next_group": "B",
+      "next_lane": 1,
+      "up_round": 4,
+      "up_group": "B",
+      "up_lane": 1,
+      "next_task": {
+        "code": "G",
+        "name": "G: Five longest flights",
+        "working_time_seconds": 600,
+        "attempt_count": 5,
+        "attempt_max_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "selection": "longest"
+      },
+      "up_task": {
+        "code": "G",
+        "name": "G: Five longest flights",
+        "working_time_seconds": 600,
+        "attempt_count": 5,
+        "attempt_max_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "selection": "longest"
+      }
+    },
+    {
+      "participation_id": "0192f6a0-0000-7000-8000-000000000003",
+      "pilot_name": "Kate Brooks",
+      "pilot_number": 9,
+      "indicator": "none",
+      "is_retired": false,
+      "just_flown": false,
+      "next_round": 6,
+      "next_group": "B",
+      "next_lane": 1,
+      "up_round": null,
+      "up_group": null,
+      "up_lane": null,
+      "next_task_not_set": true
+    }
+  ],
+  "no_further_flight_drawn": false,
+  "standings": [
+    {
+      "place": 1,
+      "team_name": "Team Kestrel",
+      "score": 398,
+      "is_your_team": true,
+      "tied": false
+    }
+  ],
+  "standings_as_of_round": 3,
+  "held_at_round": null,
+  "preliminary": true
+}
