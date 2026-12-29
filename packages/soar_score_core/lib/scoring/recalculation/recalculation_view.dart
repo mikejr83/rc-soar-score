@@ -2,6 +2,7 @@ import '../../enums/flight_outcome.dart';
 import '../group/group_score_entry.dart';
 import '../standings/pilot_ranking.dart';
 import '../standings/team_place.dart';
+import '../task/flight_attempt.dart';
 import '../totals/contest_total.dart';
 import 'round_flight_selection.dart';
 
@@ -28,6 +29,15 @@ abstract interface class RecalcFlightResult {
 
   /// Why the flight scored zero; empty for an ordinary zero.
   List<RecalcZeroReason> get zeroReasons;
+
+  /// A zero that may never be dropped from the contest total.
+  bool get nonDroppable;
+}
+
+/// A flight result made of several attempts.
+abstract interface class AttemptedFlightResult implements RecalcFlightResult {
+  /// The attempts flown, in entry order.
+  List<FlightAttempt> get attempts;
 }
 
 /// The read-only view of one recomputed flight, shared across disciplines.

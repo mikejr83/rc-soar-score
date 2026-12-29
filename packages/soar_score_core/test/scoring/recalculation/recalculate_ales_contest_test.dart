@@ -323,7 +323,7 @@ void main() {
         'time_flown': 661,
         'overflight_gt_one_min': true,
       });
-      final flight = result.flights.single.flight;
+      final flight = result.flights.single.flight as DurationFlightResult;
       expect(flight.outcome, FlightOutcome.zero);
       expect(flight.zeroReasons, [AlesZeroReason.overflightOverOneMinute]);
       expect(result.flights.single.group.groupScore, 0);
@@ -453,7 +453,7 @@ void main() {
       options: {'group_score_mode': 'Raw'},
       completedRounds: 1,
     );
-    final flight = result.flights.single.flight;
+    final flight = result.flights.single.flight as DurationFlightResult;
     // 100 flight points plus a 10 landing less a 150 penalty is -40, which
     // the rules floor at zero.
     expect(flight.flightPoints, 100);

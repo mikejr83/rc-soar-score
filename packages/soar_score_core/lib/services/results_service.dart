@@ -16,7 +16,7 @@ import '../models/results/participation_standing.dart';
 import '../models/results/provenance.dart';
 import '../models/results/team_standing.dart';
 import '../repositories/repository.dart';
-import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/profile/scoring_engine_profile.dart';
 import '../scoring/recalculation/recalculate_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
 import 'contest_results.dart';
@@ -36,7 +36,7 @@ import 'scoring_profile_resolver.dart';
 /// The reads flag results as stale when those stamps, or the latest official
 /// score, no longer match.
 ///
-/// Every registered duration discipline is calculated through the same path.
+/// Every registered discipline with scoring support is calculated through the same path.
 class ResultsService {
   ResultsService(
     this.repository, {
@@ -256,7 +256,7 @@ class ResultsService {
         'the contest has no configuration yet',
       );
     }
-    final profile = await _requireDurationProfile(revision);
+    final profile = await _requireEngineProfile(revision);
     final matrix = await _currentMatrixRevision(contestId);
     if (matrix == null) {
       await _store(contestId, const [], const [], const []);
@@ -271,6 +271,7 @@ class ResultsService {
       repository,
       contestId: contestId,
       revision: revision,
+      profile: profile,
       rounds: rounds,
       participations: participations,
       teamsEnabled: options.teamsEnabled,
@@ -293,7 +294,13 @@ class ResultsService {
     final stamps = _Stamps(revision.id, matrix.id, calculation, now);
     await _store(
       contestId,
-      _flightResults(contestId, built, calculation, stamps),
+      _flightResults(
+        contestId,
+        built,
+        calculation,
+        stamps,
+        hasFlightPenalty: profile.hasFlightPenalty,
+      ),
       _standings(contestId, built, calculation, stamps),
       _teamStandings(contestId, built, calculation, stamps),
     );
@@ -304,8 +311,9 @@ class ResultsService {
     Id contestId,
     ContestResultsInput built,
     RecalculationView calculation,
-    _Stamps stamps,
-  ) {
+    _Stamps stamps, {
+    required bool hasFlightPenalty,
+  }) {
     final slots = {for (final slot in built.scored) _key(slot): slot};
     return [
       for (final flight in calculation.flights)
@@ -323,7 +331,7 @@ class ResultsService {
             landingPoints: flight.outcome == FlightOutcome.scored
                 ? flight.landingBonus
                 : null,
-            flightPenaltyPoints: flight.flightPenalty,
+            flightPenaltyPoints: hasFlightPenalty ? flight.flightPenalty : null,
             cumulativePenalty: slot.components['cumulative_penalty'] as int?,
             groupScore: flight.groupScore,
             isSelected: flight.selected,
@@ -438,16 +446,16 @@ class ResultsService {
     ...revision.config.discipline,
   };
 
-  /// The contest's duration scoring profile, resolved from the stored
-  /// discipline profile row and checked to be a duration profile.
+  /// The contest's scoring profile, resolved from the stored discipline
+  /// profile row and checked to support scoring.
   ///
   /// The profile never comes from a label or a field in a submission;
   /// an unsupported discipline or rules version fails at the resolution.
-  Future<DurationScoringProfile> _requireDurationProfile(
+  Future<ScoringEngineProfile> _requireEngineProfile(
     ContestConfigurationRevision revision,
   ) async {
     final profile = await resolveContestProfile(repository, revision);
-    if (profile is! DurationScoringProfile) {
+    if (profile is! ScoringEngineProfile) {
       throw ContestStateError(
         'discipline_not_supported',
         'results are not available for this discipline yet',
@@ -489,7 +497,7 @@ class ResultsService {
   ) async {
     try {
       final profile = await resolveContestProfile(repository, revision);
-      if (profile is! DurationScoringProfile) return null;
+      if (profile is! ScoringEngineProfile) return null;
       return profile.calculationVersion;
     } on Object {
       return null;

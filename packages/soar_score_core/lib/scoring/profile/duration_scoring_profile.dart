@@ -3,7 +3,11 @@ import '../group/group_score_entry.dart';
 import '../group/group_score_options.dart';
 import '../group/pilot_round.dart';
 import '../recalculation/recalculation_view.dart';
-import 'scoring_profile.dart';
+import '../task/task_definition.dart';
+import 'entry_form_hints.dart';
+import 'scoring_engine_profile.dart';
+
+export 'entry_form_hints.dart';
 
 /// The calculated result of one flight of a duration discipline.
 ///
@@ -24,9 +28,6 @@ abstract interface class DurationFlightResult implements RecalcFlightResult {
   /// Points deducted for a launch height above the reference height;
   /// 0 for the disciplines that have no launch height.
   double get heightPenalty;
-
-  /// A zero that may never be dropped from the contest total.
-  bool get nonDroppable;
 }
 
 /// The contract of the shared duration-scoring pipeline (F5J, ALES, and the
@@ -34,9 +35,10 @@ abstract interface class DurationFlightResult implements RecalcFlightResult {
 /// calculation, its pre-group round, its group-score policy, and the
 /// calculation version its results are stamped with.
 ///
-/// [ScoringProfile] stays the generic contract; a multi-task profile (F3K)
-/// extends it directly and never reaches this level.
-abstract class DurationScoringProfile extends ScoringProfile {
+/// [ScoringEngineProfile] is the wider contract the services use; a
+/// multi-task profile (F3K) extends it directly and never reaches this level.
+/// Duration profiles have no tasks, so they ignore the one the engine passes.
+abstract class DurationScoringProfile extends ScoringEngineProfile {
   /// One flight, computed under this profile's rules and [overrides].
   ///
   /// [landingBonus] is the point value of the landing table entry the
@@ -47,9 +49,31 @@ abstract class DurationScoringProfile extends ScoringProfile {
     double landingBonus = 0,
   });
 
+  @override
+  DurationFlightResult calculateFlight(
+    Map<String, Object?> components, {
+    Map<String, Object?>? overrides,
+    double landingBonus = 0,
+    TaskDefinition? task,
+  }) => calculate(components, overrides: overrides, landingBonus: landingBonus);
+
+  @override
+  List<GroupScoreEntry> scoreGroup(
+    List<PilotRound> pilots,
+    GroupScoreOptions options, {
+    TaskDefinition? task,
+  }) => groupScores(pilots, options);
+
+  @override
+  EntryFormHints formHints(
+    Map<String, Object?> overrides, {
+    TaskDefinition? task,
+  }) => entryFormHints(overrides);
+
   /// The shared pre-group round of [result] for [pilotId]; the single place
   /// that defines how this discipline's flight points, bonus and penalties
   /// feed the group score.
+  @override
   PilotRound toPilotRound(
     DurationFlightResult result,
     String pilotId, {
@@ -66,37 +90,14 @@ abstract class DurationScoringProfile extends ScoringProfile {
   ) => calculateGroupScores(pilots, options);
 
   /// The group-score options of the resolved [options].
+  @override
   GroupScoreOptions groupScoreOptions(Map<String, Object?> options);
 
   /// The calculation logic version stamped on the results this profile's
   /// engine computes.
+  @override
   String get calculationVersion;
 
   /// Hints for the score-entry form, resolved under [overrides].
   EntryFormHints entryFormHints(Map<String, Object?> overrides);
-}
-
-/// What the score-entry form needs to know before the pilot types values.
-class EntryFormHints {
-  const EntryFormHints({
-    required this.motorRestartAllowed,
-    required this.timeDecimals,
-    this.targetTimeSeconds,
-    this.workingTimeSeconds,
-  });
-
-  /// Whether a motor restart may be recorded; null when the discipline
-  /// always allows one and has no mode to forbid it.
-  final bool? motorRestartAllowed;
-
-  /// The number of fractional digits the flight-time field accepts.
-  final int timeDecimals;
-
-  /// The time a flight aims for, past which each second loses points. Only a
-  /// discipline whose form explains that deduction names it (F3L, F5L).
-  final double? targetTimeSeconds;
-
-  /// The working time, which a flown time must stay below. Only a discipline
-  /// whose form names it to the pilot sets it (F3L, F5L).
-  final double? workingTimeSeconds;
 }

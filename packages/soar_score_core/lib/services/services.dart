@@ -86,6 +86,7 @@ export 'reflight_claims.dart';
 export 'round_flight_result.dart';
 export 'round_re_flight.dart';
 export 'round_results.dart';
+export 'round_task.dart';
 export 'bulk_score_entry.dart';
 export 'score_entry_result.dart';
 export 'score_history.dart';

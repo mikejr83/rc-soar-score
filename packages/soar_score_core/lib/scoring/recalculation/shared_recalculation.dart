@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../enums/flight_outcome.dart';
 import '../group/group_score_entry.dart';
-import '../profile/duration_scoring_profile.dart';
 import '../standings/pilot_ranking.dart';
 import '../standings/team_place.dart';
 import '../totals/contest_total.dart';
@@ -37,7 +36,7 @@ class RoundFlight extends Equatable implements RecalcFlightView {
 
   /// The calculated result of the flight.
   @override
-  final DurationFlightResult flight;
+  final RecalcFlightResult flight;
 
   /// The score in the flight's own group.
   @override

@@ -38,8 +38,10 @@ import '../repositories/recorded_score.dart';
 import '../repositories/repository.dart';
 import '../repositories/contest_busy_error.dart';
 import '../repositories/stale_revision_error.dart';
-import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/profile/scoring_engine_profile.dart';
 import '../scoring/profile/scoring_issue.dart';
+import '../scoring/profile/scoring_profile.dart';
+import '../scoring/task/task_definition.dart';
 import 'bulk_score_entry.dart';
 import 'calculated_flight.dart';
 import 'contest_scores.dart';
@@ -52,6 +54,7 @@ import 'landing_bonus.dart';
 import 'results_service.dart';
 import 'score_correction_audit.dart';
 import 'score_entry_result.dart';
+import 'round_task.dart';
 import 'score_history.dart';
 import 'reflight_claims.dart';
 import 'review_supersession.dart';
@@ -480,7 +483,7 @@ class ScoresService {
     }
     if (overridesLock) trimmed = '$lockedCorrectionPrefix$trimmed';
 
-    final calculated = await _calculate(context, components);
+    final calculated = await _calculate(context, components, assignmentId);
     final now = _clock();
     final attempt = ScoreAttempt(
       id: _newId(),
@@ -572,7 +575,11 @@ class ScoresService {
         .currentForPlaceholder(placeholder.id);
     if (current == null) return null;
     try {
-      return (await _calculate(context, current.components)).rawScore;
+      return (await _calculate(
+        context,
+        current.components,
+        placeholder.assignmentId,
+      )).rawScore;
     } on ScoringValidationError {
       return null;
     }
@@ -606,7 +613,7 @@ class ScoresService {
       officialScore: official,
       placeholder: placeholder,
       contest: contest,
-      calculated: await _calculate(context, official.components),
+      calculated: await _calculate(context, official.components, assignmentId),
     );
   }
 
@@ -779,17 +786,19 @@ class ScoresService {
 
   /// The result of the contest's scoring profile for [components]; the
   /// profile comes from the stored discipline profile and its rules
-  /// version, never from the components themselves.
+  /// version, never from the components themselves. [assignmentId] is the
+  /// flight's slot, which names the round whose task the flight was flown for.
   Future<CalculatedFlight> _calculate(
     _Configuration context,
     Map<String, Object?> components,
+    Id assignmentId,
   ) async {
     final profile = await resolveContestProfile(
       repository,
       context.revision,
       notSupported: (name) => 'score entry is not available for $name yet',
     );
-    if (profile is! DurationScoringProfile) {
+    if (profile is! ScoringEngineProfile) {
       throw ContestStateError(
         'discipline_not_supported',
         'score entry is not available for this discipline yet',
@@ -797,14 +806,50 @@ class ScoresService {
     }
     final options = context.revision.config.discipline;
     profile.validateOrThrow(components);
+    final task = await _taskFor(profile, context.revision, assignmentId);
     final bonus = await resolveLandingBonus(
       repository,
       context.revision,
       components,
     );
     return CalculatedFlight.from(
-      profile.calculate(components, overrides: options, landingBonus: bonus),
+      profile.calculateFlight(
+        components,
+        overrides: options,
+        landingBonus: bonus,
+        task: task,
+      ),
     );
+  }
+
+  /// The task of the round the flight is credited to. A round of a profile
+  /// with tasks takes no score until it has one.
+  Future<TaskDefinition?> _taskFor(
+    ScoringProfile profile,
+    ContestConfigurationRevision revision,
+    Id assignmentId,
+  ) async {
+    if (profile.tasks.isEmpty) return null;
+    final assignment = await repository.matrixAssignmentRepository.findById(
+      assignmentId,
+    );
+    final round = assignment == null
+        ? null
+        : await repository.roundRepository.findById(assignment.creditedRoundId);
+    if (round == null) {
+      throw EntityNotFoundError(
+        entityType: 'MatrixAssignment',
+        entityId: assignmentId,
+      );
+    }
+    final task = roundTaskOf(profile, revision, round.ordinal);
+    if (task == null) {
+      throw ContestStateError(
+        'round_has_no_task',
+        'round ${round.ordinal} has no task yet; choose one first',
+      );
+    }
+    return task;
   }
 
   Future<Contest> _requireContest(Id contestId) async {

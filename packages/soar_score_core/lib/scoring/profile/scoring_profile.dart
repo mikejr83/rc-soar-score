@@ -3,6 +3,9 @@ import 'dart:math';
 import '../../enums/discipline_type.dart';
 import '../../enums/score_field_type.dart';
 import '../../errors/scoring_validation_error.dart';
+import '../standings/tie_breaker.dart';
+import '../task/task_catalogues.dart';
+import '../task/task_definition.dart';
 import 'scoring_field_definition.dart';
 import 'scoring_issue.dart';
 
@@ -26,6 +29,29 @@ abstract class ScoringProfile {
   /// Default contest options when this discipline is selected. Contest
   /// overrides are stored as data and laid over these.
   Map<String, Object?> get defaultOptions;
+
+  /// The tasks a round can be flown for. Empty for a profile whose rounds
+  /// have no task.
+  List<TaskDefinition> get tasks => taskDefinitionsFor(discipline);
+
+  /// The task stored as [code], or null when the profile has no such task.
+  TaskDefinition? taskForCode(String code) {
+    for (final task in tasks) {
+      if (task.code == code) return task;
+    }
+    return null;
+  }
+
+  /// Whether a score may carry a Flight Penalty. Where it may not, the field
+  /// is unknown and [validate] refuses it.
+  bool get hasFlightPenalty => field('flight_penalty') != null;
+
+  /// What separates pilots with equal scores, in order, when the director
+  /// turns the tie-breaker on. Empty means equal scores stay tied.
+  List<TieBreaker> get tieBreakers => const [
+    TieBreaker.droppedScore,
+    TieBreaker.rawScore,
+  ];
 
   /// Checks rules that span several fields, after each field passed its own
   /// checks. The default has none.

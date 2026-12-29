@@ -1,6 +1,6 @@
 import '../../errors/scoring_validation_error.dart';
 import '../group/group_score_entry.dart';
-import '../profile/duration_scoring_profile.dart';
+import '../profile/scoring_engine_profile.dart';
 import '../standings/rank_pilots.dart';
 import '../standings/rank_teams.dart';
 import '../totals/contest_total_calculator.dart';
@@ -9,8 +9,7 @@ import '../totals/pilot_rounds.dart';
 import '../totals/round_score.dart';
 import 'recalculation.dart';
 
-/// Recomputes the results of a duration-discipline contest from its official
-/// data.
+/// Recomputes the results of a contest from its official data.
 ///
 /// The pipeline is the one in `plan/architecture-requirements/
 /// discipline-scoring.md`: flights, group scores, contest totals with drops
@@ -23,7 +22,7 @@ import 'recalculation.dart';
 ///
 /// [profile] is the resolved scoring profile of the contest, carrying the
 /// stored discipline and rules version; it is the only profile the engine
-/// uses, and the results it stamps carry [DurationScoringProfile
+/// uses, and the results it stamps carry [ScoringEngineProfile
 /// .calculationVersion]. [options] is the resolved profile and core options
 /// (for example `group_score_mode`, `rounding_mode`, `working_time`).
 /// [completedRounds] is the last round whose standing is produced.
@@ -38,7 +37,7 @@ import 'recalculation.dart';
 /// Throws [ScoringValidationError] when an entry's components are invalid.
 Recalculation recalculateContest(
   ContestInput input, {
-  required DurationScoringProfile profile,
+  required ScoringEngineProfile profile,
   required Map<String, Object?> options,
   required int completedRounds,
   List<int> dropAfterRounds = const [],
@@ -63,20 +62,25 @@ Recalculation recalculateContest(
     for (final group in round.groups) {
       final results = [
         for (final entry in group)
-          profile.calculate(
+          profile.calculateFlight(
             entry.components,
             overrides: options,
             landingBonus: entry.landingBonus,
+            task: round.task,
           ),
       ];
-      final entries = profile.groupScores([
-        for (var i = 0; i < group.length; i++)
-          profile.toPilotRound(
-            results[i],
-            group[i].pilotId,
-            retired: group[i].retired,
-          ),
-      ], groupOptions);
+      final entries = profile.scoreGroup(
+        [
+          for (var i = 0; i < group.length; i++)
+            profile.toPilotRound(
+              results[i],
+              group[i].pilotId,
+              retired: group[i].retired,
+            ),
+        ],
+        groupOptions,
+        task: round.task,
+      );
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
         if (!scoresByPilot.containsKey(pilotId)) {
@@ -168,7 +172,11 @@ Recalculation recalculateContest(
       for (final pilot in pilots)
         calculateContestTotal(pilot, asOfRound: asOf, options: totalOptions),
     ];
-    final ranking = rankPilots(totals, tieBreakerEnabled: tieBreakerEnabled);
+    final ranking = rankPilots(
+      totals,
+      tieBreakerEnabled: tieBreakerEnabled,
+      tieBreakers: profile.tieBreakers,
+    );
     standings.add(
       Standing(
         asOfRound: asOf,
@@ -200,6 +208,6 @@ class _GroupedFlight {
   const _GroupedFlight(this.entry, this.result, this.group);
 
   final FlightEntry entry;
-  final DurationFlightResult result;
+  final RecalcFlightResult result;
   final GroupScoreEntry group;
 }

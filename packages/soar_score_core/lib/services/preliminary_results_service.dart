@@ -5,7 +5,7 @@ import '../models/contest/core_options.dart';
 import '../models/id.dart';
 import '../models/matrix/round.dart';
 import '../repositories/repository.dart';
-import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/profile/scoring_engine_profile.dart';
 import '../scoring/recalculation/recalculate_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
 import 'contest_results_input.dart';
@@ -74,7 +74,7 @@ class PreliminaryResultsService {
       revision,
       notSupported: (_) => 'results are not available for this discipline yet',
     );
-    if (profile is! DurationScoringProfile) {
+    if (profile is! ScoringEngineProfile) {
       throw ContestStateError(
         'discipline_not_supported',
         'results are not available for this discipline yet',
@@ -92,6 +92,7 @@ class PreliminaryResultsService {
       repository,
       contestId: contestId,
       revision: revision,
+      profile: profile,
       rounds: rounds,
       participations: participations,
       teamsEnabled: false,

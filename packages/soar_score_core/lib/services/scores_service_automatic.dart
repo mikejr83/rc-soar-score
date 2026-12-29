@@ -315,12 +315,20 @@ extension AutomaticOfficializationService on ScoresService {
       return null;
     }
     try {
-      await _calculate(context, attempt.rawComponents);
+      await _calculate(
+        context,
+        attempt.rawComponents,
+        placeholder.assignmentId,
+      );
     } on ScoringValidationError catch (error) {
       _logger.warning(
         'Submission ${attempt.id} of contest ${contest.id} was not made '
         'official automatically: ${error.issues.length} refused field(s)',
       );
+      return null;
+    } on ContestStateError catch (error) {
+      // One round without a task must not stop the rest of the run.
+      if (error.code != 'round_has_no_task') rethrow;
       return null;
     }
     final now = _clock();

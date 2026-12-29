@@ -2,12 +2,15 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 /// The raw score of typed values, worked out here so the director sees it
 /// before saving. The preview follows the contest's discipline through the
-/// standard registry: any registered duration discipline is previewed, and
-/// any other discipline has no preview. The server is the authority: a saved
+/// standard registry: any registered discipline with scoring support is
+/// previewed, and any other discipline has no preview. The server is the authority: a saved
 /// value replaces this.
 ///
 /// [disciplineType] is the contest's discipline. Omitting it, or giving
 /// [DisciplineType.f5j], scores with the F5J profile exactly as before.
+///
+/// [task] is what the flight's round is flown for, for a discipline with
+/// tasks.
 ///
 /// Returns null when the values do not make a valid flight yet.
 double? previewRawScore(
@@ -15,6 +18,7 @@ double? previewRawScore(
   required Map<String, Object?> discipline,
   required List<LandingResult> landings,
   DisciplineType? disciplineType,
+  TaskDefinition? task,
 }) {
   final type = disciplineType ?? DisciplineType.f5j;
   final profile = _profile(type);
@@ -27,10 +31,11 @@ double? previewRawScore(
         if (landing.entryKey == key) bonus = landing.pointValue.toDouble();
       }
     }
-    final flight = profile.calculate(
+    final flight = profile.calculateFlight(
       components,
       overrides: discipline,
       landingBonus: bonus,
+      task: task,
     );
     return flight.rawScore;
   } on Object {
@@ -62,11 +67,11 @@ double? previewHeightPenalty(
   }
 }
 
-/// The standard-registry profile for [type], or null when it is not a
-/// duration discipline (or not registered at all).
-DurationScoringProfile? _profile(DisciplineType type) {
+/// The standard-registry profile for [type], or null when it has no scoring
+/// support (or is not registered at all).
+ScoringEngineProfile? _profile(DisciplineType type) {
   for (final profile in ScoringProfileRegistry.standard().profiles) {
-    if (profile.discipline == type && profile is DurationScoringProfile) {
+    if (profile.discipline == type && profile is ScoringEngineProfile) {
       return profile;
     }
   }
