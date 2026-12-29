@@ -14,9 +14,11 @@ import '../models/sync/audit_event.dart';
 import '../repositories/mutation_metadata.dart';
 import '../repositories/repository.dart';
 import '../repositories/stale_revision_error.dart';
+import '../scoring/task/task_catalogues.dart';
 import 'configuration_input.dart';
 import 'contest_configuration_rules.dart';
 import 'discipline_config_validator.dart';
+import 'round_task_rules.dart';
 
 /// Reads and saves the configuration of a contest.
 ///
@@ -72,9 +74,28 @@ class ContestConfigurationService {
   ///   unpublished profile, an unusable landing table, a bad core option or
   ///   a bad discipline setting (all reported together);
   /// - `ContestStateError` when the contest's state does not allow the
-  ///   change (locked, completed, fixed while running, or a different
-  ///   discipline).
+  ///   change (locked, completed, fixed while running, a scored round's task,
+  ///   or a different discipline).
   Future<SavedConfiguration> save(
+    Id contestId,
+    ConfigurationInput input, {
+    required Id createdBy,
+    required MutationMetadata metadata,
+  }) async {
+    Future<SavedConfiguration> run() =>
+        _save(contestId, input, createdBy: createdBy, metadata: metadata);
+    final profile = await repository.disciplineProfileRepository.findById(
+      input.disciplineProfileId,
+    );
+    if (profile == null || taskDefinitionsFor(profile.profile.type).isEmpty) {
+      return run();
+    }
+    // A task is fixed by a round's first score, so no score may be written
+    // between looking for one and storing the new tasks.
+    return repository.officialScoreRepository.withContestGate(contestId, run);
+  }
+
+  Future<SavedConfiguration> _save(
     Id contestId,
     ConfigurationInput input, {
     required Id createdBy,
@@ -104,6 +125,17 @@ class ContestConfigurationService {
     }
 
     _validateCore(input);
+    final taskProblem = RoundTaskRules.problem(
+      profile.profile.type,
+      input.config.coreOptions,
+    );
+    if (taskProblem != null) {
+      throw ArgumentError.value(
+        input.config.core['round_tasks'],
+        'config.core',
+        taskProblem,
+      );
+    }
     DisciplineConfigValidator.validate(profile, input.config.discipline);
     final landingTableId = await _resolveLandingTable(
       profile,
@@ -123,11 +155,20 @@ class ContestConfigurationService {
       notes: _blankToNull(input.notes),
       createdAt: now,
     );
+    final tasksChanged =
+        previous != null &&
+        RoundTaskRules.changedRounds(
+          previous.config.coreOptions,
+          revision.config.coreOptions,
+        ).isNotEmpty;
     final changed = ContestConfigurationRules.apply(
       contest,
       previous,
       revision,
       now,
+      scoredRounds: tasksChanged
+          ? await RoundTaskRules.scoredRounds(repository, contestId)
+          : const {},
     );
     final audit = AuditEvent(
       id: _newId(),

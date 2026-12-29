@@ -5,6 +5,7 @@ import '../enums/lifecycle_state.dart';
 import '../errors/contest_state_error.dart';
 import '../models/contest/contest.dart';
 import '../models/contest/contest_configuration_revision.dart';
+import 'round_task_rules.dart';
 
 /// What the contest's state allows when a new configuration revision is
 /// saved, from `plan/architecture-requirements/contest-state-and-transitions.md`.
@@ -23,19 +24,34 @@ abstract final class ContestConfigurationRules {
   /// - `Running` fixes the teams, roles, draw, lanes, participant numbers,
   ///   discipline settings and landing table. Only the derived-score options
   ///   (and reporting options) may change.
+  /// - The task of a round in [scoredRounds] never changes. Other rounds'
+  ///   tasks may change until the contest is completed.
   ///
   /// Throws a [ContestStateError] when the state does not allow the change.
   static Contest apply(
     Contest contest,
     ContestConfigurationRevision? previous,
     ContestConfigurationRevision next,
-    DateTime now,
-  ) {
+    DateTime now, {
+    Set<int> scoredRounds = const {},
+  }) {
     if (contest.adminLock == AdminLock.locked) {
       throw ContestStateError(
         'contest_locked',
         'The contest is locked; unlock it to change its configuration.',
       );
+    }
+    if (previous != null && scoredRounds.isNotEmpty) {
+      final fixed = RoundTaskRules.changedRounds(
+        previous.config.coreOptions,
+        next.config.coreOptions,
+      ).intersection(scoredRounds);
+      if (fixed.isNotEmpty) {
+        throw ContestStateError(
+          'round_task_fixed',
+          RoundTaskRules.fixedMessage(fixed),
+        );
+      }
     }
     switch (contest.lifecycleState) {
       case LifecycleState.completed:

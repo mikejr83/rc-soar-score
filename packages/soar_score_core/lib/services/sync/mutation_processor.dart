@@ -32,8 +32,10 @@ import 'mutation_payloads.dart';
 import 'mutation_replay.dart';
 import 'mutation_result.dart';
 import 'pilot_link_collisions.dart';
+import 'round_task_sync_rules.dart';
 import 'promotion_operation.dart';
 import 'discard_operation.dart';
+import '../round_task_rules.dart';
 import '../publication/public_update_service.dart'
     show PublicUpdateService, publicContestChanged;
 import 'sync_entity_catalog.dart';
@@ -540,6 +542,29 @@ class MutationProcessor {
             'MatrixAssignment',
             Id.parse(assignmentId),
           );
+          if (m.entityType == 'ScoreAttempt' &&
+              assignment != null &&
+              assignment['superseded_by_assignment_id'] == null) {
+            final latest = _highest(
+              await tx.findEntitiesWhere(
+                'ContestConfigurationRevision',
+                'contest_id',
+                scope.contestId,
+              ),
+              'revision_number',
+            );
+            final problem = latest == null
+                ? null
+                : await RoundTaskSyncRules.attemptProblem(
+                    tx,
+                    latest,
+                    payload.entity,
+                    assignment,
+                  );
+            if (problem != null) {
+              return reject(SyncReasonCode.staleSource, problem);
+            }
+          }
           if (assignment?['superseded_by_assignment_id'] != null) {
             final replacement = await tx.findEntity(
               'MatrixAssignment',
@@ -931,6 +956,19 @@ class MutationProcessor {
         final latest = _highest(held, 'revision_number');
         final number = entity['revision_number'];
         final newest = latest?['revision_number'] as int? ?? 0;
+        final problem = await RoundTaskSyncRules.configurationProblem(
+          s.tx,
+          entity,
+        );
+        if (problem != null) {
+          return _log.reject(
+            s.tx,
+            s.ctx,
+            s.m,
+            SyncReasonCode.invalidPayload.code,
+            problem,
+          );
+        }
         if (number != newest + 1) {
           return _conflict(
             s,
@@ -939,6 +977,23 @@ class MutationProcessor {
             latest == null ? null : newest,
             acceptedEntity: latest,
           );
+        }
+        if (latest != null && !s.initialUploadHistory) {
+          final fixed = await RoundTaskSyncRules.fixedRoundsChanged(
+            s.tx,
+            (s.ctx.scope as ContestScopeKey).contestId,
+            latest,
+            entity,
+          );
+          if (fixed.isNotEmpty) {
+            return _conflict(
+              s,
+              SyncReasonCode.locked,
+              RoundTaskRules.fixedMessage(fixed),
+              newest,
+              acceptedEntity: latest,
+            );
+          }
         }
       case 'OfficialScore':
         final held = await s.tx.findEntitiesWhere(

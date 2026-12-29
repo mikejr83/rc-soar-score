@@ -1,4 +1,4 @@
-/// The four kinds of contest setting, by what a change to them does.
+/// The kinds of contest setting, by what a change to them does.
 ///
 /// See the table in `plan/data-model/contest-options.md`.
 enum OptionGroup {
@@ -10,6 +10,10 @@ enum OptionGroup {
 
   /// Settings that change derived scores; every stored result goes stale.
   recalculating,
+
+  /// The task of each round: free for a round with no score, fixed for a
+  /// round with one.
+  roundTask,
 
   /// Settings that change how results are shown, not what they are.
   presentation,
@@ -39,4 +43,5 @@ const Map<String, OptionGroup> coreOptionGroups = {
   'public_update_mode': OptionGroup.presentation,
   'scores_become_official': OptionGroup.presentation,
   'intended_total_rounds': OptionGroup.presentation,
+  'round_tasks': OptionGroup.roundTask,
 };

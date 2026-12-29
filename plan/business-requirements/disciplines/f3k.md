@@ -84,6 +84,11 @@ The application warns, and never blocks, when:
 - a drawn group has fewer than 5 pilots (F3K.9.1);
 - Task M is chosen. The rules define it for fly-offs.
 
+A change of task never re-reads a score that was entered for another task:
+
+- A task changed on an offline installation while the server received a score for that round is kept back as a conflict. The director keeps the stored tasks, or discards the round's scores and changes the task again.
+- A score synced from an installation that was entered under a different task than the round has on the server, or for a round without a task, is refused with the rest of its entry. The director enters it again under the round's task.
+
 ## Scoring options
 
 Defaults when F3K is selected:

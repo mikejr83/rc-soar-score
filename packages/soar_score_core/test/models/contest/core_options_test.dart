@@ -247,4 +247,37 @@ void main() {
       );
     });
   });
+
+  test('round tasks name each round once, in round order', () {
+    final options = CoreOptions.fromMap({
+      'round_tasks': [
+        {'round': 1, 'task': 'G'},
+        {'round': 3, 'task': 'A10'},
+      ],
+    });
+    expect(options.taskForRound(3), 'A10');
+    expect(options.taskForRound(2), isNull);
+    for (final bad in [
+      [
+        {'round': 2, 'task': 'G'},
+        {'round': 1, 'task': 'G'},
+      ],
+      [
+        {'round': 1, 'task': 'G'},
+        {'round': 1, 'task': 'H'},
+      ],
+      [
+        {'round': 0, 'task': 'G'},
+      ],
+      [
+        {'round': 1},
+      ],
+    ]) {
+      expect(
+        () => CoreOptions.fromMap({'round_tasks': bad}),
+        throwsArgumentError,
+        reason: '$bad',
+      );
+    }
+  });
 }

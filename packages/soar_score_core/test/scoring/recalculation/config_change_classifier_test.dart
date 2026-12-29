@@ -179,6 +179,33 @@ void main() {
     });
   });
 
+  test('round tasks are compared round by round', () {
+    ConfigChange change(Set<int> scored, LifecycleState state) =>
+        classifyConfigChange(
+          beforeCore: {
+            'round_tasks': [
+              {'round': 1, 'task': 'G'},
+            ],
+          },
+          afterCore: {
+            'round_tasks': [
+              {'round': 1, 'task': 'G'},
+              {'round': 2, 'task': 'H'},
+            ],
+          },
+          beforeDiscipline: const {},
+          afterDiscipline: const {},
+          state: state,
+          scoredRounds: scored,
+        );
+
+    final unscored = change({1}, LifecycleState.running);
+    expect(unscored.isAllowed, isTrue);
+    expect(unscored.requiresRecalculation, isTrue);
+    expect(change({2}, LifecycleState.running).isAllowed, isFalse);
+    expect(change({}, LifecycleState.completed).isAllowed, isFalse);
+  });
+
   test('every core option key the model reads has a group', () {
     final keys = {
       'teams_enabled',
@@ -201,6 +228,7 @@ void main() {
       'public_update_mode',
       'scores_become_official',
       'intended_total_rounds',
+      'round_tasks',
     };
     expect(coreOptionGroups.keys.toSet(), keys);
   });
