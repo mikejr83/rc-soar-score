@@ -795,6 +795,20 @@ void main() {
       expect(repository.reads, reads + 1);
     });
 
+    testWidgets('a time typed with a decimal comma can be sent', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [ReviewAccepted(_request(ReviewStatus.open))],
+      );
+      await _openReview(tester, repository);
+      await tester.enterText(find.byType(TextField).at(0), '930,4');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(repository.sent.single.components['time_flown'], 570.4);
+    });
+
     testWidgets('a stored time with more places than tenths is kept', (
       tester,
     ) async {

@@ -25,6 +25,30 @@ void main() {
     expect(FlightTimeInput.parse('6:30').error, isNotNull);
   });
 
+  test('reads a decimal comma like a full stop', () {
+    expect(FlightTimeInput.parse('630.4').seconds, 390.4);
+    expect(FlightTimeInput.parse('630,4').seconds, 390.4);
+    expect(FlightTimeInput.parse('630,25', decimals: 2).seconds, 390.25);
+  });
+
+  test('a comma time with too many decimals gets the precision error', () {
+    for (final decimals in [0, 1, 2]) {
+      final comma = FlightTimeInput.parse('630,456', decimals: decimals);
+      final stop = FlightTimeInput.parse('630.456', decimals: decimals);
+      expect(comma.isValid, false);
+      expect(comma.error, contains('This contest times'));
+      expect(comma.error, stop.error);
+    }
+  });
+
+  test('rejects text with two separators', () {
+    for (final text in ['6,30,4', '6.30.4', '6,30.4', '6.30,4', '630,,4']) {
+      final input = FlightTimeInput.parse(text, decimals: 3);
+      expect(input.isValid, false, reason: text);
+      expect(input.error, isNotNull, reason: text);
+    }
+  });
+
   test('empty input is neither valid nor an error', () {
     final input = FlightTimeInput.parse(' ');
     expect(input.isValid, false);

@@ -92,8 +92,11 @@ Future<void> _pump(
   await tester.pumpAndSettle();
 }
 
-Future<void> _fillAndSubmit(WidgetTester tester) async {
-  await tester.enterText(find.byType(TextField).at(0), '630.4');
+Future<void> _fillAndSubmit(
+  WidgetTester tester, {
+  String time = '630.4',
+}) async {
+  await tester.enterText(find.byType(TextField).at(0), time);
   await tester.enterText(find.byType(TextField).at(1), '45');
   await tester.tap(find.text('Choose landing'));
   await tester.pumpAndSettle();
@@ -133,6 +136,20 @@ void main() {
       'launch_height': 45,
       'landing': 'good',
     });
+  });
+
+  testWidgets('a time typed with a decimal comma can be submitted', (
+    tester,
+  ) async {
+    final repository = _ScriptedRepository([
+      const ScoreAccepted(flightScore: '962.5', nextRound: 5),
+    ]);
+    await _pump(tester, repository);
+    await _fillAndSubmit(tester, time: '630,4');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Submitted'), findsOneWidget);
+    expect(repository.sent.single.components['time_flown'], 390.4);
   });
 
   testWidgets('nothing is official before the server answers', (tester) async {
@@ -401,6 +418,21 @@ void main() {
       tester.widget<TextField>(find.byType(TextField).at(1)).controller?.text,
       '45',
     );
+  });
+
+  testWidgets('a restored draft with a decimal comma still parses', (
+    tester,
+  ) async {
+    final drafts = ScoreDraftStore(MemoryKeyValueStore())
+      ..write(
+        SampleData.contestId,
+        '12',
+        4,
+        const ScoreDraft(time: '630,4', height: '45'),
+      );
+    await _pump(tester, _ScriptedRepository([]), drafts: drafts);
+
+    expect(find.text('Reads as 6:30.4.'), findsOneWidget);
   });
 
   testWidgets('a send that never got an answer is sent again on reload', (
