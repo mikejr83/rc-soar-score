@@ -26,12 +26,14 @@ SubmitParticipantScoreRequest _$SubmitParticipantScoreRequestFromJson(
         (v) => v as Map<String, dynamic>,
       ),
       flight: $checkedConvert('flight', (v) => (v as num?)?.toInt()),
+      taskCode: $checkedConvert('task_code', (v) => v as String?),
     );
     return val;
   },
   fieldKeyMap: const {
     'clientMutationId': 'client_mutation_id',
     'matrixRevision': 'matrix_revision',
+    'taskCode': 'task_code',
   },
 );
 
@@ -42,6 +44,7 @@ Map<String, dynamic> _$SubmitParticipantScoreRequestToJson(
   'matrix_revision': instance.matrixRevision,
   'components': instance.components,
   'flight': instance.flight,
+  'task_code': ?instance.taskCode,
 };
 
 ParticipantScoreDto _$ParticipantScoreDtoFromJson(Map<String, dynamic> json) =>
@@ -82,6 +85,15 @@ ParticipantScoreDto _$ParticipantScoreDtoFromJson(Map<String, dynamic> json) =>
                 (v as List<dynamic>?)?.map((e) => e as String).toList() ??
                 const [],
           ),
+          attempts: $checkedConvert(
+            'attempts',
+            (v) => (v as List<dynamic>?)
+                ?.map(
+                  (e) =>
+                      ParticipantAttemptDto.fromJson(e as Map<String, dynamic>),
+                )
+                .toList(),
+          ),
         );
         return val;
       },
@@ -112,6 +124,7 @@ Map<String, dynamic> _$ParticipantScoreDtoToJson(
   'round_score': instance.roundScore,
   'cumulative_penalty': instance.cumulativePenalty,
   'validation_messages': instance.validationMessages,
+  'attempts': ?instance.attempts,
 };
 
 const _$ParticipantScoreStateEnumMap = {
@@ -194,6 +207,12 @@ ParticipantErrorDto _$ParticipantErrorDtoFromJson(Map<String, dynamic> json) =>
                     .toList() ??
                 const [],
           ),
+          currentTask: $checkedConvert(
+            'current_task',
+            (v) => v == null
+                ? null
+                : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
@@ -202,6 +221,7 @@ ParticipantErrorDto _$ParticipantErrorDtoFromJson(Map<String, dynamic> json) =>
         'acceptedScore': 'accepted_score',
         'nextOperation': 'next_operation',
         'fieldErrors': 'field_errors',
+        'currentTask': 'current_task',
       },
     );
 
@@ -214,4 +234,5 @@ Map<String, dynamic> _$ParticipantErrorDtoToJson(
   'accepted_score': instance.acceptedScore,
   'next_operation': instance.nextOperation,
   'field_errors': instance.fieldErrors,
+  'current_task': ?instance.currentTask,
 };

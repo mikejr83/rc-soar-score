@@ -1,0 +1,13 @@
+{
+  "client_mutation_id": "entry-12-4-1",
+  "matrix_revision": 3,
+  "components": {
+    "attempt_1_time": 119.8,
+    "attempt_2_time": 118.2,
+    "attempt_3_time": 117.0,
+    "attempt_4_time": 115.6,
+    "attempt_5_time": 109.3
+  },
+  "flight": null,
+  "task_code": "G"
+}

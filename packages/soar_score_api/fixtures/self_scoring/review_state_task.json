@@ -1,0 +1,27 @@
+{
+  "round": 3,
+  "score_revision": 1,
+  "components": {
+    "attempt_1_time": 63.0,
+    "attempt_2_time": 239.0,
+    "attempt_3_time": 182.0,
+    "attempt_4_time": 90.0
+  },
+  "available": true,
+  "unavailable_code": null,
+  "locked": false,
+  "review": null,
+  "task": {
+    "code": "H",
+    "name": "H: One, two, three, four",
+    "working_time_seconds": 600,
+    "attempt_count": 4,
+    "attempt_max_seconds": [
+      240,
+      180,
+      120,
+      60
+    ],
+    "selection": "longest"
+  }
+}

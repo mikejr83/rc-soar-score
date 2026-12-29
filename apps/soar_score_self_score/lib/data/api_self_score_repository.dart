@@ -22,6 +22,7 @@ import '../models/pilot_retirement.dart';
 import '../models/pilot_round.dart';
 import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
+import '../models/round_task.dart';
 import '../models/score_review.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
@@ -187,6 +188,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           // Always named, the original included, so a repeat of a request id
           // is only answered for the flight it first scored.
           flight: submission.flight,
+          taskCode: submission.taskCode,
         ),
         pilotId: _subject(submission.pilotId),
       );
@@ -236,6 +238,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
         code: refusal.code,
         message: refusal.message,
         fields: [for (final field in refusal.fieldErrors) field.field],
+        currentTask: _task(refusal.currentTask),
       );
     } on ApiException {
       // Network failure or an answer that could not be read: the score may or
@@ -264,6 +267,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           ? null
           : _reviewUnavailable(dto.unavailableCode),
       locked: dto.locked,
+      task: _task(dto.task),
       request: dto.review == null ? null : _reviewRequest(dto.review!),
     );
   });
@@ -344,8 +348,33 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       cumulativePenalty: number(score.cumulativePenalty),
       enteredBy: score.enteredBy,
       enteredAt: _enteredAt(score.enteredAt),
+      attempts: _attempts(score.attempts),
     );
   }
+
+  static RoundTask? _task(ParticipantTaskDto? task) => task == null
+      ? null
+      : RoundTask(
+          code: task.code,
+          name: task.name,
+          workingTimeSeconds: task.workingTimeSeconds,
+          attemptCount: task.attemptCount,
+          attemptMaxSeconds: task.attemptMaxSeconds,
+          selection: task.selection,
+        );
+
+  static List<AttemptResult>? _attempts(
+    List<ParticipantAttemptDto>? attempts,
+  ) => attempts == null
+      ? null
+      : [
+          for (final attempt in attempts)
+            AttemptResult(
+              number: attempt.number,
+              enteredSeconds: attempt.enteredSeconds,
+              countedSeconds: attempt.countedSeconds,
+            ),
+        ];
 
   @override
   Future<ContestsView> contests() async {
@@ -638,10 +667,22 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
     final TeamFlight? nextFlight =
         retired || nextRound == null || nextGroup == null
         ? null
-        : TeamFlight(round: nextRound, group: nextGroup, lane: pilot.nextLane);
+        : TeamFlight(
+            round: nextRound,
+            group: nextGroup,
+            lane: pilot.nextLane,
+            task: _task(pilot.nextTask),
+            taskNotSet: pilot.nextTaskNotSet ?? false,
+          );
     final TeamFlight? upFlight = retired || upRound == null || upGroup == null
         ? null
-        : TeamFlight(round: upRound, group: upGroup, lane: pilot.upLane);
+        : TeamFlight(
+            round: upRound,
+            group: upGroup,
+            lane: pilot.upLane,
+            task: _task(pilot.upTask),
+            taskNotSet: pilot.upTaskNotSet ?? false,
+          );
     final justFlown = pilot.justFlown && !retired;
     return TeamPilot(
       id: pilot.participationId.toString(),
@@ -759,6 +800,8 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
             number: round.round,
             group: round.group,
             lane: round.lane,
+            task: _task(round.task),
+            taskNotSet: round.taskNotSet ?? false,
             status: _status(round, scoringOpen: open),
             unavailableReason: open ? null : _accessReason(dto.access.code),
             enteredBy: _enteredBy(round.enteredBy, you),
@@ -901,10 +944,17 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       group: entry.group,
       lane: entry.lane,
       taskType: entry.taskType,
+      task: _task(entry.task),
+      taskNotSet: entry.taskNotSet ?? false,
+      maxAttemptSeconds: [
+        for (final field in entry.fields)
+          if (field.key == RoundTask.attemptKey(1)) field.max?.toDouble(),
+      ].firstOrNull,
       fieldKeys: [for (final field in entry.fields) field.key],
       timeDecimals: [
         for (final field in entry.fields)
-          if (field.key == 'time_flown') field.precision,
+          if (field.key == 'time_flown' || field.key == RoundTask.attemptKey(1))
+            field.precision,
       ].firstOrNull,
       targetTime: entry.targetTime,
       workingTime: entry.workingTime,
@@ -981,6 +1031,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       round: group.round,
       group: group.group,
       latestRound: group.latestRound,
+      task: _task(group.task),
       rows: [for (final row in group.rows) _groupRow(row)],
       policy: OfficializationPolicy.fromWire(group.scoresBecomeOfficial?.json),
       preliminary: group.preliminary,
@@ -1018,6 +1069,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       counts: row.counts,
       indicator: _indicator(row.indicator),
       reFlightGranted: row.reFlightGranted,
+      attempts: _attempts(row.attempts),
     );
   }
 

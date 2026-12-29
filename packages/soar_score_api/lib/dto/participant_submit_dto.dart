@@ -2,6 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_overview_dto.dart';
+import 'participant_task_dto.dart';
 
 part 'participant_submit_dto.g.dart';
 
@@ -33,6 +34,13 @@ abstract final class ParticipantErrorCodes {
   /// A claimed re-flight replaces the flight, so it takes no score.
   static const flightReplaced = 'flight_replaced';
 
+  /// The score was entered for another task than the round has now. Nothing
+  /// was stored; `current_task` names the task the times are wanted for.
+  static const taskChanged = 'task_changed';
+
+  /// The round has no task, so it takes no score.
+  static const taskNotSet = 'task_not_set';
+
   /// The same request id was reused with different data.
   static const mutationConflict = 'mutation_conflict';
 }
@@ -53,6 +61,7 @@ class SubmitParticipantScoreRequest {
     required this.matrixRevision,
     required this.components,
     this.flight,
+    this.taskCode,
   });
 
   factory SubmitParticipantScoreRequest.fromJson(Map<String, dynamic> json) =>
@@ -69,6 +78,12 @@ class SubmitParticipantScoreRequest {
   /// re-flight is higher), as the entry context said. Without it the server
   /// takes the first flight of the round the pilot still has to score.
   final int? flight;
+
+  /// The code of the task the times were entered for, as the entry context
+  /// said. Required for a round with a task and left out otherwise. A score
+  /// that waited offline keeps the code it was entered under.
+  @JsonKey(includeIfNull: false)
+  final String? taskCode;
 
   Map<String, dynamic> toJson() => _$SubmitParticipantScoreRequestToJson(this);
 }
@@ -94,6 +109,7 @@ class ParticipantScoreDto {
     this.roundScore,
     this.cumulativePenalty,
     this.validationMessages = const [],
+    this.attempts,
   });
 
   factory ParticipantScoreDto.fromJson(Map<String, dynamic> json) =>
@@ -115,6 +131,11 @@ class ParticipantScoreDto {
   final num? roundScore;
   final num? cumulativePenalty;
   final List<String> validationMessages;
+
+  /// The flown attempts of a score with a task, in the order entered; empty
+  /// for a zero with none. Absent for other scores.
+  @JsonKey(includeIfNull: false)
+  final List<ParticipantAttemptDto>? attempts;
 
   Map<String, dynamic> toJson() => _$ParticipantScoreDtoToJson(this);
 }
@@ -184,6 +205,7 @@ class ParticipantErrorDto {
     this.acceptedScore,
     this.nextOperation,
     this.fieldErrors = const [],
+    this.currentTask,
   });
 
   factory ParticipantErrorDto.fromJson(Map<String, dynamic> json) =>
@@ -197,6 +219,10 @@ class ParticipantErrorDto {
   final ParticipantScoreDto? acceptedScore;
   final String? nextOperation;
   final List<FieldErrorDto> fieldErrors;
+
+  /// With `task_changed`: the task the round has now.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? currentTask;
 
   Map<String, dynamic> toJson() => _$ParticipantErrorDtoToJson(this);
 }

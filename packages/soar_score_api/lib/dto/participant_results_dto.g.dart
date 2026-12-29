@@ -52,6 +52,14 @@ ParticipantGroupRowDto _$ParticipantGroupRowDtoFromJson(
         're_flight_granted',
         (v) => v as bool? ?? false,
       ),
+      attempts: $checkedConvert(
+        'attempts',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => ParticipantAttemptDto.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      ),
     );
     return val;
   },
@@ -94,6 +102,7 @@ Map<String, dynamic> _$ParticipantGroupRowDtoToJson(
   'counts': instance.counts,
   'indicator': _$ParticipantRoundIndicatorEnumMap[instance.indicator],
   're_flight_granted': instance.reFlightGranted,
+  'attempts': ?instance.attempts,
 };
 
 const _$ParticipantScoreStateEnumMap = {
@@ -150,6 +159,12 @@ ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
         (v) => (v as num?)?.toInt(),
       ),
       sourceGroup: $checkedConvert('source_group', (v) => v as String?),
+      task: $checkedConvert(
+        'task',
+        (v) => v == null
+            ? null
+            : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -176,6 +191,7 @@ Map<String, dynamic> _$ParticipantGroupResultsDtoToJson(
   'flight': instance.flight,
   're_flight_number': instance.reFlightNumber,
   'source_group': instance.sourceGroup,
+  'task': ?instance.task,
 };
 
 const _$OfficializationModeEnumMap = {

@@ -54,6 +54,51 @@ void main() {
     ParticipantGroupResultsDto.fromJson,
   );
   _roundTrips('overall_results', ParticipantOverallResultsDto.fromJson);
+  _roundTrips('team_overview', ParticipantTeamOverviewDto.fromJson);
+
+  group('rounds with a task', () {
+    _roundTrips('participant_overview_task', ParticipantOverviewDto.fromJson);
+    _roundTrips('entry_context_task', ParticipantEntryContextDto.fromJson);
+    _roundTrips(
+      'entry_context_task_not_set',
+      ParticipantEntryContextDto.fromJson,
+    );
+    _roundTrips('team_overview_task', ParticipantTeamOverviewDto.fromJson);
+    _roundTrips('submit_request_task', SubmitParticipantScoreRequest.fromJson);
+    _roundTrips(
+      'submit_response_task',
+      SubmitParticipantScoreResponse.fromJson,
+    );
+    _roundTrips('group_results_task', ParticipantGroupResultsDto.fromJson);
+    _roundTrips('review_state_task', ParticipantReviewDto.fromJson);
+    _roundTrips('error_task_changed', ParticipantErrorDto.fromJson);
+    _roundTrips('error_task_not_set', ParticipantErrorDto.fromJson);
+
+    test('a task is built from the catalogue', () {
+      for (final task in f3kTaskCatalogue) {
+        final dto = ParticipantTaskDto.of(task);
+        expect(dto.code, task.code);
+        expect(dto.attemptCount, task.definition.scoreFields.length);
+        expect(
+          ParticipantTaskDto.fromJson(
+            jsonDecode(jsonEncode(dto)) as Map<String, dynamic>,
+          ).toJson(),
+          dto.toJson(),
+        );
+      }
+      expect(
+        jsonDecode(jsonEncode(ParticipantTaskDto.of(f3kTaskForCode('G')!))),
+        _fixture('entry_context_task')['task'],
+      );
+    });
+
+    test('an unknown selection decodes as null, not an error', () {
+      final task = Map<String, dynamic>.of(
+        _fixture('entry_context_task')['task'] as Map<String, dynamic>,
+      )..['selection'] = 'something_new';
+      expect(ParticipantTaskDto.fromJson(task).selection, isNull);
+    });
+  });
 
   test('an unknown officialization rule decodes as null, not an error', () {
     final group = Map<String, dynamic>.of(_fixture('group_results'))
