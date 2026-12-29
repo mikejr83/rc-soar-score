@@ -129,6 +129,7 @@ void _tests(Backend backend) {
       expect(listed.map((p) => p.profile.type.name), [
         'ales',
         'f3j',
+        'f3k',
         'f3l',
         'f5j',
         'f5l',

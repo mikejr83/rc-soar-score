@@ -7,7 +7,7 @@ const _coreOptions = {'group_score_mode', 'rounding_mode', 'decimal_places'};
 
 /// Core options a profile can suggest that the engine never reads: the
 /// contest passes them to the totals.
-const _contestOnlyOptions = {'drop_after_rounds'};
+const _contestOnlyOptions = {'drop_after_rounds', 'tiebreaker_enabled'};
 
 /// The data rows in `SystemDisciplineProfiles` against the scoring engine
 /// profiles in `ScoringProfileRegistry`.
@@ -19,6 +19,7 @@ void main() {
     ThermalProfile(),
     F3lProfile(),
     F5lProfile(),
+    F3kProfile(),
   ]);
 
   for (final shipped in SystemDisciplineProfiles.all) {
@@ -44,8 +45,10 @@ void main() {
           ),
           isEmpty,
         );
+        // A derived field is stored as a row too, but is never submitted.
         expect(
           shipped.scoreFields
+              .where((f) => f.fieldKind != ScoreFieldKind.derived)
               .map((f) => f.fieldKey)
               .toSet()
               .difference(accepted),

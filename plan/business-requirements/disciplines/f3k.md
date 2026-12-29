@@ -2,7 +2,7 @@
 
 This document describes the FAI class F3K: hand-launched gliders flying a different task in each round. It is the official profile when F3K is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: requirements ready, not implemented.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
+**Status: scoring implemented; the contest setup and screens are not yet.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
 
 ## Terms
 

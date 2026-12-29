@@ -206,6 +206,7 @@ void _tests(Backend backend) {
       final added = {
         core.SystemDisciplineProfiles.f3lId,
         core.SystemDisciplineProfiles.f5lId,
+        core.SystemDisciplineProfiles.f3kId,
         core.SystemLandingTables.resStandardId,
         core.SystemLandingTables.resDistanceId,
       };
@@ -236,6 +237,31 @@ void _tests(Backend backend) {
       expect(
         await repository.landingTableRepository.listVisibleTo(),
         unorderedEquals(core.SystemLandingTables.all),
+      );
+      expect(await count('mutation_records'), 0);
+    });
+
+    test('an installation from before F3K gains it', () async {
+      // Sequence 5 shipped every profile but F3K.
+      await SystemDataSeeder(
+        inst.db,
+        profiles: [
+          for (final profile in core.SystemDisciplineProfiles.all)
+            if (profile.profile.id != core.SystemDisciplineProfiles.f3kId)
+              profile,
+        ],
+        sequence: 5,
+      ).seed();
+      expect(await count('discipline_profiles'), 6);
+
+      expect(
+        await SystemDataSeeder(inst.db).seed(),
+        SystemSeedOutcome.installed,
+      );
+
+      expect(
+        await repository.disciplineProfileRepository.listPublished(),
+        unorderedEquals(core.SystemDisciplineProfiles.all),
       );
       expect(await count('mutation_records'), 0);
     });

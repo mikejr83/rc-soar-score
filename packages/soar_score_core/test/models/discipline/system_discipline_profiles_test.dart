@@ -11,6 +11,7 @@ void main() {
     'thermal': SystemDisciplineProfiles.thermal,
     'f3l': SystemDisciplineProfiles.f3l,
     'f5l': SystemDisciplineProfiles.f5l,
+    'f3k': SystemDisciplineProfiles.f3k,
   };
   final tableIds = {
     for (final table in SystemLandingTables.all) table.table.id,
@@ -25,6 +26,7 @@ void main() {
         '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01',
         '019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01',
         '019a3c51-8f2a-7b1c-9d4e-6f5a3b2c1a01',
+        '019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01',
       ]);
       expect(SystemDisciplineProfiles.all.map((p) => p.profile.type), [
         DisciplineType.f5j,
@@ -33,6 +35,7 @@ void main() {
         DisciplineType.thermalDuration,
         DisciplineType.f3l,
         DisciplineType.f5l,
+        DisciplineType.f3k,
       ]);
     });
 
@@ -44,8 +47,12 @@ void main() {
       }
     });
 
-    test('every profile names a shipped system landing table', () {
+    test('every profile with a landing names a shipped landing table', () {
       for (final shipped in SystemDisciplineProfiles.all) {
+        if (!shipped.scoreFields.any((f) => f.fieldKey == 'landing')) {
+          expect(shipped.profile.defaultLandingTableId, isNull);
+          continue;
+        }
         expect(
           tableIds,
           contains(shipped.profile.defaultLandingTableId),
@@ -97,6 +104,11 @@ void main() {
       expect(SystemDisciplineProfiles.f5l.profile.defaultOptions, {
         'decimal_places': 0,
         'drop_after_rounds': [6],
+      });
+      expect(SystemDisciplineProfiles.f3k.profile.defaultOptions, {
+        'decimal_places': 1,
+        'drop_after_rounds': [6],
+        'tiebreaker_enabled': true,
       });
     });
 
