@@ -1,7 +1,9 @@
+import '../../../l10n/app_localizations.dart';
+import '../../tasks/round_task_text.dart';
 import '../workspace_facts.dart';
 import 'checklist_item.dart';
 
-/// The four rows that must be done before the contest can run.
+/// The rows that must be done before the contest can run.
 abstract final class RequiredChecklistRows {
   /// Configuration saved and valid.
   static ChecklistItem configuration(
@@ -39,12 +41,15 @@ abstract final class RequiredChecklistRows {
     );
   }
 
-  /// Discipline and landing table chosen.
-  static ChecklistItem discipline(WorkspaceFacts facts) {
-    const title = 'Discipline and landing table';
+  /// Discipline and landing table chosen; only the discipline when it has no
+  /// landing table.
+  static ChecklistItem discipline(WorkspaceFacts facts, AppLocalizations l10n) {
+    final title = facts.usesLandingTable
+        ? 'Discipline and landing table'
+        : l10n.wizardDisciplineSection;
     final configuration = facts.configuration;
     if (configuration == null) {
-      return const ChecklistItem(
+      return ChecklistItem(
         id: ChecklistItemId.discipline,
         status: ChecklistStatus.todo,
         title: title,
@@ -54,7 +59,7 @@ abstract final class RequiredChecklistRows {
         target: ChecklistTarget.configuration,
       );
     }
-    if (configuration.landingTableId == null) {
+    if (facts.usesLandingTable && configuration.landingTableId == null) {
       return ChecklistItem(
         id: ChecklistItemId.discipline,
         status: ChecklistStatus.check,
@@ -72,7 +77,8 @@ abstract final class RequiredChecklistRows {
       title: title,
       detail: [
         facts.disciplineLabel ?? 'Discipline',
-        facts.landingTableName ?? 'Landing table chosen',
+        if (facts.usesLandingTable)
+          facts.landingTableName ?? 'Landing table chosen',
         rules == 0 ? 'no house rules' : _count(rules, 'house rule'),
       ].join(' · '),
       target: ChecklistTarget.configuration,
@@ -98,6 +104,44 @@ abstract final class RequiredChecklistRows {
       title: '$count scoring pilots',
       detail: setup ?? 'Ready to fly.',
       target: ChecklistTarget.participants,
+    );
+  }
+
+  /// A task chosen for every round; `null` when the discipline has none.
+  static ChecklistItem? tasks(WorkspaceFacts facts, AppLocalizations l10n) {
+    final tasks = facts.roundTasks;
+    if (tasks == null) {
+      return null;
+    }
+    ChecklistItem item(ChecklistStatus status, String title, String detail) =>
+        ChecklistItem(
+          id: ChecklistItemId.tasks,
+          status: status,
+          title: title,
+          detail: detail,
+          target: ChecklistTarget.matrix,
+        );
+    if (tasks.complete) {
+      return item(
+        ChecklistStatus.done,
+        l10n.taskListComplete,
+        l10n.workspaceTasksRounds(tasks.rounds),
+      );
+    }
+    if (tasks.missing.isEmpty) {
+      return item(
+        ChecklistStatus.todo,
+        l10n.configTasksNone,
+        l10n.workspaceTasksNeeded,
+      );
+    }
+    return item(
+      ChecklistStatus.missing,
+      l10n.roundTaskMissingTitle(
+        tasks.missing.length,
+        roundNumbers(l10n, tasks.missing),
+      ),
+      facts.hasMatrix ? l10n.roundTaskMissingBody : l10n.workspaceTasksNeeded,
     );
   }
 
@@ -160,7 +204,7 @@ abstract final class RequiredChecklistRows {
 
   // Ready to draw, or what stands in the way.
   static String _drawNote(WorkspaceFacts facts) {
-    if (facts.drawReadiness.enabled) {
+    if (facts.drawReadiness.enabled && !facts.needsTasks) {
       return 'Ready to draw on the Matrix page.';
     }
     final earlierDone =

@@ -1,5 +1,7 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/app_localizations_en.dart';
 import '../workspace_facts.dart';
 import '../../matrix/matrix_rounds_plan.dart';
 import 'completion_reminder.dart';
@@ -19,22 +21,31 @@ import 'next_step_text.dart';
 /// The first matching rule wins; the rules and copy are in the next-step
 /// resolver ticket (#343). When administration is locked a step that needs a
 /// rejected change becomes an "unlock" step. A completion suggestion the
-/// director dismissed becomes `continueScoringAfterDismissal`.
+/// director dismissed becomes `continueScoringAfterDismissal`, or the task a
+/// round still needs.
+///
+/// The texts of the steps that are localized come from [l10n] (English when
+/// it is not given).
 NextStep resolveNextStep(
   WorkspaceFacts facts, {
   required DateTime now,
   bool completionSuggestionDismissed = false,
+  AppLocalizations? l10n,
 }) {
-  final kind = _kindOf(facts, now);
+  final text = l10n ?? AppLocalizationsEn();
+  var kind = _kindOf(facts, now);
   if (completionSuggestionDismissed &&
       (kind == NextStepKind.completeAllScores ||
           kind == NextStepKind.completeIdle)) {
-    return _afterDismissal;
+    if (!facts.needsTasks) {
+      return _afterDismissal;
+    }
+    kind = NextStepKind.chooseTasks;
   }
-  final step = _build(kind, facts);
+  final step = _build(kind, facts, text);
   if (facts.contest.adminLock == AdminLock.locked &&
       NextStepCopy.blockedByLock(kind)) {
-    return NextStepCopy.unlockStep(step, facts, facts.roundCount + 1);
+    return NextStepCopy.unlockStep(step, facts, facts.roundCount + 1, text);
   }
   return step;
 }
@@ -74,7 +85,9 @@ NextStepKind _kindOf(WorkspaceFacts f, DateTime now) {
     if (complete && f.drawMode == DrawMode.seededManOnMan) {
       return NextStepKind.drawNextSeededRound;
     }
-    return NextStepKind.continueScoring;
+    return f.needsTasks
+        ? NextStepKind.chooseTasks
+        : NextStepKind.continueScoring;
   }
   if (lifecycle == LifecycleState.created) {
     return NextStepKind.finishConfiguration;
@@ -85,10 +98,15 @@ NextStepKind _kindOf(WorkspaceFacts f, DateTime now) {
     }
     return f.scoringPilots < 2
         ? NextStepKind.addPilots
+        : f.needsTasks
+        ? NextStepKind.chooseTasks
         : NextStepKind.drawMatrix;
   }
   if (f.configDrift.isNotEmpty) {
     return NextStepKind.redrawMatrix;
+  }
+  if (f.needsTasks) {
+    return NextStepKind.chooseTasks;
   }
   // A Configuring contest that has a matrix and no drift is ready to score.
   return f.contest.scoringAccess == ScoringAccess.open
@@ -106,7 +124,7 @@ const _afterDismissal = NextStep(
   ),
 );
 
-NextStep _build(NextStepKind kind, WorkspaceFacts f) {
+NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
   switch (kind) {
     case NextStepKind.publishResults:
       return NextStep(
@@ -144,11 +162,25 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f) {
         body: NextStepCopy.addPilotsBody(f),
         primary: NextStepActions.openParticipants,
       );
+    case NextStepKind.chooseTasks:
+      return NextStep(
+        kind: kind,
+        title: NextStepCopy.chooseTasksTitle(f, l10n),
+        body: NextStepCopy.chooseTasksBody(f, l10n),
+        primary: NextStepAction(
+          label: l10n.workspaceTasksChoose,
+          target: NextStepTarget.matrix,
+        ),
+        // The other rounds can still be scored meanwhile.
+        secondary: f.contest.lifecycleState == LifecycleState.running
+            ? _build(NextStepKind.continueScoring, f, l10n).primary
+            : null,
+      );
     case NextStepKind.drawMatrix:
       return NextStep(
         kind: kind,
         title: 'Draw the matrix',
-        body: NextStepCopy.drawMatrixBody(f),
+        body: NextStepCopy.drawMatrixBody(f, l10n),
         primary: NextStepActions.goToMatrix,
       );
     case NextStepKind.redrawMatrix:

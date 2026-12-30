@@ -28,6 +28,7 @@ class SetupChecklistSection extends StatelessWidget {
       checklist: SetupChecklist.resolve(
         facts,
         formatSavedAt: DirectorTime.of(context),
+        l10n: AppLocalizations.of(context),
       ),
       onOpen: (target) =>
           ChecklistNavigator.open(context, target, contestId: contest.id.value),

@@ -1,5 +1,7 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../tasks/round_task_text.dart';
 import '../workspace_facts.dart';
 import 'next_step.dart';
 import 'next_step_action.dart';
@@ -47,8 +49,39 @@ abstract final class NextStepCopy {
     return 'Configuration revision $revision is saved and valid, and $pilots';
   }
 
-  static String drawMatrixBody(WorkspaceFacts f) =>
-      '${_drawReady(f)} The draw happens on the Matrix page.';
+  static String drawMatrixBody(WorkspaceFacts f, AppLocalizations l10n) => [
+    _drawReady(f),
+    if (f.roundTasks case final tasks?) l10n.workspaceTasksReady(tasks.rounds),
+    'The draw happens on the Matrix page.',
+  ].join(' ');
+
+  static String chooseTasksTitle(WorkspaceFacts f, AppLocalizations l10n) =>
+      f.hasMatrix ? _roundsWithoutTask(f, l10n)! : l10n.workspaceTasksChoose;
+
+  static String chooseTasksBody(WorkspaceFacts f, AppLocalizations l10n) =>
+      f.hasMatrix
+      ? l10n.roundTaskMissingBody
+      : _tasksBeforeDraw(f, l10n.workspaceTasksNeeded, l10n);
+
+  /// "Round 5 needs a task", or `null` when no round is named.
+  static String? _roundsWithoutTask(WorkspaceFacts f, AppLocalizations l10n) {
+    final missing = f.roundTasks!.missing;
+    return missing.isEmpty
+        ? null
+        : l10n.roundTaskMissingTitle(
+            missing.length,
+            roundNumbers(l10n, missing),
+          );
+  }
+
+  static String _tasksBeforeDraw(
+    WorkspaceFacts f,
+    String text,
+    AppLocalizations l10n,
+  ) {
+    final missing = _roundsWithoutTask(f, l10n);
+    return missing == null ? text : '$missing. $text';
+  }
 
   static const redrawBody =
       'The configuration has changed after the matrix was drawn. This change '
@@ -99,7 +132,12 @@ abstract final class NextStepCopy {
       'confirm.';
 
   /// The first sentence of a blocked step, for the substitution.
-  static String lockedBody(NextStepKind kind, WorkspaceFacts f, int round) {
+  static String lockedBody(
+    NextStepKind kind,
+    WorkspaceFacts f,
+    int round,
+    AppLocalizations l10n,
+  ) {
     const matrix = 'the matrix can’t change';
     const scores = 'scores can’t be entered';
     return switch (kind) {
@@ -109,6 +147,11 @@ abstract final class NextStepCopy {
       NextStepKind.addPilots =>
         '${_pilotsSoFar(f)} Administration is locked, so participants can’t '
             'change until you unlock it.',
+      // On a drawn matrix the title already names the round.
+      NextStepKind.chooseTasks =>
+        f.hasMatrix
+            ? l10n.workspaceTasksLocked
+            : _tasksBeforeDraw(f, l10n.workspaceTasksLocked, l10n),
       NextStepKind.drawMatrix =>
         '${_drawReady(f)} Administration is locked, so $matrix until you '
             'unlock it.',
@@ -155,9 +198,11 @@ abstract final class NextStepCopy {
     NextStepKind kind,
     NextStepAction primary,
     int round,
+    AppLocalizations l10n,
   ) => switch (kind) {
     NextStepKind.drawNextSeededRound =>
       'Then draw round $round on the Matrix page.',
+    NextStepKind.chooseTasks => l10n.workspaceTasksThen,
     _ => 'Then ${NextStepText.lowerFirst(primary.label)}.',
   };
 
@@ -233,6 +278,7 @@ abstract final class NextStepCopy {
   static bool blockedByLock(NextStepKind kind) => const {
     NextStepKind.finishConfiguration,
     NextStepKind.addPilots,
+    NextStepKind.chooseTasks,
     NextStepKind.drawMatrix,
     NextStepKind.redrawMatrix,
     NextStepKind.startScoring,
@@ -241,13 +287,17 @@ abstract final class NextStepCopy {
     NextStepKind.drawNextSeededRound,
   }.contains(kind);
 
-  static NextStep unlockStep(NextStep blocked, WorkspaceFacts f, int round) =>
-      NextStep(
-        kind: NextStepKind.unlock,
-        title: blocked.title,
-        body: lockedBody(blocked.kind, f, round),
-        reason: lockReason(f),
-        primary: NextStepActions.unlock,
-        note: thenNote(blocked.kind, blocked.primary, round),
-      );
+  static NextStep unlockStep(
+    NextStep blocked,
+    WorkspaceFacts f,
+    int round,
+    AppLocalizations l10n,
+  ) => NextStep(
+    kind: NextStepKind.unlock,
+    title: blocked.title,
+    body: lockedBody(blocked.kind, f, round, l10n),
+    reason: lockReason(f),
+    primary: NextStepActions.unlock,
+    note: thenNote(blocked.kind, blocked.primary, round, l10n),
+  );
 }
