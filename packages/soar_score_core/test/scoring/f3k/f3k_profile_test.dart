@@ -308,4 +308,22 @@ void main() {
       );
     });
   });
+
+  test('publishes what picks a task description and its maximums', () {
+    Map<String, Object?> published(String code) =>
+        F3kProfile().publishedTask(F3kProfile().taskForCode(code)!);
+
+    expect(published('C3'), {
+      'code': 'C3',
+      'name': 'C: All up, last down',
+      'working_time_seconds': null,
+      'attempt_count': 3,
+      'letter': 'C',
+      'variant': 3,
+      'attempt_max_seconds': [180, 180, 180],
+      'launches': 3,
+    });
+    expect(published('E10')['variant'], 10);
+    expect(published('E10')['attempt_max_seconds'], isNull);
+  });
 }

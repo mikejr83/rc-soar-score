@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../../enums/discipline_type.dart';
 import '../../enums/lifecycle_state.dart';
 import '../../enums/role_type.dart';
 import '../../enums/score_field_kind.dart';
@@ -7,6 +8,7 @@ import '../../enums/score_field_type.dart';
 import '../../errors/contest_state_error.dart';
 import '../../errors/entity_not_found_error.dart';
 import '../../models/contest/contest.dart';
+import '../../models/contest/contest_configuration_revision.dart';
 import '../../models/discipline/discipline_score_field.dart';
 import '../../models/id.dart';
 import '../../models/matrix/matrix_assignment.dart';
@@ -20,11 +22,18 @@ import '../../models/results/participation_standing.dart';
 import '../../models/results/team_standing.dart';
 import '../../models/shared/shared.dart';
 import '../../repositories/repository.dart';
+import '../../scoring/profile/scoring_engine_profile.dart';
+import '../../scoring/recalculation/recalculation_view.dart';
 import '../../scoring/recalculation/round_flight_selection.dart';
+import '../../scoring/task/task_catalogues.dart';
+import '../../scoring/task/flight_attempt.dart';
+import '../../scoring/task/task_definition.dart';
 import '../contest_activity.dart';
 import '../reflight_claims.dart';
 import '../results_service.dart';
 import '../round_flight_result.dart';
+import '../round_task.dart';
+import '../scoring_profile_resolver.dart';
 import 'publication_build.dart';
 import 'publication_re_flights.dart';
 
@@ -123,6 +132,7 @@ class PublicationProjectionBuilder {
           ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
     final teams = await _teams(contestId, keyOf);
     final reFlights = await PublicationReFlights.load(repository, contestId);
+    final tasks = await _roundTasks(profile.profile.type, config, rounds);
 
     final projection = PublicationProjection(
       id: _newId(),
@@ -141,7 +151,7 @@ class PublicationProjectionBuilder {
       ),
       participants: [for (final p in pilots) p.entry(teams.keyByPilot[p.key])],
       teams: teams.entries,
-      matrixInfo: await _matrixInfo(rounds, keyOf, reFlights),
+      matrixInfo: await _matrixInfo(rounds, keyOf, reFlights, tasks),
       scores: await _scores(
         contestId,
         [
@@ -151,6 +161,7 @@ class PublicationProjectionBuilder {
         keyOf,
         scoreFields,
         reFlights,
+        tasks,
       ),
       standings: await _standings(
         contestId,
@@ -311,18 +322,37 @@ class PublicationProjectionBuilder {
     return _Teams(entries, keyById, keyByPilot);
   }
 
+  /// The task of each round that has one, for a discipline whose rounds are
+  /// flown for tasks.
+  Future<_RoundTasks?> _roundTasks(
+    DisciplineType discipline,
+    ContestConfigurationRevision config,
+    List<Round> rounds,
+  ) async {
+    if (taskDefinitionsFor(discipline).isEmpty) return null;
+    final profile = await resolveContestProfile(repository, config);
+    if (profile is! ScoringEngineProfile) return null;
+    return _RoundTasks(profile, ResultsService.engineOptions(config), {
+      for (final round in rounds)
+        round.ordinal: ?roundTaskOf(profile, config, round.ordinal),
+    });
+  }
+
   /// The draw as the public sees it. Each assignment carries the re-flight
   /// number (#457), what the flight is (`flight_kind`), its `flight_sequence`
   /// in the round, whether the pilot `claimed` the re-flight it belongs to,
   /// and `granted` when it is the flight a claimed re-flight re-flies. Each
-  /// round lists its re-flights, whatever their state, in `re_flights`.
+  /// round lists its re-flights, whatever their state, in `re_flights`. A
+  /// round with a task carries it as `task`.
   Future<Map<String, Object?>> _matrixInfo(
     List<Round> rounds,
     Map<Id, String> keyOf,
     PublicationReFlights reFlights,
+    _RoundTasks? tasks,
   ) async => {
     'rounds': [
-      for (final round in rounds) await _matrixRound(round, keyOf, reFlights),
+      for (final round in rounds)
+        await _matrixRound(round, keyOf, reFlights, tasks),
     ],
   };
 
@@ -330,6 +360,7 @@ class PublicationProjectionBuilder {
     Round round,
     Map<Id, String> keyOf,
     PublicationReFlights reFlights,
+    _RoundTasks? tasks,
   ) async {
     final live = reFlights.claims.standing(
       await repository.matrixAssignmentRepository.listLiveForRound(round.id),
@@ -338,6 +369,8 @@ class PublicationProjectionBuilder {
     return {
       'round': round.ordinal,
       'group_count': round.groupCount,
+      if (tasks?.byRound[round.ordinal] case final task?)
+        'task': tasks!.profile.publishedTask(task),
       'group_order': reFlights.groupOrder(round),
       'assignments': [
         for (final a in live)
@@ -383,12 +416,16 @@ class PublicationProjectionBuilder {
   /// the pilot was awarded the re-flight the entry belongs to. The flight a
   /// claimed re-flight re-flies is `granted`: published, with no score
   /// pieces, even when it was never scored.
+  ///
+  /// In a round with a task each entry also carries `attempts`, one for each
+  /// attempt the task allows.
   Future<List<Object?>> _scores(
     Id contestId,
     List<Round> rounds,
     Map<Id, String> keyOf,
     List<DisciplineScoreField> fields,
     PublicationReFlights reFlights,
+    _RoundTasks? tasks,
   ) async {
     final assignmentOfPlaceholder = {
       for (final placeholder
@@ -401,6 +438,7 @@ class PublicationProjectionBuilder {
     final official = <Id, Map<String, Object?>>{};
     final entries = <Object?>[];
     for (final round in rounds) {
+      final task = tasks?.byRound[round.ordinal];
       final live = claims.standing(
         await repository.matrixAssignmentRepository.listLiveForRound(round.id),
       );
@@ -466,6 +504,10 @@ class PublicationProjectionBuilder {
                 if (components[field.fieldKey] != null)
                   field.fieldKey: components[field.fieldKey],
           },
+          if (task != null)
+            'attempts': isGranted
+                ? const <Object?>[]
+                : tasks!.attempts(components, task),
         });
       }
       // A granted flight that was never scored still reads "re-flight
@@ -496,6 +538,7 @@ class PublicationProjectionBuilder {
               : 'replaced_by_claim',
           'preliminary': false,
           'raw_components': <String, Object?>{},
+          if (task != null) 'attempts': <Object?>[],
         });
       }
     }
@@ -678,6 +721,41 @@ class PublicationProjectionBuilder {
       for (var i = 0; i < 12; i++)
         random.nextInt(256).toRadixString(16).padLeft(2, '0'),
     ].join();
+  }
+}
+
+/// The tasks the rounds of a contest are flown for, and what calculates a
+/// flight of one.
+class _RoundTasks {
+  _RoundTasks(this.profile, this.options, this.byRound);
+
+  final ScoringEngineProfile profile;
+  final Map<String, Object?> options;
+
+  /// By round ordinal; a round with no task is left out.
+  final Map<int, TaskDefinition> byRound;
+
+  /// The attempts of a score of [task], one for each the task allows, in
+  /// entry order. What counts of each is the engine's own answer. `entered`
+  /// and `counted` are null for an attempt that was not flown.
+  List<Object?> attempts(Map<String, Object?> components, TaskDefinition task) {
+    final result = profile.calculateFlight(
+      components,
+      overrides: options,
+      task: task,
+    );
+    // A score holds no gaps, so the flown attempts are the first ones.
+    final flown = result is AttemptedFlightResult
+        ? result.attempts
+        : const <FlightAttempt>[];
+    return [
+      for (var i = 0; i < task.scoreFields.length; i++)
+        {
+          'number': i + 1,
+          'entered': i < flown.length ? flown[i].enteredTime : null,
+          'counted': i < flown.length ? flown[i].countedTime : null,
+        },
+    ];
   }
 }
 

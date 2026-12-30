@@ -109,7 +109,7 @@ A pilot's overall round indicator is derived from the selected flight: `†` whe
 
 ## F3K tasks and attempts
 
-The shapes are fixed (#1329); the server fills them in #1283. Both keys are additive and optional. Other disciplines do not publish them, and a reader must accept a projection without them.
+Both keys are additive and optional. Other disciplines do not publish them, and a reader must accept a projection without them.
 
 Each `matrix_info.rounds[]` entry of a round with a task carries `task`. A re-flight uses the task of its round.
 
