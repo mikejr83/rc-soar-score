@@ -4,12 +4,15 @@ import 'contest_draft.dart';
 import 'copy_mode.dart';
 import 'copy_source.dart';
 import 'draft_participant.dart';
+import 'draft_tasks.dart';
 import '../participants/participant_option.dart';
 import 'scoring_settings.dart';
 
 /// Copying from a source contest into the draft.
 ///
-/// Configuration copies the discipline and participant options. Pilots
+/// Configuration copies the discipline, participant options and round tasks.
+/// The number of rounds of a contest with tasks is that of its last task,
+/// because only a seeded contest stores one. Pilots
 /// copy only their participation and class; teams, models, non-flying
 /// participants, scores, the matrix, publication history, invitations and
 /// audit history are never copied.
@@ -28,6 +31,8 @@ extension DraftCopy on ContestDraft {
   ContestDraft withSource(CopySource source) {
     final core = source.options;
     final fromSource = core == null ? <ParticipantOption>{} : optionsOf(core);
+    final tasks = core?.roundTasks ?? const <RoundTask>[];
+    final rounds = core?.intendedTotalRounds ?? tasks.lastOrNull?.round;
     return copyWith(
       source: source,
       discipline: source.discipline ?? discipline,
@@ -43,14 +48,23 @@ extension DraftCopy on ContestDraft {
               teamProtection: core.teamProtection,
               allowBackToBack: core.allowBackToBack,
               seededRounds: '${core.preliminaryRounds ?? 1}',
-              rounds: core.intendedTotalRounds == null
-                  ? null
-                  : '${core.intendedTotalRounds}',
+              rounds: rounds == null ? null : '$rounds',
             ),
+      roundTasks: core == null
+          ? roundTasks
+          : {
+              for (final task in tasks)
+                if (f3kTaskForCode(task.task) != null) task.round: task.task,
+            },
+      tasksCopiedFrom: core == null
+          ? tasksCopiedFrom
+          : tasks.isEmpty
+          ? null
+          : source.contest.name,
       selectedPilots: {
         for (final pilot in source.pilots) pilot.profileId.value,
       },
-    ).withCopiedPilots();
+    ).fittedToDiscipline().withCopiedPilots();
   }
 
   /// The draft without a source; values already copied stay editable.
@@ -58,6 +72,7 @@ extension DraftCopy on ContestDraft {
     source: null,
     selectedPilots: const {},
     optionsFromSource: const {},
+    tasksCopiedFrom: null,
     participants: const [],
   );
 

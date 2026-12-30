@@ -14609,6 +14609,258 @@ abstract class AppLocalizations {
   /// **'Syncing is only used in the Windows app.'**
   String get syncWindowsOnly;
 
+  /// Button on a round with a task; opens the task picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get taskChange;
+
+  /// Screen reader label of the Change button.
+  ///
+  /// In en, this message translates to:
+  /// **'Change task for round {round}'**
+  String taskChangeLabel(int round);
+
+  /// Button on a round without a task; opens the task picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose task'**
+  String get taskChoose;
+
+  /// Screen reader label of the Choose task button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose task for round {round}'**
+  String taskChooseLabel(int round);
+
+  /// The most that each flight counts, after the working time: "10:00 · 4:00 each".
+  ///
+  /// In en, this message translates to:
+  /// **'{time} each'**
+  String taskEach(String time);
+
+  /// Shown instead of the Change button when a round already has scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed: this round has scores'**
+  String get taskFixed;
+
+  /// Warning on a round flown for Task M. A fly-off is the final between the best pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'The F3K rules define Task M for fly-offs. You can still use it.'**
+  String get taskFlyOffWarning;
+
+  /// Mark on Task M in the picker. A fly-off is the final between the best pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'For fly-offs'**
+  String get taskForFlyOffs;
+
+  /// Tooltip of the button that closes the description of the task of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide what round {round} flies'**
+  String taskHideDescription(int round);
+
+  /// The number of launches of a task: "3 launches", or the choices: "3, 4 or 5 launches".
+  ///
+  /// In en, this message translates to:
+  /// **'{launches} launches'**
+  String taskLaunches(String launches);
+
+  /// Joins the last two items of a list, such as round numbers: "5, 6 and 7". first may itself be a comma-separated list.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String taskListAnd(String first, String last);
+
+  /// Shown under the title of the task list when it is complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Every round has a task'**
+  String get taskListComplete;
+
+  /// Hint above an empty task list. "Suggest tasks" is the button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a task for each round, or let Suggest tasks fill them at random. Either way, you can change any round afterwards.'**
+  String get taskListEmptyHint;
+
+  /// Added after "Every round has a task": how many rounds have scores, so their task can no longer change.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} fixed'**
+  String taskListFixedCount(int count);
+
+  /// Joins the last two choices of a list, such as times: "10:00 or 7:00".
+  ///
+  /// In en, this message translates to:
+  /// **'{first} or {last}'**
+  String taskListOr(String first, String last);
+
+  /// How complete the task list is, under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {rounds} rounds have a task · {missing} still needed'**
+  String taskListStatus(int done, int rounds, int missing);
+
+  /// F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the list that shows the task of each round.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Tasks · 1 round} other{Tasks · {count} rounds}}'**
+  String taskListTitle(int count);
+
+  /// Shown in a round that has no task.
+  ///
+  /// In en, this message translates to:
+  /// **'No task yet'**
+  String get taskMissing;
+
+  /// Error on a round without a task, and link to it in the summary of errors.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a task for round {round}'**
+  String taskMissingError(int round);
+
+  /// Under the title of the task picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Every group in round {round} flies this task. Choosing it doesn’t change who flies with whom.'**
+  String taskPickerIntro(int round);
+
+  /// Title of the dialog for choosing the task of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Task for round {round}'**
+  String taskPickerTitle(int round);
+
+  /// What Suggest again will do. rounds is one number or a list such as "1, 2 and 4".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} gets a new random task.} other{Rounds {rounds} get new random tasks.}}'**
+  String taskReplaceBody(int count, String rounds);
+
+  /// Button that closes the question without replacing tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my tasks'**
+  String get taskReplaceCancel;
+
+  /// Button that replaces the tasks with new random ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace tasks'**
+  String get taskReplaceConfirm;
+
+  /// Rounds that Suggest again leaves alone because they have scores.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} has scores and keeps its task.} other{Rounds {rounds} have scores and keep their tasks.}}'**
+  String taskReplaceKeepsFixed(int count, String rounds);
+
+  /// Rounds that Suggest again leaves alone because the director chose the fly-off task.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} keeps Task M.} other{Rounds {rounds} keep Task M.}}'**
+  String taskReplaceKeepsFlyOff(int count, String rounds);
+
+  /// Title of the question before Suggest again replaces tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Replace 1 task?} other{Replace {count} tasks?}}'**
+  String taskReplaceTitle(int count);
+
+  /// Label of a row in the task list.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String taskRound(int round);
+
+  /// Warning on a round whose neighbouring rounds fly the same task. rounds is one number or a list such as "2 and 4".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Same task as round {rounds}, next to this one} other{Same task as rounds {rounds}, next to this one}}'**
+  String taskSameAs(int count, String rounds);
+
+  /// Tooltip of the button that opens the description of the task of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what round {round} flies'**
+  String taskShowDescription(int round);
+
+  /// Button that fills the empty rounds with random tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest tasks'**
+  String get taskSuggest;
+
+  /// Button that replaces the tasks of the rounds with new random ones, after asking.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest again'**
+  String get taskSuggestAgain;
+
+  /// Announced to screen readers after Suggest tasks filled rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task suggested. You can change any round.} other{{count} tasks suggested. You can change any round.}}'**
+  String taskSuggested(int count);
+
+  /// Title of a warning about the task list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Only 1 different task in {rounds} rounds} other{Only {count} different tasks in {rounds} rounds}}'**
+  String taskTooFewDifferent(int count, int rounds);
+
+  /// Body of the warning about too few different tasks. A preliminary contest is one that comes before a fly-off.
+  ///
+  /// In en, this message translates to:
+  /// **'The F3K rules ask for at least five different tasks in a preliminary contest. You can still continue, for example for a club contest.'**
+  String get taskTooFewDifferentBody;
+
+  /// Title of a warning about the number of rounds of an F3K contest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer than 5 rounds'**
+  String get taskTooFewRounds;
+
+  /// Body of the warning about too few rounds. A fly-off is the final between the best pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'An F3K preliminary contest should have 5 or more rounds. A fly-off can have fewer. You can still continue.'**
+  String get taskTooFewRoundsBody;
+
+  /// The most that the flight counts, after the working time: "10:00 · up to 9:59".
+  ///
+  /// In en, this message translates to:
+  /// **'up to {time}'**
+  String taskUpTo(String time);
+
+  /// Button that sets the chosen task for the round.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this task'**
+  String get taskUse;
+
+  /// Mark on a task in the picker that other rounds already fly.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Used in round {rounds}} other{Used in rounds {rounds}}}'**
+  String taskUsedIn(int count, String rounds);
+
+  /// Label of the choices of a task that has variants, such as a working time of 10:00 or 7:00.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant'**
+  String get taskVariant;
+
+  /// The period in which a group may fly, such as "Working time 10:00" or "Working time 10:00 or 7:00".
+  ///
+  /// In en, this message translates to:
+  /// **'Working time {time}'**
+  String taskWorkingTime(String time);
+
   /// Note when a typed team matches an existing one only by case.
   ///
   /// In en, this message translates to:
@@ -15533,6 +15785,12 @@ abstract class AppLocalizations {
   /// **'Details, participants and draw options stay as they are.'**
   String get wizardChangeDisciplineFootnote;
 
+  /// Under the list of what changing the discipline clears, when the draw mode is one of them.
+  ///
+  /// In en, this message translates to:
+  /// **'Details, participants and the other draw options stay as they are.'**
+  String get wizardChangeDisciplineFootnoteDraw;
+
   /// Item in the discipline-change dialog.
   ///
   /// In en, this message translates to:
@@ -15550,6 +15808,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{discipline}-specific rules ({rules})'**
   String wizardChangeDisciplineRules(String discipline, String rules);
+
+  /// Item in the list of what changing the discipline clears.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeded draw: {discipline} always draws Man on Man'**
+  String wizardChangeDisciplineSeeded(String discipline);
+
+  /// Item in the list of what changing the discipline clears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The task you chose for 1 round} other{The tasks you chose for {count} rounds}}'**
+  String wizardChangeDisciplineTasks(int count);
+
+  /// Item in the list of what changing the discipline removes.
+  ///
+  /// In en, this message translates to:
+  /// **'The Tasks step, which {discipline} doesn’t have'**
+  String wizardChangeDisciplineTasksStep(String discipline);
 
   /// Title of the discipline-change dialog.
   ///
@@ -16061,6 +16337,12 @@ abstract class AppLocalizations {
   /// **'Draw mode'**
   String get wizardDrawMode;
 
+  /// Shown instead of the choice of draw mode. Man on Man is the name of a draw mode.
+  ///
+  /// In en, this message translates to:
+  /// **'{discipline} always draws Man on Man.'**
+  String wizardDrawModeFixed(String discipline);
+
   /// Draw mode name for man on man.
   ///
   /// In en, this message translates to:
@@ -16168,6 +16450,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End date *'**
   String get wizardEndDateLabel;
+
+  /// F3K rule on its card in the Discipline step.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 5 pilots in a group'**
+  String get wizardF3kRuleGroups;
+
+  /// F3K rule on its card in the Discipline step.
+  ///
+  /// In en, this message translates to:
+  /// **'14 tasks to choose from, A to N; one for each round'**
+  String get wizardF3kRuleTasks;
+
+  /// F3K rule on its card in the Discipline step.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are recorded to 0.1 s and never rounded up'**
+  String get wizardF3kRuleTimes;
+
+  /// What F3K is, on its card in the Discipline step.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand-launched gliders. Each round flies a different task, such as last flight or five longest flights.'**
+  String get wizardF3kTask;
+
+  /// The working time and precision of F3K, on its card and in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'10:00 Working time in most tasks · 1 decimal place'**
+  String get wizardF3kTime;
 
   /// Banner title for few pilots.
   ///
@@ -16348,6 +16660,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check each section, then create the contest.'**
   String get wizardIntroSummaryCreate;
+
+  /// Under the title of the Tasks step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what each round flies. Every group in a round flies the same task. The task never changes who flies with whom.'**
+  String get wizardIntroTasks;
 
   /// Cancel label in the leave dialog.
   ///
@@ -17093,6 +17411,12 @@ abstract class AppLocalizations {
   /// **'Rounds and groups'**
   String get wizardRoundsGroups;
 
+  /// Under the number of rounds, for a discipline whose rounds each have a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round gets a task in the next step.'**
+  String get wizardRoundsTasksNote;
+
   /// Count of selected rows in the participants step.
   ///
   /// In en, this message translates to:
@@ -17194,6 +17518,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing {shown} of {total} matching “{query}”'**
   String wizardShowingMatching(int shown, int total, String query);
+
+  /// Title of a warning about the groups of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group has fewer than {size} pilots} other{{count} groups have fewer than {size} pilots}}'**
+  String wizardSmallGroups(int count, int size);
+
+  /// Warning body when there are too few pilots for one full group.
+  ///
+  /// In en, this message translates to:
+  /// **'The {discipline} rules ask for at least {size} in a group, and this contest has {pilots} scoring pilots. You can still continue.'**
+  String wizardSmallGroupsPilots(String discipline, int size, int pilots);
+
+  /// Warning body when team protection makes the groups small.
+  ///
+  /// In en, this message translates to:
+  /// **'Team protection is the cause: it needs at least {minimum} groups. The {discipline} rules ask for at least {size} pilots in a group. You can still continue, or turn team protection off.'**
+  String wizardSmallGroupsProtection(int minimum, String discipline, int size);
+
+  /// Warning body when fewer groups would fix it.
+  ///
+  /// In en, this message translates to:
+  /// **'The {discipline} rules ask for at least {size} in a group. {groups, plural, =1{With 1 group} other{With {groups} groups}}, every group has enough. You can still continue.'**
+  String wizardSmallGroupsTooMany(String discipline, int size, int groups);
 
   /// Section label for source contest.
   ///
@@ -17327,6 +17675,12 @@ abstract class AppLocalizations {
   /// **'Summary & create'**
   String get wizardStepSummaryCreate;
 
+  /// F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the wizard step where the director chooses the task of each round, and of its section in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get wizardStepTasks;
+
   /// Step status: visited.
   ///
   /// In en, this message translates to:
@@ -17344,6 +17698,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task'**
   String get wizardTask;
+
+  /// Rounds without a task: a note in the Tasks step after the number of rounds was raised, and the problem shown in the summary. rounds is one number or a list such as "7 and 8".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} needs a task} other{Rounds {rounds} need a task}}'**
+  String wizardTasksAdded(int count, String rounds);
+
+  /// Under the note about rounds that need a task.
+  ///
+  /// In en, this message translates to:
+  /// **'You raised the number of rounds in Draw options.'**
+  String get wizardTasksAddedBody;
+
+  /// Button that removes the task of every round.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all tasks'**
+  String get wizardTasksClear;
+
+  /// Message after clearing the tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks cleared.'**
+  String get wizardTasksCleared;
+
+  /// Title of a note in the Tasks step.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks copied from {contest}'**
+  String wizardTasksCopied(String contest);
+
+  /// Under the note about copied tasks. A fly-off is the final between the best pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that they suit this contest. For a fly-off you may want different ones.'**
+  String get wizardTasksCopiedBody;
+
+  /// Shown in the Tasks step when the number of rounds is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of rounds in Draw options first.'**
+  String get wizardTasksNeedRounds;
+
+  /// Note in the Tasks step after the number of rounds was lowered and raised again.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your task for round {rounds} is back} other{Your tasks for rounds {rounds} are back}}'**
+  String wizardTasksRestored(int count, String rounds);
+
+  /// Note on the card of a selected discipline whose rounds each have a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a Tasks step after Draw options'**
+  String get wizardTasksStepAdded;
+
+  /// Button on the message after clearing the tasks; brings them back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wizardTasksUndo;
 
   /// Team count in the summary.
   ///
@@ -17547,6 +17961,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Must be after round {round}.'**
   String wizardValidationMustBeAfterRound(int round);
+
+  /// Error when far too many rounds are entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {max} rounds or fewer.'**
+  String wizardValidationRoundsMax(int max);
 
   /// Validation error for seeded rounds.
   ///

@@ -50,6 +50,7 @@ void main() {
       WizardDiscipline.thermalDuration,
       WizardDiscipline.f3l,
       WizardDiscipline.f5l,
+      WizardDiscipline.f3k,
     ]);
     expect(
       WizardDiscipline.forProfile(SystemDisciplineProfiles.thermalId),

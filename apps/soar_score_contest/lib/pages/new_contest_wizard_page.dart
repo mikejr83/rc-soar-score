@@ -8,19 +8,21 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../api_client_provider.dart';
 import '../connectivity_provider.dart';
 import '../l10n/app_localizations.dart';
-import '../l10n/app_localizations_en.dart';
 import '../contest_draft_provider.dart';
 import '../router.dart';
 import '../services/new_contest/contest_creator.dart';
 import '../services/new_contest/contest_draft.dart';
 import '../services/new_contest/contest_draft_store.dart';
 import '../services/new_contest/draft_persistence.dart';
+import '../services/new_contest/draft_tasks.dart';
 import '../services/new_contest/draft_validation.dart';
 import '../services/new_contest/draw_settings.dart';
 import '../services/participants/participant_option.dart';
 import '../services/new_contest/participant_rules.dart';
-import '../services/new_contest/scoring_settings.dart';
 import '../services/new_contest/wizard_discipline.dart';
+import '../services/new_contest/wizard_discipline_text.dart';
+import '../services/new_contest/wizard_step.dart';
+import '../services/tasks/round_task_text.dart';
 import '../widgets/api_error_text.dart';
 import '../widgets/new_contest/contest_details_section.dart';
 import '../widgets/new_contest/copy_source_section.dart';
@@ -31,11 +33,13 @@ import '../widgets/new_contest/participants/participants_step.dart';
 import '../widgets/new_contest/scoring_step.dart';
 import '../widgets/new_contest/resume_draft_dialog.dart';
 import '../widgets/new_contest/summary_step.dart';
+import '../widgets/new_contest/tasks_step.dart';
 import '../widgets/new_contest/wizard_banner.dart';
 import '../widgets/new_contest/wizard_confirm_dialog.dart';
 import '../widgets/new_contest/wizard_footer.dart';
 import '../widgets/new_contest/wizard_scaffold.dart';
 import '../widgets/new_contest/wizard_step_status.dart';
+import '../widgets/tasks/task_list_editor.dart';
 import '../widgets/unsaved_changes_guard.dart';
 
 /// The New Contest wizard (`/contest-administration/contests/new`).
@@ -58,26 +62,6 @@ class NewContestWizardPage extends StatefulWidget {
   /// The window width from which the step list sits beside the content.
   static const double wideWidth = 1100;
 
-  static List<String> stepTitles(AppLocalizations l10n) => [
-    l10n.wizardStepDetailsCopySource,
-    l10n.wizardStepDiscipline,
-    l10n.wizardStepParticipantOptions,
-    l10n.wizardStepParticipants,
-    l10n.wizardStepScoringPublication,
-    l10n.wizardStepDrawOptions,
-    l10n.wizardStepSummaryCreate,
-  ];
-
-  static List<String> stepIntros(AppLocalizations l10n) => [
-    l10n.wizardIntroDetailsCopySource,
-    l10n.wizardIntroDiscipline,
-    l10n.wizardIntroParticipantOptions,
-    l10n.wizardIntroParticipants,
-    l10n.wizardIntroScoringPublication,
-    l10n.wizardIntroDrawOptions,
-    l10n.wizardIntroSummaryCreate,
-  ];
-
   static String draftNotDeletedMessage(AppLocalizations l10n) =>
       l10n.wizardDraftNotDeleted;
 
@@ -90,10 +74,17 @@ class NewContestWizardPage extends StatefulWidget {
 class _NewContestWizardPageState extends State<NewContestWizardPage> {
   ContestDraftStore? _ownStore;
   late ContestDraftStore _store;
-  late int _step;
+  late WizardStep _step;
   bool _initialized = false;
   bool _restoring = false;
-  final Set<int> _tried = {};
+  final Set<WizardStep> _tried = {};
+  final GlobalKey<TaskListEditorState> _taskEditor = GlobalKey();
+
+  /// The number of rounds when the director last saw the Tasks step, and the
+  /// one before it, to say what a change in Draw options did to the list.
+  int? _taskRoundsSeen;
+  int? _taskRoundsBefore;
+
   final Map<DetailsField, FocusNode> _detailsFocus = {
     for (final field in DetailsField.values) field: FocusNode(),
   };
@@ -132,10 +123,14 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     }
   }
 
-  int get _resumeStep => _store.draft.visitedThrough.clamp(
-    1,
-    NewContestWizardPage.stepTitles(AppLocalizationsEn()).length,
-  );
+  /// The steps for the draft's discipline.
+  List<WizardStep> get _steps => WizardStep.of(_draft.discipline);
+
+  /// The number shown for [step], from 1.
+  int _number(WizardStep step) => _steps.indexOf(step) + 1;
+
+  WizardStep get _resumeStep =>
+      _steps[_draft.visitedThrough.clamp(1, _steps.length) - 1];
 
   void _startDraft() {
     if (_store.savedAt == null) {
@@ -203,43 +198,52 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
 
   // --- Validation ---------------------------------------------------------
 
-  /// Whether step [step] is valid, or `null` for steps not built yet.
-  bool? _valid(int step) {
+  /// Whether step [step] is valid, or `null` for the summary,
+  /// which has nothing of its own to check.
+  bool? _valid(WizardStep step) {
     final l10n = AppLocalizations.of(context);
     return switch (step) {
-      1 => DraftValidation.details(_draft, l10n).isEmpty,
-      2 => DraftValidation.discipline(_draft, l10n) == null,
-      3 => DraftValidation.teamPilotCount(_draft, l10n) == null,
-      4 => DraftValidation.participants(_draft),
-      5 => DraftValidation.scoring(_draft, l10n),
-      6 => DraftValidation.drawOptions(_draft, l10n),
-      _ => null,
+      WizardStep.details => DraftValidation.details(_draft, l10n).isEmpty,
+      WizardStep.discipline => DraftValidation.discipline(_draft, l10n) == null,
+      WizardStep.participantOptions =>
+        DraftValidation.teamPilotCount(_draft, l10n) == null,
+      WizardStep.participants => DraftValidation.participants(_draft),
+      WizardStep.scoring => DraftValidation.scoring(_draft, l10n),
+      WizardStep.drawOptions => DraftValidation.drawOptions(_draft, l10n),
+      WizardStep.tasks => DraftValidation.tasks(_draft),
+      WizardStep.summary => null,
     };
   }
 
   /// Whether step [step] shows its errors (after trying to continue, or as
   /// soon as a typed team count is invalid).
-  bool _showErrors(int step) =>
+  bool _showErrors(WizardStep step) =>
       _tried.contains(step) ||
-      (step == 3 && _draft.teamPilotCount.trim().isNotEmpty) ||
-      (step == 4 && _draft.participantsNeedingFixes.isNotEmpty) ||
-      step == 5 ||
-      step == 6;
+      switch (step) {
+        WizardStep.participantOptions =>
+          _draft.teamPilotCount.trim().isNotEmpty,
+        WizardStep.participants => _draft.participantsNeedingFixes.isNotEmpty,
+        WizardStep.scoring || WizardStep.drawOptions => true,
+        _ => false,
+      };
 
   List<WizardStepEntry> get _entries {
     final l10n = AppLocalizations.of(context);
-    final titles = NewContestWizardPage.stepTitles(l10n);
     return [
-      for (var n = 1; n <= titles.length; n++)
-        WizardStepEntry(number: n, title: titles[n - 1], status: _status(n)),
+      for (final (index, step) in _steps.indexed)
+        WizardStepEntry(
+          number: index + 1,
+          title: step.title(l10n),
+          status: _status(step),
+        ),
     ];
   }
 
-  WizardStepStatus _status(int n) {
-    final current = n == _step;
-    final visited = n <= _draft.visitedThrough;
-    final valid = _valid(n);
-    final error = visited && valid == false && (!current || _showErrors(n));
+  WizardStepStatus _status(WizardStep step) {
+    final current = step == _step;
+    final visited = _number(step) <= _draft.visitedThrough;
+    final valid = _valid(step);
+    final error = visited && valid == false && (!current || _showErrors(step));
     if (error) {
       return current
           ? WizardStepStatus.currentNeedsAttention
@@ -256,10 +260,17 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
 
   // --- Navigation ---------------------------------------------------------
 
-  void _go(int step) {
-    setState(() => _step = step);
-    if (step > _draft.visitedThrough) {
-      _update(_draft.copyWith(visitedThrough: step));
+  void _go(WizardStep step) {
+    setState(() {
+      _step = step;
+      if (step == WizardStep.tasks) {
+        _taskRoundsBefore = _taskRoundsSeen;
+        _taskRoundsSeen = _draft.taskRounds;
+      }
+    });
+    final number = _number(step);
+    if (number > _draft.visitedThrough) {
+      _update(_draft.copyWith(visitedThrough: number));
     }
     if (_scroll.hasClients) {
       _scroll.jumpTo(0);
@@ -269,11 +280,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     unawaited(
       SemanticsService.sendAnnouncement(
         view,
-        l10n.wizardStepOf(
-          step,
-          NewContestWizardPage.stepTitles(l10n).length,
-          NewContestWizardPage.stepTitles(l10n)[step - 1],
-        ),
+        l10n.wizardStepOf(number, _steps.length, step.title(l10n)),
         Directionality.of(context),
       ),
     );
@@ -284,7 +291,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
       setState(() => _tried.add(_step));
       return;
     }
-    _go(_step + 1);
+    _go(_steps[_number(_step)]);
   }
 
   bool get _unsaved =>
@@ -328,46 +335,45 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     final l10n = AppLocalizations.of(context);
     final current = _draft.discipline;
     if (current == null) {
-      _update(_draft.copyWith(discipline: discipline));
+      _update(_draft.withDiscipline(discipline));
       return;
     }
+    final losesTasks = current.usesTasks && !discipline.usesTasks;
+    final chosen = _draft.tasksInEffect.length;
+    final losesSeeded = discipline.usesTasks && _draft.drawSettings.seeded;
     final change = await showWizardConfirmDialog(
       context,
       icon: Icons.swap_horiz,
       title: l10n.wizardChangeDisciplineTitle(discipline.name),
       body: l10n.wizardChangeDisciplineBody(current.name, discipline.name),
       items: [
-        WizardConfirmItem(
-          Icons.remove_circle_outline,
-          l10n.wizardChangeDisciplineLanding(current.name),
-        ),
-        WizardConfirmItem(
-          Icons.remove_circle_outline,
-          l10n.wizardChangeDisciplineRules(current.name, current.rules.first),
-        ),
-        WizardConfirmItem(
-          Icons.remove_circle_outline,
+        for (final text in [
+          if (losesTasks) ...[
+            if (chosen > 0) l10n.wizardChangeDisciplineTasks(chosen),
+            l10n.wizardChangeDisciplineTasksStep(discipline.name),
+          ],
+          if (losesSeeded) l10n.wizardChangeDisciplineSeeded(discipline.name),
+          if (current.landing != null)
+            l10n.wizardChangeDisciplineLanding(current.name),
+          l10n.wizardChangeDisciplineRules(
+            current.name,
+            current.rulesText(l10n).first,
+          ),
           l10n.wizardChangeDisciplineGroupScore,
-        ),
+        ])
+          WizardConfirmItem(Icons.remove_circle_outline, text),
       ],
-      footnote: l10n.wizardChangeDisciplineFootnote,
+      footnote: losesSeeded
+          ? l10n.wizardChangeDisciplineFootnoteDraw
+          : l10n.wizardChangeDisciplineFootnote,
       cancelLabel: l10n.wizardChangeDisciplineCancel(current.name),
       confirmLabel: l10n.wizardChangeDisciplineConfirm,
     );
     if (change && mounted) {
-      final kept = _draft.scoring;
-      _update(
-        _draft.copyWith(
-          discipline: discipline,
-          scoring: kept == null
-              ? null
-              : ScoringSettings.defaultsFor(discipline).copyWith(
-                  reviewRequests: kept.reviewRequests,
-                  publicUpdateMode: kept.publicUpdateMode,
-                  scoresBecomeOfficial: kept.scoresBecomeOfficial,
-                ),
-        ),
-      );
+      _update(_draft.withDiscipline(discipline));
+      // The task list, if any, starts over.
+      _tried.remove(WizardStep.tasks);
+      _taskRoundsSeen = _taskRoundsBefore = null;
       _message(l10n.wizardDisciplineChanged(discipline.name));
     }
   }
@@ -463,7 +469,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         ),
       );
     }
-    if (_step == 5) {
+    if (_step == WizardStep.scoring) {
       banners.add(
         WizardBanner(
           key: const ValueKey('banner-unpublished'),
@@ -474,7 +480,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         ),
       );
     }
-    if (_step == 7 && _createError != null) {
+    if (_step == WizardStep.summary && _createError != null) {
       banners.add(
         WizardBanner(
           key: const ValueKey('banner-create-failed'),
@@ -496,7 +502,10 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         ),
       );
     }
-    if (_step == 6) {
+    if (_step == WizardStep.tasks) {
+      banners.addAll(_taskBanners());
+    }
+    if (_step == WizardStep.drawOptions) {
       banners.add(
         WizardBanner(
           key: const ValueKey('banner-no-matrix'),
@@ -512,7 +521,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     }
     final links = <WizardBannerLink>[];
     switch (_step) {
-      case 1:
+      case WizardStep.details:
         for (final MapEntry(key: field, value: error)
             in DraftValidation.details(_draft, l10n).entries) {
           links.add(
@@ -522,12 +531,12 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             ),
           );
         }
-      case 2:
+      case WizardStep.discipline:
         final error = DraftValidation.discipline(_draft, l10n);
         if (error != null) {
           links.add(WizardBannerLink(text: error, onTap: () {}));
         }
-      case 5:
+      case WizardStep.scoring:
         final drops = DraftValidation.drops(_draft, l10n);
         for (final (label, error) in [
           (l10n.wizardDropAfterRound, drops.first),
@@ -537,7 +546,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             links.add(WizardBannerLink(text: '$label: $error', onTap: () {}));
           }
         }
-      case 6:
+      case WizardStep.drawOptions:
         final draw = DraftValidation.draw(_draft, l10n);
         for (final (label, error) in [
           (l10n.wizardGroupsPerRound, draw.groups),
@@ -548,7 +557,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             links.add(WizardBannerLink(text: '$label: $error', onTap: () {}));
           }
         }
-      case 3:
+      case WizardStep.participantOptions:
         final teamError = DraftValidation.teamPilotCount(_draft, l10n);
         if (teamError != null) {
           links.add(
@@ -558,6 +567,17 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             ),
           );
         }
+      case WizardStep.tasks:
+        for (final round in _draft.roundsWithoutTask) {
+          links.add(
+            WizardBannerLink(
+              text: l10n.taskMissingError(round),
+              onTap: () => _taskEditor.currentState?.focusRound(round),
+            ),
+          );
+        }
+      case WizardStep.participants || WizardStep.summary:
+        break;
     }
     if (links.isNotEmpty) {
       final n = links.length;
@@ -574,15 +594,93 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     return banners;
   }
 
+  /// What the director should know about where the tasks came from, and what
+  /// changing the number of rounds did to them.
+  List<Widget> _taskBanners() {
+    final l10n = AppLocalizations.of(context);
+    final copiedFrom = _draft.tasksCopiedFrom;
+    final before = _taskRoundsBefore;
+    final added = [
+      if (before != null && before > 0)
+        for (var round = before + 1; round <= _draft.taskRounds; round++) round,
+    ];
+    final tasks = _draft.tasksInEffect;
+    final restored = added.where(tasks.containsKey).toList();
+    final empty = added.where((round) => !tasks.containsKey(round)).toList();
+    return [
+      if (copiedFrom != null)
+        WizardBanner(
+          key: const ValueKey('banner-tasks-copied'),
+          tone: WizardBannerTone.info,
+          icon: Icons.content_copy,
+          title: l10n.wizardTasksCopied(copiedFrom),
+          body: l10n.wizardTasksCopiedBody,
+          actions: [
+            WizardBannerAction(
+              key: const ValueKey('clear-tasks'),
+              label: l10n.wizardTasksClear,
+              onPressed: _clearTasks,
+            ),
+          ],
+        ),
+      if (restored.isNotEmpty)
+        WizardBanner(
+          key: const ValueKey('banner-tasks-restored'),
+          tone: WizardBannerTone.info,
+          icon: Icons.history,
+          title: l10n.wizardTasksRestored(
+            restored.length,
+            roundNumbers(l10n, restored),
+          ),
+        ),
+      if (empty.isNotEmpty && !_showErrors(WizardStep.tasks))
+        WizardBanner(
+          key: const ValueKey('banner-tasks-added'),
+          tone: WizardBannerTone.warning,
+          icon: Icons.playlist_add,
+          title: l10n.wizardTasksAdded(empty.length, roundNumbers(l10n, empty)),
+          body: l10n.wizardTasksAddedBody,
+        ),
+    ];
+  }
+
+  void _clearTasks() {
+    final l10n = AppLocalizations.of(context);
+    final before = _draft;
+    _update(before.withoutTasks());
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.wizardTasksCleared),
+          action: SnackBarAction(
+            label: l10n.wizardTasksUndo,
+            onPressed: () {
+              // Only the tasks come back, and only while there are none:
+              // anything chosen since is the director's newer decision.
+              if (mounted && _draft.usesTasks && _draft.roundTasks.isEmpty) {
+                _update(
+                  _draft.copyWith(
+                    roundTasks: before.roundTasks,
+                    tasksCopiedFrom: before.tasksCopiedFrom,
+                  ),
+                );
+              }
+            },
+          ),
+        ),
+      );
+  }
+
   Widget _stepContent(bool narrow) => switch (_step) {
-    1 => Column(
+    WizardStep.details => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ContestDetailsSection(
           draft: _draft,
           onChanged: _update,
           focusNodes: _detailsFocus,
-          showErrors: _showErrors(1),
+          showErrors: _showErrors(WizardStep.details),
           narrow: narrow,
         ),
         const SizedBox(height: 20),
@@ -594,41 +692,44 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         ),
       ],
     ),
-    2 => DisciplineStep(
+    WizardStep.discipline => DisciplineStep(
       selected: _draft.discipline,
       onSelect: (discipline) => unawaited(_selectDiscipline(discipline)),
     ),
-    3 => ParticipantOptionsStep(
+    WizardStep.participantOptions => ParticipantOptionsStep(
       draft: _draft,
       onToggle: (option, value) => unawaited(_toggleOption(option, value)),
       onTeamPilotCount: (value) =>
           _update(_draft.copyWith(teamPilotCount: value)),
       teamPilotCountFocus: _teamCountFocus,
-      showErrors: _showErrors(3),
+      showErrors: _showErrors(WizardStep.participantOptions),
     ),
-    4 => ParticipantsStep(
+    WizardStep.participants => ParticipantsStep(
       draft: _draft,
       onChanged: _update,
-      showErrors: _showErrors(4),
+      showErrors: _showErrors(WizardStep.participants),
       offline: _offline,
       narrow: narrow,
       onMessage: _message,
     ),
-    5 => ScoringStep(draft: _draft, onChanged: _update),
-    6 => DrawStep(draft: _draft, onChanged: _update),
-    _ => SummaryStep(draft: _draft, onEdit: _go, busy: _creating),
+    WizardStep.scoring => ScoringStep(draft: _draft, onChanged: _update),
+    WizardStep.drawOptions => DrawStep(draft: _draft, onChanged: _update),
+    WizardStep.tasks => TasksStep(
+      draft: _draft,
+      onChanged: _update,
+      showErrors: _showErrors(WizardStep.tasks),
+      editorKey: _taskEditor,
+    ),
+    WizardStep.summary => SummaryStep(
+      draft: _draft,
+      onEdit: _go,
+      busy: _creating,
+    ),
   };
 
-  /// The first step (1 to 6) that blocks creating, if any.
-  int? get _firstInvalidStep {
-    final l10n = AppLocalizations.of(context);
-    for (var n = 1; n < NewContestWizardPage.stepTitles(l10n).length; n++) {
-      if (_valid(n) == false) {
-        return n;
-      }
-    }
-    return null;
-  }
+  /// The first step that blocks creating, if any.
+  WizardStep? get _firstInvalidStep =>
+      _steps.where((step) => _valid(step) == false).firstOrNull;
 
   WizardBlockedReason? get _createBlocked {
     final l10n = AppLocalizations.of(context);
@@ -636,10 +737,9 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     if (step == null || _creating) {
       return null;
     }
-    final titles = NewContestWizardPage.stepTitles(l10n);
-    final title = titles[step - 1];
+    final title = step.title(l10n);
     final needing = _draft.participantsNeedingFixes.length;
-    final what = step != 4
+    final what = step != WizardStep.participants
         ? l10n.wizardNeedsAttention(title)
         : _draft.scoringCount < DraftValidation.minScoringPilots
         ? l10n.wizardAddScoringPilots
@@ -729,21 +829,21 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
       if (_restoring || _created != null) {
         return const SizedBox.shrink();
       }
-      final titles = NewContestWizardPage.stepTitles(l10n);
-      final last = _step == titles.length;
+      final number = _number(_step);
+      final last = _step == WizardStep.summary;
       return WizardScaffold(
         steps: _entries,
-        step: _step,
-        onSelect: _go,
+        step: number,
+        onSelect: (n) => _go(_steps[n - 1]),
         wide: wide,
-        intro: NewContestWizardPage.stepIntros(l10n)[_step - 1],
+        intro: _step.intro(l10n),
         banners: _banners(),
         scroll: _scroll,
         navigationLocked: _creating,
         footer: WizardFooter(
-          onBack: _step > 1 ? () => _go(_step - 1) : null,
+          onBack: number > 1 ? () => _go(_steps[number - 2]) : null,
           primaryLabel: !last
-              ? l10n.wizardNext(titles[_step])
+              ? l10n.wizardNext(_steps[number].title(l10n))
               : _creating
               ? l10n.wizardCreating
               : l10n.wizardCreateContestAndDraw,

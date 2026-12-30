@@ -13393,6 +13393,329 @@
   "@syncWindowsOnly": {
     "description": "Notice on the sync page when sync is unavailable."
   },
+  "taskChange": "Cambiar",
+  "@taskChange": {
+    "description": "Button on a round with a task; opens the task picker."
+  },
+  "taskChangeLabel": "Cambiar la tarea de la ronda {round}",
+  "@taskChangeLabel": {
+    "description": "Screen reader label of the Change button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@taskChoose": {
+    "description": "Button on a round without a task; opens the task picker."
+  },
+  "taskChoose": "Elegir tarea",
+  "@taskChooseLabel": {
+    "description": "Screen reader label of the Choose task button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskChooseLabel": "Elegir tarea para la ronda {round}",
+  "taskEach": "{time} cada uno",
+  "@taskEach": {
+    "description": "The most that each flight counts, after the working time: \"10:00 · 4:00 each\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@taskFixed": {
+    "description": "Shown instead of the Change button when a round already has scores."
+  },
+  "taskFixed": "Fija: esta ronda tiene puntuaciones",
+  "@taskFlyOffWarning": {
+    "description": "Warning on a round flown for Task M. A fly-off is the final between the best pilots."
+  },
+  "taskFlyOffWarning": "Las reglas de F3K definen la Tarea M para los desempates. Aun así, puedes usarla.",
+  "taskForFlyOffs": "Para desempates",
+  "@taskForFlyOffs": {
+    "description": "Mark on Task M in the picker. A fly-off is the final between the best pilots."
+  },
+  "@taskHideDescription": {
+    "description": "Tooltip of the button that closes the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskHideDescription": "Ocultar la descripción de la tarea de la ronda {round}",
+  "taskLaunches": "{launches} lanzamientos",
+  "@taskLaunches": {
+    "description": "The number of launches of a task: \"3 launches\", or the choices: \"3, 4 or 5 launches\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListAnd": "{first} y {last}",
+  "@taskListAnd": {
+    "description": "Joins the last two items of a list, such as round numbers: \"5, 6 and 7\". first may itself be a comma-separated list.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "@taskListComplete": {
+    "description": "Shown under the title of the task list when it is complete."
+  },
+  "taskListComplete": "Cada ronda tiene una tarea",
+  "taskListEmptyHint": "Elige una tarea para cada ronda o deja que «Sugerir tareas» las complete al azar. En cualquier caso, después puedes cambiar cualquier ronda.",
+  "@taskListEmptyHint": {
+    "description": "Hint above an empty task list. \"Suggest tasks\" is the button label."
+  },
+  "@taskListFixedCount": {
+    "description": "Added after \"Every round has a task\": how many rounds have scores, so their task can no longer change.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListFixedCount": "{count} fijas",
+  "@taskListOr": {
+    "description": "Joins the last two choices of a list, such as times: \"10:00 or 7:00\".",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListOr": "{first} o {last}",
+  "@taskListStatus": {
+    "description": "How complete the task list is, under its title.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListStatus": "{done} de {rounds} rondas tienen tarea · pendientes: {missing}",
+  "@taskListTitle": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the list that shows the task of each round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListTitle": "{count, plural, =1{Tareas · 1 ronda} other{Tareas · {count} rondas}}",
+  "taskMissing": "Sin tarea aún",
+  "@taskMissing": {
+    "description": "Shown in a round that has no task."
+  },
+  "taskMissingError": "Elige una tarea para la ronda {round}",
+  "@taskMissingError": {
+    "description": "Error on a round without a task, and link to it in the summary of errors.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskPickerIntro": "Cada grupo de la ronda {round} vuela esta tarea. Elegirla no cambia quién vuela con quién.",
+  "@taskPickerIntro": {
+    "description": "Under the title of the task picker.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@taskPickerTitle": {
+    "description": "Title of the dialog for choosing the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskPickerTitle": "Tarea para la ronda {round}",
+  "@taskReplaceBody": {
+    "description": "What Suggest again will do. rounds is one number or a list such as \"1, 2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceBody": "{count, plural, =1{La ronda {rounds} recibirá una nueva tarea aleatoria.} other{Las rondas {rounds} recibirán nuevas tareas aleatorias.}}",
+  "taskReplaceCancel": "Conservar mis tareas",
+  "@taskReplaceCancel": {
+    "description": "Button that closes the question without replacing tasks."
+  },
+  "taskReplaceConfirm": "Reemplazar tareas",
+  "@taskReplaceConfirm": {
+    "description": "Button that replaces the tasks with new random ones."
+  },
+  "@taskReplaceKeepsFixed": {
+    "description": "Rounds that Suggest again leaves alone because they have scores.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceKeepsFixed": "{count, plural, =1{La ronda {rounds} tiene puntuaciones y conserva su tarea.} other{Las rondas {rounds} tienen puntuaciones y conservan sus tareas.}}",
+  "taskReplaceKeepsFlyOff": "{count, plural, =1{La ronda {rounds} conserva la Tarea M.} other{Las rondas {rounds} conservan la Tarea M.}}",
+  "@taskReplaceKeepsFlyOff": {
+    "description": "Rounds that Suggest again leaves alone because the director chose the fly-off task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceTitle": "{count, plural, =1{¿Reemplazar 1 tarea?} other{¿Reemplazar {count} tareas?}}",
+  "@taskReplaceTitle": {
+    "description": "Title of the question before Suggest again replaces tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@taskRound": {
+    "description": "Label of a row in the task list.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskRound": "Ronda {round}",
+  "@taskSameAs": {
+    "description": "Warning on a round whose neighbouring rounds fly the same task. rounds is one number or a list such as \"2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSameAs": "{count, plural, =1{Misma tarea que la ronda contigua {rounds}} other{Misma tarea que las rondas contiguas {rounds}}}",
+  "@taskShowDescription": {
+    "description": "Tooltip of the button that opens the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskShowDescription": "Mostrar la descripción de la tarea de la ronda {round}",
+  "@taskSuggest": {
+    "description": "Button that fills the empty rounds with random tasks."
+  },
+  "taskSuggest": "Sugerir tareas",
+  "taskSuggestAgain": "Sugerir de nuevo",
+  "@taskSuggestAgain": {
+    "description": "Button that replaces the tasks of the rounds with new random ones, after asking."
+  },
+  "taskSuggested": "{count, plural, =1{1 tarea sugerida. Puedes cambiar cualquier ronda.} other{{count} tareas sugeridas. Puedes cambiar cualquier ronda.}}",
+  "@taskSuggested": {
+    "description": "Announced to screen readers after Suggest tasks filled rounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTooFewDifferent": "{count, plural, =1{Solo 1 tarea en {rounds} rondas} other{Solo {count} tareas diferentes en {rounds} rondas}}",
+  "@taskTooFewDifferent": {
+    "description": "Title of a warning about the task list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTooFewDifferentBody": "Las reglas de F3K piden al menos cinco tareas diferentes en una competición preliminar. Puedes continuar, por ejemplo, en una competición de club.",
+  "@taskTooFewDifferentBody": {
+    "description": "Body of the warning about too few different tasks. A preliminary contest is one that comes before a fly-off."
+  },
+  "@taskTooFewRounds": {
+    "description": "Title of a warning about the number of rounds of an F3K contest."
+  },
+  "taskTooFewRounds": "Menos de 5 rondas",
+  "taskTooFewRoundsBody": "Una competición preliminar de F3K debería tener 5 rondas o más. Un desempate puede tener menos. Aun así, puedes continuar.",
+  "@taskTooFewRoundsBody": {
+    "description": "Body of the warning about too few rounds. A fly-off is the final between the best pilots."
+  },
+  "taskUpTo": "hasta {time}",
+  "@taskUpTo": {
+    "description": "The most that the flight counts, after the working time: \"10:00 · up to 9:59\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@taskUse": {
+    "description": "Button that sets the chosen task for the round."
+  },
+  "taskUse": "Usar esta tarea",
+  "taskUsedIn": "{count, plural, =1{Usada en la ronda {rounds}} other{Usada en las rondas {rounds}}}",
+  "@taskUsedIn": {
+    "description": "Mark on a task in the picker that other rounds already fly.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskVariant": "Variante",
+  "@taskVariant": {
+    "description": "Label of the choices of a task that has variants, such as a working time of 10:00 or 7:00."
+  },
+  "@taskWorkingTime": {
+    "description": "The period in which a group may fly, such as \"Working time 10:00\" or \"Working time 10:00 or 7:00\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskWorkingTime": "Tiempo de trabajo {time}",
   "syncWindowsOnly": "La sincronización solo se usa en la aplicación de Windows.",
   "teamCaseIgnored": " · equipo existente, sin distinguir mayúsculas",
   "@teamCaseIgnored": {
@@ -14212,6 +14535,10 @@
   "@wizardChangeDisciplineFootnote": {
     "description": "Footnote in the discipline-change dialog."
   },
+  "@wizardChangeDisciplineFootnoteDraw": {
+    "description": "Under the list of what changing the discipline clears, when the draw mode is one of them."
+  },
+  "wizardChangeDisciplineFootnoteDraw": "Los detalles, los participantes y las demás opciones de sorteo se mantienen como están.",
   "wizardChangeDisciplineGroupScore": "Modo de puntuación por grupo y precisión, restablecido a los nuevos valores predeterminados",
   "@wizardChangeDisciplineGroupScore": {
     "description": "Item in the discipline-change dialog."
@@ -14226,6 +14553,33 @@
     }
   },
   "wizardChangeDisciplineRules": "Reglas específicas de {discipline} ({rules})",
+  "wizardChangeDisciplineSeeded": "Sorteo con sembrado: {discipline} siempre se sortea Hombre contra Hombre",
+  "@wizardChangeDisciplineSeeded": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineTasks": "{count, plural, =1{La tarea que elegiste para 1 ronda} other{Las tareas que elegiste para {count} rondas}}",
+  "@wizardChangeDisciplineTasks": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@wizardChangeDisciplineTasksStep": {
+    "description": "Item in the list of what changing the discipline removes.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineTasksStep": "El paso de Tareas, que {discipline} no tiene",
   "@wizardChangeDisciplineRules": {
     "description": "Item in the discipline-change dialog.",
     "placeholders": {
@@ -14628,6 +14982,15 @@
   "@wizardDrawMode": {
     "description": "Draw mode card title."
   },
+  "wizardDrawModeFixed": "{discipline} siempre se sortea Hombre contra Hombre.",
+  "@wizardDrawModeFixed": {
+    "description": "Shown instead of the choice of draw mode. Man on Man is the name of a draw mode.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
   "wizardDrawMode": "Modo de sorteo",
   "wizardDrawModeManOnMan": "Hombre contra Hombre",
   "@wizardDrawModeManOnMan": {
@@ -14705,6 +15068,26 @@
   "@wizardEndDateLabel": {
     "description": "Field label for end date."
   },
+  "@wizardF3kRuleGroups": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardF3kRuleGroups": "Al menos 5 pilotos en un grupo",
+  "@wizardF3kRuleTasks": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardF3kRuleTasks": "14 tareas entre las que elegir, de la A a la N; una por ronda",
+  "wizardF3kRuleTimes": "Los tiempos se registran a 0,1 s y nunca se redondean hacia arriba",
+  "@wizardF3kRuleTimes": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "@wizardF3kTask": {
+    "description": "What F3K is, on its card in the Discipline step."
+  },
+  "wizardF3kTask": "Planeadores lanzados a mano. En cada ronda se vuela una tarea diferente, como último vuelo o los cinco vuelos más largos.",
+  "@wizardF3kTime": {
+    "description": "The working time and precision of F3K, on its card and in the summary."
+  },
+  "wizardF3kTime": "10:00 Tiempo de trabajo en la mayoría de las tareas · 1 decimal",
   "wizardEndDateLabel": "Fecha de finalización *",
   "@wizardFewPilotsBanner": {
     "description": "Banner title for few pilots.",
@@ -14870,6 +15253,10 @@
     "description": "Wizard step 7 intro."
   },
   "wizardIntroSummaryCreate": "Revise cada sección y luego cree el concurso.",
+  "@wizardIntroTasks": {
+    "description": "Under the title of the Tasks step."
+  },
+  "wizardIntroTasks": "Elige qué se vuela en cada ronda. Todos los grupos de una ronda vuelan la misma tarea. La tarea nunca cambia quién vuela con quién.",
   "wizardKeepEditing": "Seguir editando",
   "@wizardKeepEditing": {
     "description": "Cancel label in the leave dialog."
@@ -15511,6 +15898,10 @@
     "description": "Note below preliminary rounds."
   },
   "wizardRoundsGroups": "Rondas y grupos",
+  "@wizardRoundsTasksNote": {
+    "description": "Under the number of rounds, for a discipline whose rounds each have a task."
+  },
+  "wizardRoundsTasksNote": "Cada ronda tendrá una tarea en el siguiente paso.",
   "@wizardRoundsGroups": {
     "description": "Summary section title."
   },
@@ -15616,6 +16007,63 @@
       },
       "query": {
         "type": "String"
+      }
+    }
+  },
+  "@wizardSmallGroups": {
+    "description": "Title of a warning about the groups of a round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroups": "{count, plural, =1{1 grupo tiene menos de {size} pilotos} other{{count} grupos tienen menos de {size} pilotos}}",
+  "@wizardSmallGroupsPilots": {
+    "description": "Warning body when there are too few pilots for one full group.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsPilots": "Las reglas de {discipline} exigen al menos {size} en un grupo, y este concurso tiene {pilots} pilotos puntuables. Puedes continuar de todos modos.",
+  "@wizardSmallGroupsProtection": {
+    "description": "Warning body when team protection makes the groups small.",
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsProtection": "La protección de equipos es la causa: necesita al menos {minimum} grupos. Las reglas de {discipline} exigen al menos {size} pilotos en un grupo. Puedes continuar de todos modos, o desactivar la protección de equipos.",
+  "wizardSmallGroupsTooMany": "Las reglas de {discipline} piden al menos {size} pilotos en un grupo. {groups, plural, =1{Con 1 grupo} other{Con {groups} grupos}}, cada grupo tiene suficientes. Aun así, puedes continuar.",
+  "@wizardSmallGroupsTooMany": {
+    "description": "Warning body when fewer groups would fix it.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
       }
     }
   },
@@ -15731,6 +16179,10 @@
   "@wizardStepSummaryCreate": {
     "description": "Wizard step 7 title."
   },
+  "wizardStepTasks": "Tareas",
+  "@wizardStepTasks": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the wizard step where the director chooses the task of each round, and of its section in the summary."
+  },
   "wizardStepVisited": "Visitado",
   "@wizardStepVisited": {
     "description": "Step status: visited."
@@ -15750,6 +16202,67 @@
   "@wizardTask": {
     "description": "Summary row label."
   },
+  "wizardTasksAdded": "{count, plural, =1{La ronda {rounds} necesita una tarea} other{Las rondas {rounds} necesitan una tarea}}",
+  "@wizardTasksAdded": {
+    "description": "Rounds without a task: a note in the Tasks step after the number of rounds was raised, and the problem shown in the summary. rounds is one number or a list such as \"7 and 8\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "@wizardTasksAddedBody": {
+    "description": "Under the note about rounds that need a task."
+  },
+  "wizardTasksAddedBody": "Has aumentado el número de rondas en «Opciones de sorteo».",
+  "@wizardTasksClear": {
+    "description": "Button that removes the task of every round."
+  },
+  "wizardTasksClear": "Borrar todas las tareas",
+  "@wizardTasksCleared": {
+    "description": "Message after clearing the tasks."
+  },
+  "wizardTasksCleared": "Se borraron todas las tareas.",
+  "wizardTasksCopied": "Tareas copiadas de {contest}",
+  "@wizardTasksCopied": {
+    "description": "Title of a note in the Tasks step.",
+    "placeholders": {
+      "contest": {
+        "type": "String"
+      }
+    }
+  },
+  "@wizardTasksCopiedBody": {
+    "description": "Under the note about copied tasks. A fly-off is the final between the best pilots."
+  },
+  "wizardTasksCopiedBody": "Comprueba que se ajusten a este concurso. Para un desempate quizá quieras otras.",
+  "@wizardTasksNeedRounds": {
+    "description": "Shown in the Tasks step when the number of rounds is not valid."
+  },
+  "wizardTasksNeedRounds": "Primero introduce un número de rondas válido en «Opciones de sorteo».",
+  "@wizardTasksRestored": {
+    "description": "Note in the Tasks step after the number of rounds was lowered and raised again.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTasksRestored": "{count, plural, =1{Tu tarea de la ronda {rounds} está de nuevo} other{Tus tareas de las rondas {rounds} están de nuevo}}",
+  "wizardTasksStepAdded": "Añade un paso «Tareas» después de «Opciones de sorteo»",
+  "@wizardTasksStepAdded": {
+    "description": "Note on the card of a selected discipline whose rounds each have a task."
+  },
+  "@wizardTasksUndo": {
+    "description": "Button on the message after clearing the tasks; brings them back."
+  },
+  "wizardTasksUndo": "Deshacer",
   "wizardTask": "Tarea",
   "@wizardTeamCount": {
     "description": "Team count in the summary.",
@@ -15929,6 +16442,15 @@
     }
   },
   "wizardValidationMustBeAfterRound": "Debe ser después de la ronda {round}.",
+  "wizardValidationRoundsMax": "Introduce {max} rondas o menos.",
+  "@wizardValidationRoundsMax": {
+    "description": "Error when far too many rounds are entered.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "@wizardValidationMustBeAfterRound": {
     "description": "Validation error for second drop.",
     "placeholders": {

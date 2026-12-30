@@ -38481,5 +38481,2139 @@
     "placeholderMetadata": {},
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
+  },
+  "matrixContestSavedTitle": {
+    "sourceFingerprint": "59cbd91810e81a7a",
+    "contextFingerprint": "163bb089c7f7d452",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_matrix_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "matrixContestSavedBody": {
+    "sourceFingerprint": "7f2e4ccb613b894e",
+    "contextFingerprint": "163bb089c7f7d452",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_matrix_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "publicationScopeUnpublished": {
+    "sourceFingerprint": "76ce715f83633541",
+    "contextFingerprint": "2401af544c888a08",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_publication_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "publishDialogListPublicly": {
+    "sourceFingerprint": "0f4d3fed64e99a64",
+    "contextFingerprint": "2401af544c888a08",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_publication_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "publishDialogListPubliclyHint": {
+    "sourceFingerprint": "401c22bf279115fc",
+    "contextFingerprint": "2401af544c888a08",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_publication_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "publicationPublishedPublicDone": {
+    "sourceFingerprint": "08235d65e6f1f545",
+    "contextFingerprint": "2401af544c888a08",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_publication_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "publicationPublishedListingUnconfirmed": {
+    "sourceFingerprint": "28b468669e16f13d",
+    "contextFingerprint": "2401af544c888a08",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_publication_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireAnyway": {
+    "sourceFingerprint": "62bb0f6e90b8f8ae",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireInstead": {
+    "sourceFingerprint": "2aa1d72fbccee224",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireStranded": {
+    "sourceFingerprint": "67ad4590e619f1b0",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireStrandedEntry": {
+    "sourceFingerprint": "0203dfd1297c75d2",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireStrandedHint": {
+    "sourceFingerprint": "7ff836a77c9dc375",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreRetireChoiceHeading": {
+    "sourceFingerprint": "7b842ac023e5a87a",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreOverflight": {
+    "sourceFingerprint": "60564bcab9844737",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreOverflightNote": {
+    "sourceFingerprint": "2d80f7742100a43b",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreOverflightHint": {
+    "sourceFingerprint": "075399f796f10f8f",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreTurnOnOverflight": {
+    "sourceFingerprint": "3fd8a1379ff8dbd5",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreFlagOverflight": {
+    "sourceFingerprint": "32ebe47486e5bee1",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreZeroWhyLandingNoTime": {
+    "sourceFingerprint": "3027646bde326c43",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "welcomeNoticeTitle": {
+    "sourceFingerprint": "056707204af50394",
+    "contextFingerprint": "03e513c3bdf1e5f9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_shell_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "welcomeNoticeIntro": {
+    "sourceFingerprint": "2a998e7648c70e86",
+    "contextFingerprint": "03e513c3bdf1e5f9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_shell_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "welcomeNoticeDisclaimer": {
+    "sourceFingerprint": "2e84adde10a62693",
+    "contextFingerprint": "03e513c3bdf1e5f9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_shell_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "welcomeNoticeAcknowledge": {
+    "sourceFingerprint": "003676e5a039ff39",
+    "contextFingerprint": "03e513c3bdf1e5f9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_shell_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "welcomeNoticeContinue": {
+    "sourceFingerprint": "29dd5dfcb8c70429",
+    "contextFingerprint": "03e513c3bdf1e5f9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_shell_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "standingsKeyRetired": {
+    "sourceFingerprint": "44b254fad0c63fa9",
+    "contextFingerprint": "54c6d189fb8e4d82",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_standings_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "standingsRetiredSemantic": {
+    "sourceFingerprint": "135b73e2aabc2687",
+    "contextFingerprint": "54c6d189fb8e4d82",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_standings_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreEnteredBy": {
+    "sourceFingerprint": "0e26fbfa3c6e54c7",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreEnteredAt": {
+    "sourceFingerprint": "1920afd3fa6fcdca",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreConflictChip": {
+    "sourceFingerprint": "0b5c5d506d0db720",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "scoreConflictTooltip": {
+    "sourceFingerprint": "56844285bc66dffc",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictsTitle": {
+    "sourceFingerprint": "3c84a86bad00d8a7",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictsIntro": {
+    "sourceFingerprint": "33ee3b7e31711288",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictWhere": {
+    "sourceFingerprint": "5965a9a644bb4356",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictYours": {
+    "sourceFingerprint": "582c1b58250bb7d6",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "values": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictTheirs": {
+    "sourceFingerprint": "51429a38ca40a606",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictTheirsUnknown": {
+    "sourceFingerprint": "139723b698f02110",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictAcknowledge": {
+    "sourceFingerprint": "60af66bb5a6c9ca5",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictAcknowledgeTooltip": {
+    "sourceFingerprint": "183711aec1d6beb8",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "submissionConflictsLoadFailed": {
+    "sourceFingerprint": "08b31d6bff7e2392",
+    "contextFingerprint": "23695abd7fa09387",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_submissions_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedDismiss": {
+    "sourceFingerprint": "7641a0fe16963b6a",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedDismissAll": {
+    "sourceFingerprint": "1b7d13a5645de990",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedFinalHeading": {
+    "sourceFingerprint": "0a46a9bb3eacf187",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedFinalExplain": {
+    "sourceFingerprint": "3481334b9d386ecf",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedDismissedTitle": {
+    "sourceFingerprint": "0aa764df0dceb5fd",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedDismissedAt": {
+    "sourceFingerprint": "13b4f331847c3650",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedReplaced": {
+    "sourceFingerprint": "02c5650adc1df7bd",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncRefusedFinalRow": {
+    "sourceFingerprint": "6025c2c42a849db2",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "syncTooltipRefusedFinal": {
+    "sourceFingerprint": "158864bc93e1cf81",
+    "contextFingerprint": "4ceb52ce8e17f4d2",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_sync_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameA": {
+    "sourceFingerprint": "6beba1f59cf62583",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameB": {
+    "sourceFingerprint": "1bb40985c79182d6",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameC": {
+    "sourceFingerprint": "438d47ea489d9641",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameD": {
+    "sourceFingerprint": "43fe665dc51e8c8e",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameE": {
+    "sourceFingerprint": "5c0dbcad210f3e18",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameF": {
+    "sourceFingerprint": "5e8662482a0fcea4",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameG": {
+    "sourceFingerprint": "2c56efbb6cf3c3e8",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameH": {
+    "sourceFingerprint": "37ad4ad5670aa5e9",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameI": {
+    "sourceFingerprint": "0616316cac26da4c",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameJ": {
+    "sourceFingerprint": "17ce011f46a6c160",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameK": {
+    "sourceFingerprint": "1785dd1ccc9a8da3",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameL": {
+    "sourceFingerprint": "136bf917b17fe4b5",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameM": {
+    "sourceFingerprint": "51978537a63d7abc",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskNameN": {
+    "sourceFingerprint": "3d422bfc4e597a83",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionA": {
+    "sourceFingerprint": "41a4d5a4d9c7648e",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionB": {
+    "sourceFingerprint": "2f0c1a166de3dea0",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionC": {
+    "sourceFingerprint": "525690e715397a52",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "launches": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionD": {
+    "sourceFingerprint": "52c715113b5f6fd0",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionE": {
+    "sourceFingerprint": "2f824d304af42c23",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionF": {
+    "sourceFingerprint": "4d41949359bef552",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionG": {
+    "sourceFingerprint": "3777bafa90d67867",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionH": {
+    "sourceFingerprint": "0feb36a57ba06082",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionI": {
+    "sourceFingerprint": "7c88a1c98adea4f0",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionJ": {
+    "sourceFingerprint": "7d66d68fb886f3fa",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionK": {
+    "sourceFingerprint": "6a22ac9a60e7d0a9",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionL": {
+    "sourceFingerprint": "0b2d4b445eb8ed0c",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionM": {
+    "sourceFingerprint": "5f02bf3b055d02ce",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "f3kTaskDescriptionN": {
+    "sourceFingerprint": "5c6c7076c30a3d4d",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListAnd": {
+    "sourceFingerprint": "4646f6c5e21a7f20",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListOr": {
+    "sourceFingerprint": "4a27f35377ea9041",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListTitle": {
+    "sourceFingerprint": "398af50f4f6fdce6",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListStatus": {
+    "sourceFingerprint": "2435c2a2438d5acb",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "done": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListComplete": {
+    "sourceFingerprint": "17981a251c634cfa",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListFixedCount": {
+    "sourceFingerprint": "5b61cf48d318ad30",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskListEmptyHint": {
+    "sourceFingerprint": "40a7f7c8d7f302bf",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskSuggest": {
+    "sourceFingerprint": "0648a995cefd9a86",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskSuggestAgain": {
+    "sourceFingerprint": "76eab85a82f19fce",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskSuggested": {
+    "sourceFingerprint": "1558f9f3b216eb44",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskRound": {
+    "sourceFingerprint": "02cae732f3f5d62f",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskMissing": {
+    "sourceFingerprint": "7fbef7b34130ade1",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskMissingError": {
+    "sourceFingerprint": "1b9537fb27af9173",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskChoose": {
+    "sourceFingerprint": "7ad44fcc154aba90",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskChooseLabel": {
+    "sourceFingerprint": "07ec7ed6b9d378d7",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskChange": {
+    "sourceFingerprint": "46f3c0673702a7e3",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskChangeLabel": {
+    "sourceFingerprint": "408e75706776714f",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskShowDescription": {
+    "sourceFingerprint": "340e9ce91d1404b6",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskHideDescription": {
+    "sourceFingerprint": "4303253b199787a6",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskFixed": {
+    "sourceFingerprint": "74a355f6645cb47d",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskSameAs": {
+    "sourceFingerprint": "0e39920bc05632c1",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskFlyOffWarning": {
+    "sourceFingerprint": "0c4fb792c370507a",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskTooFewDifferent": {
+    "sourceFingerprint": "55e552589ed93b06",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskTooFewDifferentBody": {
+    "sourceFingerprint": "63024b652c689e4e",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskTooFewRounds": {
+    "sourceFingerprint": "724cf3e7f8ed7833",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskTooFewRoundsBody": {
+    "sourceFingerprint": "3aced2ec8297383c",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceTitle": {
+    "sourceFingerprint": "0a741899f4e338ba",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceBody": {
+    "sourceFingerprint": "2bd6549025aeb9d7",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceKeepsFlyOff": {
+    "sourceFingerprint": "63276981fd3636e4",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceKeepsFixed": {
+    "sourceFingerprint": "3cec9f0e9b35ff1a",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceCancel": {
+    "sourceFingerprint": "234bc2f05b85a5f8",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskReplaceConfirm": {
+    "sourceFingerprint": "210ec5a8917fb8a4",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskWorkingTime": {
+    "sourceFingerprint": "1544e6cc0e94d2a2",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskEach": {
+    "sourceFingerprint": "62a8beb4df711668",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskUpTo": {
+    "sourceFingerprint": "19a2bdd5906ec2bc",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskLaunches": {
+    "sourceFingerprint": "71fb5c83e9662cc7",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "launches": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskPickerTitle": {
+    "sourceFingerprint": "7137d3138d3bc125",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskPickerIntro": {
+    "sourceFingerprint": "376c80cb7a19ea50",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskVariant": {
+    "sourceFingerprint": "475eff92f6e2cff7",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskUsedIn": {
+    "sourceFingerprint": "6481dd785e0ebc8f",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskForFlyOffs": {
+    "sourceFingerprint": "359cd1982a7d6793",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "taskUse": {
+    "sourceFingerprint": "5145417a0f3ceeb8",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardCreateContestAndDraw": {
+    "sourceFingerprint": "09f0d32a4e52ebc0",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardAfterCreatePage": {
+    "sourceFingerprint": "180e4ca4f49a4d6a",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardAfterCreateDraw": {
+    "sourceFingerprint": "23f02813f294dfd7",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardStepTasks": {
+    "sourceFingerprint": "4f9d72d194414168",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardIntroTasks": {
+    "sourceFingerprint": "6a355d3a4dbc5cc1",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardF3kTask": {
+    "sourceFingerprint": "1fe4e7d480afab53",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardF3kTime": {
+    "sourceFingerprint": "1e9267db4ba5f1ce",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardF3kRuleTasks": {
+    "sourceFingerprint": "0b6a3260591ed52a",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardF3kRuleGroups": {
+    "sourceFingerprint": "2baf69678d0ba3a5",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardF3kRuleTimes": {
+    "sourceFingerprint": "467e75b4891d5dbe",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksStepAdded": {
+    "sourceFingerprint": "2112b7a6d7de86ed",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardValidationRoundsMax": {
+    "sourceFingerprint": "7687e9fe500d5595",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "max": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardDrawModeFixed": {
+    "sourceFingerprint": "7a3bb481f75470e2",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardRoundsTasksNote": {
+    "sourceFingerprint": "74d3d54505fba757",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardSmallGroups": {
+    "sourceFingerprint": "26e78ee08117b465",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardSmallGroupsTooMany": {
+    "sourceFingerprint": "0ea61e1b09dcd98b",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardSmallGroupsProtection": {
+    "sourceFingerprint": "4c5fa172a20d7e6e",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "minimum": {
+        "type": "int"
+      },
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardSmallGroupsPilots": {
+    "sourceFingerprint": "0a8e3baaf1292bb8",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardChangeDisciplineTasks": {
+    "sourceFingerprint": "350fba385f9c9d23",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardChangeDisciplineTasksStep": {
+    "sourceFingerprint": "2c1e60ba6ceca81d",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardChangeDisciplineSeeded": {
+    "sourceFingerprint": "010e489a25a97d09",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardChangeDisciplineFootnoteDraw": {
+    "sourceFingerprint": "1d91eef25b014f0b",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksCopied": {
+    "sourceFingerprint": "155e0ce7c37f420a",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "contest": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksCopiedBody": {
+    "sourceFingerprint": "687821525f1af11f",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksClear": {
+    "sourceFingerprint": "66624dba331fe7c4",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksCleared": {
+    "sourceFingerprint": "6bc61948498afa19",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksUndo": {
+    "sourceFingerprint": "76f5da66cedac929",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksAdded": {
+    "sourceFingerprint": "4cfbf51e6a397b3b",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksAddedBody": {
+    "sourceFingerprint": "1ada2f97c5ea0c53",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksRestored": {
+    "sourceFingerprint": "446f49ad62ada4c9",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardTasksNeedRounds": {
+    "sourceFingerprint": "2b69b53f729066fd",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "workspaceAttentionEmptyText": {
+    "sourceFingerprint": "1b1d36d8fa7b79f2",
+    "contextFingerprint": "1783bcd15b961d5a",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_workspace_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "workspaceAttentionEmptySynced": {
+    "sourceFingerprint": "6571324add4239fa",
+    "contextFingerprint": "1783bcd15b961d5a",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_workspace_1.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
   }
 }

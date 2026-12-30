@@ -4,12 +4,16 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/new_contest/contest_draft.dart';
 import '../../services/new_contest/copy_mode.dart';
+import '../../services/new_contest/draft_tasks.dart';
 import '../../services/new_contest/draft_validation.dart';
 import '../../services/new_contest/draw_settings.dart';
 import '../../services/participants/participant_option.dart';
 import '../../services/participants/participant_row.dart';
 import '../../services/new_contest/participant_rules.dart';
 import '../../services/new_contest/time_zones.dart';
+import '../../services/new_contest/wizard_discipline_text.dart';
+import '../../services/new_contest/wizard_step.dart';
+import '../../services/tasks/round_task_text.dart';
 import 'scoring_step.dart';
 
 /// One summary section: its rows, the step that edits it, and what still
@@ -18,12 +22,12 @@ class _Section {
   const _Section(this.title, this.step, this.rows, [this.issue]);
 
   final String title;
-  final int step;
+  final WizardStep step;
   final List<(String, String)> rows;
   final String? issue;
 }
 
-/// Step 7: everything the contest will be created with, each section with
+/// The last step: everything the contest will be created with, each section with
 /// an Edit action that returns to its step.
 class SummaryStep extends StatelessWidget {
   const SummaryStep({
@@ -34,7 +38,7 @@ class SummaryStep extends StatelessWidget {
   });
 
   final ContestDraft draft;
-  final ValueChanged<int> onEdit;
+  final ValueChanged<WizardStep> onEdit;
 
   /// While creating, editing is disabled.
   final bool busy;
@@ -80,7 +84,7 @@ class SummaryStep extends StatelessWidget {
     ].where((s) => s.isNotEmpty).join(' – ');
 
     return [
-      _Section(l10n.wizardDetails, 1, [
+      _Section(l10n.wizardDetails, WizardStep.details, [
         (l10n.wizardName, d.name.trim().isEmpty ? '—' : d.name.trim()),
         (l10n.wizardDates, dates.isEmpty ? '—' : dates),
         (l10n.wizardVenueHost, d.venue.trim().isEmpty ? '—' : d.venue.trim()),
@@ -95,7 +99,7 @@ class SummaryStep extends StatelessWidget {
       ], details == 0 ? null : l10n.wizardFieldsNeedAttentionSummary(details)),
       _Section(
         l10n.wizardCopySourceSection,
-        1,
+        WizardStep.details,
         source == null || !d.copyMode.usesSource
             ? [(l10n.wizardCopySourceLabel, l10n.wizardNotCopying)]
             : [
@@ -117,19 +121,20 @@ class SummaryStep extends StatelessWidget {
       ),
       _Section(
         l10n.wizardDisciplineSection,
-        2,
+        WizardStep.discipline,
         d.discipline == null
             ? [(l10n.wizardDisciplineSection, '—')]
             : [
                 (l10n.wizardDisciplineSection, d.discipline!.name),
-                (l10n.wizardTask, d.discipline!.time ?? '—'),
-                (l10n.wizardLanding, d.discipline!.landing ?? '—'),
+                (l10n.wizardTask, d.discipline!.timeText(l10n) ?? '—'),
+                if (d.discipline!.landing case final landing?)
+                  (l10n.wizardLanding, landing),
               ],
         DraftValidation.discipline(d, l10n),
       ),
       _Section(
         l10n.wizardParticipantsSection,
-        4,
+        WizardStep.participants,
         d.has(ParticipantOption.roles)
             ? [
                 (l10n.wizardPeople, '${d.participants.length}'),
@@ -146,11 +151,11 @@ class SummaryStep extends StatelessWidget {
             ? l10n.wizardParticipantsNeedFixing(needing)
             : null,
       ),
-      _Section(l10n.wizardEnabledOptions, 3, [
+      _Section(l10n.wizardEnabledOptions, WizardStep.participantOptions, [
         (l10n.wizardOn, on.isEmpty ? l10n.wizardCopyNone : on.join(', ')),
         (l10n.wizardOff, off.isEmpty ? l10n.wizardCopyNone : off.join(', ')),
       ], DraftValidation.teamPilotCount(d, l10n)),
-      _Section(l10n.wizardTeamsClasses, 4, [
+      _Section(l10n.wizardTeamsClasses, WizardStep.participants, [
         (
           l10n.wizardTeams,
           !d.has(ParticipantOption.teams)
@@ -177,7 +182,7 @@ class SummaryStep extends StatelessWidget {
       ]),
       _Section(
         l10n.wizardParticipantsPublication,
-        5,
+        WizardStep.scoring,
         [
           (
             l10n.wizardGroupScoreLabel,
@@ -210,7 +215,7 @@ class SummaryStep extends StatelessWidget {
             ? null
             : l10n.wizardDroppedRoundsNeedFixing,
       ),
-      _Section(l10n.wizardStepDrawOptions, 6, [
+      _Section(l10n.wizardStepDrawOptions, WizardStep.drawOptions, [
         (
           l10n.wizardDrawMode,
           draw.seeded
@@ -234,7 +239,7 @@ class SummaryStep extends StatelessWidget {
       ]),
       _Section(
         l10n.wizardRoundsGroups,
-        6,
+        WizardStep.drawOptions,
         [
           (
             l10n.wizardRounds,
@@ -251,6 +256,32 @@ class SummaryStep extends StatelessWidget {
             : l10n.wizardGroupSettingsBlocked,
       ),
     ];
+  }
+
+  /// The task of each round, for a discipline that has them.
+  _Section _tasks(AppLocalizations l10n) {
+    final tasks = draft.tasksInEffect;
+    final missing = draft.roundsWithoutTask;
+    return _Section(
+      l10n.wizardStepTasks,
+      WizardStep.tasks,
+      [
+        for (var round = 1; round <= draft.taskRounds; round++)
+          (
+            l10n.taskRound(round),
+            switch (tasks[round]) {
+              final task? =>
+                '${taskTitle(l10n, task)} (${taskTime(l10n, task)})',
+              null => '—',
+            },
+          ),
+      ],
+      draft.taskRounds == 0
+          ? l10n.wizardTasksNeedRounds
+          : missing.isEmpty
+          ? null
+          : l10n.wizardTasksAdded(missing.length, roundNumbers(l10n, missing)),
+    );
   }
 
   @override
@@ -306,6 +337,15 @@ class SummaryStep extends StatelessWidget {
             );
           },
         ),
+        if (draft.usesTasks)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: _SectionCard(
+              section: _tasks(l10n),
+              busy: busy,
+              onEdit: () => onEdit(WizardStep.tasks),
+            ),
+          ),
         const SizedBox(height: 20),
         Semantics(
           container: true,

@@ -36,7 +36,30 @@ void main() {
       OfficializationMode.endOfGroup,
     );
     expect(restored.draw.seededRounds, '2');
+    // Round 9 is beyond a shorter contest, but must survive to come back.
+    expect(restored.roundTasks, {1: 'A7', 2: 'G', 9: 'M'});
+    expect(restored.tasksCopiedFrom, 'Spring Hand Launch');
+    expect(restored.scoring!.tiebreakerEnabled, isTrue);
     expect(restored.visitedThrough, 5);
+  });
+
+  test('a draft saved before F3K could be chosen still opens', () {
+    final data =
+        Map<String, Object?>.from(
+            throughJson(ContestDraftCodec.encode(richDraft()))! as Map,
+          )
+          ..remove('round_tasks')
+          ..remove('tasks_copied_from');
+    final scoring = Map<String, Object?>.from(data['scoring']! as Map)
+      ..remove('tiebreaker_enabled');
+
+    final restored = ContestDraftCodec.decode({...data, 'scoring': scoring});
+
+    expect(ContestDraftCodec.version, 1);
+    expect(restored.name, 'Gator Cup F5J');
+    expect(restored.roundTasks, isEmpty);
+    expect(restored.tasksCopiedFrom, isNull);
+    expect(restored.scoring!.tiebreakerEnabled, isFalse);
   });
 
   test('a draft saved before the setting existed gets the new default', () {
@@ -87,6 +110,18 @@ void main() {
       {...good, 'copy_mode': 'someNewMode'},
       {...good, 'participants': 'many'},
       {...good, 'visited_through': '5'},
+      {
+        ...good,
+        'round_tasks': [
+          {'round': 1, 'task': 'Z9'},
+        ],
+      },
+      {
+        ...good,
+        'round_tasks': [
+          {'round': 0, 'task': 'G'},
+        ],
+      },
     ]) {
       expect(
         () => ContestDraftCodec.decode(bad),

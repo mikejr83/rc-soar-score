@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/new_contest/wizard_discipline.dart';
+import '../../services/new_contest/wizard_discipline_text.dart';
 
 /// One discipline's selection card: name, task type, default time, landing
-/// bonus and rules. Unsupported disciplines show but can't be selected.
+/// bonus (when it has one) and rules. Unsupported disciplines show but can't be selected.
 class DisciplineCard extends StatelessWidget {
   const DisciplineCard({
     super.key,
@@ -32,15 +33,16 @@ class DisciplineCard extends StatelessWidget {
     final foreground = supported ? scheme.onSurface : disabled;
     final secondary = supported ? scheme.onSurfaceVariant : disabled;
     final body = theme.textTheme.bodyMedium;
+    final task = discipline.taskText(l10n);
 
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
       enabled: supported,
       label: supported
-          ? '${discipline.name}. ${discipline.task}'
+          ? '${discipline.name}. $task'
           : '${discipline.name}, ${l10n.wizardDisciplineUnsupported}. '
-                '${discipline.task}',
+                '$task',
       excludeSemantics: true,
       child: Material(
         color: supported ? scheme.secondaryContainer : Colors.transparent,
@@ -102,7 +104,7 @@ class DisciplineCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(discipline.task, style: body?.copyWith(color: secondary)),
+                Text(task, style: body?.copyWith(color: secondary)),
                 if (supported) ...[
                   const SizedBox(height: 12),
                   Table(
@@ -112,8 +114,9 @@ class DisciplineCard extends StatelessWidget {
                     },
                     children: [
                       for (final (label, value) in [
-                        (l10n.wizardTimeLabel, discipline.time!),
-                        (l10n.wizardLandingLabel, discipline.landing!),
+                        (l10n.wizardTimeLabel, discipline.timeText(l10n)!),
+                        if (discipline.landing case final landing?)
+                          (l10n.wizardLandingLabel, landing),
                       ])
                         TableRow(
                           children: [
@@ -140,7 +143,12 @@ class DisciplineCard extends StatelessWidget {
                   const SizedBox(height: 12),
                   Divider(height: 1, color: scheme.outlineVariant),
                   const SizedBox(height: 10),
-                  for (final rule in discipline.rules)
+                  for (final (icon, rule) in [
+                    for (final rule in discipline.rulesText(l10n))
+                      (Icons.rule, rule),
+                    if (discipline.usesTasks)
+                      (Icons.playlist_add, l10n.wizardTasksStepAdded),
+                  ])
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Row(
@@ -149,7 +157,7 @@ class DisciplineCard extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Icon(
-                              Icons.rule,
+                              icon,
                               size: 16,
                               color: scheme.onSurfaceVariant,
                             ),

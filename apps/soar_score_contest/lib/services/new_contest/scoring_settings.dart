@@ -38,6 +38,7 @@ class ScoringSettings {
     required this.reviewRequests,
     required this.publicUpdateMode,
     required this.scoresBecomeOfficial,
+    this.tiebreakerEnabled = false,
   });
 
   /// The defaults for [discipline]: the platform defaults, then the
@@ -53,7 +54,8 @@ class ScoringSettings {
       WizardDiscipline.thermalDuration => SystemDisciplineProfiles.thermal,
       WizardDiscipline.f3l => SystemDisciplineProfiles.f3l,
       WizardDiscipline.f5l => SystemDisciplineProfiles.f5l,
-      WizardDiscipline.f3b || WizardDiscipline.f3k || null => null,
+      WizardDiscipline.f3k => SystemDisciplineProfiles.f3k,
+      WizardDiscipline.f3b || null => null,
     };
     final resolved = CoreOptions.fromMap({
       if (discipline == WizardDiscipline.f3j ||
@@ -74,6 +76,7 @@ class ScoringSettings {
       // A new contest accepts submitted scores at the end of each round; a
       // stored contest without the setting reads Manually instead.
       scoresBecomeOfficial: CoreOptions.freshContestScoresBecomeOfficial,
+      tiebreakerEnabled: resolved.tiebreakerEnabled,
     );
   }
 
@@ -90,6 +93,7 @@ class ScoringSettings {
       reviewRequests: options.reviewRequestsEnabled,
       publicUpdateMode: options.publicUpdateMode,
       scoresBecomeOfficial: options.scoresBecomeOfficial,
+      tiebreakerEnabled: options.tiebreakerEnabled,
     );
   }
 
@@ -107,6 +111,11 @@ class ScoringSettings {
 
   /// When submitted scores become official on their own.
   final OfficializationMode scoresBecomeOfficial;
+
+  /// Whether ties are broken by the dropped score. The wizard doesn't show
+  /// it: it comes from the discipline's profile or the copied contest, and is
+  /// saved only for F3K (see `ContestCreator`).
+  final bool tiebreakerEnabled;
 
   /// The rounds after which a round is dropped, when valid.
   List<int>? get dropAfterRounds {
@@ -142,5 +151,6 @@ class ScoringSettings {
     reviewRequests: reviewRequests ?? this.reviewRequests,
     publicUpdateMode: publicUpdateMode ?? this.publicUpdateMode,
     scoresBecomeOfficial: scoresBecomeOfficial ?? this.scoresBecomeOfficial,
+    tiebreakerEnabled: tiebreakerEnabled,
   );
 }

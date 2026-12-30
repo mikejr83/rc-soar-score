@@ -87,7 +87,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text(WizardDiscipline.f5j.task, skipOffstage: false),
+      find.text(WizardDiscipline.f5j.task!, skipOffstage: false),
       findsOneWidget,
     );
     expect(find.text('Ready to draw'), findsNothing);

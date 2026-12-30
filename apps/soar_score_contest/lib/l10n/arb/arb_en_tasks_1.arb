@@ -310,5 +310,451 @@
       "fr": "Nombre de lancers libre en 10:00. Seul l’essai le plus long compte, jusqu’à 9:59.",
       "it": "Numero di lanci libero in 10:00. Conta solo il tentativo più lungo, fino a 9:59."
     }
+  },
+  "taskListAnd": "{first} and {last}",
+  "@taskListAnd": {
+    "description": "Joins the last two items of a list, such as round numbers: \"5, 6 and 7\". first may itself be a comma-separated list.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListOr": "{first} or {last}",
+  "@taskListOr": {
+    "description": "Joins the last two choices of a list, such as times: \"10:00 or 7:00\".",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListTitle": "{count, plural, =1{Tasks · 1 round} other{Tasks · {count} rounds}}",
+  "@taskListTitle": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the list that shows the task of each round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Aufgaben · 1 Runde} other{Aufgaben · {count} Runden}}",
+      "it": "{count, plural, =1{Compiti · 1 round} other{Compiti · {count} round}}"
+    }
+  },
+  "taskListStatus": "{done} of {rounds} rounds have a task · {missing} still needed",
+  "@taskListStatus": {
+    "description": "How complete the task list is, under its title.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{done} von {rounds} Runden haben eine Aufgabe · noch offen: {missing}",
+      "es": "{done} de {rounds} rondas tienen tarea · pendientes: {missing}",
+      "fr": "{done} manches sur {rounds} ont une tâche · {missing} à choisir",
+      "it": "{done} round su {rounds} hanno un compito · {missing} ancora da scegliere"
+    }
+  },
+  "taskListComplete": "Every round has a task",
+  "@taskListComplete": {
+    "description": "Shown under the title of the task list when it is complete.",
+    "x-translations": {
+      "it": "Ogni round ha un compito"
+    }
+  },
+  "taskListFixedCount": "{count} fixed",
+  "@taskListFixedCount": {
+    "description": "Added after \"Every round has a task\": how many rounds have scores, so their task can no longer change.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count} fest",
+      "es": "{count} fijas",
+      "fr": "{count} fixes",
+      "it": "{count} fissi"
+    }
+  },
+  "taskListEmptyHint": "Choose a task for each round, or let Suggest tasks fill them at random. Either way, you can change any round afterwards.",
+  "@taskListEmptyHint": {
+    "description": "Hint above an empty task list. \"Suggest tasks\" is the button label.",
+    "x-translations": {
+      "de": "Wählen Sie für jede Runde eine Aufgabe oder lassen Sie die Runden mit „Aufgaben vorschlagen“ zufällig füllen. In beiden Fällen können Sie danach jede Runde ändern.",
+      "es": "Elige una tarea para cada ronda o deja que «Sugerir tareas» las complete al azar. En cualquier caso, después puedes cambiar cualquier ronda.",
+      "fr": "Choisissez une tâche pour chaque manche, ou laissez « Suggérer des tâches » les remplir au hasard. Dans les deux cas, vous pourrez ensuite modifier chaque manche.",
+      "it": "Scegli un compito per ogni round, oppure lascia che \"Suggerisci compiti\" li riempia in modo casuale. In entrambi i casi, puoi modificare qualsiasi round in seguito."
+    }
+  },
+  "taskSuggest": "Suggest tasks",
+  "@taskSuggest": {
+    "description": "Button that fills the empty rounds with random tasks."
+  },
+  "taskSuggestAgain": "Suggest again",
+  "@taskSuggestAgain": {
+    "description": "Button that replaces the tasks of the rounds with new random ones, after asking."
+  },
+  "taskSuggested": "{count, plural, =1{1 task suggested. You can change any round.} other{{count} tasks suggested. You can change any round.}}",
+  "@taskSuggested": {
+    "description": "Announced to screen readers after Suggest tasks filled rounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "{count, plural, =1{1 compito suggerito. Puoi modificare qualsiasi round.} other{{count} compiti suggeriti. Puoi modificare qualsiasi round.}}"
+    }
+  },
+  "taskRound": "Round {round}",
+  "@taskRound": {
+    "description": "Label of a row in the task list.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskMissing": "No task yet",
+  "@taskMissing": {
+    "description": "Shown in a round that has no task."
+  },
+  "taskMissingError": "Choose a task for round {round}",
+  "@taskMissingError": {
+    "description": "Error on a round without a task, and link to it in the summary of errors.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Wählen Sie eine Aufgabe für Runde {round}",
+      "it": "Scegli un compito per il round {round}"
+    }
+  },
+  "taskChoose": "Choose task",
+  "@taskChoose": {
+    "description": "Button on a round without a task; opens the task picker."
+  },
+  "taskChooseLabel": "Choose task for round {round}",
+  "@taskChooseLabel": {
+    "description": "Screen reader label of the Choose task button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "Scegli compito per il round {round}"
+    }
+  },
+  "taskChange": "Change",
+  "@taskChange": {
+    "description": "Button on a round with a task; opens the task picker."
+  },
+  "taskChangeLabel": "Change task for round {round}",
+  "@taskChangeLabel": {
+    "description": "Screen reader label of the Change button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "Modifica compito per il round {round}"
+    }
+  },
+  "taskShowDescription": "Show what round {round} flies",
+  "@taskShowDescription": {
+    "description": "Tooltip of the button that opens the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Beschreibung der Aufgabe in Runde {round} anzeigen",
+      "es": "Mostrar la descripción de la tarea de la ronda {round}",
+      "fr": "Afficher la description de la tâche de la manche {round}",
+      "it": "Mostra la descrizione del compito del round {round}"
+    }
+  },
+  "taskHideDescription": "Hide what round {round} flies",
+  "@taskHideDescription": {
+    "description": "Tooltip of the button that closes the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Beschreibung der Aufgabe in Runde {round} ausblenden",
+      "es": "Ocultar la descripción de la tarea de la ronda {round}",
+      "fr": "Masquer la description de la tâche de la manche {round}",
+      "it": "Nascondi la descrizione del compito del round {round}"
+    }
+  },
+  "taskFixed": "Fixed: this round has scores",
+  "@taskFixed": {
+    "description": "Shown instead of the Change button when a round already has scores.",
+    "x-translations": {
+      "de": "Fest: Diese Runde hat Wertungen",
+      "es": "Fija: esta ronda tiene puntuaciones",
+      "it": "Fissato: questo round ha punteggi"
+    }
+  },
+  "taskSameAs": "{count, plural, =1{Same task as round {rounds}, next to this one} other{Same task as rounds {rounds}, next to this one}}",
+  "@taskSameAs": {
+    "description": "Warning on a round whose neighbouring rounds fly the same task. rounds is one number or a list such as \"2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Gleiche Aufgabe wie in der benachbarten Runde {rounds}} other{Gleiche Aufgabe wie in den benachbarten Runden {rounds}}}",
+      "es": "{count, plural, =1{Misma tarea que la ronda contigua {rounds}} other{Misma tarea que las rondas contiguas {rounds}}}",
+      "fr": "{count, plural, =1{Même tâche que la manche voisine {rounds}} other{Même tâche que les manches voisines {rounds}}}",
+      "it": "{count, plural, =1{Stesso compito del round vicino {rounds}} other{Stesso compito dei round vicini {rounds}}}"
+    }
+  },
+  "taskFlyOffWarning": "The F3K rules define Task M for fly-offs. You can still use it.",
+  "@taskFlyOffWarning": {
+    "description": "Warning on a round flown for Task M. A fly-off is the final between the best pilots.",
+    "x-translations": {
+      "de": "Die F3K-Regeln sehen Aufgabe M für Fly-offs vor. Sie können sie trotzdem verwenden.",
+      "es": "Las reglas de F3K definen la Tarea M para los desempates. Aun así, puedes usarla.",
+      "fr": "Les règles F3K définissent la tâche M pour les fly-offs. Vous pouvez quand même l’utiliser.",
+      "it": "Le regole F3K definiscono il Compito M per i fly-off. Puoi comunque usarlo."
+    }
+  },
+  "taskTooFewDifferent": "{count, plural, =1{Only 1 different task in {rounds} rounds} other{Only {count} different tasks in {rounds} rounds}}",
+  "@taskTooFewDifferent": {
+    "description": "Title of a warning about the task list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Nur 1 Aufgabe in {rounds} Runden} other{Nur {count} verschiedene Aufgaben in {rounds} Runden}}",
+      "es": "{count, plural, =1{Solo 1 tarea en {rounds} rondas} other{Solo {count} tareas diferentes en {rounds} rondas}}",
+      "fr": "{count, plural, =1{Une seule tâche en {rounds} manches} other{Seulement {count} tâches différentes en {rounds} manches}}",
+      "it": "{count, plural, =1{Solo 1 compito in {rounds} round} other{Solo {count} compiti diversi in {rounds} round}}"
+    }
+  },
+  "taskTooFewDifferentBody": "The F3K rules ask for at least five different tasks in a preliminary contest. You can still continue, for example for a club contest.",
+  "@taskTooFewDifferentBody": {
+    "description": "Body of the warning about too few different tasks. A preliminary contest is one that comes before a fly-off.",
+    "x-translations": {
+      "de": "Die F3K-Regeln verlangen in einem Vorrundenwettbewerb mindestens fünf verschiedene Aufgaben. Sie können trotzdem fortfahren, zum Beispiel für einen Vereinswettbewerb."
+    }
+  },
+  "taskTooFewRounds": "Fewer than 5 rounds",
+  "@taskTooFewRounds": {
+    "description": "Title of a warning about the number of rounds of an F3K contest.",
+    "x-translations": {
+      "de": "Weniger als 5 Runden",
+      "it": "Meno di 5 round"
+    }
+  },
+  "taskTooFewRoundsBody": "An F3K preliminary contest should have 5 or more rounds. A fly-off can have fewer. You can still continue.",
+  "@taskTooFewRoundsBody": {
+    "description": "Body of the warning about too few rounds. A fly-off is the final between the best pilots.",
+    "x-translations": {
+      "de": "Ein F3K-Vorrundenwettbewerb sollte mindestens 5 Runden haben. Ein Fly-off kann weniger haben. Sie können trotzdem fortfahren.",
+      "es": "Una competición preliminar de F3K debería tener 5 rondas o más. Un desempate puede tener menos. Aun así, puedes continuar.",
+      "fr": "Une compétition préliminaire F3K devrait comporter 5 manches ou plus. Un fly-off peut en comporter moins. Vous pouvez quand même continuer.",
+      "it": "Una gara preliminare F3K dovrebbe avere 5 o più round. Un fly-off può averne meno. Puoi comunque continuare."
+    }
+  },
+  "taskReplaceTitle": "{count, plural, =1{Replace 1 task?} other{Replace {count} tasks?}}",
+  "@taskReplaceTitle": {
+    "description": "Title of the question before Suggest again replaces tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskReplaceBody": "{count, plural, =1{Round {rounds} gets a new random task.} other{Rounds {rounds} get new random tasks.}}",
+  "@taskReplaceBody": {
+    "description": "What Suggest again will do. rounds is one number or a list such as \"1, 2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "it": "{count, plural, =1{Il round {rounds} riceve un nuovo compito casuale.} other{I round {rounds} ricevono nuovi compiti casuali.}}"
+    }
+  },
+  "taskReplaceKeepsFlyOff": "{count, plural, =1{Round {rounds} keeps Task M.} other{Rounds {rounds} keep Task M.}}",
+  "@taskReplaceKeepsFlyOff": {
+    "description": "Rounds that Suggest again leaves alone because the director chose the fly-off task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Runde {rounds} behält Aufgabe M.} other{Die Runden {rounds} behalten Aufgabe M.}}",
+      "it": "{count, plural, =1{Il round {rounds} mantiene il Compito M.} other{I round {rounds} mantengono il Compito M.}}"
+    }
+  },
+  "taskReplaceKeepsFixed": "{count, plural, =1{Round {rounds} has scores and keeps its task.} other{Rounds {rounds} have scores and keep their tasks.}}",
+  "@taskReplaceKeepsFixed": {
+    "description": "Rounds that Suggest again leaves alone because they have scores.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Runde {rounds} hat Wertungen und behält ihre Aufgabe.} other{Die Runden {rounds} haben Wertungen und behalten ihre Aufgaben.}}",
+      "it": "{count, plural, =1{Il round {rounds} ha punteggi e mantiene il suo compito.} other{I round {rounds} hanno punteggi e mantengono i loro compiti.}}"
+    }
+  },
+  "taskReplaceCancel": "Keep my tasks",
+  "@taskReplaceCancel": {
+    "description": "Button that closes the question without replacing tasks."
+  },
+  "taskReplaceConfirm": "Replace tasks",
+  "@taskReplaceConfirm": {
+    "description": "Button that replaces the tasks with new random ones."
+  },
+  "taskWorkingTime": "Working time {time}",
+  "@taskWorkingTime": {
+    "description": "The period in which a group may fly, such as \"Working time 10:00\" or \"Working time 10:00 or 7:00\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "es": "Tiempo de trabajo {time}",
+      "fr": "Temps de travail {time}",
+      "it": "Tempo di lavoro {time}"
+    }
+  },
+  "taskEach": "{time} each",
+  "@taskEach": {
+    "description": "The most that each flight counts, after the working time: \"10:00 · 4:00 each\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "je {time}",
+      "fr": "{time} chacun"
+    }
+  },
+  "taskUpTo": "up to {time}",
+  "@taskUpTo": {
+    "description": "The most that the flight counts, after the working time: \"10:00 · up to 9:59\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "bis {time}"
+    }
+  },
+  "taskLaunches": "{launches} launches",
+  "@taskLaunches": {
+    "description": "The number of launches of a task: \"3 launches\", or the choices: \"3, 4 or 5 launches\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "taskPickerTitle": "Task for round {round}",
+  "@taskPickerTitle": {
+    "description": "Title of the dialog for choosing the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "Compito per il round {round}"
+    }
+  },
+  "taskPickerIntro": "Every group in round {round} flies this task. Choosing it doesn’t change who flies with whom.",
+  "@taskPickerIntro": {
+    "description": "Under the title of the task picker.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Jede Gruppe in Runde {round} fliegt diese Aufgabe. Die Auswahl ändert nicht, wer mit wem fliegt.",
+      "it": "Ogni gruppo nel round {round} vola questo compito. Selezionarlo non cambia chi vola con chi."
+    }
+  },
+  "taskVariant": "Variant",
+  "@taskVariant": {
+    "description": "Label of the choices of a task that has variants, such as a working time of 10:00 or 7:00."
+  },
+  "taskUsedIn": "{count, plural, =1{Used in round {rounds}} other{Used in rounds {rounds}}}",
+  "@taskUsedIn": {
+    "description": "Mark on a task in the picker that other rounds already fly.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "it": "{count, plural, =1{Usato nel round {rounds}} other{Usato nei round {rounds}}}"
+    }
+  },
+  "taskForFlyOffs": "For fly-offs",
+  "@taskForFlyOffs": {
+    "description": "Mark on Task M in the picker. A fly-off is the final between the best pilots.",
+    "x-translations": {
+      "fr": "Pour les fly-offs",
+      "it": "Per i fly-off"
+    }
+  },
+  "taskUse": "Use this task",
+  "@taskUse": {
+    "description": "Button that sets the chosen task for the round."
   }
 }

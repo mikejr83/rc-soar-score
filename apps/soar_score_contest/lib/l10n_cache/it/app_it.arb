@@ -16381,5 +16381,527 @@
   "matrixContestSavedBody": "La matrice non è ancora sorteggiata. Controlla i valori qui sotto e sorteggiala qui.",
   "@matrixContestSavedBody": {
     "description": "Banner text under matrixContestSavedTitle."
+  },
+  "taskListAnd": "{first} e {last}",
+  "@taskListAnd": {
+    "description": "Joins the last two items of a list, such as round numbers: \"5, 6 and 7\". first may itself be a comma-separated list.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListOr": "{first} o {last}",
+  "@taskListOr": {
+    "description": "Joins the last two choices of a list, such as times: \"10:00 or 7:00\".",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListTitle": "{count, plural, =1{Compiti · 1 round} other{Compiti · {count} round}}",
+  "@taskListTitle": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the list that shows the task of each round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListStatus": "{done} round su {rounds} hanno un compito · {missing} ancora da scegliere",
+  "@taskListStatus": {
+    "description": "How complete the task list is, under its title.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListComplete": "Ogni round ha un compito",
+  "@taskListComplete": {
+    "description": "Shown under the title of the task list when it is complete."
+  },
+  "taskListFixedCount": "{count} fissi",
+  "@taskListFixedCount": {
+    "description": "Added after \"Every round has a task\": how many rounds have scores, so their task can no longer change.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListEmptyHint": "Scegli un compito per ogni round, oppure lascia che \"Suggerisci compiti\" li riempia in modo casuale. In entrambi i casi, puoi modificare qualsiasi round in seguito.",
+  "@taskListEmptyHint": {
+    "description": "Hint above an empty task list. \"Suggest tasks\" is the button label."
+  },
+  "taskSuggest": "Suggerisci compiti",
+  "@taskSuggest": {
+    "description": "Button that fills the empty rounds with random tasks."
+  },
+  "taskSuggestAgain": "Suggerisci di nuovo",
+  "@taskSuggestAgain": {
+    "description": "Button that replaces the tasks of the rounds with new random ones, after asking."
+  },
+  "taskSuggested": "{count, plural, =1{1 compito suggerito. Puoi modificare qualsiasi round.} other{{count} compiti suggeriti. Puoi modificare qualsiasi round.}}",
+  "@taskSuggested": {
+    "description": "Announced to screen readers after Suggest tasks filled rounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskRound": "Turno {round}",
+  "@taskRound": {
+    "description": "Label of a row in the task list.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskMissing": "Nessun compito ancora",
+  "@taskMissing": {
+    "description": "Shown in a round that has no task."
+  },
+  "taskMissingError": "Scegli un compito per il round {round}",
+  "@taskMissingError": {
+    "description": "Error on a round without a task, and link to it in the summary of errors.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskChoose": "Scegli compito",
+  "@taskChoose": {
+    "description": "Button on a round without a task; opens the task picker."
+  },
+  "taskChooseLabel": "Scegli compito per il round {round}",
+  "@taskChooseLabel": {
+    "description": "Screen reader label of the Choose task button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskChange": "Modifica",
+  "@taskChange": {
+    "description": "Button on a round with a task; opens the task picker."
+  },
+  "taskChangeLabel": "Modifica compito per il round {round}",
+  "@taskChangeLabel": {
+    "description": "Screen reader label of the Change button.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskShowDescription": "Mostra la descrizione del compito del round {round}",
+  "@taskShowDescription": {
+    "description": "Tooltip of the button that opens the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskHideDescription": "Nascondi la descrizione del compito del round {round}",
+  "@taskHideDescription": {
+    "description": "Tooltip of the button that closes the description of the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskFixed": "Fissato: questo round ha punteggi",
+  "@taskFixed": {
+    "description": "Shown instead of the Change button when a round already has scores."
+  },
+  "taskSameAs": "{count, plural, =1{Stesso compito del round vicino {rounds}} other{Stesso compito dei round vicini {rounds}}}",
+  "@taskSameAs": {
+    "description": "Warning on a round whose neighbouring rounds fly the same task. rounds is one number or a list such as \"2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskFlyOffWarning": "Le regole F3K definiscono il Compito M per i fly-off. Puoi comunque usarlo.",
+  "@taskFlyOffWarning": {
+    "description": "Warning on a round flown for Task M. A fly-off is the final between the best pilots."
+  },
+  "taskTooFewDifferent": "{count, plural, =1{Solo 1 compito in {rounds} round} other{Solo {count} compiti diversi in {rounds} round}}",
+  "@taskTooFewDifferent": {
+    "description": "Title of a warning about the task list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTooFewDifferentBody": "Le regole F3K richiedono almeno cinque compiti diversi in una gara preliminare. Puoi comunque continuare, ad esempio per una gara di club.",
+  "@taskTooFewDifferentBody": {
+    "description": "Body of the warning about too few different tasks. A preliminary contest is one that comes before a fly-off."
+  },
+  "taskTooFewRounds": "Meno di 5 round",
+  "@taskTooFewRounds": {
+    "description": "Title of a warning about the number of rounds of an F3K contest."
+  },
+  "taskTooFewRoundsBody": "Una gara preliminare F3K dovrebbe avere 5 o più round. Un fly-off può averne meno. Puoi comunque continuare.",
+  "@taskTooFewRoundsBody": {
+    "description": "Body of the warning about too few rounds. A fly-off is the final between the best pilots."
+  },
+  "taskReplaceTitle": "{count, plural, =1{Sostituire 1 compito?} other{Sostituire {count} compiti?}}",
+  "@taskReplaceTitle": {
+    "description": "Title of the question before Suggest again replaces tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskReplaceBody": "{count, plural, =1{Il round {rounds} riceve un nuovo compito casuale.} other{I round {rounds} ricevono nuovi compiti casuali.}}",
+  "@taskReplaceBody": {
+    "description": "What Suggest again will do. rounds is one number or a list such as \"1, 2 and 4\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceKeepsFlyOff": "{count, plural, =1{Il round {rounds} mantiene il Compito M.} other{I round {rounds} mantengono il Compito M.}}",
+  "@taskReplaceKeepsFlyOff": {
+    "description": "Rounds that Suggest again leaves alone because the director chose the fly-off task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceKeepsFixed": "{count, plural, =1{Il round {rounds} ha punteggi e mantiene il suo compito.} other{I round {rounds} hanno punteggi e mantengono i loro compiti.}}",
+  "@taskReplaceKeepsFixed": {
+    "description": "Rounds that Suggest again leaves alone because they have scores.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskReplaceCancel": "Mantieni i miei compiti",
+  "@taskReplaceCancel": {
+    "description": "Button that closes the question without replacing tasks."
+  },
+  "taskReplaceConfirm": "Sostituisci compiti",
+  "@taskReplaceConfirm": {
+    "description": "Button that replaces the tasks with new random ones."
+  },
+  "taskWorkingTime": "Tempo di lavoro {time}",
+  "@taskWorkingTime": {
+    "description": "The period in which a group may fly, such as \"Working time 10:00\" or \"Working time 10:00 or 7:00\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskEach": "{time} ciascuno",
+  "@taskEach": {
+    "description": "The most that each flight counts, after the working time: \"10:00 · 4:00 each\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskUpTo": "fino a {time}",
+  "@taskUpTo": {
+    "description": "The most that the flight counts, after the working time: \"10:00 · up to 9:59\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskLaunches": "{launches} lanci",
+  "@taskLaunches": {
+    "description": "The number of launches of a task: \"3 launches\", or the choices: \"3, 4 or 5 launches\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "taskPickerTitle": "Compito per il round {round}",
+  "@taskPickerTitle": {
+    "description": "Title of the dialog for choosing the task of a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskPickerIntro": "Ogni gruppo nel round {round} vola questo compito. Selezionarlo non cambia chi vola con chi.",
+  "@taskPickerIntro": {
+    "description": "Under the title of the task picker.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "taskVariant": "Variante",
+  "@taskVariant": {
+    "description": "Label of the choices of a task that has variants, such as a working time of 10:00 or 7:00."
+  },
+  "taskUsedIn": "{count, plural, =1{Usato nel round {rounds}} other{Usato nei round {rounds}}}",
+  "@taskUsedIn": {
+    "description": "Mark on a task in the picker that other rounds already fly.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "taskForFlyOffs": "Per i fly-off",
+  "@taskForFlyOffs": {
+    "description": "Mark on Task M in the picker. A fly-off is the final between the best pilots."
+  },
+  "taskUse": "Usa questo compito",
+  "@taskUse": {
+    "description": "Button that sets the chosen task for the round."
+  },
+  "wizardStepTasks": "Compiti",
+  "@wizardStepTasks": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the wizard step where the director chooses the task of each round, and of its section in the summary."
+  },
+  "wizardIntroTasks": "Scegli cosa si vola in ogni round. Tutti i gruppi di un round volano lo stesso compito. Il compito non cambia mai chi vola con chi.",
+  "@wizardIntroTasks": {
+    "description": "Under the title of the Tasks step."
+  },
+  "wizardF3kTask": "Alianti lanciati a mano. In ogni round si vola un compito diverso, come ultimo volo o i cinque voli più lunghi.",
+  "@wizardF3kTask": {
+    "description": "What F3K is, on its card in the Discipline step."
+  },
+  "wizardF3kTime": "10:00 Tempo di lavoro nella maggior parte dei compiti · 1 cifra decimale",
+  "@wizardF3kTime": {
+    "description": "The working time and precision of F3K, on its card and in the summary."
+  },
+  "wizardF3kRuleTasks": "14 compiti tra cui scegliere, da A a N; uno per ogni round",
+  "@wizardF3kRuleTasks": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardF3kRuleGroups": "Almeno 5 piloti in un gruppo",
+  "@wizardF3kRuleGroups": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardF3kRuleTimes": "I tempi sono registrati con precisione di 0,1 s e non vengono mai arrotondati per eccesso",
+  "@wizardF3kRuleTimes": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardTasksStepAdded": "Aggiunge un passaggio «Compiti» dopo «Opzioni di sorteggio»",
+  "@wizardTasksStepAdded": {
+    "description": "Note on the card of a selected discipline whose rounds each have a task."
+  },
+  "wizardValidationRoundsMax": "Inserisci {max} round o meno.",
+  "@wizardValidationRoundsMax": {
+    "description": "Error when far too many rounds are entered.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardDrawModeFixed": "{discipline} si sorteggia sempre Man on Man.",
+  "@wizardDrawModeFixed": {
+    "description": "Shown instead of the choice of draw mode. Man on Man is the name of a draw mode.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardRoundsTasksNote": "Ogni round avrà un compito nel passaggio successivo.",
+  "@wizardRoundsTasksNote": {
+    "description": "Under the number of rounds, for a discipline whose rounds each have a task."
+  },
+  "wizardSmallGroups": "{count, plural, =1{1 gruppo ha meno di {size} piloti} other{{count} gruppi hanno meno di {size} piloti}}",
+  "@wizardSmallGroups": {
+    "description": "Title of a warning about the groups of a round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsTooMany": "Le regole {discipline} richiedono almeno {size} piloti per gruppo. {groups, plural, =1{Con 1 gruppo} other{Con {groups} gruppi}}, ogni gruppo ne ha abbastanza. Puoi comunque continuare.",
+  "@wizardSmallGroupsTooMany": {
+    "description": "Warning body when fewer groups would fix it.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsProtection": "La protezione delle squadre è la causa: richiede almeno {minimum} gruppi. Le regole {discipline} richiedono almeno {size} piloti per gruppo. Puoi comunque continuare, oppure disattivare la protezione delle squadre.",
+  "@wizardSmallGroupsProtection": {
+    "description": "Warning body when team protection makes the groups small.",
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsPilots": "Le regole {discipline} richiedono almeno {size} piloti per gruppo e questa gara ha {pilots} piloti in gara. Puoi comunque continuare.",
+  "@wizardSmallGroupsPilots": {
+    "description": "Warning body when there are too few pilots for one full group.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardChangeDisciplineTasks": "{count, plural, =1{Il compito che hai scelto per 1 round} other{I compiti che hai scelto per {count} round}}",
+  "@wizardChangeDisciplineTasks": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardChangeDisciplineTasksStep": "Il passaggio Compiti, che {discipline} non ha",
+  "@wizardChangeDisciplineTasksStep": {
+    "description": "Item in the list of what changing the discipline removes.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineSeeded": "Sorteggio con seeding: {discipline} si sorteggia sempre Man on Man",
+  "@wizardChangeDisciplineSeeded": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineFootnoteDraw": "I dettagli, i partecipanti e le altre opzioni di sorteggio restano invariati.",
+  "@wizardChangeDisciplineFootnoteDraw": {
+    "description": "Under the list of what changing the discipline clears, when the draw mode is one of them."
+  },
+  "wizardTasksCopied": "Compiti copiati da {contest}",
+  "@wizardTasksCopied": {
+    "description": "Title of a note in the Tasks step.",
+    "placeholders": {
+      "contest": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTasksCopiedBody": "Controlla che siano adatti a questa competizione. Per un fly-off potresti volerne di diversi.",
+  "@wizardTasksCopiedBody": {
+    "description": "Under the note about copied tasks. A fly-off is the final between the best pilots."
+  },
+  "wizardTasksClear": "Cancella tutti i compiti",
+  "@wizardTasksClear": {
+    "description": "Button that removes the task of every round."
+  },
+  "wizardTasksCleared": "Tutti i compiti cancellati.",
+  "@wizardTasksCleared": {
+    "description": "Message after clearing the tasks."
+  },
+  "wizardTasksUndo": "Annulla",
+  "@wizardTasksUndo": {
+    "description": "Button on the message after clearing the tasks; brings them back."
+  },
+  "wizardTasksAdded": "{count, plural, =1{Il round {rounds} ha bisogno di un compito} other{I round {rounds} hanno bisogno di un compito}}",
+  "@wizardTasksAdded": {
+    "description": "Rounds without a task: a note in the Tasks step after the number of rounds was raised, and the problem shown in the summary. rounds is one number or a list such as \"7 and 8\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTasksAddedBody": "Hai aumentato il numero di round in «Opzioni di sorteggio».",
+  "@wizardTasksAddedBody": {
+    "description": "Under the note about rounds that need a task."
+  },
+  "wizardTasksRestored": "{count, plural, =1{Il tuo compito per il round {rounds} è di nuovo presente} other{I tuoi compiti per i round {rounds} sono di nuovo presenti}}",
+  "@wizardTasksRestored": {
+    "description": "Note in the Tasks step after the number of rounds was lowered and raised again.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTasksNeedRounds": "Inserisci prima un numero di round valido in «Opzioni di sorteggio».",
+  "@wizardTasksNeedRounds": {
+    "description": "Shown in the Tasks step when the number of rounds is not valid."
   }
 }

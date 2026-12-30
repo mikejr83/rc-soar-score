@@ -25,9 +25,9 @@ Copying never copies scores, matrix assignments, publication history, invitation
 
 ## Step 2: Discipline
 
-The user selects one supported discipline. The selection card shows the discipline name, task type, default target or working time, landing-bonus summary, and discipline-specific rules. The supported choices are F5J, F3J, ALES, Thermal Duration, F3L, and F5L. F3L and F5L show both of their times: the maximum flight time and the working time. Unsupported or placeholder disciplines are not selectable.
+The user selects one supported discipline. The selection card shows the discipline name, task type, default target or working time, landing-bonus summary, and discipline-specific rules. The supported choices are F5J, F3J, ALES, Thermal Duration, F3L, F5L, and F3K. F3L and F5L show both of their times: the maximum flight time and the working time. F3K has no single task and no landing bonus: its card says that every round flies its own task and that it adds a Tasks step. Unsupported or placeholder disciplines are not selectable.
 
-Changing discipline clears incompatible discipline-specific values and requires confirmation. The selected discipline supplies defaults, including the default dropped round (after round 5 for F3L, after round 6 for F3J, F5J and F5L); contest-specific overrides are configured after creation.
+Changing discipline clears incompatible discipline-specific values and requires confirmation. The confirmation lists what is lost, including the tasks of an F3K contest. The selected discipline supplies defaults, including the default dropped round (after round 5 for F3L, after round 6 for F3J, F5J and F5L); contest-specific overrides are configured after creation.
 
 ## Step 3: Participant options
 
@@ -104,15 +104,29 @@ Draw mode, team protection, lane mode and the preliminary seeded rounds are stor
 
 The wizard itself does not draw a matrix. Matrix creation is an explicit director action after the contest exists and all configuration is valid: either `Create contest and draw matrix` on the last step, or `Draw matrix` afterwards.
 
-## Tasks step (F3K only, planned)
+For F3K the draw is always `Man on Man`: the step shows it as a fact instead of a choice, and a seeded mode left over from a copied contest or another discipline is not used. The step warns, without blocking, when:
 
-For F3K the wizard has a Tasks step after Draw options, so Summary and creation becomes step 8. Other disciplines do not have it. The step lists the rounds entered in Draw options. The director picks a task for each one, or uses `Suggest tasks` to fill them at random, and can change any of them. Each task shows a short description. Every round needs a task to continue. The tasks are stored in the contest configuration. Changing the discipline clears them, and a copied contest brings its own.
+- a group would have fewer than 5 pilots. It says why: too many groups, too few pilots, or team protection forcing the number of groups;
+- there are fewer than 5 rounds. A preliminary contest should have 5 or more, but a fly-off or a club contest can have fewer.
 
-For F3K, Draw options does not offer `Seeded Man on Man`, and warns without blocking when a group would have fewer than 5 pilots. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md).
+An F3K contest can have at most 50 rounds in the wizard, because each round is a row to fill in the Tasks step.
 
-## Step 7: Summary and creation
+## Step 7 (F3K only): Tasks
 
-The summary shows contest details, copy source, discipline, participant count, enabled participant options, teams and classes when enabled, scoring defaults, draw options, and the preliminary round/group calculations. Each section has an edit action that returns to its step.
+For F3K the wizard has a Tasks step after Draw options, so Summary and creation is step 8. Other disciplines do not have it and keep 7 steps. The step lists the rounds entered in Draw options. The director picks a task for each one, or uses `Suggest tasks` to fill the empty ones at random, and can change any of them. Each round shows its task, variant, working time (the number of launches for Task C) and a short description.
+
+- **Every round needs a task.** A round without one blocks Continue and both create buttons, with an error on the row and a summary at the top.
+- **Warnings never block:** the same task in neighbouring rounds, Task M, fewer than five different tasks in five or more rounds, and fewer than 5 rounds.
+- **`Suggest again`** replaces the button when no round is empty. It asks first, and keeps every round that has Task M.
+- **Changing the number of rounds:** more rounds add empty rows and the step needs attention. Fewer rounds hide the last rows. Their tasks come back if the number is raised again before the contest is created. Only the rounds of the contest are saved with it.
+- **A copied contest** brings its tasks, and the step says which contest they came from. `Clear all tasks` empties the list and can be undone.
+- **Changing the discipline** clears the tasks.
+
+The tasks are part of the local draft and are stored in the contest configuration. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md).
+
+## Last step: Summary and creation
+
+This is step 7, or step 8 for F3K. The summary shows contest details, copy source, discipline, participant count, enabled participant options, teams and classes when enabled, scoring defaults, draw options, the preliminary round/group calculations, and for F3K the task of every round. Each section has an edit action that returns to its step.
 
 The primary action is `Create contest and draw matrix`, with `Create contest` as the secondary action. Both are disabled while required validation fails. Creation produces a contest in `Configuring` with unpublished/private visibility, closed participant scoring, and an unlocked administration state. No matrix or score is created.
 

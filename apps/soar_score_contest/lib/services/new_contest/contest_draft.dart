@@ -1,3 +1,5 @@
+import 'package:soar_score_core/soar_score_core.dart';
+
 import 'copy_mode.dart';
 import 'copy_source.dart';
 import 'draft_participant.dart';
@@ -31,6 +33,8 @@ class ContestDraft {
     this.participants = const [],
     this.scoring,
     this.draw = const DrawSettings(),
+    this.roundTasks = const {},
+    this.tasksCopiedFrom,
     this.visitedThrough = 1,
   });
 
@@ -74,6 +78,13 @@ class ContestDraft {
   /// The step 6 values as entered (see [drawSettings]).
   final DrawSettings draw;
 
+  /// The task codes chosen so far, by round number (F3K only). It may hold
+  /// rounds beyond the current number of rounds; see `DraftTasks`.
+  final Map<int, String> roundTasks;
+
+  /// The name of the contest [roundTasks] were copied from, if any.
+  final String? tasksCopiedFrom;
+
   /// The furthest step the user has reached (1-based).
   final int visitedThrough;
 
@@ -104,10 +115,12 @@ class ContestDraft {
       scoring ?? ScoringSettings.defaultsFor(discipline);
 
   /// The step 6 values in effect: team protection needs teams, and can't be
-  /// combined with a seeded draw.
-  DrawSettings get drawSettings => has(ParticipantOption.teams)
-      ? draw
-      : draw.copyWith(teamProtection: false);
+  /// combined with a seeded draw. A discipline whose rounds have tasks is
+  /// always drawn Man on Man.
+  DrawSettings get drawSettings => draw.copyWith(
+    teamProtection: draw.teamProtection && has(ParticipantOption.teams),
+    drawMode: discipline?.usesTasks ?? false ? DrawMode.standardManOnMan : null,
+  );
 
   /// The discipline's step 5 defaults, for comparison and reset.
   ScoringSettings get scoringDefaults =>
@@ -134,6 +147,8 @@ class ContestDraft {
     List<DraftParticipant>? participants,
     Object? scoring = _keep,
     DrawSettings? draw,
+    Map<int, String>? roundTasks,
+    Object? tasksCopiedFrom = _keep,
     int? visitedThrough,
   }) => ContestDraft(
     name: name ?? this.name,
@@ -158,6 +173,10 @@ class ContestDraft {
         ? this.scoring
         : scoring as ScoringSettings?,
     draw: draw ?? this.draw,
+    roundTasks: roundTasks ?? this.roundTasks,
+    tasksCopiedFrom: identical(tasksCopiedFrom, _keep)
+        ? this.tasksCopiedFrom
+        : tasksCopiedFrom as String?,
     visitedThrough: visitedThrough ?? this.visitedThrough,
   );
 }

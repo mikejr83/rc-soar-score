@@ -4,6 +4,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'contest_draft.dart';
+import 'draft_tasks.dart';
 import 'draft_validation.dart';
 import 'draw_settings.dart';
 import '../participants/participant_option.dart';
@@ -173,7 +174,14 @@ class ContestCreator {
       'rounding_mode': scoring.roundingMode.json,
       'decimal_places': scoring.decimalPlaces,
       'drop_after_rounds': scoring.dropAfterRounds,
-      'tiebreaker_enabled': false,
+      'tiebreaker_enabled': draft.usesTasks && scoring.tiebreakerEnabled,
+      'round_tasks': draft.usesTasks
+          ? [
+              for (final MapEntry(key: round, value: task)
+                  in draft.tasksInEffect.entries)
+                RoundTask(round: round, task: task.code).toJson(),
+            ]
+          : null,
       'classes_enabled': draft.has(ParticipantOption.classes),
       'models_enabled': draft.has(ParticipantOption.models),
       'participant_numbers_enabled': draft.has(ParticipantOption.pilotNumbers),
