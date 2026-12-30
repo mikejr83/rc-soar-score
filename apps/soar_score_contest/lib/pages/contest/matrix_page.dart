@@ -355,11 +355,21 @@ class _MatrixPageState extends State<MatrixPage> {
     maxRounds: data.usesTasks ? f3kMaximumRounds : null,
   );
 
+  /// Lets go of the first-draw form once there is a matrix. The page takes
+  /// changes from other devices only while no form is open.
+  void _dropDrawnForm() {
+    if (_intent == null && !_data!.matrix.isEmpty) {
+      _form?.dispose();
+      _form = null;
+    }
+  }
+
   /// Makes [data] the shown data. The form is rebuilt only when it is
   /// needed, so a reload with no matrix keeps what was typed.
   void _show(MatrixPageData data) {
     final before = _data;
     _data = data;
+    _dropDrawnForm();
     if (_form case final form? when before != null && data.usesTasks) {
       form.rebaseTasks(before.tasks, data.tasks);
       if (_intent == null && before.taskRounds != data.taskRounds) {
@@ -874,11 +884,8 @@ class _MatrixPageState extends State<MatrixPage> {
       setState(() {
         _busy = false;
         _data = fresh.matrix.isEmpty ? fresh.withMatrix(drawn) : fresh;
-        if (intent != null) {
-          _intent = null;
-          _form?.dispose();
-          _form = null;
-        }
+        _intent = null;
+        _dropDrawnForm();
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

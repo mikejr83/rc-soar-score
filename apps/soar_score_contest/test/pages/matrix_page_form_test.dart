@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
 import 'package:soar_score_contest/services/new_contest/draw_settings.dart';
+import 'package:soar_score_contest/services/sync/app_sync_state.dart';
+import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../support/fake_app_sync.dart';
 import '../support/matrix_test_support.dart';
 
 final _rounds = find.byKey(const ValueKey('draw-rounds'));
@@ -125,6 +128,33 @@ void main() {
     expect(server.draws.single['random_seed'], isNull);
     expect(find.text('Round 1'), findsOneWidget);
     expect(find.text('Draw the first matrix'), findsNothing);
+  });
+
+  testWidgets('after the first draw, changes from another device show', (
+    tester,
+  ) async {
+    final sync = FakeAppSync();
+    final server = _server();
+    await pumpMatrixPage(tester, server, sync: sync);
+    await _fill(tester);
+    await _confirm(tester);
+    await tester.tap(find.byKey(const ValueKey('confirm-draw')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Back-to-back flights is now'), findsNothing);
+
+    // Drawn with back-to-back flights; another device now turns them off.
+    server.matrix = drawnMatrix(config: const {'allow_back_to_back': true});
+    server.configuration = matrixConfiguration(const {
+      'allow_back_to_back': false,
+    });
+    sync.state = AppSyncState(
+      scopes: {
+        ContestScopeKey(contestId): const SyncScopeSummary(dataRevision: 1),
+      },
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Back-to-back flights is now'), findsOneWidget);
   });
 
   testWidgets('cancelling the confirmation draws nothing', (tester) async {
