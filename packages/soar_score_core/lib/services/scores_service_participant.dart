@@ -23,6 +23,11 @@ extension ParticipantScoresService on ScoresService {
   /// first answer ([ParticipantSubmission.replayed]); with other components
   /// it is a `mutation_conflict`.
   ///
+  /// [taskCode] names the task the times were entered for. A round with a
+  /// task takes only a score that names the task it has now (`task_changed`),
+  /// and one without a task takes none (`task_not_set`). It is ignored for a
+  /// discipline without tasks.
+  ///
   /// Throws a [ParticipantSubmissionRefusal] for a stale matrix, a round that
   /// is not the pilot's next, a slot that already has a score, a rejected
   /// field (the cumulative penalty is never accepted) or a reused mutation
@@ -37,6 +42,7 @@ extension ParticipantScoresService on ScoresService {
     required Map<String, Object?> components,
     String? sourceDevice,
     int? flight,
+    String? taskCode,
   }) => repository.officialScoreRepository.withContestGate(
     access.contestId,
     () async {
@@ -48,6 +54,7 @@ extension ParticipantScoresService on ScoresService {
         components: components,
         sourceDevice: sourceDevice,
         flight: flight,
+        taskCode: taskCode,
       );
       final stored = await submit();
       // The submission may complete its round or group. The acceptances and
@@ -85,6 +92,7 @@ extension ParticipantScoresService on ScoresService {
     required Map<String, Object?> components,
     String? sourceDevice,
     int? flight,
+    String? taskCode,
   }) async {
     if (!access.hasPilotSubject) {
       throw ArgumentError('a helper session needs a pilot to act for');
@@ -105,6 +113,7 @@ extension ParticipantScoresService on ScoresService {
         earlier,
         components,
         flight: flight,
+        taskCode: taskCode,
       );
     }
     final slot = await _participantSlot(access, round, flight);
@@ -140,6 +149,26 @@ extension ParticipantScoresService on ScoresService {
         'out_of_order',
         'round ${next.earlierUnscored} has to be scored first',
       );
+    }
+
+    // Before the fields, which an older task may not even have.
+    final task = await _roundTask(context.revision, slot.assignment.id);
+    if (task.hasTasks) {
+      if (task.code == null) {
+        throw ParticipantSubmissionRefusal(
+          409,
+          'task_not_set',
+          'This round has no task yet.',
+        );
+      }
+      if (taskCode != task.code) {
+        throw ParticipantSubmissionRefusal(
+          409,
+          'task_changed',
+          'The task of this round changed.',
+          currentTaskCode: task.code,
+        );
+      }
     }
 
     final fieldErrors = _participantFieldErrors(context, components);
@@ -233,6 +262,7 @@ extension ParticipantScoresService on ScoresService {
         winner,
         components,
         flight: flight,
+        taskCode: taskCode,
       );
     } on StaleRevisionError {
       // A concurrent request stored a score for the slot first.
@@ -259,6 +289,7 @@ extension ParticipantScoresService on ScoresService {
       calculated: calculated,
       authority: _authorityOf(access),
       nextRound: (await _nextParticipantRound(access, slot.assignment)).after,
+      taskCode: task.code,
     );
   }
 
@@ -349,6 +380,7 @@ extension ParticipantScoresService on ScoresService {
     ScoreAttempt earlier,
     Map<String, Object?> components, {
     int? flight,
+    String? taskCode,
   }) async {
     final placeholder = await repository.scorePlaceholderRepository.findById(
       earlier.scorePlaceholderId,
@@ -380,6 +412,25 @@ extension ParticipantScoresService on ScoresService {
         'this request id was already used for a different score',
       );
     }
+    // The score is answered under the task it was entered for: the round's
+    // task can have changed since, once the score was discarded.
+    var entered = context;
+    var task = await _roundTask(context.revision, assignment.id);
+    if (task.hasTasks) {
+      final revision = await repository.contestConfigurationRevisionRepository
+          .findById(earlier.configRevisionId);
+      if (revision != null) {
+        entered = _Configuration(revision);
+        task = await _roundTask(revision, assignment.id);
+      }
+      if (taskCode != task.code) {
+        throw ParticipantSubmissionRefusal(
+          409,
+          'mutation_conflict',
+          'this request id was already used for a different score',
+        );
+      }
+    }
     // The submission may have been made official on its own since.
     final official = await repository.officialScoreRepository
         .currentForPlaceholder(placeholder.id);
@@ -394,10 +445,11 @@ extension ParticipantScoresService on ScoresService {
       revision: accepted ? official.scoreRevision : 1,
       enteredAt: earlier.acceptedAt,
       calculated: await _calculate(
-        context,
+        entered,
         earlier.rawComponents,
         assignment.id,
       ),
+      taskCode: task.code,
       authority: earlier.authority,
       nextRound: (await _nextParticipantRound(access, assignment)).after,
       replayed: true,
@@ -414,6 +466,7 @@ extension ParticipantScoresService on ScoresService {
   ) async {
     final official = await repository.officialScoreRepository
         .currentForPlaceholder(slot.placeholder.id);
+    final task = await _roundTask(context.revision, slot.assignment.id);
     if (official != null) {
       return ParticipantSubmission(
         assignmentId: slot.assignment.id,
@@ -435,6 +488,7 @@ extension ParticipantScoresService on ScoresService {
                   Authority.participant
             : Authority.director,
         isOfficial: true,
+        taskCode: task.code,
       );
     }
     final attempt = (await repository.scoreAttemptRepository
@@ -451,6 +505,33 @@ extension ParticipantScoresService on ScoresService {
         slot.assignment.id,
       ),
       authority: attempt.authority,
+      taskCode: task.code,
+    );
+  }
+
+  /// Whether the contest's discipline flies a task each round, and the code
+  /// of the task [revision] gives the round the flight is credited to.
+  Future<({bool hasTasks, String? code})> _roundTask(
+    ContestConfigurationRevision revision,
+    Id assignmentId,
+  ) async {
+    final profile = await resolveContestProfile(
+      repository,
+      revision,
+      notSupported: (name) => 'score entry is not available for $name yet',
+    );
+    if (profile.tasks.isEmpty) return (hasTasks: false, code: null);
+    final assignment = await repository.matrixAssignmentRepository.findById(
+      assignmentId,
+    );
+    final round = assignment == null
+        ? null
+        : await repository.roundRepository.findById(assignment.creditedRoundId);
+    return (
+      hasTasks: true,
+      code: round == null
+          ? null
+          : roundTaskOf(profile, revision, round.ordinal)?.code,
     );
   }
 

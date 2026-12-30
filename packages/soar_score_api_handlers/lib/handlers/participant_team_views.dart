@@ -2,6 +2,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_results_views.dart';
+import 'participant_tasks.dart';
 import 'participant_views.dart';
 
 /// The team page of a helper (#547): the pilots of the helper's [teamId]
@@ -84,6 +85,7 @@ Future<ParticipantTeamOverviewDto?> participantTeamOverview(
     for (final p in pilots) p.participantProfileId,
   ]);
   final byId = {for (final p in pilots) p.id: p};
+  final tasks = await ParticipantRoundTasks.load(repository, access.contestId);
   final lines = <TeamOverviewPilotDto>[];
   for (final r in result.pilots) {
     final participation = byId[r.pilotId]!;
@@ -104,9 +106,13 @@ Future<ParticipantTeamOverviewDto?> participantTeamOverview(
         nextRound: next?.round,
         nextGroup: next == null ? null : participantGroupLabel(next.group - 1),
         nextLane: next?.lane,
+        nextTask: next == null ? null : tasks.forRound(next.round),
+        nextTaskNotSet: next == null ? null : tasks.notSet(next.round),
         upRound: up?.round,
         upGroup: up == null ? null : participantGroupLabel(up.group - 1),
         upLane: up?.lane,
+        upTask: up == null ? null : tasks.forRound(up.round),
+        upTaskNotSet: up == null ? null : tasks.notSet(up.round),
       ),
     );
   }

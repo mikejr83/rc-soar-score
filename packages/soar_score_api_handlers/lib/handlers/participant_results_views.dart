@@ -2,6 +2,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_reflight_views.dart';
+import 'participant_tasks.dart';
 import 'participant_views.dart';
 
 /// The participant results routes (#146): the pilot's group in a round and
@@ -116,6 +117,7 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
     final landingKey = components?['landing'];
     final landingResult = landingKey == null ? null : landing[landingKey];
     final zero = flight?.flight.outcome == FlightOutcome.zero;
+    final counted = flight?.flight;
     rows.add((
       sortKey: flight?.group.groupScore,
       // Counted on an attempt, whatever the row shows (a zero or a retiree's
@@ -136,6 +138,9 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         isYou: participation.id == access.participation.id,
         isEstimate: false,
         timeFlownSeconds: seconds is num ? seconds.round() : null,
+        attempts: counted is AttemptedFlightResult
+            ? participantAttempts(counted.attempts)
+            : null,
         launchHeight: height is num ? height : null,
         landing: landingResult?.displayValue ?? landingKey?.toString(),
         landingPoints: landingResult?.pointValue,
@@ -177,8 +182,13 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
     if (reFlight?.type == ReFlightType.moveToGroup) reFlight = null;
   }
 
+  final tasks = await ParticipantRoundTasks.of(
+    repository,
+    calculation.revision,
+  );
   final latest = calculation.latestRound;
   return ParticipantGroupResultsDto(
+    task: tasks.forRound(roundOrdinal),
     round: roundOrdinal,
     group: participantGroupLabel(mine.group - 1),
     flight: mine.flightSequence,

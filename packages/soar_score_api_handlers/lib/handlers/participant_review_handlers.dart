@@ -7,6 +7,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../auth/participant_principal.dart';
 import '../middleware/request_id.dart';
 import 'health_handler.dart';
+import 'participant_tasks.dart';
 import 'request_body.dart';
 
 final _logger = Logger('ParticipantReviews');
@@ -49,7 +50,11 @@ void addParticipantReviewRoutes(
       roundNumber,
       flight: flight,
     );
-    return _json(_stateDto(state).toJson(), 200);
+    final tasks = await ParticipantRoundTasks.load(
+      repository,
+      principal.access.contestId,
+    );
+    return _json(_stateDto(state, tasks).toJson(), 200);
   });
 
   router.post('/rounds/<round>/review', (Request request, String round) async {
@@ -114,16 +119,19 @@ int? _flightOf(Request request) {
   return sequence;
 }
 
-ParticipantReviewDto _stateDto(ParticipantReviewState state) =>
-    ParticipantReviewDto(
-      round: state.round,
-      scoreRevision: state.scoreRevision,
-      components: state.components,
-      available: state.available,
-      unavailableCode: state.unavailableCode,
-      locked: state.locked,
-      review: state.review == null ? null : _reviewDto(state.review!),
-    );
+ParticipantReviewDto _stateDto(
+  ParticipantReviewState state,
+  ParticipantRoundTasks tasks,
+) => ParticipantReviewDto(
+  task: tasks.forRound(state.round),
+  round: state.round,
+  scoreRevision: state.scoreRevision,
+  components: state.components,
+  available: state.available,
+  unavailableCode: state.unavailableCode,
+  locked: state.locked,
+  review: state.review == null ? null : _reviewDto(state.review!),
+);
 
 ParticipantReviewRequestDto _reviewDto(ReviewRequest review) =>
     ParticipantReviewRequestDto(
