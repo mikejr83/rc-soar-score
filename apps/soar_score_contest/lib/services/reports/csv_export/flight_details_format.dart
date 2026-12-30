@@ -12,8 +12,13 @@ import 'score_export_source.dart';
 /// round score of 0 and `Retired` in the Status column, which appears only
 /// when some pilot retired. A missed round has no row.
 ///
-/// The recorded launch height is always shown, for every discipline (in
+/// The recorded launch height is shown for every discipline without tasks (in
 /// metres); a discipline that does not record it simply leaves it empty.
+///
+/// When a shown round has a task, the file is about attempts instead: a Task
+/// column, and for each attempt the entered time and the time that counts, in
+/// place of the time, height, landing and flight penalty columns. An attempt
+/// that was not flown is empty; one that scored zero is 0.
 class FlightDetailsFormat extends ScoreCsvFormat {
   const FlightDetailsFormat(this.options, {super.writeBom, super.hardenText});
 
@@ -31,18 +36,23 @@ class FlightDetailsFormat extends ScoreCsvFormat {
   List<List<String?>> build(ScoreExportSource source) {
     final decimals = source.decimalPlaces;
     final hasRetired = source.flights.any((flight) => flight.retired);
+    final attempts = source.attemptColumns;
+    final hasTasks = attempts > 0;
     final header = <String>[
       'Pilot',
       if (options.number) 'No.',
       if (options.team) 'Team',
       if (options.pilotClass) 'Class',
       'Round',
+      if (hasTasks) 'Task',
       'Group',
-      'Time (s)',
-      'Height (m)',
-      'Landing',
+      if (!hasTasks) ...['Time (s)', 'Height (m)', 'Landing'],
+      for (var i = 1; i <= attempts; i++) ...[
+        'Attempt $i (s)',
+        'Attempt $i counted (s)',
+      ],
       'Flight raw',
-      'Flight penalty',
+      if (!hasTasks) 'Flight penalty',
       'Cumulative penalty',
       'Round score',
       'Selected',
@@ -58,12 +68,17 @@ class FlightDetailsFormat extends ScoreCsvFormat {
         if (options.team) _text(flight.pilot.team),
         if (options.pilotClass) _text(flight.pilot.className),
         '${flight.round}',
+        if (hasTasks) flight.task,
         flight.group,
-        flight.seconds?.toString(),
-        flight.height?.toString(),
-        _num(flight.landing, decimals),
+        if (!hasTasks) ...[
+          flight.seconds?.toString(),
+          flight.height?.toString(),
+          _num(flight.landing, decimals),
+        ],
+        for (var i = 0; i < attempts; i++)
+          ..._attempt(flight, i, source.timeDecimals),
         _num(flight.raw, decimals),
-        _num(flight.flightPenalty, decimals),
+        if (!hasTasks) _num(flight.flightPenalty, decimals),
         _num(flight.cumulativePenalty, decimals),
         _num(flight.roundScore, decimals),
         flight.selected ? 'Yes' : 'No',
@@ -74,6 +89,17 @@ class FlightDetailsFormat extends ScoreCsvFormat {
       rows.add(cells);
     }
     return rows;
+  }
+
+  /// The two cells of attempt [index]. A time that does not fit the round's
+  /// task is written as stored, so no digit is rounded away.
+  static List<String?> _attempt(ExportFlightRow flight, int index, int places) {
+    if (index >= flight.attempts.length) return const [null, null];
+    final attempt = flight.attempts[index];
+    final counted = attempt.counted;
+    return counted == null
+        ? ['${attempt.entered}', null]
+        : [_num(attempt.entered, places), _num(counted, places)];
   }
 
   String? _text(String? value) {
