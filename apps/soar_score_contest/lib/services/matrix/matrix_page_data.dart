@@ -142,6 +142,18 @@ class MatrixPageData {
     reFlights: reFlights,
   );
 
+  /// This data with [saved] as the configuration, after a save.
+  MatrixPageData withConfiguration(SavedConfiguration saved) => MatrixPageData(
+    contest: saved.contest,
+    configuration: saved.revision,
+    participations: participations,
+    profiles: profiles,
+    teams: teams,
+    memberships: memberships,
+    matrix: matrix,
+    reFlights: reFlights,
+  );
+
   /// The contest options, or `null` when none are saved or they are invalid.
   CoreOptions? get options {
     try {

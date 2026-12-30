@@ -57,7 +57,7 @@ class DrawSettings {
   /// The most rounds a contest with a task for every round can plan. Far more
   /// than anyone flies; it keeps a slip of the keyboard from listing
   /// thousands of rounds.
-  static const int maxTaskRounds = 50;
+  static const int maxTaskRounds = f3kMaximumRounds;
 
   DrawSettings copyWith({
     DrawMode? drawMode,
@@ -122,7 +122,7 @@ enum SmallGroupCause {
 
 /// The live group calculation for step 6 and the summary.
 class GroupPlan {
-  GroupPlan._({
+  const GroupPlan({
     required this.scoring,
     required this.groups,
     required this.teamProtection,
@@ -138,7 +138,7 @@ class GroupPlan {
         draft.has(ParticipantOption.teams) && settings.teamProtection;
     final largest = draft.largestTeamPilots;
     final typed = settings.groups;
-    return GroupPlan._(
+    return GroupPlan(
       scoring: scoring,
       // Typed text that isn't a number counts as no groups (invalid).
       groups: typed == null

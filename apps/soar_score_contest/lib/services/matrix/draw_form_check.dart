@@ -8,12 +8,14 @@ class DrawFormCheck {
     this.groupsError,
     this.groupsWarning,
     this.sizes = const [],
+    this.maxRounds,
   });
 
   /// Checks [roundsText] and [groupsText] for [pilots] scoring pilots.
   ///
   /// [minimumGroups] is the team-protection minimum (the largest team's
-  /// size), or 0 when team protection is off. An empty field is only an
+  /// size), or 0 when team protection is off. [maxRounds] is the most rounds
+  /// allowed, when there is a limit. An empty field is only an
   /// error once [submitted], so the form does not scold before it is used.
   factory DrawFormCheck.evaluate({
     required String roundsText,
@@ -21,6 +23,7 @@ class DrawFormCheck {
     required int pilots,
     required int minimumGroups,
     required bool submitted,
+    int? maxRounds,
   }) {
     final rounds = _whole(roundsText);
     final groups = _whole(groupsText);
@@ -68,6 +71,7 @@ class DrawFormCheck {
       groupsError: groupsError,
       groupsWarning: warning,
       sizes: sizes,
+      maxRounds: maxRounds,
     );
   }
 
@@ -101,9 +105,19 @@ class DrawFormCheck {
   /// The resulting group sizes; empty until the groups number fits.
   final List<int> sizes;
 
+  /// The most rounds allowed, or `null` for no limit.
+  final int? maxRounds;
+
+  bool get tooManyRounds =>
+      rounds != null && maxRounds != null && rounds! > maxRounds!;
+
+  /// The number of rounds when it can be drawn, or `null`.
+  int? get usableRounds =>
+      roundsError == null && !tooManyRounds ? rounds : null;
+
   /// Whether the draw can be asked for.
   bool get valid =>
-      rounds != null &&
+      usableRounds != null &&
       groups != null &&
       roundsError == null &&
       groupsError == null;

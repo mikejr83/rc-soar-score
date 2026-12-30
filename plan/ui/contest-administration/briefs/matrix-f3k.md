@@ -175,7 +175,7 @@ The draw form gains the task list editor, below the number of rounds and groups 
 - **Changing a task takes effect at once and leaves the groups alone.** Say both. If cards or sheets may already be printed, remind the director that they show the old task.
 - **A round with scores is fixed.** Show why, and that removing every score of the round would release it.
 - Changing a task must **not** trigger the "configuration has changed since the draw" banner.
-- Show how the director reviews **the whole task list** after the draw without scrolling across every round.
+- ~~Show how the director reviews the whole task list after the draw without scrolling across every round.~~ Dropped: the round headings are enough (see [Open questions](#open-questions)).
 
 ### Adding rounds
 
@@ -250,10 +250,12 @@ Use these values as they are.
 
 ## Open questions
 
-Propose an answer to each in the design. The product owner decides.
+Both are decided (product owner, 2026-12-30):
 
-1. Before the draw, is a separate "save tasks" action clear beside Draw matrix, or should each change save by itself, as it does after the draw?
-2. On a drawn matrix, where does the whole task list belong: above the grid, in a side panel, or in a dialog?
+1. Before the draw, is a separate "save tasks" action clear beside Draw matrix, or should each change save by itself, as it does after the draw? **A separate Save tasks button.** Drawing also saves the tasks first.
+2. On a drawn matrix, where does the whole task list belong: above the grid, in a side panel, or in a dialog? **Nowhere.** The round headings already show every task, so there is no separate list.
+
+Also decided: a task change after the draw has no Undo, and the warning about small groups shows in the draw forms, not on the drawn matrix.
 
 ## Sources
 

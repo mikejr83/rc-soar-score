@@ -14,6 +14,7 @@ class RoundHeaderCell extends StatelessWidget {
     required this.pilotCount,
     required this.textScale,
     this.dropNumber = 0,
+    this.task,
   });
 
   final GridRound round;
@@ -25,6 +26,9 @@ class RoundHeaderCell extends StatelessWidget {
   /// 1 or 2 when the contest drops a round score once this round is
   /// complete (the first or second drop); 0 when no drop starts here.
   final int dropNumber;
+
+  /// The round's task, for a discipline that has them.
+  final Widget? task;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +121,11 @@ class RoundHeaderCell extends StatelessWidget {
               ),
             ],
           ),
+          if (task != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: task,
+            ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,

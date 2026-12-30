@@ -4918,6 +4918,174 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get matrixTasksConfirmList => 'Tâches, enregistrées avant le tirage';
+
+  @override
+  String get matrixTasksConfirmStay => 'Ces tâches restent';
+
+  @override
+  String get matrixTasksContestSaved =>
+      'Votre concours et ses tâches sont enregistrés';
+
+  @override
+  String matrixTasksGoToRound(int round) {
+    return 'Aller à la manche $round';
+  }
+
+  @override
+  String get matrixTasksIntroAdd =>
+      'Les suggestions et les avertissements tiennent aussi compte des manches déjà dans la matrice.';
+
+  @override
+  String get matrixTasksIntroDraw =>
+      'Le tirage décide qui vole avec qui. Les tâches décident ce que vole chaque manche. Lors du tirage, vos tâches sont d’abord enregistrées.';
+
+  @override
+  String get matrixTasksIntroRedraw =>
+      'Les groupes sont tirés de nouveau. Les tâches restent, et vous pouvez encore les modifier ici.';
+
+  @override
+  String get matrixTasksKeptAdd =>
+      'Vos tâches sont enregistrées. Les manches n’ont pas été ajoutées.';
+
+  @override
+  String get matrixTasksKeptCancelled =>
+      'Vous avez annulé le tirage. Tout ci-dessous est comme vous l’avez laissé.';
+
+  @override
+  String get matrixTasksKeptDraw =>
+      'Vos tâches sont enregistrées. La matrice n’a pas été tirée.';
+
+  @override
+  String get matrixTasksKeptFailed =>
+      'Tout ci-dessous est comme vous l’avez laissé, vous pouvez donc réessayer.';
+
+  @override
+  String get matrixTasksKeptNoAnswer =>
+      'Le serveur n’a pas répondu. Tout ci-dessous est comme vous l’avez laissé, vous pouvez donc réessayer.';
+
+  @override
+  String get matrixTasksKeptRedraw =>
+      'Vos tâches sont enregistrées. Les manches n’ont pas été tirées de nouveau.';
+
+  @override
+  String get matrixTasksLeaveBody =>
+      'Les tâches que vous avez modifiées ne sont pas enregistrées et seront perdues.';
+
+  @override
+  String get matrixTasksLeaveDiscard => 'Quitter sans enregistrer';
+
+  @override
+  String get matrixTasksLeaveKeep => 'Continuer la modification';
+
+  @override
+  String get matrixTasksLeaveTitle => 'Quitter sans enregistrer les tâches ?';
+
+  @override
+  String get matrixTasksNeedRounds =>
+      'Saisissez un nombre de manches valide pour choisir leurs tâches.';
+
+  @override
+  String matrixTasksNeeded(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds ont besoin d’une tâche.',
+      one: 'La manche $rounds a besoin d’une tâche.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksNotSaved => 'Vos tâches n’ont pas été enregistrées';
+
+  @override
+  String matrixTasksNotSavedBody(String reason) {
+    return '$reason Les tâches que vous avez choisies sont conservées ici.';
+  }
+
+  @override
+  String get matrixTasksNotSavedChanged =>
+      'Le concours a changé sur le serveur. Rechargez pour obtenir la dernière version. Les tâches que vous avez choisies sont conservées ici.';
+
+  @override
+  String get matrixTasksNotSavedDraw =>
+      'Vos tâches n’ont pas été enregistrées, donc rien n’a été tiré';
+
+  @override
+  String get matrixTasksRemovalFailed =>
+      'Les manches ont été tirées de nouveau, mais les tâches des manches supprimées n’ont pas pu être supprimées. Elles seront proposées quand vous ajouterez des manches.';
+
+  @override
+  String matrixTasksRemovedDraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'L’enregistrement ou le tirage supprime ces tâches :',
+      one: 'L’enregistrement ou le tirage supprime cette tâche :',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRemovedHint =>
+      'Augmentez de nouveau le nombre de manches pour annuler cela.';
+
+  @override
+  String matrixTasksRemovedRedraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le nouveau tirage supprime ces manches et leurs tâches :',
+      one: 'Le nouveau tirage supprime cette manche et sa tâche :',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsEdited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les tâches enregistrées concernent $count manches.',
+      one: 'Les tâches enregistrées concernent 1 manche.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRoundsEmpty =>
+      'Chaque manche reçoit une tâche ci-dessous.';
+
+  @override
+  String matrixTasksRoundsFromTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count manches',
+      one: '1 manche',
+    );
+    return 'À partir des tâches enregistrées : $_temp0';
+  }
+
+  @override
+  String get matrixTasksSave => 'Enregistrer les tâches';
+
+  @override
+  String get matrixTasksSavedOnly =>
+      'Tâches enregistrées. La matrice n’est pas encore tirée.';
+
+  @override
+  String get matrixTasksSaving => 'Enregistrement des tâches…';
+
+  @override
+  String get matrixTasksStored => 'Les tâches sont enregistrées';
+
+  @override
+  String get matrixTasksUnsaved =>
+      'Vos modifications des tâches ne sont pas encore enregistrées';
+
+  @override
   String matrixTeamFilterLabel(String name) {
     return 'Équipe : $name';
   }
@@ -7658,6 +7826,93 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rolesYourRole => 'Votre rôle';
 
   @override
+  String get roundTaskChangeButton => 'Modifier la tâche';
+
+  @override
+  String get roundTaskChangeNote =>
+      'Une modification est enregistrée immédiatement. Les groupes restent tels quels.';
+
+  @override
+  String roundTaskChanged(int round, String task) {
+    return 'La manche $round vole maintenant $task';
+  }
+
+  @override
+  String roundTaskChangedBody(String task) {
+    return 'Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt affichent encore $task pour cette manche.';
+  }
+
+  @override
+  String roundTaskChangedMeanwhile(String task) {
+    return 'Cette manche est passée à $task pendant votre choix. Choisissez de nouveau si vous voulez toujours une autre tâche.';
+  }
+
+  @override
+  String get roundTaskChosenBody =>
+      'Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt n’affichent aucune tâche pour cette manche.';
+
+  @override
+  String get roundTaskClose => 'Fermer';
+
+  @override
+  String get roundTaskCompleted =>
+      'Le concours est terminé, donc ses tâches ne peuvent pas changer.';
+
+  @override
+  String get roundTaskDismiss => 'Fermer';
+
+  @override
+  String roundTaskFixedBody(int round) {
+    return 'La tâche pourra de nouveau changer quand tous les scores de la manche $round seront supprimés.';
+  }
+
+  @override
+  String get roundTaskLocked =>
+      'Le concours est verrouillé, donc ses tâches ne peuvent pas changer. Déverrouillez-le dans Configuration.';
+
+  @override
+  String get roundTaskMissingBody =>
+      'Une manche sans tâche ne peut pas recevoir de scores. Choisir une tâche laisse les groupes tels quels.';
+
+  @override
+  String roundTaskMissingTitle(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds ont besoin d’une tâche',
+      one: 'La manche $rounds a besoin d’une tâche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundTaskNeeded => 'A besoin d’une tâche';
+
+  @override
+  String roundTaskNotChanged(int round) {
+    return 'La tâche de la manche $round n’a pas été modifiée';
+  }
+
+  @override
+  String roundTaskOpen(int round, String task, String time) {
+    return 'Tâche de la manche $round : $task, $time. Afficher les détails';
+  }
+
+  @override
+  String roundTaskOpenFixed(int round, String task, String time) {
+    return 'Tâche de la manche $round : $task, $time. Ne peut pas être modifiée. Afficher les détails';
+  }
+
+  @override
+  String roundTaskOpenMissing(int round) {
+    return 'La manche $round a besoin d’une tâche. Choisir une tâche';
+  }
+
+  @override
+  String get roundTaskRefused =>
+      'Le concours a changé depuis l’ouverture de cette page, par exemple parce qu’un score est arrivé. La page affiche maintenant la dernière version.';
+
+  @override
   String get scoreAcceptedAutomatically => 'Officiel · auto';
 
   @override
@@ -10037,6 +10292,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String taskListBefore(int round, String task) {
+    return 'Avant celles-ci, la manche $round vole $task';
+  }
+
+  @override
   String get taskListComplete => 'Chaque manche a une tâche';
 
   @override
@@ -10052,6 +10312,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String taskListOr(String first, String last) {
     return '$first ou $last';
   }
+
+  @override
+  String taskListRange(int count, int first, int last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tâches des manches $first à $last',
+      one: 'Tâche de la manche $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskListRangeComplete =>
+      'Chaque manche de cette liste a une tâche';
 
   @override
   String taskListStatus(int done, int rounds, int missing) {

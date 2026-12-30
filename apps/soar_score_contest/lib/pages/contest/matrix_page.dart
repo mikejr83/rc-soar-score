@@ -12,7 +12,12 @@ import '../../router.dart';
 import '../../services/configuration/configuration_problem.dart';
 import '../../services/configuration/draw_readiness.dart';
 import '../../services/matrix/draw_form_check.dart';
+import '../../services/api_failure.dart';
 import '../../services/matrix/draw_form_controller.dart';
+import '../../services/matrix/draw_form_tasks.dart';
+import '../../services/matrix/matrix_tasks.dart';
+import '../../services/tasks/round_task_rules.dart';
+import '../../services/tasks/round_task_text.dart';
 import '../../services/matrix/matrix_page_data.dart';
 import '../../services/matrix/matrix_rounds_plan.dart';
 import '../../services/matrix/move_plan.dart';
@@ -23,6 +28,11 @@ import '../../widgets/matrix/draw_form_panel.dart';
 import '../../widgets/matrix/matrix_banner.dart';
 import '../../widgets/matrix/matrix_drawn_view.dart';
 import '../../widgets/matrix/move_pilot_dialog.dart';
+import '../../widgets/matrix/round_task_dialog.dart';
+import '../../widgets/discard_changes_dialog.dart';
+import '../../widgets/tasks/task_list_editor.dart';
+import '../../widgets/tasks/task_picker_dialog.dart';
+import '../../widgets/unsaved_changes_guard.dart';
 import '../../widgets/page_states/page_states.dart';
 import '../../widgets/sync/reload_on_sync.dart';
 
@@ -32,12 +42,20 @@ import '../../widgets/sync/reload_on_sync.dart';
 /// redrawn, in the same form. A failed draw never changes the page or loses
 /// the form values.
 class MatrixPage extends StatefulWidget {
-  const MatrixPage({super.key, required this.contestId, this.initialIntent});
+  const MatrixPage({
+    super.key,
+    required this.contestId,
+    this.initialIntent,
+    this.guard,
+  });
 
   final String contestId;
 
   /// The form to open once the matrix is loaded (the next-step card sets it).
   final MatrixIntent? initialIntent;
+
+  /// Asks before the page is left with tasks that are not saved (F3K).
+  final UnsavedChangesGuard? guard;
 
   @override
   State<MatrixPage> createState() => _MatrixPageState();
@@ -51,6 +69,17 @@ class _MatrixPageState extends State<MatrixPage> {
   String? _rejection;
   bool _networkFailure = false;
   bool _conflict = false;
+
+  /// Reaches the task list of the form, to move focus to a round.
+  final _editorKey = GlobalKey<TaskListEditorState>();
+
+  /// Whether the tasks are being saved on their own, without a draw.
+  bool _savingTasks = false;
+  TasksKept? _tasksKept;
+  TasksProblem? _tasksProblem;
+
+  /// What came of the last task change in the drawn matrix.
+  _TaskNotice? _taskNotice;
 
   /// The add rounds or redraw form being shown, or `null` for the matrix.
   MatrixIntent? _intent;
@@ -101,6 +130,12 @@ class _MatrixPageState extends State<MatrixPage> {
   static const Duration _pollEvery = Duration(milliseconds: 400);
 
   @override
+  void initState() {
+    super.initState();
+    widget.guard?.attach(_confirmLeave, hasChanges: () => _tasksDirty);
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _loading ??= _load();
@@ -117,12 +152,22 @@ class _MatrixPageState extends State<MatrixPage> {
         data != null &&
         !data.matrix.isEmpty &&
         !_busy) {
-      setState(() => _openForm(intent, data));
+      unawaited(_openFromLink(intent));
     }
+  }
+
+  Future<void> _openFromLink(MatrixIntent intent) async {
+    // Lets this build finish before a question may open.
+    await Future<void>.delayed(Duration.zero);
+    if (!mounted || !await _confirmLeave() || !mounted) {
+      return;
+    }
+    setState(() => _openForm(intent, _data!));
   }
 
   @override
   void dispose() {
+    widget.guard?.detach(_confirmLeave);
     _poll?.cancel();
     _form?.dispose();
     super.dispose();
@@ -223,36 +268,108 @@ class _MatrixPageState extends State<MatrixPage> {
         ? plan.lastGroups
         : plan.groupsPerRound;
     _form?.dispose();
-    _form = DrawFormController()
+    _form = DrawFormController(tasks: data.usesTasks ? data.tasks : const {})
       ..rounds.text = '$rounds'
       ..groups.text = '$groups'
       ..addListener(_onForm);
     _intent = intent;
-    _rejection = null;
-    _networkFailure = false;
-    _conflict = false;
+    _taskNotice = null;
+    _clearProblems();
     _requestId = null;
     _requestKey = null;
   }
 
-  void _closeForm() {
-    if (_busy) {
+  void _clearProblems() {
+    _rejection = null;
+    _networkFailure = false;
+    _conflict = false;
+    _tasksKept = null;
+    _tasksProblem = null;
+  }
+
+  Future<void> _closeForm() async {
+    if (_busy || !await _confirmLeave() || !mounted) {
       return;
     }
     setState(() {
       _intent = null;
       _form?.dispose();
       _form = null;
-      _rejection = null;
-      _networkFailure = false;
-      _conflict = false;
+      _clearProblems();
     });
   }
+
+  /// The tasks of the form being shown, or `null` when there is no form or
+  /// the contest has no tasks.
+  DrawFormTasks? _formTasks(MatrixPageData data) {
+    final form = _form;
+    final intent = _intent;
+    if (form == null ||
+        !data.usesTasks ||
+        (intent == null && !data.matrix.isEmpty)) {
+      return null;
+    }
+    return DrawFormTasks.of(
+      chosen: form.tasks,
+      saved: data.tasks,
+      rounds: _check(data, form).usableRounds,
+      intent: intent,
+      plan: intent == null ? null : MatrixRoundsPlan.of(data.matrix),
+    );
+  }
+
+  bool get _tasksDirty {
+    final data = _data;
+    return data != null &&
+        data.tasksEditable &&
+        (_formTasks(data)?.unsaved ?? false);
+  }
+
+  /// Whether the form or the page may be left: asks when tasks would be lost.
+  Future<bool> _confirmLeave() async {
+    if (!_tasksDirty) {
+      return true;
+    }
+    final l10n = AppLocalizations.of(context);
+    return confirmDiscard(
+      context,
+      title: UnsavedChangesGuard.closingApp
+          ? UnsavedChangesGuard.closeTitle
+          : l10n.matrixTasksLeaveTitle,
+      body: l10n.matrixTasksLeaveBody,
+      keepLabel: l10n.matrixTasksLeaveKeep,
+      discardLabel: l10n.matrixTasksLeaveDiscard,
+    );
+  }
+
+  DrawFormCheck _check(
+    MatrixPageData data,
+    DrawFormController form, {
+    bool submitted = false,
+  }) => DrawFormCheck.evaluate(
+    roundsText: form.rounds.text,
+    groupsText: form.groups.text,
+    pilots: data.scoringPilots,
+    minimumGroups: data.options?.teamProtection ?? false ? data.largestTeam : 0,
+    submitted: submitted,
+    maxRounds: data.usesTasks ? f3kMaximumRounds : null,
+  );
 
   /// Makes [data] the shown data. The form is rebuilt only when it is
   /// needed, so a reload with no matrix keeps what was typed.
   void _show(MatrixPageData data) {
+    final before = _data;
     _data = data;
+    if (_form case final form? when before != null && data.usesTasks) {
+      form.rebaseTasks(before.tasks, data.tasks);
+      if (_intent == null && before.taskRounds != data.taskRounds) {
+        final edited = form.roundsEdited;
+        form.configuredRounds = data.taskRounds;
+        if (!edited && data.taskRounds != null) {
+          form.rounds.text = '${data.taskRounds}';
+        }
+      }
+    }
     if (data.matrix.isEmpty && _form == null) {
       final options = data.options;
       final seeded = options?.drawMode == DrawMode.seededManOnMan;
@@ -265,7 +382,10 @@ class _MatrixPageState extends State<MatrixPage> {
       final l10n = AppLocalizations.of(context);
       _form = DrawFormController(
         configuredRounds:
-            fromConfiguration ?? int.tryParse(suggestion?.rounds?.trim() ?? ''),
+            fromConfiguration ??
+            (data.usesTasks ? data.taskRounds : null) ??
+            int.tryParse(suggestion?.rounds?.trim() ?? ''),
+        tasks: data.usesTasks ? data.tasks : const {},
         roundsSource: fromConfiguration != null
             ? l10n.matrixSourceConfiguration
             : l10n.matrixSourceWizard,
@@ -288,19 +408,24 @@ class _MatrixPageState extends State<MatrixPage> {
     });
   }
 
-  Future<void> _reload() async {
+  /// Loads the page again. Returns whether that worked.
+  Future<bool> _reload() async {
     try {
       final data = await _load();
       if (mounted) {
         setState(() {
           _conflict = false;
+          _tasksKept = null;
+          _tasksProblem = null;
           _show(data);
         });
       }
+      return true;
     } on Object catch (error) {
       if (mounted) {
         setState(() => _rejection = apiErrorText(error));
       }
+      return false;
     }
   }
 
@@ -350,18 +475,15 @@ class _MatrixPageState extends State<MatrixPage> {
     final options = data.options;
     final intent = _intent;
     final plan = intent == null ? null : MatrixRoundsPlan.of(data.matrix);
-    final check = DrawFormCheck.evaluate(
-      roundsText: form.rounds.text,
-      groupsText: form.groups.text,
-      pilots: data.scoringPilots,
-      minimumGroups: options?.teamProtection ?? false ? data.largestTeam : 0,
-      submitted: true,
-    );
+    final check = _check(data, form, submitted: true);
+    final tasks = _formTasks(data);
     setState(() {
       _rejection = null;
       _networkFailure = false;
+      _tasksKept = null;
+      _tasksProblem = null;
     });
-    if (!check.valid) {
+    if (!check.valid || (tasks?.missing.isNotEmpty ?? false)) {
       return;
     }
     if (confirmed) {
@@ -376,6 +498,8 @@ class _MatrixPageState extends State<MatrixPage> {
         rounds: check.rounds!,
         sizes: check.sizes,
         seeded: options?.drawMode == DrawMode.seededManOnMan,
+        tasks: tasks?.drawn ?? const {},
+        removed: tasks?.removed ?? const {},
       );
     } else {
       final firstRound = plan!.firstRound(intent);
@@ -395,6 +519,8 @@ class _MatrixPageState extends State<MatrixPage> {
         firstRound: firstRound,
         rounds: check.rounds!,
         sizes: check.sizes,
+        tasks: tasks?.drawn ?? const {},
+        removed: tasks?.removed ?? const {},
       );
     }
     if (!accepted || !mounted) {
@@ -403,12 +529,278 @@ class _MatrixPageState extends State<MatrixPage> {
     await _send(data, check);
   }
 
-  Future<void> _send(MatrixPageData data, DrawFormCheck check) async {
+  /// Saves the tasks of the first draw form without drawing.
+  Future<void> _saveTasks() async {
+    final data = _data!;
+    final tasks = _formTasks(data);
+    if (_busy || tasks == null || tasks.isEmpty) {
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _savingTasks = true;
+      _tasksKept = null;
+      _tasksProblem = null;
+    });
+    final saved = await _storeTasks(data, tasks, drawing: false);
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _busy = false;
+      _savingTasks = false;
+    });
+    if (saved != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).matrixTasksSavedOnly),
+        ),
+      );
+    }
+  }
+
+  /// Stores the form's [tasks] when they changed, and shows why when that
+  /// fails. Returns the data with them, or `null` when it failed.
+  ///
+  /// A redraw with fewer rounds keeps the tasks of the removed rounds for
+  /// now: until the redraw succeeds those rounds are still in the matrix.
+  Future<MatrixPageData?> _storeTasks(
+    MatrixPageData data,
+    DrawFormTasks tasks, {
+    required bool drawing,
+  }) async {
+    final client = apiClientOf(context);
+    final intent = _intent;
+    if (client == null) {
+      return null;
+    }
+    final request = data.taskRequest(
+      changed: tasks.drawn,
+      remove: intent == null ? (round) => round > tasks.lastRound : null,
+    );
+    if (request == null) {
+      return data;
+    }
+    try {
+      final saved = await client.saveConfiguration(data.contest.id, request);
+      final next = data.withConfiguration(saved);
+      if (mounted) {
+        ContestScope.maybeOf(context)?.reload().ignore();
+        setState(() {
+          _data = next;
+          if (intent == null) {
+            _form?.tasksSaved(tasks.lastRound, configured: next.taskRounds);
+          }
+        });
+      }
+      return next;
+    } on Object catch (error) {
+      if (mounted) {
+        setState(
+          () => _tasksProblem = (
+            drawing: drawing,
+            stale: error is ApiHttpError && error.statusCode == 409,
+            reason: ApiFailure.of(error).sentence,
+          ),
+        );
+      }
+      return null;
+    }
+  }
+
+  /// Removes the tasks of the rounds a redraw took out of the matrix.
+  /// Returns whether they are gone.
+  Future<bool> _dropTasks(
+    ApiClient client,
+    MatrixPageData data,
+    Set<int> rounds,
+  ) async {
+    final request = data.taskRequest(remove: rounds.contains);
+    if (request == null) {
+      return true;
+    }
+    try {
+      await client.saveConfiguration(data.contest.id, request);
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Shows the task of [round] and changes it when the director wants to.
+  /// A round without a task goes straight to choosing one.
+  Future<void> _openTask(int round) async {
+    final data = _data;
+    if (data == null || _busy) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final before = data.tasks[round];
+    final scored = data.scoredRounds.contains(round);
+    final block = data.contest.adminLock == AdminLock.locked
+        ? l10n.roundTaskLocked
+        : !data.tasksEditable
+        ? l10n.roundTaskCompleted
+        : null;
+    if (before != null || scored || block != null) {
+      final change = await showRoundTaskDialog(
+        context,
+        round: round,
+        task: before,
+        scored: scored,
+        block: block,
+      );
+      if (!change || !mounted) {
+        return;
+      }
+    }
+    final picked = await showTaskPicker(
+      context,
+      round: round,
+      rounds: MatrixRoundsPlan.of(data.matrix).lastRound,
+      tasks: data.tasks,
+    );
+    if (picked == null || picked == before || !mounted) {
+      return;
+    }
+    // A sync can reload the page while the picker is open. The save would then
+    // go out on the new revision and replace a task the director never saw.
+    final now = _data?.tasks[round];
+    if (now != before && now != picked) {
+      setState(
+        () => _taskNotice = (
+          failed: true,
+          title: l10n.roundTaskNotChanged(round),
+          text: now == null
+              ? l10n.roundTaskRefused
+              : l10n.roundTaskChangedMeanwhile(_taskNamed(l10n, now)),
+        ),
+      );
+      return;
+    }
+    await _changeTask(round, picked);
+  }
+
+  String _taskNamed(AppLocalizations l10n, F3kTask task) =>
+      '${taskTitle(l10n, task)} (${taskTime(l10n, task)})';
+
+  /// Saves [task] as the task of the drawn round [round]. The groups stay.
+  Future<void> _changeTask(int round, F3kTask task) async {
+    final data = _data!;
+    final client = apiClientOf(context);
+    if (client == null || _busy) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final before = data.tasks[round];
+    final request = data.taskRequest(changed: {round: task});
+    if (request == null) {
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _taskNotice = null;
+    });
+    try {
+      final saved = await client.saveConfiguration(data.contest.id, request);
+      if (!mounted) {
+        return;
+      }
+      ContestScope.maybeOf(context)?.reload().ignore();
+      final warning = saved.recalculationWarning;
+      setState(() {
+        _busy = false;
+        _data = data.withConfiguration(saved);
+        _taskNotice = (
+          failed: false,
+          title: l10n.roundTaskChanged(round, _taskNamed(l10n, task)),
+          text: [
+            before == null
+                ? l10n.roundTaskChosenBody
+                : l10n.roundTaskChangedBody(_taskNamed(l10n, before)),
+            ?warning,
+          ].join(' '),
+        );
+      });
+    } on Object catch (error) {
+      if (!mounted) {
+        return;
+      }
+      final changed = error is ApiHttpError && error.statusCode == 409;
+      setState(() {
+        _busy = false;
+        if (!changed) {
+          _taskNotice = (
+            failed: true,
+            title: l10n.roundTaskNotChanged(round),
+            text: ApiFailure.of(error).sentence,
+          );
+        }
+      });
+      if (changed) {
+        // The page holds an old version: show why only once it is current.
+        final fresh = await _reload();
+        if (mounted) {
+          setState(
+            () => _taskNotice = (
+              failed: true,
+              title: l10n.roundTaskNotChanged(round),
+              text: fresh
+                  ? l10n.roundTaskRefused
+                  : ApiFailure.of(error).sentence,
+            ),
+          );
+        }
+      }
+    }
+  }
+
+  Widget? _noticeBanner(AppLocalizations l10n) {
+    final notice = _taskNotice;
+    if (notice == null) {
+      return null;
+    }
+    return PageBanner(
+      key: const ValueKey('banner-task-change'),
+      kind: notice.failed ? PageBannerKind.alert : PageBannerKind.success,
+      shape: PageBannerShape.card,
+      icon: notice.failed ? Icons.error_outline : Icons.check_circle_outline,
+      title: notice.title,
+      text: notice.text,
+      actions: [
+        PageBannerAction(
+          l10n.roundTaskDismiss,
+          () => setState(() => _taskNotice = null),
+          key: const ValueKey('dismiss-task-change'),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _send(MatrixPageData shown, DrawFormCheck check) async {
     final client = apiClientOf(context);
     if (client == null) {
       return;
     }
     final form = _form!;
+    var data = shown;
+    final tasks = _formTasks(data);
+    if (tasks != null) {
+      setState(() => _busy = true);
+      final saved = await _storeTasks(data, tasks, drawing: true);
+      if (!mounted) {
+        return;
+      }
+      if (saved == null || _cancelRequested) {
+        setState(() {
+          _busy = false;
+          _tasksKept = saved == null ? null : TasksKept.cancelled;
+          _unwatch();
+        });
+        return;
+      }
+      data = saved;
+    }
     final intent = _intent;
     final plan = intent == null ? null : MatrixRoundsPlan.of(data.matrix);
     final key =
@@ -456,6 +848,12 @@ class _MatrixPageState extends State<MatrixPage> {
         return;
       }
       _unwatch();
+      final dropped = intent == MatrixIntent.redraw && tasks != null
+          ? await _dropTasks(client, data, tasks.removed.keys.toSet())
+          : true;
+      if (!mounted) {
+        return;
+      }
       // The draw changes the contest too (the first one makes it Ready), and
       // the shell and the workspace act on the revision the shell holds.
       ContestScope.maybeOf(context)?.reload().ignore();
@@ -485,6 +883,7 @@ class _MatrixPageState extends State<MatrixPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(switch (intent) {
+            _ when !dropped => l10n.matrixTasksRemovalFailed,
             null => l10n.matrixDrawn,
             MatrixIntent.addRounds => l10n.matrixRoundsAdded,
             MatrixIntent.redraw => l10n.matrixRoundsRedrawn,
@@ -500,6 +899,7 @@ class _MatrixPageState extends State<MatrixPage> {
         setState(() {
           _busy = false;
           _networkFailure = true;
+          _tasksKept = tasks == null ? null : TasksKept.noAnswer;
         });
       }
     } on ApiHttpError catch (error) {
@@ -510,12 +910,21 @@ class _MatrixPageState extends State<MatrixPage> {
           // The next draw is a new request.
           _requestId = null;
           _requestKey = null;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context).drawCancelled)),
-          );
+          if (tasks == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(AppLocalizations.of(context).drawCancelled),
+              ),
+            );
+          }
         }
         setState(() {
           _busy = false;
+          _tasksKept = tasks == null
+              ? null
+              : cancelled
+              ? TasksKept.cancelled
+              : TasksKept.failed;
           if (cancelled) {
             // Nothing to show: the form and the page are as they were.
           } else if (error.statusCode == 409 &&
@@ -531,6 +940,7 @@ class _MatrixPageState extends State<MatrixPage> {
       if (mounted) {
         setState(() {
           _busy = false;
+          _tasksKept = tasks == null ? null : TasksKept.failed;
           _rejection = apiErrorText(error);
         });
       }
@@ -712,7 +1122,10 @@ class _MatrixPageState extends State<MatrixPage> {
   );
 
   Widget _withSavedNotice(MatrixPageData data, Widget form) {
-    if (!_wizardDrawFailed || _busy || !data.matrix.isEmpty) {
+    if (!_wizardDrawFailed ||
+        _busy ||
+        _tasksProblem != null ||
+        !data.matrix.isEmpty) {
       return form;
     }
     final l10n = AppLocalizations.of(context);
@@ -724,7 +1137,9 @@ class _MatrixPageState extends State<MatrixPage> {
           key: const ValueKey('banner-contest-saved'),
           kind: MatrixBannerKind.warning,
           icon: Icons.check_circle_outline,
-          title: l10n.matrixContestSavedTitle,
+          title: data.usesTasks
+              ? l10n.matrixTasksContestSaved
+              : l10n.matrixContestSavedTitle,
           body: l10n.matrixContestSavedBody,
         ),
         form,
@@ -755,6 +1170,8 @@ class _MatrixPageState extends State<MatrixPage> {
           onRedraw: () => setState(() => _openForm(MatrixIntent.redraw, data)),
           onMovePilot: _movePilot,
           moveBlock: _moveBlock(data, AppLocalizations.of(context)),
+          onTask: _openTask,
+          notice: _noticeBanner(AppLocalizations.of(context)),
         );
       }
       if (form == null) {
@@ -786,6 +1203,12 @@ class _MatrixPageState extends State<MatrixPage> {
                 intent: _intent,
                 plan: _intent == null ? null : MatrixRoundsPlan.of(data.matrix),
                 onBack: _intent == null ? null : _closeForm,
+                editorKey: _editorKey,
+                onSaveTasks: _saveTasks,
+                savingTasks: _savingTasks,
+                // The notice above the form already says the tasks are saved.
+                tasksKept: _wizardDrawFailed ? null : _tasksKept,
+                tasksProblem: _tasksProblem,
               ),
             ),
           ),
@@ -794,6 +1217,9 @@ class _MatrixPageState extends State<MatrixPage> {
     },
   );
 }
+
+/// What came of changing the task of a drawn round.
+typedef _TaskNotice = ({bool failed, String title, String text});
 
 class _Loading extends StatelessWidget {
   const _Loading();

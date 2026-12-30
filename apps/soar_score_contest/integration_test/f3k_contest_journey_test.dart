@@ -10,27 +10,29 @@ import 'package:soar_score_core/soar_score_core.dart';
 import 'journey/journey.dart';
 import 'support/interact.dart';
 import 'support/launch_app.dart';
+import 'support/open_demo_contest.dart';
 import 'support/pump_until_gone.dart';
 import 'support/wizard_steps.dart';
 
 /// F3K from the wizard: a contest whose rounds each fly a task, created with
-/// tasks picked by hand and suggested, then copied.
+/// tasks picked by hand and suggested, then copied, then drawn on the Matrix
+/// page with changed tasks.
 ///
 /// This flow keeps its own launch because the lifecycle journey is F5J
 /// specific: only F3K has the Tasks step, and its scores are attempts rather
-/// than a flight, a landing and a launch height. #1284 extends it with the
-/// draw, scoring and results.
+/// than a flight, a landing and a launch height. #1284 extends it with
+/// scoring and results.
 /// See "Standalone files" in `apps/soar_score_contest/AGENTS.md`.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('F3K contest: wizard with tasks, saved tasks, copy', (
+  testWidgets('F3K contest: wizard with tasks, copy, draw with tasks', (
     tester,
   ) async {
     final journey = Journey(tester, binding);
     await _runJourney(journey);
     journey.finish();
-  }, timeout: const Timeout(Duration(minutes: 6)));
+  }, timeout: const Timeout(Duration(minutes: 8)));
 }
 
 const _contestName = 'E2E F3K 2026';
@@ -161,6 +163,77 @@ Future<void> _runJourney(Journey journey) async {
       expect(copy.config.coreOptions.roundTasks, saved);
     });
   });
+
+  await journey.phase(3, 'Matrix: tasks and the draw', () async {
+    Future<Map<int, String>> tasks() async => {
+      for (final task in (await _configurationOf(
+        tester,
+        _contestName,
+      )).config.coreOptions.roundTasks)
+        task.round: task.task,
+    };
+
+    await journey.step('A new round needs a task before the draw', () async {
+      await goToMainPage(tester);
+      await openContest(tester, _contestName);
+      await tapRail(tester, 'Matrix');
+      await pumpUntilFound(tester, _key('draw-rounds'));
+      await enterIn(tester, _key('draw-rounds'), '${_rounds + 1}');
+      await enterIn(tester, _key('draw-groups'), '1');
+      await pumpUntilFound(tester, find.text('Round 6 needs a task.'));
+      expect(_key('small-groups'), findsOneWidget);
+      await _choose(tester, round: 6, letter: 'K');
+      await pumpUntilGone(tester, find.text('Round 6 needs a task.'));
+    });
+
+    await journey.step('Save the tasks without drawing', () async {
+      await tapVisible(tester, _key('save-tasks'));
+      await pumpUntilFound(tester, find.text('The tasks are saved'));
+      expect((await tasks())[6], 'K');
+      expect(_key('draw-button'), findsOneWidget);
+    });
+
+    await journey.step('Draw, and change a task in a round heading', () async {
+      await tapVisible(tester, _key('draw-button'));
+      await pumpUntilFound(tester, _key('confirm-tasks'));
+      await tester.tap(_key('confirm-draw'));
+      await pumpUntilFound(tester, _key('round-task-1'));
+
+      await tester.tap(_key('round-task-1'));
+      await pumpUntilFound(tester, _key('change-round-task'));
+      await tester.tap(_key('change-round-task'));
+      await _use(tester, letter: 'N');
+      await pumpUntilFound(tester, _key('banner-task-change'));
+      expect((await tasks())[1], 'N');
+      expect(find.textContaining('configuration changed'), findsNothing);
+    });
+
+    await journey.step('Redraw fewer rounds, and their tasks go', () async {
+      await tapVisible(tester, _key('redraw-rounds'));
+      await pumpUntilFound(tester, _key('draw-rounds'));
+      await enterIn(tester, _key('draw-rounds'), '$_rounds');
+      await pumpUntilFound(tester, _key('removed-tasks'));
+      await tapVisible(tester, _key('draw-button'));
+      await pumpUntilFound(tester, _key('confirm-removed-tasks'));
+      await tester.tap(_key('confirm-rounds'));
+      await pumpUntilFound(tester, find.text('Rounds redrawn.'));
+      final left = await tasks();
+      expect(left.keys, [1, 2, 3, 4, 5]);
+      expect(left[1], 'N');
+    });
+
+    await journey.step('Add a round with its task', () async {
+      await pumpUntilFound(tester, _key('add-rounds'));
+      await tapVisible(tester, _key('add-rounds'));
+      await pumpUntilFound(tester, _key('suggest-tasks'));
+      await tapVisible(tester, _key('suggest-tasks'));
+      await tapVisible(tester, _key('draw-button'));
+      await pumpUntilFound(tester, _key('confirm-tasks'));
+      await tester.tap(_key('confirm-rounds'));
+      await pumpUntilFound(tester, find.text('Rounds added.'));
+      expect((await tasks()).keys, [1, 2, 3, 4, 5, 6]);
+    });
+  });
 }
 
 /// Picks task [letter] for [round], in its [variant] when given.
@@ -171,6 +244,15 @@ Future<void> _choose(
   String? variant,
 }) async {
   await tapVisible(tester, _key('choose-task-$round'));
+  await _use(tester, letter: letter, variant: variant);
+}
+
+/// Picks task [letter] in the open task picker.
+Future<void> _use(
+  WidgetTester tester, {
+  required String letter,
+  String? variant,
+}) async {
   await pumpUntilFound(tester, _key('task-option-$letter'));
   await tapVisible(tester, _key('task-option-$letter'));
   if (variant != null) {

@@ -1,21 +1,24 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
-import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
+import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/collapsible_areas_provider.dart';
 import 'package:soar_score_contest/contest_draft_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
-import 'package:soar_score_contest/services/collapsible_areas/collapsible_areas_controller.dart';
-import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
 import 'package:soar_score_contest/pages/contest/matrix_page.dart';
+import 'package:soar_score_contest/services/collapsible_areas/collapsible_areas_controller.dart';
 import 'package:soar_score_contest/services/matrix/matrix_rounds_plan.dart';
+import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
+import 'package:soar_score_contest/services/sync/app_sync.dart';
+import 'package:soar_score_contest/widgets/contest_scope.dart';
+import 'package:soar_score_contest/widgets/unsaved_changes_guard.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 const String matrixContestId = '019c0000-0000-7000-8000-000000000017';
@@ -58,6 +61,29 @@ ContestConfigurationRevision matrixConfiguration([
   revisionNumber: 14,
   disciplineProfileId: Id.parse('019c0000-0000-7000-8000-0000000000d1'),
   config: ContestConfig(core: core, discipline: const {}),
+  createdBy: _actor,
+  createdAt: _created,
+);
+
+/// A saved F3K configuration with [tasks] by round number.
+ContestConfigurationRevision f3kConfiguration(
+  Map<int, String> tasks, {
+  Map<String, Object?> core = const {},
+}) => ContestConfigurationRevision(
+  id: Id.parse('019c0000-0000-7000-8000-0000000000a1'),
+  contestId: contestId,
+  revisionNumber: 14,
+  disciplineProfileId: SystemDisciplineProfiles.f3kId,
+  config: ContestConfig(
+    core: {
+      ...core,
+      'round_tasks': [
+        for (final MapEntry(:key, :value) in tasks.entries)
+          {'round': key, 'task': value},
+      ],
+    },
+    discipline: const {},
+  ),
   createdBy: _actor,
   createdAt: _created,
 );
@@ -235,8 +261,28 @@ class MatrixServer {
   }) : contest = contest ?? matrixContest();
 
   Contest contest;
-  final ContestConfigurationRevision? configuration;
+  ContestConfigurationRevision? configuration;
   CurrentMatrix? matrix;
+
+  /// The bodies of the configuration saves received. A save is answered with
+  /// the next revision, unless [saveStatus] says otherwise (then with
+  /// [saveCode] and [saveError]).
+  final List<Map<String, dynamic>> saves = [];
+  int saveStatus = 201;
+  String saveCode = 'stale_revision';
+  String saveError = 'the configuration has changed';
+
+  /// While set, a save waits here before it is answered.
+  Completer<void>? holdSave;
+
+  /// What a redraw leaves; the matrix as it stands when `null`.
+  CurrentMatrix? redrawn;
+
+  /// The tasks stored now, as `{round: code}`.
+  Map<int, String> get storedTasks => {
+    for (final task in configuration!.config.coreOptions.roundTasks)
+      task.round: task.task,
+  };
   int drawStatus;
   String drawError;
   bool offline;
@@ -446,7 +492,32 @@ class MatrixServer {
           'error': {'code': redrawCode, 'message': redrawError},
         }, redrawStatus);
       }
+      matrix = redrawn ?? matrix;
       return _json((matrix ?? CurrentMatrix()).toJson(), 201);
+    }
+    if (request.method == 'POST' && path.endsWith('/configuration')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      saves.add(body);
+      await holdSave?.future;
+      if (saveStatus != 201) {
+        return _json({
+          'error': {'code': saveCode, 'message': saveError},
+        }, saveStatus);
+      }
+      final before = configuration!;
+      configuration = ContestConfigurationRevision(
+        id: before.id,
+        contestId: contestId,
+        revisionNumber: before.revisionNumber + 1,
+        disciplineProfileId: before.disciplineProfileId,
+        config: ContestConfig.fromJson(body['config'] as Map<String, Object?>),
+        createdBy: _actor,
+        createdAt: _created,
+      );
+      return _json({
+        'configuration': configuration!.toJson(),
+        'contest': contest.toJson(),
+      }, 201);
     }
     if (request.method == 'POST' && path.endsWith('/matrix/draws')) {
       draws.add(jsonDecode(request.body) as Map<String, dynamic>);
@@ -579,9 +650,15 @@ Future<void> pumpMatrixPage(
   ContestDraftStore? drafts,
   CollapsibleAreasController? areas,
   MatrixIntent? intent,
+  UnsavedChangesGuard? guard,
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
 
   /// The shell's contest and reload, when the test watches them.
   ContestScope? shell,
+
+  /// The device's sync, when the test makes one happen.
+  AppSync? sync,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -589,8 +666,18 @@ Future<void> pumpMatrixPage(
   Widget page = MaterialApp(
     localizationsDelegates: appLocalizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    theme: ThemeData(brightness: brightness),
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(textScale)),
+      child: child!,
+    ),
     home: Scaffold(
-      body: MatrixPage(contestId: matrixContestId, initialIntent: intent),
+      body: MatrixPage(
+        contestId: matrixContestId,
+        initialIntent: intent,
+        guard: guard,
+      ),
     ),
   );
   if (shell != null) {
@@ -602,6 +689,9 @@ Future<void> pumpMatrixPage(
   }
   if (areas != null) {
     page = CollapsibleAreasInherited(controller: areas, child: page);
+  }
+  if (sync != null) {
+    page = AppSyncInherited(sync: sync, child: page);
   }
   await tester.pumpWidget(
     ApiClientInherited(
