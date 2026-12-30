@@ -947,6 +947,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get configDiscardAndLeave => 'Descartar y salir';
 
   @override
+  String get configDrawPurposeTasks =>
+      'Cómo la página Matriz reparte a los pilotos en grupos, y la tarea de cada ronda.';
+
+  @override
   String get configFixTurnOffTeamProtection =>
       'Desactivar protección de equipo';
 
@@ -1234,6 +1238,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get configSummaryOnly => 'Solo resumen';
+
+  @override
+  String get configTasksChange => 'Cambiar en la página Matriz';
+
+  @override
+  String get configTasksHelp =>
+      'Cada ronda se vuela con una tarea. Las tareas se eligen en la página Matriz.';
+
+  @override
+  String get configTasksNone => 'Aún no hay tareas elegidas';
+
+  @override
+  String get configTasksTitle => 'Tareas de las rondas';
 
   @override
   String configUpdatedRevision(int revision) {
@@ -12642,6 +12659,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get workspaceCompleteButton => 'Completar concurso';
 
   @override
+  String workspaceCompleteFewRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Solo se han volado $count rondas',
+      one: 'Solo se ha volado 1 ronda',
+      zero: 'No se ha volado ninguna ronda',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workspaceCompleteLifecycle =>
       'Ciclo de vida: En curso → Completado';
 
@@ -12831,4 +12860,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.';
+
+  @override
+  String get workspaceTasksChoose => 'Elegir tareas';
+
+  @override
+  String get workspaceTasksLocked =>
+      'La administración está bloqueada, así que las tareas no pueden cambiar hasta que la desbloquees.';
+
+  @override
+  String get workspaceTasksNeeded =>
+      'Cada ronda necesita una tarea antes de poder sortear la matriz. Elígelas en la página Matriz.';
+
+  @override
+  String workspaceTasksReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rondas, todas con tarea.',
+      one: '1 ronda, con tarea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workspaceTasksRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rondas',
+      one: '1 ronda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceTasksThen => 'Después, elige las tareas.';
 }

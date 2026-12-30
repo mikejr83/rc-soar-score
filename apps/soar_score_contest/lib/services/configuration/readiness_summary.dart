@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../matrix/fairness_view.dart';
+import '../tasks/round_task_text.dart';
 import 'config_phase.dart';
 import 'configuration_data.dart';
 import 'configuration_draft.dart';
@@ -44,6 +46,7 @@ class ReadinessSummary {
   factory ReadinessSummary.of(
     ConfigurationData data,
     ConfigurationDraft? draft,
+    AppLocalizations l10n,
   ) {
     // A completed contest is finished, not a problem state: no draw, no sync.
     if (data.phase == ConfigPhase.completed) {
@@ -66,6 +69,32 @@ class ReadinessSummary {
         scoringPilots: pilots,
         matrixDrawn: false,
       );
+      if (readiness.enabled && data.usesTasks) {
+        final tasks = data.roundTasks;
+        final missing = [
+          for (final MapEntry(key: round, value: task) in tasks.entries)
+            if (task == null) round,
+        ];
+        if (tasks.isEmpty || missing.isNotEmpty) {
+          return ReadinessSummary(
+            icon: Icons.block,
+            title: 'Can’t be drawn yet',
+            ok: false,
+            facts: const [],
+            lines: [
+              ReadinessLine(
+                icon: Icons.assignment_late_outlined,
+                text: tasks.isEmpty
+                    ? l10n.configTasksNone
+                    : l10n.roundTaskMissingTitle(
+                        missing.length,
+                        roundNumbers(l10n, missing),
+                      ),
+              ),
+            ],
+          );
+        }
+      }
       if (readiness.enabled) {
         return ReadinessSummary(
           icon: Icons.check_circle,
@@ -106,6 +135,10 @@ class ReadinessSummary {
     final differences = <String>[];
     final saved = draft?.saved ?? const <String, Object?>{};
     for (final key in matrix.drawnWith.keys) {
+      // A setting the discipline does not offer can't be compared here.
+      if (draft?.catalog.byKey.containsKey(key) == false) {
+        continue;
+      }
       final drawn = matrix.drawnWith[key];
       final now = saved[key];
       if (drawn != null && now != null && '$drawn' != '$now') {

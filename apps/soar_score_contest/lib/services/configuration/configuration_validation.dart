@@ -1,6 +1,5 @@
-import 'package:soar_score_core/soar_score_core.dart';
-
 import 'configuration_draft.dart';
+import 'discipline_settings.dart';
 import 'setting_def.dart';
 import 'setting_keys.dart';
 import 'setting_values.dart';
@@ -137,9 +136,7 @@ class ConfigurationValidation {
 
   void _landingTable() {
     final profile = draft.catalog.profile;
-    final needsTable =
-        profile != null &&
-        profile.configFields.any((f) => f.fieldType == ConfigFieldType.landing);
+    final needsTable = profile != null && profile.usesLandingTable;
     if (needsTable && SettingValues.isBlank(draft[SettingKeys.landingTable])) {
       _errors[SettingKeys.landingTable] = 'Choose a landing table.';
     }

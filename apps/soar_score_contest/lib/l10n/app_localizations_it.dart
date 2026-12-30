@@ -945,6 +945,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get configDiscardAndLeave => 'Scarta e vai';
 
   @override
+  String get configDrawPurposeTasks =>
+      'Come la pagina Matrice divide i piloti in gruppi, e il compito di ogni round.';
+
+  @override
   String get configFixTurnOffTeamProtection => 'Disattiva protezione squadra';
 
   @override
@@ -1232,6 +1236,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get configSummaryOnly => 'Solo riepilogo';
+
+  @override
+  String get configTasksChange => 'Modifica nella pagina Matrice';
+
+  @override
+  String get configTasksHelp =>
+      'Ogni round si vola con un compito. I compiti si scelgono nella pagina Matrice.';
+
+  @override
+  String get configTasksNone => 'Nessun compito ancora scelto';
+
+  @override
+  String get configTasksTitle => 'Compiti dei round';
 
   @override
   String configUpdatedRevision(int revision) {
@@ -12640,6 +12657,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get workspaceCompleteButton => 'Completa gara';
 
   @override
+  String workspaceCompleteFewRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sono stati volati solo $count round',
+      one: 'È stato volato solo 1 round',
+      zero: 'Nessun round è stato volato',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workspaceCompleteLifecycle =>
       'Ciclo di vita: In corso → Completata';
 
@@ -12827,4 +12856,40 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.';
+
+  @override
+  String get workspaceTasksChoose => 'Scegli i compiti';
+
+  @override
+  String get workspaceTasksLocked =>
+      'L’amministrazione è bloccata, quindi i compiti non possono cambiare finché non la sblocchi.';
+
+  @override
+  String get workspaceTasksNeeded =>
+      'Ogni round ha bisogno di un compito prima di poter sorteggiare la matrice. Sceglili nella pagina Matrice.';
+
+  @override
+  String workspaceTasksReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round, tutti con un compito.',
+      one: '1 round, con un compito.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workspaceTasksRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceTasksThen => 'Poi scegli i compiti.';
 }

@@ -965,6 +965,10 @@
     "description": "Confirm button of the unsaved-changes dialog."
   },
   "configDiscardAndLeave": "Abandonner et quitter",
+  "configDrawPurposeTasks": "Comment la page Matrice répartit les pilotes en groupes, et la tâche de chaque manche.",
+  "@configDrawPurposeTasks": {
+    "description": "Line under the Draw options title on the configuration page of an F3K contest."
+  },
   "@configFixTurnOffTeamProtection": {
     "description": "Fix action to turn off team protection."
   },
@@ -1400,6 +1404,22 @@
   "@configSummaryOnly": {
     "description": "Chip on the participants section: the list is a summary."
   },
+  "@configTasksChange": {
+    "description": "Link from the read-only list of round tasks to the Matrix page."
+  },
+  "configTasksChange": "Modifier sur la page Matrice",
+  "@configTasksHelp": {
+    "description": "Help under the heading of the read-only list of round tasks on the configuration page."
+  },
+  "configTasksHelp": "Chaque manche se vole selon une tâche. Les tâches se choisissent sur la page Matrice.",
+  "@configTasksNone": {
+    "description": "Shown when an F3K contest has no round tasks at all, on the configuration page and as a setup checklist row."
+  },
+  "configTasksNone": "Aucune tâche choisie pour l’instant",
+  "@configTasksTitle": {
+    "description": "Heading of the read-only list of round tasks on the configuration page (F3K)."
+  },
+  "configTasksTitle": "Tâches des manches",
   "configUpdatedRevision": "La révision {revision} a été enregistrée depuis un autre appareil. Cette page affiche désormais la dernière version. Vos modifications non enregistrées sont conservées ; vérifiez-les avant de réenregistrer.",
   "@configUpdatedRevision": {
     "description": "Body when another device saved a revision.",
@@ -17007,6 +17027,15 @@
     "description": "Body of the complete-contest dialog."
   },
   "workspaceCompleteButton": "Finaliser la compétition",
+  "@workspaceCompleteFewRounds": {
+    "description": "Warning in the Complete contest dialog when fewer than five F3K rounds have a score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceCompleteFewRounds": "{count, plural, =0{Aucune manche n’a été volée} =1{Seulement 1 manche a été volée} other{Seulement {count} manches ont été volées}}",
   "@workspaceCompleteButton": {
     "description": "Confirm button of the complete-contest dialog."
   },
@@ -17263,6 +17292,40 @@
   "workspaceStatusTitle": "Statut",
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
+  },
+  "workspaceTasksChoose": "Choisir les tâches",
+  "@workspaceTasksChoose": {
+    "description": "Title and button of the workspace's next step when an F3K round has no task."
+  },
+  "workspaceTasksLocked": "L’administration est verrouillée : les tâches ne peuvent pas changer tant que vous ne la déverrouillez pas.",
+  "@workspaceTasksLocked": {
+    "description": "Text of the Choose tasks next step while administration is locked."
+  },
+  "workspaceTasksNeeded": "Chaque manche a besoin d’une tâche avant le tirage de la matrice. Choisissez-les sur la page Matrice.",
+  "@workspaceTasksNeeded": {
+    "description": "Text of the Choose tasks next step and checklist row before the draw."
+  },
+  "workspaceTasksReady": "{count, plural, =1{1 manche, avec une tâche.} other{{count} manches, toutes avec une tâche.}}",
+  "@workspaceTasksReady": {
+    "description": "Sentence in the Draw the matrix next step of an F3K contest.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceTasksRounds": "{count, plural, =1{1 manche} other{{count} manches}}",
+  "@workspaceTasksRounds": {
+    "description": "Detail of the setup checklist row when every round has a task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceTasksThen": "Choisissez ensuite les tâches.",
+  "@workspaceTasksThen": {
+    "description": "Note beside Unlock administration when the next step is choosing tasks."
   },
   "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.",
   "importWizardLinksOnly": "Aucune information de participant ne change. L'importation enregistre à quel participant correspond chaque pilote GliderScore, afin que la prochaine importation les reconnaisse.",

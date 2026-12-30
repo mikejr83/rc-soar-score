@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +13,7 @@ import 'package:soar_score_contest/pages/contest/configuration_page.dart';
 import 'package:soar_score_contest/services/configuration/setting_keys.dart';
 import 'package:soar_score_contest/services/new_contest/wizard_discipline.dart';
 import 'package:soar_score_contest/widgets/configuration/fixed_chip.dart';
+import 'package:soar_score_contest/widgets/configuration/round_tasks_summary.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/configuration_fixtures.dart';
@@ -730,5 +733,131 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
     expect(find.text('Contest details'), findsWidgets);
+  });
+
+  group('F3K', () {
+    ContestConfigurationRevision revision(Map<int, String> tasks) =>
+        configRevision(
+          1,
+          core: {
+            'round_tasks': [
+              for (final MapEntry(:key, :value) in tasks.entries)
+                {'round': key, 'task': value},
+            ],
+          },
+          profile: SystemDisciplineProfiles.f3k,
+        );
+    ConfigServer server(Map<int, String> tasks, {CurrentMatrix? matrix}) =>
+        ConfigServer(
+          revision: revision(tasks),
+          participations: [for (var n = 1; n <= 4; n++) configParticipation(n)],
+          matrix: matrix,
+        );
+    Finder field(String key) =>
+        find.byKey(ValueKey('field-$key'), skipOffstage: false);
+    final summary = find.byType(RoundTasksSummary, skipOffstage: false);
+    Finder inSummary(String text) => find.descendant(
+      of: summary,
+      matching: find.textContaining(text, skipOffstage: false),
+      skipOffstage: false,
+    );
+
+    testWidgets('offers no seeded draw, lanes or landing table', (
+      tester,
+    ) async {
+      await _pump(tester, server({1: 'A10'}));
+      for (final key in [
+        SettingKeys.drawMode,
+        SettingKeys.preliminaryRounds,
+        SettingKeys.intendedTotalRounds,
+        SettingKeys.laneMode,
+      ]) {
+        expect(field(key), findsNothing, reason: key);
+      }
+      expect(field(SettingKeys.allowBackToBack), findsOneWidget);
+      expect(find.text('Landing table', skipOffstage: false), findsNothing);
+      expect(
+        find.text(_l10n.configDrawPurposeTasks, skipOffstage: false),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('lists the task of each round, with a link to the Matrix', (
+      tester,
+    ) async {
+      await _pump(tester, server({1: 'A7', 3: 'G'}));
+      expect(inSummary('A: Last flight (7:00)'), findsOneWidget);
+      expect(inSummary('No task yet'), findsOneWidget);
+      expect(inSummary('G: Five longest flights'), findsOneWidget);
+      expect(inSummary('Change on the Matrix page'), findsOneWidget);
+      // The draw waits for round 2.
+      expect(find.text('Can’t be drawn yet'), findsOneWidget);
+      expect(find.text('Round 2 needs a task'), findsOneWidget);
+    });
+
+    testWidgets('is ready to draw once every round has a task', (tester) async {
+      await _pump(tester, server({1: 'A10', 2: 'G'}));
+      expect(find.text('Ready to draw'), findsOneWidget);
+    });
+
+    testWidgets('says when no task is chosen', (tester) async {
+      await _pump(tester, server({}));
+      expect(inSummary('No tasks chosen yet'), findsOneWidget);
+    });
+
+    testWidgets('saving keeps the tasks, Man on Man and no lanes', (
+      tester,
+    ) async {
+      final f3k = server({1: 'A10', 2: 'G'});
+      await _pump(tester, f3k);
+      await _segment(tester, SettingKeys.roundingMode, 'Truncate');
+      await tester.tap(_saveButton);
+      await tester.pumpAndSettle();
+      if (_confirmSave.evaluate().isNotEmpty) {
+        await tester.tap(_confirmSave);
+        await tester.pumpAndSettle();
+      }
+      final core = (f3k.saved!['config'] as Map)['core'] as Map;
+      expect(core['round_tasks'], hasLength(2));
+      expect(core['draw_mode'], 'StandardManOnMan');
+      expect(core['lane_mode'], 'None');
+    });
+
+    testWidgets('opens when the matrix was drawn with lanes', (tester) async {
+      // Copied, because the fixture's draw configuration is constant.
+      final json = jsonDecode(
+        jsonEncode(configDrawnMatrix().toJson()),
+      ) as Map<String, dynamic>;
+      ((json['revision'] as Map)['draw_config'] as Map)['lane_mode'] = 'Random';
+      await _pump(
+        tester,
+        server({1: 'A10'}, matrix: CurrentMatrix.fromJson(json)),
+      );
+      expect(tester.takeException(), isNull);
+      expect(inSummary('No task yet'), findsNWidgets(3));
+    });
+
+    testWidgets('fits a phone at 130% text', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _pump(
+        tester,
+        server({1: 'A10', 2: 'G'}),
+        size: const Size(390, 844),
+      );
+      final link = find.byKey(const ValueKey('config-tasks-matrix'));
+      await _scrollTo(tester, link);
+      expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  testWidgets('other disciplines list no tasks', (tester) async {
+    await _pump(tester, ConfigServer(revision: configRevision(1)));
+    expect(find.byType(RoundTasksSummary, skipOffstage: false), findsNothing);
+    expect(
+      find.byKey(const ValueKey('field-draw_mode'), skipOffstage: false),
+      findsOneWidget,
+    );
   });
 }

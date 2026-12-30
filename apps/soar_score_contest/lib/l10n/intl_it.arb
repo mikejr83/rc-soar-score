@@ -965,6 +965,10 @@
     "description": "Confirm button of the unsaved-changes dialog."
   },
   "configDiscardAndLeave": "Scarta e vai",
+  "configDrawPurposeTasks": "Come la pagina Matrice divide i piloti in gruppi, e il compito di ogni round.",
+  "@configDrawPurposeTasks": {
+    "description": "Line under the Draw options title on the configuration page of an F3K contest."
+  },
   "@configFixTurnOffTeamProtection": {
     "description": "Fix action to turn off team protection."
   },
@@ -1400,6 +1404,22 @@
   "@configSummaryOnly": {
     "description": "Chip on the participants section: the list is a summary."
   },
+  "@configTasksChange": {
+    "description": "Link from the read-only list of round tasks to the Matrix page."
+  },
+  "configTasksChange": "Modifica nella pagina Matrice",
+  "@configTasksHelp": {
+    "description": "Help under the heading of the read-only list of round tasks on the configuration page."
+  },
+  "configTasksHelp": "Ogni round si vola con un compito. I compiti si scelgono nella pagina Matrice.",
+  "@configTasksNone": {
+    "description": "Shown when an F3K contest has no round tasks at all, on the configuration page and as a setup checklist row."
+  },
+  "configTasksNone": "Nessun compito ancora scelto",
+  "@configTasksTitle": {
+    "description": "Heading of the read-only list of round tasks on the configuration page (F3K)."
+  },
+  "configTasksTitle": "Compiti dei round",
   "configUpdatedRevision": "La revisione {revision} è stata salvata da un altro dispositivo. Questa pagina mostra ora l'ultima versione. Le tue modifiche non salvate vengono mantenute; controllale prima di salvare di nuovo.",
   "@configUpdatedRevision": {
     "description": "Body when another device saved a revision.",
@@ -17007,6 +17027,15 @@
     "description": "Body of the complete-contest dialog."
   },
   "workspaceCompleteButton": "Completa gara",
+  "@workspaceCompleteFewRounds": {
+    "description": "Warning in the Complete contest dialog when fewer than five F3K rounds have a score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceCompleteFewRounds": "{count, plural, =0{Nessun round è stato volato} =1{È stato volato solo 1 round} other{Sono stati volati solo {count} round}}",
   "@workspaceCompleteButton": {
     "description": "Confirm button of the complete-contest dialog."
   },
@@ -17263,6 +17292,40 @@
   "workspaceStatusTitle": "Stato",
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
+  },
+  "workspaceTasksChoose": "Scegli i compiti",
+  "@workspaceTasksChoose": {
+    "description": "Title and button of the workspace's next step when an F3K round has no task."
+  },
+  "workspaceTasksLocked": "L’amministrazione è bloccata, quindi i compiti non possono cambiare finché non la sblocchi.",
+  "@workspaceTasksLocked": {
+    "description": "Text of the Choose tasks next step while administration is locked."
+  },
+  "workspaceTasksNeeded": "Ogni round ha bisogno di un compito prima di poter sorteggiare la matrice. Sceglili nella pagina Matrice.",
+  "@workspaceTasksNeeded": {
+    "description": "Text of the Choose tasks next step and checklist row before the draw."
+  },
+  "workspaceTasksReady": "{count, plural, =1{1 round, con un compito.} other{{count} round, tutti con un compito.}}",
+  "@workspaceTasksReady": {
+    "description": "Sentence in the Draw the matrix next step of an F3K contest.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceTasksRounds": "{count, plural, =1{1 round} other{{count} round}}",
+  "@workspaceTasksRounds": {
+    "description": "Detail of the setup checklist row when every round has a task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceTasksThen": "Poi scegli i compiti.",
+  "@workspaceTasksThen": {
+    "description": "Note beside Unlock administration when the next step is choosing tasks."
   },
   "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.",
   "importWizardLinksOnly": "Nessun dato dei partecipanti cambia. L'importazione salva a quale partecipante corrisponde ogni pilota GliderScore, così la prossima importazione li riconosce.",

@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'config_phase.dart';
+import 'discipline_settings.dart';
 import 'matrix_summary.dart';
 
 /// Everything the configuration page shows about one contest.
@@ -80,6 +83,30 @@ class ConfigurationData {
       }
     }
     return null;
+  }
+
+  /// Whether the contest's scores need a landing table. A discipline scored
+  /// without landings (F3K) shows none.
+  bool get usesLandingTable => profile?.usesLandingTable ?? true;
+
+  /// Whether each round of this contest has a task (F3K).
+  bool get usesTasks {
+    final type = profile?.profile.type;
+    return type != null && taskDefinitionsFor(type).isNotEmpty;
+  }
+
+  /// The task of every drawn or planned round, `null` for a round without
+  /// one; empty when no task is chosen and nothing is drawn.
+  Map<int, F3kTask?> get roundTasks {
+    if (!usesTasks) {
+      return const {};
+    }
+    final tasks = {
+      for (final entry in configuration!.config.coreOptions.roundTasks)
+        entry.round: f3kTaskForCode(entry.task),
+    };
+    final last = [matrix?.lastRound ?? 0, ...tasks.keys].reduce(max);
+    return {for (var round = 1; round <= last; round++) round: tasks[round]};
   }
 
   LandingTableView? landingTable(Id? id) {

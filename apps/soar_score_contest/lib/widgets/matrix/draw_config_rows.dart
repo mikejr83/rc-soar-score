@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/matrix/matrix_page_data.dart';
+import '../../services/matrix/matrix_tasks.dart';
 
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -58,17 +59,19 @@ class DrawConfigRows extends StatelessWidget {
         backToBack ? '' : l10n.matrixBackToBackOffNote,
         true,
       ),
-      (
-        Icons.view_column_outlined,
-        l10n.matrixLaneModeLabel,
-        laneMode == LaneMode.random
-            ? l10n.matrixLaneRandom
-            : l10n.matrixLaneNone,
-        laneMode == LaneMode.random
-            ? l10n.matrixLaneRandomNote
-            : l10n.matrixLaneNoneNote,
-        true,
-      ),
+      // A contest with round tasks has no lanes to choose.
+      if (!data.usesTasks || laneMode != LaneMode.none)
+        (
+          Icons.view_column_outlined,
+          l10n.matrixLaneModeLabel,
+          laneMode == LaneMode.random
+              ? l10n.matrixLaneRandom
+              : l10n.matrixLaneNone,
+          laneMode == LaneMode.random
+              ? l10n.matrixLaneRandomNote
+              : l10n.matrixLaneNoneNote,
+          true,
+        ),
       (
         Icons.groups_outlined,
         l10n.matrixPilotsInDrawLabel,
