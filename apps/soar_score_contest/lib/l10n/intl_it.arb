@@ -12100,6 +12100,15 @@
     }
   },
   "sheetRetiredLeftOut": "{count} {count, plural, =1{pilota è}other{piloti sono}} esclusi dai round dopo il ritiro.",
+  "sheetTargetTime": "Tempo obiettivo {time}",
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",
     "placeholders": {

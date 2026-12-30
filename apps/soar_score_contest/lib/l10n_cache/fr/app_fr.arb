@@ -11175,6 +11175,15 @@
       }
     }
   },
+  "sheetTargetTime": "Temps cible {time}",
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sheetTableBlank": "{label}. Les cellules de score sont vides pour que les officiels puissent les remplir.",
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",

@@ -54,6 +54,7 @@ class ScoringSheetData {
     required this.hasLanes,
     required this.motorRestart,
     required this.workingTime,
+    this.targetTime,
     required this.discipline,
   });
 
@@ -121,7 +122,14 @@ class ScoringSheetData {
       rounds: rounds,
       hasLanes: lanes,
       motorRestart: page.settings.restartsAllowed,
-      workingTime: TimeEntry.clock(page.settings.workingTimeSeconds),
+      // ALES and Thermal have a target time only. A discipline with no
+      // scoring profile keeps the working time.
+      workingTime: page.settings.capsWorkingTime || !page.settings.hasTargetTime
+          ? TimeEntry.clock(page.settings.workingTimeSeconds)
+          : null,
+      targetTime: page.settings.hasTargetTime
+          ? TimeEntry.clock(page.settings.targetTimeSeconds)
+          : null,
       discipline: facts.disciplineLabel,
     );
   }
@@ -134,8 +142,11 @@ class ScoringSheetData {
   /// The contest allows a motor restart.
   final bool motorRestart;
 
-  /// "10:00": set once for the contest.
-  final String workingTime;
+  /// "10:00": set once for the contest; `null` when the discipline has none.
+  final String? workingTime;
+
+  /// "6:00": set once for the contest; `null` when the discipline has none.
+  final String? targetTime;
 
   /// The discipline as the wizard names it (`F5J`); `null` when unknown.
   final String? discipline;

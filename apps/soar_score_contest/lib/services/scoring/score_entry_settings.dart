@@ -33,7 +33,9 @@ class ScoreEntrySettings extends Equatable {
       timeDecimals: decimals is int && decimals >= 0 && decimals <= 3
           ? decimals
           : _profileTimeDecimals(disciplineType),
-      targetTimeSeconds: target is num && target > 0 ? target.toInt() : 600,
+      targetTimeSeconds: target is num && target > 0
+          ? target.toInt()
+          : _profileTargetTime(disciplineType),
       disciplineType: disciplineType,
     );
   }
@@ -68,6 +70,13 @@ class ScoreEntrySettings extends Equatable {
     return time is num ? time.toInt() : 600;
   }
 
+  /// The discipline profile's default target time in seconds, used when the
+  /// contest's stored options omit it. Disciplines without one never read it.
+  static int _profileTargetTime(DisciplineType disciplineType) {
+    final time = _profiles[disciplineType]?.defaultOptions['target_time'];
+    return time is num ? time.toInt() : 600;
+  }
+
   bool _hasField(String key) =>
       _scoreFields[disciplineType]?.contains(key) ?? false;
 
@@ -82,8 +91,8 @@ class ScoreEntrySettings extends Equatable {
   /// disciplines cap the time at the working time on top of that.
   final int timeDecimals;
 
-  /// The target time ALES and Thermal score against, from the contest's
-  /// `target_time` option. The other disciplines ignore it.
+  /// The target time ALES, Thermal, F3L and F5L score against, from the
+  /// contest's `target_time` option. The other disciplines ignore it.
   final int targetTimeSeconds;
 
   /// The discipline the score fields follow.
@@ -101,6 +110,11 @@ class ScoreEntrySettings extends Equatable {
   /// length, an over-flight being its own status.
   bool get capsWorkingTime =>
       _profiles[disciplineType]?.defaultOptions.containsKey('working_time') ??
+      false;
+
+  /// Whether the discipline scores against a target time.
+  bool get hasTargetTime =>
+      _profiles[disciplineType]?.defaultOptions.containsKey('target_time') ??
       false;
 
   /// Whether the form offers a late landing. ALES and Thermal have no such
