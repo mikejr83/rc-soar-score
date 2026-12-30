@@ -15791,6 +15791,25 @@
     }
   },
   "wizardPrecisionLabel": "Precisión decimal de la puntuación total",
+  "@wizardProtectionImpossible": {
+    "description": "Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid."
+  },
+  "wizardProtectionImpossible": "La protección de equipos no es posible con estos equipos",
+  "wizardProtectionImpossibleBody": "Tu equipo más grande tiene {team} pilotos con puntaje, así que necesita {team} grupos. {pilots} pilotos con puntaje llenan como máximo {max, plural, =1{1 grupo} other{{max} grupos}} de 2 o más. Desactiva la protección de equipos, cambia los equipos o añade pilotos.",
+  "@wizardProtectionImpossibleBody": {
+    "description": "Why team protection can’t work, and what to do.",
+    "placeholders": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "@wizardPrecisionLabel": {
     "description": "Setting label for precision."
   },
@@ -16456,6 +16475,10 @@
     }
   },
   "wizardValidationMustBeAfterRound": "Debe ser después de la ronda {round}.",
+  "wizardValidationProtectionImpossible": "Con la protección de equipos no sirve ningún número de grupos. Desactívala, cambia los equipos o añade pilotos.",
+  "@wizardValidationProtectionImpossible": {
+    "description": "Error under Groups per round, and in the summary at the top of the step."
+  },
   "wizardValidationRoundsMax": "Introduce {max} rondas o menos.",
   "@wizardValidationRoundsMax": {
     "description": "Error when far too many rounds are entered.",

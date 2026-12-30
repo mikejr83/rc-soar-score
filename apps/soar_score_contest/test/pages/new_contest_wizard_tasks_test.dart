@@ -283,6 +283,55 @@ void main() {
     expect(stepTitle(tester), _l10n.wizardStepTasks);
   });
 
+  testWidgets('turning team protection off brings the groups back', (
+    tester,
+  ) async {
+    final store = await _store(
+      at: 6,
+      pilots: 12,
+      team: 3,
+      draw: const DrawSettings(groups: '2'),
+    );
+    await pumpWizard(tester, respond: stepApi, store: store);
+    await _tap(tester, _key('team-protection'));
+    expect(GroupPlan.of(store.draft).groups, 3);
+    await _tap(tester, _key('team-protection'));
+    expect(GroupPlan.of(store.draft).groups, 2);
+  });
+
+  testWidgets('a team too big for the pilots says so, and turning team '
+      'protection off fixes it', (tester) async {
+    final store = await _store(at: 6, pilots: 6, team: 4);
+    await pumpWizard(tester, respond: stepApi, store: store);
+    await _tap(tester, _key('team-protection'));
+    await next(tester);
+    expect(stepTitle(tester), _l10n.wizardStepDrawOptions);
+    expect(
+      find.textContaining(_l10n.wizardValidationProtectionImpossible),
+      findsNWidgets(2),
+    );
+    expect(
+      find.textContaining(
+        _l10n.wizardProtectionImpossibleBody(4, 6, 3),
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
+    // Neither of the two messages that sent the director back and forth.
+    expect(
+      find.textContaining(_l10n.wizardValidationGroupsMax(3)),
+      findsNothing,
+    );
+    expect(
+      find.textContaining(_l10n.wizardValidationGroupsMin(4)),
+      findsNothing,
+    );
+
+    await _tap(tester, _key('team-protection'));
+    await next(tester);
+    expect(stepTitle(tester), _l10n.wizardStepTasks);
+  });
+
   testWidgets('the summary lists the tasks, and Edit returns to them', (
     tester,
   ) async {

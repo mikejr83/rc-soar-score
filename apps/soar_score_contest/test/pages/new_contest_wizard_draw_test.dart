@@ -82,7 +82,7 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('team-protection')));
     expect(store.draft.drawSettings.teamProtection, isTrue);
     // The largest team has 3 pilots, so groups go up to 3.
-    expect(store.draft.drawSettings.groups, '3');
+    expect(GroupPlan.of(store.draft).groups, 3);
     expect(find.text(l10n.wizardSeededUnavailableNote2), findsOneWidget);
     expect(
       find.textContaining('Unavailable while team protection is on.'),

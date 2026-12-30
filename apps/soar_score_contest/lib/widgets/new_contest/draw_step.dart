@@ -143,7 +143,7 @@ class DrawStep extends StatelessWidget {
               : plan.maxGroups,
           error: errors.groups != null,
           semanticLabel: l10n.wizardGroupsPerRound,
-          onChanged: (value) => set(settings.copyWith(groups: value)),
+          onChanged: (value) => set(settings.withGroups(value)),
         ),
         const SizedBox(height: 8),
         Text(
@@ -286,15 +286,11 @@ class DrawStep extends StatelessWidget {
             key: const ValueKey('team-protection'),
             value: protection,
             onChanged: teamsOn && !settings.seeded
-                ? (on) {
-                    var updated = settings.copyWith(teamProtection: on);
-                    if (on && plan.groups < draft.largestTeamPilots) {
-                      updated = updated.copyWith(
-                        groups: '${draft.largestTeamPilots}',
-                      );
-                    }
-                    set(updated);
-                  }
+                ? (on) => set(
+                    on
+                        ? settings.withTeamProtection(draft.largestTeamPilots)
+                        : settings.withoutTeamProtection(),
+                  )
                 : null,
           ),
         ),
@@ -310,6 +306,16 @@ class DrawStep extends StatelessWidget {
               Icons.block,
               l10n.wizardSeededUnavailableNote,
               l10n.wizardSeededUnavailableNoteBody(exclusive),
+            )
+          else if (plan.protectionImpossible)
+            SettingNote.error(
+              Icons.error,
+              l10n.wizardProtectionImpossible,
+              l10n.wizardProtectionImpossibleBody(
+                plan.largestTeam,
+                plan.scoring,
+                plan.maxGroups,
+              ),
             )
           else if (protection && !usesTasks)
             SettingNote.info(

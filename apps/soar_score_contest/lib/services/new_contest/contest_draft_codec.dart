@@ -258,6 +258,7 @@ class ContestDraftCodec {
   static Map<String, Object?> _encodeDraw(DrawSettings d) => {
     'draw_mode': d.drawMode.name,
     'groups': d.groups,
+    'groups_before_protection': d.groupsBeforeProtection,
     'rounds': d.rounds,
     'lane_mode': d.laneMode.name,
     'team_protection': d.teamProtection,
@@ -268,6 +269,7 @@ class ContestDraftCodec {
   static DrawSettings _decodeDraw(Map<String, Object?> map) => DrawSettings(
     drawMode: DrawMode.values.byName(map['draw_mode']! as String),
     groups: map['groups'] as String?,
+    groupsBeforeProtection: map['groups_before_protection'] as String?,
     rounds: map['rounds'] as String?,
     laneMode: LaneMode.values.byName(map['lane_mode']! as String),
     teamProtection: map['team_protection']! as bool,

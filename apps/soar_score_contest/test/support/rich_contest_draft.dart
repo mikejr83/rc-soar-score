@@ -83,6 +83,7 @@ ContestDraft richDraft() {
     draw: const DrawSettings(
       drawMode: DrawMode.seededManOnMan,
       groups: '3',
+      groupsBeforeProtection: '2',
       rounds: '9',
       laneMode: LaneMode.random,
       teamProtection: true,

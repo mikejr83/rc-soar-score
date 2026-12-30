@@ -131,13 +131,14 @@ abstract final class DraftValidation {
         ? whole(settings.groups!, wholeMsg)
         : null;
     return (
-      groups:
-          groups ??
-          (!plan.bigEnough
-              ? l10n.wizardValidationGroupsMax(plan.maxGroups)
-              : !plan.protectionMet
-              ? l10n.wizardValidationGroupsMin(plan.minGroups)
-              : null),
+      groups: plan.protectionImpossible
+          ? l10n.wizardValidationProtectionImpossible
+          : groups ??
+                (!plan.bigEnough
+                    ? l10n.wizardValidationGroupsMax(plan.maxGroups)
+                    : !plan.protectionMet
+                    ? l10n.wizardValidationGroupsMin(plan.minGroups)
+                    : null),
       rounds:
           whole(draft.roundsText, wholeMsg) ??
           (draft.usesTasks &&

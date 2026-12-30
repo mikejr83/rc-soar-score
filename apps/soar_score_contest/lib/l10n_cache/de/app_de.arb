@@ -16917,5 +16917,28 @@
         "type": "String"
       }
     }
+  },
+  "wizardProtectionImpossible": "Der Teamschutz ist mit diesen Teams nicht möglich",
+  "@wizardProtectionImpossible": {
+    "description": "Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid."
+  },
+  "wizardProtectionImpossibleBody": "Ihr größtes Team hat {team} Wertungspiloten und braucht daher {team} Gruppen. {pilots} Wertungspiloten füllen höchstens {max, plural, =1{1 Gruppe} other{{max} Gruppen}} mit 2 oder mehr Piloten. Schalten Sie den Teamschutz aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+  "@wizardProtectionImpossibleBody": {
+    "description": "Why team protection can’t work, and what to do.",
+    "placeholders": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardValidationProtectionImpossible": "Mit Teamschutz ist keine Gruppenzahl möglich. Schalten Sie ihn aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+  "@wizardValidationProtectionImpossible": {
+    "description": "Error under Groups per round, and in the summary at the top of the step."
   }
 }

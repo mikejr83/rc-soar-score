@@ -17,6 +17,7 @@ class DrawSettings {
   const DrawSettings({
     this.drawMode = DrawMode.standardManOnMan,
     this.groups,
+    this.groupsBeforeProtection,
     this.rounds,
     this.laneMode = LaneMode.none,
     this.teamProtection = false,
@@ -29,7 +30,12 @@ class DrawSettings {
   /// Groups per round as typed; `null` uses [GroupPlan.suggestedGroups].
   final String? groups;
 
-  /// The preliminary number of rounds as typed; `null` uses
+  /// The typed number of groups that turning team protection on raised, to go
+  /// back to when it is turned off; `null` when nothing was raised, or the
+  /// director has typed another number since.
+  final String? groupsBeforeProtection;
+
+  /// The number of rounds as typed; `null` uses
   /// [DraftDraw.roundsText], which follows the dropped rounds.
   final String? rounds;
 
@@ -56,6 +62,7 @@ class DrawSettings {
   DrawSettings copyWith({
     DrawMode? drawMode,
     Object? groups = _keep,
+    Object? groupsBeforeProtection = _keep,
     String? rounds,
     LaneMode? laneMode,
     bool? teamProtection,
@@ -64,11 +71,40 @@ class DrawSettings {
   }) => DrawSettings(
     drawMode: drawMode ?? this.drawMode,
     groups: identical(groups, _keep) ? this.groups : groups as String?,
+    groupsBeforeProtection: identical(groupsBeforeProtection, _keep)
+        ? this.groupsBeforeProtection
+        : groupsBeforeProtection as String?,
     rounds: rounds ?? this.rounds,
     laneMode: laneMode ?? this.laneMode,
     teamProtection: teamProtection ?? this.teamProtection,
     allowBackToBack: allowBackToBack ?? this.allowBackToBack,
     seededRounds: seededRounds ?? this.seededRounds,
+  );
+
+  /// These settings with [groups] typed by the director.
+  DrawSettings withGroups(String groups) =>
+      copyWith(groups: groups, groupsBeforeProtection: null);
+
+  /// These settings with team protection on. A typed number of groups is
+  /// raised to [largestTeam], the fewest it needs; a suggested one follows
+  /// by itself (see [GroupPlan.suggestedGroups]).
+  DrawSettings withTeamProtection(int largestTeam) {
+    final typed = int.tryParse(groups?.trim() ?? '');
+    return typed != null && typed < largestTeam
+        ? copyWith(
+            teamProtection: true,
+            groups: '$largestTeam',
+            groupsBeforeProtection: groups,
+          )
+        : copyWith(teamProtection: true);
+  }
+
+  /// These settings with team protection off, and the number of groups it
+  /// raised back to what it was.
+  DrawSettings withoutTeamProtection() => copyWith(
+    teamProtection: false,
+    groups: groupsBeforeProtection ?? groups,
+    groupsBeforeProtection: null,
   );
 }
 
@@ -175,6 +211,10 @@ class GroupPlan {
     for (var i = 0; i < groups && i < 12; i++)
       scoring ~/ groups + (i < scoring % groups ? 1 : 0),
   ];
+
+  /// Whether no number of groups works: the largest team needs more groups
+  /// than the pilots can fill.
+  bool get protectionImpossible => teamProtection && minGroups > maxGroups;
 
   bool get groupsValid => groups >= 1;
   bool get bigEnough => groupsValid && smallestGroup >= 2;

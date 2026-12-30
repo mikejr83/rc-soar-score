@@ -11601,6 +11601,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardPrecisionLabel => 'Total score decimal precision';
 
   @override
+  String get wizardProtectionImpossible =>
+      'Team protection can’t work with these teams';
+
+  @override
+  String wizardProtectionImpossibleBody(int team, int pilots, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max groups',
+      one: '1 group',
+    );
+    return 'Your largest team has $team scoring pilots, so it needs $team groups. $pilots scoring pilots fill at most $_temp0 of 2 or more. Turn team protection off, change the teams or add pilots.';
+  }
+
+  @override
   String get wizardPublic => 'Public';
 
   @override
@@ -12075,6 +12090,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String wizardValidationMustBeAfterRound(int round) {
     return 'Must be after round $round.';
   }
+
+  @override
+  String get wizardValidationProtectionImpossible =>
+      'No number of groups works with team protection. Turn it off, change the teams or add pilots.';
 
   @override
   String wizardValidationRoundsMax(int max) {

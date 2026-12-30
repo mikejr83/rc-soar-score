@@ -11761,6 +11761,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardPrecisionLabel => 'Précision décimale du score total';
 
   @override
+  String get wizardProtectionImpossible =>
+      'La protection d’équipe est impossible avec ces équipes';
+
+  @override
+  String wizardProtectionImpossibleBody(int team, int pilots, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max groupes',
+      one: '1 groupe',
+    );
+    return 'Votre plus grande équipe compte $team pilotes notés, il lui faut donc $team groupes. $pilots pilotes notés remplissent au plus $_temp0 de 2 ou plus. Désactivez la protection d’équipe, modifiez les équipes ou ajoutez des pilotes.';
+  }
+
+  @override
   String get wizardPublic => 'Public';
 
   @override
@@ -12239,6 +12254,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String wizardValidationMustBeAfterRound(int round) {
     return 'Doit être après la manche $round.';
   }
+
+  @override
+  String get wizardValidationProtectionImpossible =>
+      'Aucun nombre de groupes ne convient avec la protection d’équipe. Désactivez-la, modifiez les équipes ou ajoutez des pilotes.';
 
   @override
   String wizardValidationRoundsMax(int max) {

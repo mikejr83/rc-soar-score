@@ -17255,6 +17255,18 @@ abstract class AppLocalizations {
   /// **'Total score decimal precision'**
   String get wizardPrecisionLabel;
 
+  /// Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Team protection can’t work with these teams'**
+  String get wizardProtectionImpossible;
+
+  /// Why team protection can’t work, and what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Your largest team has {team} scoring pilots, so it needs {team} groups. {pilots} scoring pilots fill at most {max, plural, =1{1 group} other{{max} groups}} of 2 or more. Turn team protection off, change the teams or add pilots.'**
+  String wizardProtectionImpossibleBody(int team, int pilots, int max);
+
   /// Tab label when online.
   ///
   /// In en, this message translates to:
@@ -17967,6 +17979,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Must be after round {round}.'**
   String wizardValidationMustBeAfterRound(int round);
+
+  /// Error under Groups per round, and in the summary at the top of the step.
+  ///
+  /// In en, this message translates to:
+  /// **'No number of groups works with team protection. Turn it off, change the teams or add pilots.'**
+  String get wizardValidationProtectionImpossible;
 
   /// Error when far too many rounds are entered.
   ///

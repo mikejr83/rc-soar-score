@@ -29,23 +29,34 @@ class GroupCalculationPanel extends StatelessWidget {
     final groups = plan.groups;
     final recommended = plan.recommendedSize ?? 0;
 
+    // When no number of groups works, saying which is too many or too few
+    // would send the director back and forth between the two.
+    final impossible = plan.protectionImpossible;
     final constraints = <(IconData, Color, String, String)>[
-      plan.bigEnough
-          ? (
-              Icons.check_circle,
-              scheme.secondary,
-              'OK:',
-              l10n.wizardPilotsPerGroupOk,
-            )
-          : (
-              Icons.error,
-              scheme.error,
-              'Blocked:',
-              plan.groupsValid
-                  ? l10n.wizardPilotsPerGroupBlocked(groups, plan.maxGroups)
-                  : l10n.wizardPilotsPerGroupEnter1,
-            ),
-      if (plan.teamProtection)
+      if (!impossible)
+        plan.bigEnough
+            ? (
+                Icons.check_circle,
+                scheme.secondary,
+                'OK:',
+                l10n.wizardPilotsPerGroupOk,
+              )
+            : (
+                Icons.error,
+                scheme.error,
+                'Blocked:',
+                plan.groupsValid
+                    ? l10n.wizardPilotsPerGroupBlocked(groups, plan.maxGroups)
+                    : l10n.wizardPilotsPerGroupEnter1,
+              ),
+      if (impossible)
+        (
+          Icons.error,
+          scheme.error,
+          'Blocked:',
+          '${l10n.wizardProtectionImpossible}.',
+        )
+      else if (plan.teamProtection)
         (
           plan.protectionMet ? Icons.check_circle : Icons.error,
           plan.protectionMet ? scheme.secondary : scheme.error,

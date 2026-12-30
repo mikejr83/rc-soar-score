@@ -432,6 +432,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
       _draft.copyWith(
         options: options,
         teamPilotCount: '',
+        draw: _draft.draw.withoutTeamProtection(),
         participants: [
           for (final p in participants)
             if (p.isPilot) p.copyWith(team: ''),

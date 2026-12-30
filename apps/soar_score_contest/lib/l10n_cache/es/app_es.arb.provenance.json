@@ -40635,5 +40635,51 @@
     },
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardProtectionImpossible": {
+    "sourceFingerprint": "5b445fa9336ee84a",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardProtectionImpossibleBody": {
+    "sourceFingerprint": "1cc33ee33e30bcec",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardValidationProtectionImpossible": {
+    "sourceFingerprint": "1eeb72bfdd718d31",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
   }
 }

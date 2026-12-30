@@ -14756,6 +14756,35 @@
   "@wizardPrecisionLabel": {
     "description": "Setting label for precision."
   },
+  "@wizardProtectionImpossible": {
+    "description": "Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid.",
+    "x-translations": {
+      "de": "Der Teamschutz ist mit diesen Teams nicht möglich",
+      "es": "La protección de equipos no es posible con estos equipos",
+      "fr": "La protection d’équipe est impossible avec ces équipes",
+      "it": "La protezione delle squadre non è possibile con queste squadre"
+    }
+  },
+  "@wizardProtectionImpossibleBody": {
+    "description": "Why team protection can’t work, and what to do.",
+    "placeholders": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ihr größtes Team hat {team} Wertungspiloten und braucht daher {team} Gruppen. {pilots} Wertungspiloten füllen höchstens {max, plural, =1{1 Gruppe} other{{max} Gruppen}} mit 2 oder mehr Piloten. Schalten Sie den Teamschutz aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+      "es": "Tu equipo más grande tiene {team} pilotos con puntaje, así que necesita {team} grupos. {pilots} pilotos con puntaje llenan como máximo {max, plural, =1{1 grupo} other{{max} grupos}} de 2 o más. Desactiva la protección de equipos, cambia los equipos o añade pilotos.",
+      "fr": "Votre plus grande équipe compte {team} pilotes notés, il lui faut donc {team} groupes. {pilots} pilotes notés remplissent au plus {max, plural, =1{1 groupe} other{{max} groupes}} de 2 ou plus. Désactivez la protection d’équipe, modifiez les équipes ou ajoutez des pilotes.",
+      "it": "La tua squadra più grande ha {team} piloti in gara, quindi servono {team} gruppi. {pilots} piloti in gara riempiono al massimo {max, plural, =1{1 gruppo} other{{max} gruppi}} di 2 o più. Disattiva la protezione delle squadre, cambia le squadre o aggiungi piloti."
+    }
+  },
   "@wizardPublic": {
     "description": "Tab label when online."
   },
@@ -15353,6 +15382,15 @@
       "round": {
         "type": "int"
       }
+    }
+  },
+  "@wizardValidationProtectionImpossible": {
+    "description": "Error under Groups per round, and in the summary at the top of the step.",
+    "x-translations": {
+      "de": "Mit Teamschutz ist keine Gruppenzahl möglich. Schalten Sie ihn aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+      "es": "Con la protección de equipos no sirve ningún número de grupos. Desactívala, cambia los equipos o añade pilotos.",
+      "fr": "Aucun nombre de groupes ne convient avec la protection d’équipe. Désactivez-la, modifiez les équipes ou ajoutez des pilotes.",
+      "it": "Con la protezione delle squadre nessun numero di gruppi va bene. Disattivala, cambia le squadre o aggiungi piloti."
     }
   },
   "@wizardValidationRoundsMax": {
@@ -18546,6 +18584,8 @@
   "wizardPrecisionDesc": "Digits shown and stored after the decimal point.",
   "wizardPrecisionExample": "Example: 987.4567 → {result}",
   "wizardPrecisionLabel": "Total score decimal precision",
+  "wizardProtectionImpossible": "Team protection can’t work with these teams",
+  "wizardProtectionImpossibleBody": "Your largest team has {team} scoring pilots, so it needs {team} groups. {pilots} scoring pilots fill at most {max, plural, =1{1 group} other{{max} groups}} of 2 or more. Turn team protection off, change the teams or add pilots.",
   "wizardPublic": "Public",
   "wizardPublicNeedsConnection": "Public (needs connection)",
   "wizardPublicUnavailable": "Searching public contests isn’t available yet. Copy from {local} for now.",
@@ -18664,6 +18704,7 @@
   "wizardValidationGroupsMax": "Use {max} or fewer so every group has at least 2 scoring pilots.",
   "wizardValidationGroupsMin": "Team protection needs at least {min} groups.",
   "wizardValidationMustBeAfterRound": "Must be after round {round}.",
+  "wizardValidationProtectionImpossible": "No number of groups works with team protection. Turn it off, change the teams or add pilots.",
   "wizardValidationRoundsMax": "Enter {max} rounds or fewer.",
   "wizardValidationSeededRounds": "Enter 1 or more.",
   "wizardValidationStartDateFormat": "Use a date like Nov 14, 2026.",

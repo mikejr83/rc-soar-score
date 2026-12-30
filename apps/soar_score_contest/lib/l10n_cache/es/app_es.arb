@@ -16917,5 +16917,28 @@
         "type": "String"
       }
     }
+  },
+  "wizardProtectionImpossible": "La protección de equipos no es posible con estos equipos",
+  "@wizardProtectionImpossible": {
+    "description": "Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid."
+  },
+  "wizardProtectionImpossibleBody": "Tu equipo más grande tiene {team} pilotos con puntaje, así que necesita {team} grupos. {pilots} pilotos con puntaje llenan como máximo {max, plural, =1{1 grupo} other{{max} grupos}} de 2 o más. Desactiva la protección de equipos, cambia los equipos o añade pilotos.",
+  "@wizardProtectionImpossibleBody": {
+    "description": "Why team protection can’t work, and what to do.",
+    "placeholders": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardValidationProtectionImpossible": "Con la protección de equipos no sirve ningún número de grupos. Desactívala, cambia los equipos o añade pilotos.",
+  "@wizardValidationProtectionImpossible": {
+    "description": "Error under Groups per round, and in the summary at the top of the step."
   }
 }

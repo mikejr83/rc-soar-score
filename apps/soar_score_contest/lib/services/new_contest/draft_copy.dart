@@ -42,7 +42,7 @@ extension DraftCopy on ContestDraft {
       scoring: core == null ? scoring : ScoringSettings.fromOptions(core),
       draw: core == null
           ? draw
-          : draw.copyWith(
+          : draw.withoutTeamProtection().copyWith(
               drawMode: core.drawMode,
               laneMode: core.laneMode,
               teamProtection: core.teamProtection,
