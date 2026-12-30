@@ -42,6 +42,15 @@ abstract class ScoringProfile {
     return null;
   }
 
+  /// What a publication says about [task], one of [tasks], on each round
+  /// flown for it. A profile adds what only its discipline knows.
+  Map<String, Object?> publishedTask(TaskDefinition task) => {
+    'code': task.code,
+    'name': task.name,
+    'working_time_seconds': task.workingTimeSeconds,
+    'attempt_count': task.scoreFields.length,
+  };
+
   /// Whether a score may carry a Flight Penalty. Where it may not, the field
   /// is unknown and [validate] refuses it.
   bool get hasFlightPenalty => field('flight_penalty') != null;

@@ -52,6 +52,20 @@ class F3kProfile extends ScoringEngineProfile {
   @override
   String get calculationVersion => f3kCalculationVersion;
 
+  /// Adds what picks the task's description, the most each attempt can
+  /// score and the launches of Task C.
+  @override
+  Map<String, Object?> publishedTask(TaskDefinition task) {
+    final f3kTask = _taskOf(task);
+    return {
+      ...super.publishedTask(task),
+      'letter': f3kTask.letter,
+      'variant': f3kTask.variant,
+      'attempt_max_seconds': f3kTask.attemptMaxSeconds,
+      'launches': f3kTask.launches,
+    };
+  }
+
   /// Raw scores of different tasks cannot be compared, so only the dropped
   /// score separates a tie.
   @override
