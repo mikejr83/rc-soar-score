@@ -32,8 +32,12 @@ ScoreSlot _with(ScoreSlot slot, Map<String, Object?> components) =>
     });
 
 /// The two-round standings contest with round 1 flown for Task M and round 2
-/// for Task D, and the given attempt times for each flight of the rounds.
-List<List<String?>> _rows(Map<int, List<double>> timesOfRound) {
+/// for Task D, and the given attempt times for each flight of the rounds,
+/// exported with [options].
+List<List<String?>> _rows(
+  Map<int, List<double>> timesOfRound, [
+  ScoreExportOptions options = _options,
+]) {
   final fixture = StandingsFixture();
   final roundOf = {
     for (final round in fixture.roundResults.values)
@@ -65,12 +69,12 @@ List<List<String?>> _rows(Map<int, List<double>> timesOfRound) {
       participations: matrixParticipations(),
       participants: matrixProfiles(),
       scores: scores,
-      results: fixture.standings[2]!,
+      results: fixture.standings[options.to]!,
       roundResults: [...fixture.roundResults.values],
     ),
-    _options,
+    options,
   );
-  return const FlightDetailsFormat(_options).build(source);
+  return FlightDetailsFormat(options).build(source);
 }
 
 /// The cells of the first row of [round], by column name.
@@ -121,6 +125,39 @@ void main() {
     expect(d['Attempt 1 (s)'], '310.5');
     expect(d['Attempt 1 counted (s)'], '300.0');
     expect(d['Attempt 2 counted (s)'], '100.0');
+  });
+
+  test('every stored time is listed when the round\'s task now allows fewer '
+      'attempts', () {
+    // Round 2 alone, flown for C5 and since changed to Task D.
+    final rows = _rows(
+      const {
+        1: [100],
+        2: [50, 60, 70, 80, 90],
+      },
+      const ScoreExportOptions(
+        from: 2,
+        requestedTo: 2,
+        to: 2,
+        lastShown: 2,
+        rounds: [2],
+        percentage: false,
+        raw: false,
+        team: false,
+        number: false,
+        pilotClass: false,
+      ),
+    );
+
+    final d = _first(rows, 2);
+    expect(
+      [for (var i = 1; i <= 5; i++) d['Attempt $i (s)']],
+      ['50.0', '60.0', '70.0', '80.0', '90.0'],
+    );
+    for (var i = 1; i <= 5; i++) {
+      expect(rows.first, contains('Attempt $i counted (s)'));
+      expect(d['Attempt $i counted (s)'], isNull);
+    }
   });
 
   test('times that do not fit the round\'s task are kept, with nothing '

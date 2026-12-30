@@ -215,10 +215,6 @@ class ScoreExportSource {
     };
     final componentsOf = _officialComponents(data);
     final tasks = _roundTasks(data, rounds);
-    final attemptColumns = tasks.values.fold(
-      0,
-      (most, task) => math.max(most, task.attemptCount),
-    );
     final byRound = {for (final round in roundResults) round.ordinal: round};
 
     // The selected flight of each shown round, by pilot, so the standings view
@@ -360,6 +356,13 @@ class ScoreExportSource {
       }
     }
 
+    // Enough columns for every stored time too: a score entered before the
+    // round's task was changed can hold more than the task now allows.
+    final attemptColumns = [
+      for (final task in tasks.values) task.attemptCount,
+      for (final flight in flights) flight.attempts.length,
+    ].fold(0, math.max);
+
     return ScoreExportSource(
       contestName: data.contest.name,
       decimalPlaces: _decimalPlaces(data),
@@ -386,8 +389,8 @@ class ScoreExportSource {
   /// The flight view: one row per flight, by round then group then score.
   final List<ExportFlightRow> flights;
 
-  /// The most attempts any task of the shown rounds allows; 0 when no shown
-  /// round has a task.
+  /// The most attempts a task of the shown rounds allows or a shown flight
+  /// has stored; 0 when there are neither.
   final int attemptColumns;
 
   /// How many decimals an attempt time shows.
@@ -441,7 +444,7 @@ class ScoreExportSource {
   static int _timeDecimals(ReportData data, int attemptColumns) {
     if (attemptColumns == 0) return 1;
     return F3kProfile()
-        .options(data.configuration!.config.discipline)
+        .options(data.configuration?.config.discipline)
         .timeDecimals;
   }
 
