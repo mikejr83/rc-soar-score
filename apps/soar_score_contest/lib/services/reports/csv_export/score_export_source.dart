@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../report_pilot.dart';
@@ -56,6 +58,18 @@ class ExportStandingsRow {
   final Map<int, ExportStandingsCell> cells;
 }
 
+/// One attempt of a flight that was flown for a task.
+class ExportAttempt {
+  const ExportAttempt({required this.entered, this.counted});
+
+  /// The entered time in seconds; 0 is an attempt flown that scored zero.
+  final double entered;
+
+  /// The time that counts after the task's limits, in seconds; `null` when
+  /// the stored times do not fit the round's task, so nothing is calculated.
+  final double? counted;
+}
+
 /// One flight of the shown rounds, for the flight view. Every flight is
 /// included; [selected] marks the one that counts for the pilot's round.
 class ExportFlightRow {
@@ -74,6 +88,8 @@ class ExportFlightRow {
     this.place,
     this.total,
     this.retired = false,
+    this.task,
+    this.attempts = const [],
   });
 
   final ReportPilot pilot;
@@ -84,6 +100,12 @@ class ExportFlightRow {
 
   /// The round ordinal the flight flew in.
   final int round;
+
+  /// The code of the round's task ("A7"); `null` when the round has none.
+  final String? task;
+
+  /// The attempts flown, in entry order; one not flown has no entry.
+  final List<ExportAttempt> attempts;
 
   /// The group as a letter ("A").
   final String group;
@@ -130,6 +152,8 @@ class ScoreExportSource {
     required this.rounds,
     required this.standings,
     required this.flights,
+    this.attemptColumns = 0,
+    this.timeDecimals = 1,
   });
 
   /// Builds the source from one [reportData] read and the shown rounds in
@@ -190,6 +214,11 @@ class ScoreExportSource {
         standing.contestParticipationId: standing,
     };
     final componentsOf = _officialComponents(data);
+    final tasks = _roundTasks(data, rounds);
+    final attemptColumns = tasks.values.fold(
+      0,
+      (most, task) => math.max(most, task.attemptCount),
+    );
     final byRound = {for (final round in roundResults) round.ordinal: round};
 
     // The selected flight of each shown round, by pilot, so the standings view
@@ -280,6 +309,8 @@ class ScoreExportSource {
           ExportFlightRow(
             pilot: pilot,
             round: round,
+            task: tasks[round]?.code,
+            attempts: _attempts(data, tasks[round], components),
             group: _groupLetter(flight.group - 1),
             seconds: _int(components?['time_flown']),
             height: _int(components?['launch_height']),
@@ -316,6 +347,7 @@ class ScoreExportSource {
           ExportFlightRow(
             pilot: pilot,
             round: round,
+            task: tasks[round]?.code,
             group: '',
             roundScore: 0,
             raw: null,
@@ -334,6 +366,8 @@ class ScoreExportSource {
       rounds: rounds,
       standings: standings,
       flights: flights,
+      attemptColumns: attemptColumns,
+      timeDecimals: _timeDecimals(data, attemptColumns),
     );
   }
 
@@ -351,6 +385,74 @@ class ScoreExportSource {
 
   /// The flight view: one row per flight, by round then group then score.
   final List<ExportFlightRow> flights;
+
+  /// The most attempts any task of the shown rounds allows; 0 when no shown
+  /// round has a task.
+  final int attemptColumns;
+
+  /// How many decimals an attempt time shows.
+  final int timeDecimals;
+
+  /// The task of each shown round that has one, by ordinal.
+  static Map<int, F3kTask> _roundTasks(ReportData data, List<int> rounds) {
+    final core = _core(data);
+    if (core == null) return const {};
+    return {
+      for (final round in rounds)
+        if (core.taskForRound(round) case final code?)
+          round: ?f3kTaskForCode(code),
+    };
+  }
+
+  /// The attempts stored in [components], with the time that counts as the
+  /// scoring profile calculates it for [task].
+  static List<ExportAttempt> _attempts(
+    ReportData data,
+    F3kTask? task,
+    Map<String, Object?>? components,
+  ) {
+    if (components == null) return const [];
+    final entered = [
+      for (var i = 1; i <= 5; i++)
+        ?(components['attempt_${i}_time'] as num?)?.toDouble(),
+    ];
+    final counted = <double>[];
+    if (task != null) {
+      try {
+        final result = F3kProfile().calculateFlight(
+          components,
+          overrides: data.configuration!.config.discipline,
+          task: task.definition,
+        );
+        counted.addAll(result.attempts.map((a) => a.countedTime));
+      } on ScoringValidationError {
+        // The round's task changed after the score was entered.
+      }
+    }
+    return [
+      for (final (i, time) in entered.indexed)
+        ExportAttempt(
+          entered: time,
+          counted: i < counted.length ? counted[i] : null,
+        ),
+    ];
+  }
+
+  static int _timeDecimals(ReportData data, int attemptColumns) {
+    if (attemptColumns == 0) return 1;
+    return F3kProfile()
+        .options(data.configuration!.config.discipline)
+        .timeDecimals;
+  }
+
+  static CoreOptions? _core(ReportData data) {
+    try {
+      return data.configuration?.config.coreOptions;
+    } on ArgumentError {
+      // A configuration that fails to read has no usable options.
+      return null;
+    }
+  }
 
   static Map<Id, ReportPilot> _pilots(ReportData data) {
     final profiles = {
@@ -384,16 +486,7 @@ class ScoreExportSource {
         slot.placeholder.id: slot.officialScore!.components,
   };
 
-  static int _decimalPlaces(ReportData data) {
-    final configuration = data.configuration;
-    if (configuration == null) return 1;
-    try {
-      return configuration.config.coreOptions.decimalPlaces;
-    } on ArgumentError {
-      // A configuration that fails to read has no usable decimals.
-      return 1;
-    }
-  }
+  static int _decimalPlaces(ReportData data) => _core(data)?.decimalPlaces ?? 1;
 
   static String _groupLetter(int index) {
     var n = index;
