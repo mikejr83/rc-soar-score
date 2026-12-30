@@ -13,10 +13,14 @@ final _pendingText = AppLocalizationsEn().reviewPublicUpdatePending;
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// A running contest whose scored flights are [scored] (round, pilot).
-WorkspaceServer _server(Iterable<(int, int)> scored, {int scoresStatus = 200}) {
+WorkspaceServer _server(
+  Iterable<(int, int)> scored, {
+  int scoresStatus = 200,
+  ContestConfigurationRevision? configuration,
+}) {
   final matrix = drawnMatrix();
   return WorkspaceServer(
-    configuration: matrixConfiguration(),
+    configuration: configuration ?? matrixConfiguration(),
     matrix: matrix,
     scores: scoresFor(matrix, {
       for (final flight in scored) flight: at(flight.$1 * 20 + flight.$2),
@@ -82,6 +86,44 @@ void main() {
     await _openDialog(tester);
     expect(_key('complete-dialog-unknown'), findsNothing);
     expect(_key('complete-dialog-unflown'), findsOneWidget);
+  });
+
+  group('F3K with fewer than five rounds flown', () {
+    final f3k = f3kConfiguration(const {1: 'A10', 2: 'G'});
+
+    testWidgets('warns with the number, and still completes', (tester) async {
+      // One score is enough for a round to count as flown.
+      final server = _server([..._round(1), (2, 1)], configuration: f3k);
+      await pumpWorkspace(tester, server);
+      await _openDialog(tester);
+      expect(
+        find.descendant(
+          of: _key('complete-dialog-few-rounds'),
+          matching: find.textContaining('Only 2 rounds have been flown'),
+        ),
+        findsOneWidget,
+      );
+      expect(_key('complete-dialog-missing'), findsOneWidget);
+
+      await tester.tap(_key('complete-dialog-confirm'));
+      await tester.pumpAndSettle();
+      expect(server.actions, ['complete']);
+    });
+
+    testWidgets('says nothing when the scores cannot be read', (tester) async {
+      await pumpWorkspace(
+        tester,
+        _server(_round(1), scoresStatus: 500, configuration: f3k),
+      );
+      await _openDialog(tester);
+      expect(_key('complete-dialog-few-rounds'), findsNothing);
+    });
+
+    testWidgets('does not warn for another discipline', (tester) async {
+      await pumpWorkspace(tester, _server(_round(1)));
+      await _openDialog(tester);
+      expect(_key('complete-dialog-few-rounds'), findsNothing);
+    });
   });
 
   testWidgets('cancel leaves the contest running', (tester) async {

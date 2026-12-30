@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../services/tasks/round_task_rules.dart';
 import '../../../services/workspace/controls/completion_blockers.dart';
 import '../../../services/workspace/workspace_fact_source.dart';
 import '../../../services/workspace/workspace_facts.dart';
+import '../../new_contest/setting_row.dart';
 
 /// Asks the director to confirm completing the contest, listing the scores
 /// that are missing and the rounds nobody flew. Resolves to true when
@@ -93,6 +95,19 @@ class _Body extends StatelessWidget {
                 blockers.unflownRounds.join(', '),
               ),
             ),
+        ],
+        if (scoresKnown &&
+            facts.roundTasks != null &&
+            facts.flownRounds < f3kMinimumRounds) ...[
+          const SizedBox(height: 12),
+          SettingNoteBox(
+            key: const ValueKey('complete-dialog-few-rounds'),
+            note: SettingNote.warning(
+              Icons.warning_amber,
+              l10n.workspaceCompleteFewRounds(facts.flownRounds),
+              l10n.taskTooFewRoundsBody,
+            ),
+          ),
         ],
       ],
     );
