@@ -121,18 +121,29 @@ class DrawMatrixTableView extends StatelessWidget {
               vertical: style.roundPadY,
               horizontal: style.padX,
             ),
-            child: Text.rich(
-              TextSpan(
-                text: l10n.matrixRoundRow(row.ordinal),
-                children: [
-                  if (row.continued)
-                    TextSpan(
-                      text: l10n.matrixContinued,
-                      style: const TextStyle(fontWeight: FontWeight.w400),
-                    ),
-                ],
-              ),
-              style: bold,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text.rich(
+                  TextSpan(
+                    text: l10n.matrixRoundRow(row.ordinal),
+                    children: [
+                      if (row.task != null) TextSpan(text: ' · ${row.task}'),
+                      if (row.continued)
+                        TextSpan(
+                          text: l10n.matrixContinued,
+                          style: const TextStyle(fontWeight: FontWeight.w400),
+                        ),
+                    ],
+                  ),
+                  style: bold,
+                ),
+                if (row.description != null)
+                  Text(
+                    row.description!,
+                    style: _text(style.fontSize, style.lineHeight),
+                  ),
+              ],
             ),
           ),
         ),

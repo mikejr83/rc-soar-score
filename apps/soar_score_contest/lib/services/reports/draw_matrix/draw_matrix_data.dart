@@ -1,3 +1,5 @@
+import 'package:soar_score_core/soar_score_core.dart';
+
 import '../../matrix/matrix_grid_model.dart';
 import '../../matrix/matrix_page_data.dart';
 
@@ -44,9 +46,16 @@ class DrawMatrixGroup {
 
 /// One drawn round with its groups in order.
 class DrawMatrixRound {
-  const DrawMatrixRound({required this.ordinal, required this.groups});
+  const DrawMatrixRound({
+    required this.ordinal,
+    required this.groups,
+    this.task,
+  });
 
   final int ordinal;
+
+  /// The task the round is flown for; null without one.
+  final F3kTask? task;
   final List<DrawMatrixGroup> groups;
 }
 
@@ -93,6 +102,7 @@ class DrawMatrixData {
         for (final round in grid.rounds)
           DrawMatrixRound(
             ordinal: round.ordinal,
+            task: _task(page.options, round.ordinal),
             groups: [
               for (var g = 0; g < round.groups.length; g++)
                 if (round.has(g))
@@ -105,6 +115,11 @@ class DrawMatrixData {
           ),
       ],
     );
+  }
+
+  static F3kTask? _task(CoreOptions? options, int ordinal) {
+    final code = options?.taskForRound(ordinal);
+    return code == null ? null : f3kTaskForCode(code);
   }
 
   final List<DrawMatrixRound> rounds;

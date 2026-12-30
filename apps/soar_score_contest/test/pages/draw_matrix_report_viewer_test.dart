@@ -20,11 +20,12 @@ Future<void> _pump(
   ReportViewParams params = const ReportViewParams(),
   bool withReFlight = false,
   bool cancelled = false,
+  Map<String, Object?> core = const {},
 }) async {
   final drawn = drawnMatrixWithReFlight(lanes: lanes, cancelled: cancelled);
   final matrix = withReFlight ? drawn.matrix : drawnMatrix(lanes: lanes);
   final server = WorkspaceServer(
-    configuration: matrixConfiguration(),
+    configuration: matrixConfiguration(core),
     matrix: matrix,
     scores: scoresFor(matrix, const {}),
   );
@@ -184,5 +185,28 @@ void main() {
 
     expect(_sheet('re-flight'), findsNothing);
     expect(_sheet('Group C'), findsNothing);
+  });
+
+  testWidgets('names and describes the task of each F3K round', (tester) async {
+    await _pump(
+      tester,
+      core: {
+        'round_tasks': [
+          {'round': 1, 'task': 'B7'},
+        ],
+      },
+    );
+
+    expect(_sheet('Round 1 · B: Last two flights'), findsOneWidget);
+    expect(
+      _sheet(
+        'Any number of launches in 7:00. Only the last two attempts count, '
+        'up to 3:00 each.',
+      ),
+      findsOneWidget,
+    );
+    // Round 2 has no task, so it shows its number only.
+    expect(_sheet('Round 2'), findsOneWidget);
+    expect(_sheet('Round 2 ·'), findsNothing);
   });
 }

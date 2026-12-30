@@ -1,5 +1,148 @@
 {
   "@@locale": "fr",
+  "f3kTaskDescriptionA": "Nombre de lancers libre en {time}. Seul le dernier essai compte, jusqu’à 5:00. Chaque nouveau lancer annule le temps précédent.",
+  "@f3kTaskDescriptionA": {
+    "description": "What F3K task A asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionB": "Nombre de lancers libre en {time}. Seuls les deux derniers essais comptent, jusqu’à {max} chacun.",
+  "@f3kTaskDescriptionB": {
+    "description": "What F3K task B asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionC": "Tout le groupe lance en même temps, {launches} fois. Chaque lancer doit avoir lieu dans les 3 secondes après le début du signal ; un lancer trop tôt ou trop tard compte zéro. Tous les essais comptent, jusqu’à 3:00.",
+  "@f3kTaskDescriptionC": {
+    "description": "What F3K task C asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionD": "Deux lancers en 10:00. Les deux essais comptent, jusqu’à 5:00 chacun.",
+  "@f3kTaskDescriptionD": {
+    "description": "What F3K task D asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionE": "Un temps cible est annoncé avant le lancer. S’il est atteint, le temps cible est marqué et le suivant peut être annoncé ; une cible manquée doit être retentée et ne peut pas être changée. Jusqu’à trois cibles comptent en {time}. La dernière annonce peut être « fin du temps de travail » : un seul lancer, qui marque le temps volé si le modèle vole encore à la fin.",
+  "@f3kTaskDescriptionE": {
+    "description": "What F3K task E asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionF": "Jusqu’à six lancers en 10:00. Les trois essais les plus longs comptent, jusqu’à 3:00 chacun.",
+  "@f3kTaskDescriptionF": {
+    "description": "What F3K task F asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionG": "Nombre de lancers libre en 10:00. Les cinq essais les plus longs comptent, jusqu’à 2:00 chacun.",
+  "@f3kTaskDescriptionG": {
+    "description": "What F3K task G asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionH": "Nombre de lancers libre en 10:00, dans n’importe quel ordre. Les quatre essais les plus longs comptent : le plus long jusqu’à 4:00, le suivant jusqu’à 3:00, puis 2:00 et 1:00.",
+  "@f3kTaskDescriptionH": {
+    "description": "What F3K task H asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionI": "Nombre de lancers libre en 10:00. Les trois essais les plus longs comptent, jusqu’à 3:20 chacun.",
+  "@f3kTaskDescriptionI": {
+    "description": "What F3K task I asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionJ": "Nombre de lancers libre en 10:00. Seuls les trois derniers essais comptent, jusqu’à 3:00 chacun.",
+  "@f3kTaskDescriptionJ": {
+    "description": "What F3K task J asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionK": "Cinq lancers en 10:00, avec des cibles de 1:00, 1:30, 2:00, 2:30 et 3:00 dans cet ordre. Chaque essai marque le temps volé, jusqu’à sa cible. La cible n’a pas à être atteinte.",
+  "@f3kTaskDescriptionK": {
+    "description": "What F3K task K asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionL": "Un lancer en {time}. Il compte jusqu’à {max}.",
+  "@f3kTaskDescriptionL": {
+    "description": "What F3K task L asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionM": "Trois lancers en 15:00, avec des cibles de 3:00, 5:00 et 7:00 dans cet ordre. Chaque essai marque le temps volé, jusqu’à sa cible. La cible n’a pas à être atteinte.",
+  "@f3kTaskDescriptionM": {
+    "description": "What F3K task M asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionN": "Nombre de lancers libre en 10:00. Seul l’essai le plus long compte, jusqu’à 9:59.",
+  "@f3kTaskDescriptionN": {
+    "description": "What F3K task N asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskNameA": "Dernier vol",
+  "@f3kTaskNameA": {
+    "description": "Name of F3K task A. The letter is added by the app."
+  },
+  "f3kTaskNameB": "Deux derniers vols",
+  "@f3kTaskNameB": {
+    "description": "Name of F3K task B. The letter is added by the app."
+  },
+  "f3kTaskNameC": "All up, last down",
+  "@f3kTaskNameC": {
+    "description": "Name of F3K task C. The letter is added by the app."
+  },
+  "f3kTaskNameD": "Deux vols",
+  "@f3kTaskNameD": {
+    "description": "Name of F3K task D. The letter is added by the app."
+  },
+  "f3kTaskNameE": "Poker",
+  "@f3kTaskNameE": {
+    "description": "Name of F3K task E. The letter is added by the app."
+  },
+  "f3kTaskNameF": "Les trois plus longs sur six",
+  "@f3kTaskNameF": {
+    "description": "Name of F3K task F. The letter is added by the app."
+  },
+  "f3kTaskNameG": "Cinq vols les plus longs",
+  "@f3kTaskNameG": {
+    "description": "Name of F3K task G. The letter is added by the app."
+  },
+  "f3kTaskNameH": "Un, deux, trois, quatre",
+  "@f3kTaskNameH": {
+    "description": "Name of F3K task H. The letter is added by the app."
+  },
+  "f3kTaskNameI": "Trois vols les plus longs",
+  "@f3kTaskNameI": {
+    "description": "Name of F3K task I. The letter is added by the app."
+  },
+  "f3kTaskNameJ": "Trois derniers vols",
+  "@f3kTaskNameJ": {
+    "description": "Name of F3K task J. The letter is added by the app."
+  },
+  "f3kTaskNameK": "Grande échelle",
+  "@f3kTaskNameK": {
+    "description": "Name of F3K task K. The letter is added by the app."
+  },
+  "f3kTaskNameL": "Un vol",
+  "@f3kTaskNameL": {
+    "description": "Name of F3K task L. The letter is added by the app."
+  },
+  "f3kTaskNameM": "Échelle géante",
+  "@f3kTaskNameM": {
+    "description": "Name of F3K task M. The letter is added by the app."
+  },
+  "f3kTaskNameN": "Meilleur vol",
+  "@f3kTaskNameN": {
+    "description": "Name of F3K task N. The letter is added by the app."
+  },
   "publicationPublishedListingUnconfirmed": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
   "@publicationPublishedListingUnconfirmed": {
     "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name."

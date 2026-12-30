@@ -89,4 +89,19 @@ void main() {
     ]);
     expect(round2.groups.last.pilots, isEmpty);
   });
+
+  test('a round carries the task the contest has for it', () {
+    final data = DrawMatrixData.of(
+      workspaceData(
+        matrix: drawnMatrix(),
+        core: {
+          'round_tasks': [
+            {'round': 2, 'task': 'C5'},
+          ],
+        },
+      ),
+    );
+
+    expect([for (final round in data.rounds) round.task?.code], [null, 'C5']);
+  });
 }

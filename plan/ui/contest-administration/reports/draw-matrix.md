@@ -32,7 +32,7 @@ The rows in the table run in order of the round and group:
 8. Round 3, Group B
 9. Round 4, Group C
 
-A row should appear as a header denoting where the round starts. A row should appear as a header where the group starts. These rows can column span all columns in the table.
+A row should appear as a header denoting where the round starts. In an F3K contest it also names the round's task ("Round 1 · A: Last flight") and describes it, using the wording under "Task descriptions" in the [F3K rules](../../../business-requirements/disciplines/f3k.md). A round that carries on repeats the task's name without the description. A round without a task shows its number only. A row should appear as a header where the group starts. These rows can column span all columns in the table.
 
 ## Options
 
