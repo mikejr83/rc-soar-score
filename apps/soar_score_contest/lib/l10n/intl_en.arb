@@ -9954,6 +9954,20 @@
       "fr": "Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt affichent encore {task} pour cette manche."
     }
   },
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Diese Runde wurde auf {task} geändert, während Sie gewählt haben. Wählen Sie erneut, wenn Sie weiterhin eine andere Aufgabe möchten.",
+      "es": "Esta ronda se cambió a {task} mientras elegías. Elige de nuevo si todavía quieres otra tarea.",
+      "fr": "Cette manche est passée à {task} pendant votre choix. Choisissez de nouveau si vous voulez toujours une autre tâche.",
+      "it": "Questo round è stato cambiato in {task} mentre sceglievi. Scegli di nuovo se vuoi ancora un altro compito."
+    }
+  },
   "@roundTaskChosenBody": {
     "description": "Text of the banner after a task was chosen for a drawn round that had none.",
     "x-translations": {
@@ -18039,6 +18053,7 @@
   "roundTaskChangeNote": "A change is saved at once. The groups stay as they are.",
   "roundTaskChanged": "Round {round} now flies {task}",
   "roundTaskChangedBody": "The groups are unchanged. Score cards and sheets printed earlier still show {task} for this round.",
+  "roundTaskChangedMeanwhile": "This round was changed to {task} while you were choosing. Choose again if you still want another task.",
   "roundTaskChosenBody": "The groups are unchanged. Score cards and sheets printed earlier show no task for this round.",
   "roundTaskClose": "Close",
   "roundTaskCompleted": "The contest is completed, so its tasks can’t change.",

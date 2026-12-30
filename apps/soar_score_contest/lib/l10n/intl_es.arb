@@ -10436,6 +10436,15 @@
       }
     }
   },
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskChangedMeanwhile": "Esta ronda se cambió a {task} mientras elegías. Elige de nuevo si todavía quieres otra tarea.",
   "roundTaskChangedBody": "Los grupos no cambian. Las tarjetas de puntuación y las hojas impresas antes aún muestran {task} para esta ronda.",
   "roundTaskChosenBody": "Los grupos no cambian. Las tarjetas de puntuación y las hojas impresas antes no muestran ninguna tarea para esta ronda.",
   "@roundTaskChosenBody": {

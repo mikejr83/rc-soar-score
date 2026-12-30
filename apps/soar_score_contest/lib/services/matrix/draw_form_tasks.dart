@@ -12,6 +12,7 @@ class DrawFormTasks {
     required this.missing,
     required this.removed,
     required this.dirty,
+    required this.unsaved,
   });
 
   /// [chosen] are the form's tasks by round number, [saved] the stored ones
@@ -59,6 +60,9 @@ class DrawFormTasks {
             round: chosen[round],
       },
       dirty: dirty,
+      unsaved:
+          dirty ||
+          chosen.entries.any((e) => e.key >= first && saved[e.key] != e.value),
     );
   }
 
@@ -76,8 +80,12 @@ class DrawFormTasks {
   /// before. A redraw also lists removed rounds that have no task.
   final Map<int, F3kTask?> removed;
 
-  /// Whether the form holds tasks that are not stored.
+  /// Whether saving now would change the stored tasks.
   final bool dirty;
+
+  /// Whether leaving the form would lose a choice. Unlike [dirty] this counts
+  /// the tasks that the number of rounds hides.
+  final bool unsaved;
 
   bool get isEmpty => lastRound < firstRound;
 

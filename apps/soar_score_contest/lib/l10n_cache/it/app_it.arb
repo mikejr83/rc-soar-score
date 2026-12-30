@@ -17279,5 +17279,14 @@
   "roundTaskMissingBody": "Un round senza compito non può ricevere punteggi. Sceglierne uno lascia i gruppi come sono.",
   "@roundTaskMissingBody": {
     "description": "Text of the banner above the matrix when drawn rounds have no task."
+  },
+  "roundTaskChangedMeanwhile": "Questo round è stato cambiato in {task} mentre sceglievi. Scegli di nuovo se vuoi ancora un altro compito.",
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
   }
 }

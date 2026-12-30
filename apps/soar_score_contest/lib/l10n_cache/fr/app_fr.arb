@@ -17279,5 +17279,14 @@
   "roundTaskMissingBody": "Une manche sans tâche ne peut pas recevoir de scores. Choisir une tâche laisse les groupes tels quels.",
   "@roundTaskMissingBody": {
     "description": "Text of the banner above the matrix when drawn rounds have no task."
+  },
+  "roundTaskChangedMeanwhile": "Cette manche est passée à {task} pendant votre choix. Choisissez de nouveau si vous voulez toujours une autre tâche.",
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -41451,5 +41451,21 @@
     "placeholderMetadata": {},
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
+  },
+  "roundTaskChangedMeanwhile": {
+    "sourceFingerprint": "4ac9d14b72723893",
+    "contextFingerprint": "46b1e193ec0d1190",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_tasks_1.arb",
+    "placeholderMetadata": {
+      "task": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
   }
 }

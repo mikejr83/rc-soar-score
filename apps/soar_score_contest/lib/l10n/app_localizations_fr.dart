@@ -7843,6 +7843,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String roundTaskChangedMeanwhile(String task) {
+    return 'Cette manche est passée à $task pendant votre choix. Choisissez de nouveau si vous voulez toujours une autre tâche.';
+  }
+
+  @override
   String get roundTaskChosenBody =>
       'Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt n’affichent aucune tâche pour cette manche.';
 

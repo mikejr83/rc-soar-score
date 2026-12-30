@@ -7822,6 +7822,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String roundTaskChangedMeanwhile(String task) {
+    return 'Questo round è stato cambiato in $task mentre sceglievi. Scegli di nuovo se vuoi ancora un altro compito.';
+  }
+
+  @override
   String get roundTaskChosenBody =>
       'I gruppi restano invariati. Le cartelle di punteggio e i fogli stampati in precedenza non mostrano alcun compito per questo round.';
 

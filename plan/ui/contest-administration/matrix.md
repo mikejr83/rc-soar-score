@@ -21,12 +21,13 @@ This page is where the director changes the task of a round after the wizard. Th
 - The confirmation lists the tasks. The tasks are saved before the draw starts. If the draw then fails or is cancelled, the page says that the tasks are saved and nothing was drawn, and the form stays filled in.
 - A redraw keeps the tasks. With fewer rounds it removes the tasks of the removed rounds, and names them in the form and the confirmation. They are removed only after the redraw succeeded, so a failed redraw never leaves a drawn round without its task.
 - A group of fewer than 5 pilots gets a warning that names the cause, as in the wizard. It never blocks.
-- Leaving with unsaved tasks asks first.
+- Leaving with unsaved tasks asks first, also when a lower number of rounds hides them.
 
 **On the drawn matrix:**
 
 - Each round heading shows the task and its working time or launches. It is the only place that shows the tasks after the draw; there is no separate task list.
 - Pressing it shows what the task asks for, with **Change task**. A change saves at once and leaves the groups alone. The page then says so, and reminds the director that printed score cards and sheets still show the old task. There is no Undo: the director changes the task again.
+- If someone else changes the round's task while the director is choosing, nothing is saved. The page shows the new task and asks to choose again.
 - The task of a round with a score is fixed. The dialog says why, and that removing every score of the round releases it.
 - A drawn round without a task, for example from an import, is marked and named above the matrix.
 - A task change is not reported as a configuration change since the draw.

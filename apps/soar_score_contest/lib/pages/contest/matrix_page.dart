@@ -322,7 +322,7 @@ class _MatrixPageState extends State<MatrixPage> {
     final data = _data;
     return data != null &&
         data.tasksEditable &&
-        (_formTasks(data)?.dirty ?? false);
+        (_formTasks(data)?.unsaved ?? false);
   }
 
   /// Whether the form or the page may be left: asks when tasks would be lost.
@@ -660,10 +660,29 @@ class _MatrixPageState extends State<MatrixPage> {
       rounds: MatrixRoundsPlan.of(data.matrix).lastRound,
       tasks: data.tasks,
     );
-    if (picked != null && picked != before && mounted) {
-      await _changeTask(round, picked);
+    if (picked == null || picked == before || !mounted) {
+      return;
     }
+    // A sync can reload the page while the picker is open. The save would then
+    // go out on the new revision and replace a task the director never saw.
+    final now = _data?.tasks[round];
+    if (now != before && now != picked) {
+      setState(
+        () => _taskNotice = (
+          failed: true,
+          title: l10n.roundTaskNotChanged(round),
+          text: now == null
+              ? l10n.roundTaskRefused
+              : l10n.roundTaskChangedMeanwhile(_taskNamed(l10n, now)),
+        ),
+      );
+      return;
+    }
+    await _changeTask(round, picked);
   }
+
+  String _taskNamed(AppLocalizations l10n, F3kTask task) =>
+      '${taskTitle(l10n, task)} (${taskTime(l10n, task)})';
 
   /// Saves [task] as the task of the drawn round [round]. The groups stay.
   Future<void> _changeTask(int round, F3kTask task) async {
@@ -678,8 +697,6 @@ class _MatrixPageState extends State<MatrixPage> {
     if (request == null) {
       return;
     }
-    String named(F3kTask task) =>
-        '${taskTitle(l10n, task)} (${taskTime(l10n, task)})';
     setState(() {
       _busy = true;
       _taskNotice = null;
@@ -696,11 +713,11 @@ class _MatrixPageState extends State<MatrixPage> {
         _data = data.withConfiguration(saved);
         _taskNotice = (
           failed: false,
-          title: l10n.roundTaskChanged(round, named(task)),
+          title: l10n.roundTaskChanged(round, _taskNamed(l10n, task)),
           text: [
             before == null
                 ? l10n.roundTaskChosenBody
-                : l10n.roundTaskChangedBody(named(before)),
+                : l10n.roundTaskChangedBody(_taskNamed(l10n, before)),
             ?warning,
           ].join(' '),
         );

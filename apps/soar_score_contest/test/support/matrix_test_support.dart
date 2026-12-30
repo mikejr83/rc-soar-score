@@ -1,21 +1,23 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
-import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
+import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/collapsible_areas_provider.dart';
 import 'package:soar_score_contest/contest_draft_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
-import 'package:soar_score_contest/services/collapsible_areas/collapsible_areas_controller.dart';
-import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
 import 'package:soar_score_contest/pages/contest/matrix_page.dart';
+import 'package:soar_score_contest/services/collapsible_areas/collapsible_areas_controller.dart';
 import 'package:soar_score_contest/services/matrix/matrix_rounds_plan.dart';
+import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
+import 'package:soar_score_contest/services/sync/app_sync.dart';
+import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/widgets/unsaved_changes_guard.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -654,6 +656,9 @@ Future<void> pumpMatrixPage(
 
   /// The shell's contest and reload, when the test watches them.
   ContestScope? shell,
+
+  /// The device's sync, when the test makes one happen.
+  AppSync? sync,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -684,6 +689,9 @@ Future<void> pumpMatrixPage(
   }
   if (areas != null) {
     page = CollapsibleAreasInherited(controller: areas, child: page);
+  }
+  if (sync != null) {
+    page = AppSyncInherited(sync: sync, child: page);
   }
   await tester.pumpWidget(
     ApiClientInherited(

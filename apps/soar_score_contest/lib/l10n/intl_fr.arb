@@ -10436,6 +10436,15 @@
       }
     }
   },
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskChangedMeanwhile": "Cette manche est passée à {task} pendant votre choix. Choisissez de nouveau si vous voulez toujours une autre tâche.",
   "roundTaskChangedBody": "Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt affichent encore {task} pour cette manche.",
   "roundTaskChosenBody": "Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt n’affichent aucune tâche pour cette manche.",
   "@roundTaskChosenBody": {

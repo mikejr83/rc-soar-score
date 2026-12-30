@@ -11417,6 +11417,12 @@ abstract class AppLocalizations {
   /// **'The groups are unchanged. Score cards and sheets printed earlier still show {task} for this round.'**
   String roundTaskChangedBody(String task);
 
+  /// Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This round was changed to {task} while you were choosing. Choose again if you still want another task.'**
+  String roundTaskChangedMeanwhile(String task);
+
   /// Text of the banner after a task was chosen for a drawn round that had none.
   ///
   /// In en, this message translates to:

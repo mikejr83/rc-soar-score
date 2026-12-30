@@ -17279,5 +17279,14 @@
   "roundTaskMissingBody": "Una ronda sin tarea no puede recibir puntuaciones. Elegir una deja los grupos como están.",
   "@roundTaskMissingBody": {
     "description": "Text of the banner above the matrix when drawn rounds have no task."
+  },
+  "roundTaskChangedMeanwhile": "Esta ronda se cambió a {task} mientras elegías. Elige de nuevo si todavía quieres otra tarea.",
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -17279,5 +17279,14 @@
   "roundTaskMissingBody": "Eine Runde ohne Aufgabe kann keine Wertungen annehmen. Die Wahl einer Aufgabe lässt die Gruppen unverändert.",
   "@roundTaskMissingBody": {
     "description": "Text of the banner above the matrix when drawn rounds have no task."
+  },
+  "roundTaskChangedMeanwhile": "Diese Runde wurde auf {task} geändert, während Sie gewählt haben. Wählen Sie erneut, wenn Sie weiterhin eine andere Aufgabe möchten.",
+  "@roundTaskChangedMeanwhile": {
+    "description": "Text of the banner when someone else changed the task of the round while the task picker was open, so the choice was not saved.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
   }
 }

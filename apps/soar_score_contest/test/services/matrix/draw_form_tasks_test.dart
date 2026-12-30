@@ -64,6 +64,36 @@ void main() {
     expect(tasks.dirty, isFalse);
   });
 
+  test('a choice hidden by the number of rounds is still unsaved', () {
+    final saved = {1: _a, 2: _b};
+    final chosen = {...saved, 3: _c};
+    final first = DrawFormTasks.of(chosen: chosen, saved: saved, rounds: 2);
+    // Saving would change nothing, but leaving loses round 3.
+    expect(first.dirty, isFalse);
+    expect(first.unsaved, isTrue);
+
+    for (final rounds in [1, null]) {
+      final adding = DrawFormTasks.of(
+        chosen: {...saved, 4: _c},
+        saved: saved,
+        rounds: rounds,
+        intent: MatrixIntent.addRounds,
+        plan: _plan,
+      );
+      expect(adding.dirty, isFalse);
+      expect(adding.unsaved, isTrue);
+    }
+
+    final planned = DrawFormTasks.of(
+      chosen: chosen,
+      saved: chosen,
+      rounds: null,
+      intent: MatrixIntent.addRounds,
+      plan: _plan,
+    );
+    expect(planned.unsaved, isFalse);
+  });
+
   test('a redraw removes only rounds of the matrix, planned ones stay', () {
     final plan = MatrixRoundsPlan.of(drawnMatrix(scored: (0, 0)));
     final saved = {1: _a, 3: _c};

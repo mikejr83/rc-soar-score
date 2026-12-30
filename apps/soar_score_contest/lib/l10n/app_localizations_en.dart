@@ -7745,6 +7745,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String roundTaskChangedMeanwhile(String task) {
+    return 'This round was changed to $task while you were choosing. Choose again if you still want another task.';
+  }
+
+  @override
   String get roundTaskChosenBody =>
       'The groups are unchanged. Score cards and sheets printed earlier show no task for this round.';
 

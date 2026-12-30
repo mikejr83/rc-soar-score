@@ -4,10 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_contest/services/sync/app_sync_state.dart';
+import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_contest/services/tasks/round_task_text.dart';
 import 'package:soar_score_contest/widgets/unsaved_changes_guard.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../support/fake_app_sync.dart';
 import '../support/matrix_test_support.dart';
 
 /// Choosing the tasks of an F3K contest on the Matrix page (#1277).
@@ -290,6 +293,22 @@ void main() {
       expect(await guard.confirmLeave(), isTrue);
     });
 
+    testWidgets('leaving asks for a task hidden by fewer rounds', (
+      tester,
+    ) async {
+      final guard = UnsavedChangesGuard();
+      await pumpMatrixPage(tester, _undrawn({1: 'D', 2: 'F'}), guard: guard);
+      await _type(tester, 'draw-rounds', '3');
+      await _tap(tester, _key('choose-task-3'));
+      await _pick(tester, 'G');
+      await _type(tester, 'draw-rounds', '2');
+      final answer = guard.confirmLeave();
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.matrixTasksLeaveTitle), findsOneWidget);
+      await _tap(tester, find.text(_l10n.matrixTasksLeaveKeep));
+      expect(await answer, isFalse);
+    });
+
     testWidgets('small groups warn but do not block, and name the cause', (
       tester,
     ) async {
@@ -492,6 +511,40 @@ void main() {
       expect(_inside('round-task-1', _title('D')), findsOneWidget);
       await _tap(tester, _key('round-task-1'));
       expect(_key('change-round-task'), findsNothing);
+    });
+
+    testWidgets('a task changed elsewhere while choosing is not overwritten', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = _drawn({1: 'D', 2: 'F'}, scored: (0, 0));
+      await pumpMatrixPage(tester, server, sync: sync);
+      await _tap(tester, _key('round-task-1'));
+      await _tap(tester, _key('change-round-task'));
+
+      server.configuration = f3kConfiguration({1: 'F', 2: 'F'});
+      sync.state = AppSyncState(
+        scopes: {
+          ContestScopeKey(contestId): const SyncScopeSummary(dataRevision: 1),
+        },
+      );
+      await tester.pumpAndSettle();
+      await _pick(tester, 'G');
+
+      expect(server.saves, isEmpty);
+      expect(server.storedTasks, {1: 'F', 2: 'F'});
+      expect(_inside('round-task-1', _title('F')), findsOneWidget);
+      expect(
+        _inside('banner-task-change', _l10n.roundTaskNotChanged(1)),
+        findsOneWidget,
+      );
+      expect(_inside('banner-task-change', _title('F')), findsOneWidget);
+
+      // Choosing again, now knowing the new task, works.
+      await _tap(tester, _key('round-task-1'));
+      await _tap(tester, _key('change-round-task'));
+      await _pick(tester, 'G');
+      expect(server.storedTasks, {1: 'G', 2: 'F'});
     });
 
     testWidgets('a discipline without tasks shows none', (tester) async {
