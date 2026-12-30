@@ -85,6 +85,10 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
   int? _taskRoundsSeen;
   int? _taskRoundsBefore;
 
+  /// The tasks the list had when the Tasks step opened. A task given since
+  /// then is new, not one that came back.
+  Map<int, String> _tasksOnEntry = const {};
+
   final Map<DetailsField, FocusNode> _detailsFocus = {
     for (final field in DetailsField.values) field: FocusNode(),
   };
@@ -113,8 +117,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     _initialized = true;
     final shared = contestDraftStoreOf(context);
     _store = shared ?? (_ownStore = ContestDraftStore());
-    // Resume where the user got to.
-    _step = _resumeStep;
+    _openDraft();
     if (_store.needsRestore) {
       _restoring = true;
       unawaited(_restore());
@@ -131,6 +134,16 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
 
   WizardStep get _resumeStep =>
       _steps[_draft.visitedThrough.clamp(1, _steps.length) - 1];
+
+  /// Resumes the draft where the director got to. If that includes the Tasks
+  /// step, they have seen its rounds, so a later change is compared to them.
+  void _openDraft() {
+    _step = _resumeStep;
+    final tasks = _steps.indexOf(WizardStep.tasks);
+    if (tasks >= 0 && tasks < _draft.visitedThrough) {
+      _taskRoundsSeen = _draft.taskRounds;
+    }
+  }
 
   void _startDraft() {
     if (_store.savedAt == null) {
@@ -165,7 +178,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     }
     setState(() {
       _restoring = false;
-      _step = _resumeStep;
+      _openDraft();
     });
     _startDraft();
   }
@@ -266,6 +279,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
       if (step == WizardStep.tasks) {
         _taskRoundsBefore = _taskRoundsSeen;
         _taskRoundsSeen = _draft.taskRounds;
+        _tasksOnEntry = _draft.roundTasks;
       }
     });
     final number = _number(step);
@@ -609,7 +623,12 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         for (var round = before + 1; round <= _draft.taskRounds; round++) round,
     ];
     final tasks = _draft.tasksInEffect;
-    final restored = added.where(tasks.containsKey).toList();
+    final restored = [
+      for (final round in added)
+        if (tasks.containsKey(round) &&
+            _draft.roundTasks[round] == _tasksOnEntry[round])
+          round,
+    ];
     final empty = added.where((round) => !tasks.containsKey(round)).toList();
     return [
       if (copiedFrom != null)

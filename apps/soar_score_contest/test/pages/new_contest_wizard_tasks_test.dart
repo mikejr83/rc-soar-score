@@ -230,6 +230,73 @@ void main() {
     await _tap(tester, _key('suggest-tasks'));
     expect(_key('banner-tasks-added'), findsNothing);
     expect(store.draft.roundTasks, hasLength(8));
+    // Rounds 7 and 8 were just given a task, so they did not come back.
+    expect(find.text(_l10n.wizardTasksRestored(2, '5 and 6')), findsOneWidget);
+  });
+
+  testWidgets('filling empty added rounds never says their tasks are back', (
+    tester,
+  ) async {
+    final store = await _store(
+      at: 8,
+      tasks: {for (var round = 1; round <= 4; round++) round: _six[round]!},
+      draw: const DrawSettings(rounds: '4'),
+    );
+    await pumpWizard(tester, respond: stepApi, store: store);
+    await _tap(tester, _key('wizard-step-7'));
+    await _tap(tester, _key('wizard-step-6'));
+    await _rounds(tester, '8');
+    await next(tester);
+    expect(_key('banner-tasks-added'), findsOneWidget);
+    expect(_key('banner-tasks-restored'), findsNothing);
+
+    // By hand.
+    await _tap(tester, _key('choose-task-5'));
+    await _tap(tester, _key('task-option-N'));
+    await _tap(tester, _key('use-task'));
+    expect(store.draft.roundTasks, contains(5));
+    expect(_key('banner-tasks-restored'), findsNothing);
+
+    // The rest with Suggest tasks.
+    await _tap(tester, _key('suggest-tasks'));
+    expect(store.draft.roundTasks, hasLength(8));
+    expect(_key('banner-tasks-added'), findsNothing);
+    expect(_key('banner-tasks-restored'), findsNothing);
+  });
+
+  for (final (at, step) in [(7, 'Tasks'), (8, 'the summary')]) {
+    testWidgets('a draft reopened on $step says what more rounds did', (
+      tester,
+    ) async {
+      final store = await _store(
+        at: at,
+        tasks: _six,
+        draw: const DrawSettings(rounds: '4'),
+      );
+      await pumpWizard(tester, respond: stepApi, store: store);
+      expect(_key('banner-tasks-restored'), findsNothing);
+      expect(_key('banner-tasks-added'), findsNothing);
+
+      await _tap(tester, _key('wizard-step-6'));
+      await _rounds(tester, '8');
+      await next(tester);
+      expect(
+        find.text(_l10n.wizardTasksRestored(2, '5 and 6')),
+        findsOneWidget,
+      );
+      expect(find.text(_l10n.wizardTasksAdded(2, '7 and 8')), findsOneWidget);
+    });
+  }
+
+  testWidgets('a draft not yet on Tasks opens it without a message', (
+    tester,
+  ) async {
+    final store = await _store(at: 6, tasks: const {});
+    await pumpWizard(tester, respond: stepApi, store: store);
+    await _rounds(tester, '8');
+    await next(tester);
+    expect(stepTitle(tester), _l10n.wizardStepTasks);
+    expect(_key('banner-tasks-added'), findsNothing);
   });
 
   testWidgets('copied tasks say where they came from and can be cleared', (
