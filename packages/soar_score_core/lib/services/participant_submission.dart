@@ -18,6 +18,7 @@ class ParticipantSubmission extends Equatable {
     this.nextRound,
     this.replayed = false,
     this.isOfficial = false,
+    this.taskCode,
   });
 
   final Id assignmentId;
@@ -52,6 +53,10 @@ class ParticipantSubmission extends Equatable {
   /// director's score stands over it.
   final bool isOfficial;
 
+  /// The code of the task the score was flown for, or null for a discipline
+  /// without tasks.
+  final String? taskCode;
+
   /// This submission with the outcome of the automatic run.
   ParticipantSubmission copyWithOfficialization(
     bool isOfficial, {
@@ -67,6 +72,7 @@ class ParticipantSubmission extends Equatable {
     nextRound: nextRound,
     replayed: replayed,
     isOfficial: isOfficial,
+    taskCode: taskCode,
   );
 
   @override
@@ -81,6 +87,7 @@ class ParticipantSubmission extends Equatable {
     nextRound,
     replayed,
     isOfficial,
+    taskCode,
   ];
 }
 
@@ -98,7 +105,8 @@ class SubmissionFieldError extends Equatable {
 
 /// A participant's score submission was refused. [code] is one of the
 /// participant error codes (`score_already_submitted`, `validation_failed`,
-/// `stale_matrix`, `out_of_order`, `mutation_conflict`); [statusCode] is the
+/// `stale_matrix`, `out_of_order`, `task_changed`, `task_not_set`,
+/// `mutation_conflict`); [statusCode] is the
 /// HTTP status it is answered with.
 class ParticipantSubmissionRefusal extends Error {
   ParticipantSubmissionRefusal(
@@ -107,6 +115,7 @@ class ParticipantSubmissionRefusal extends Error {
     this.message, {
     this.fieldErrors = const [],
     this.accepted,
+    this.currentTaskCode,
   });
 
   final int statusCode;
@@ -116,6 +125,9 @@ class ParticipantSubmissionRefusal extends Error {
 
   /// With `score_already_submitted`: the score that was accepted first.
   final ParticipantSubmission? accepted;
+
+  /// With `task_changed`: the code of the task the round has now.
+  final String? currentTaskCode;
 
   @override
   String toString() => 'ParticipantSubmissionRefusal($code): $message';

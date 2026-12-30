@@ -2,6 +2,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_reflight_views.dart';
+import 'participant_tasks.dart';
 
 /// What the participant read routes (#787) answer. Built from the stored
 /// contest for one [ParticipantAccess] only: every read is scoped to the
@@ -9,7 +10,13 @@ import 'participant_reflight_views.dart';
 
 /// The contest and pilot of [access], as the invitation link opens and the
 /// session check answer.
-Future<({ParticipantContestDto contest, ParticipantLinkDto participant})>
+Future<
+  ({
+    ParticipantContestDto contest,
+    ParticipantLinkDto participant,
+    ParticipantRoundTasks tasks,
+  })
+>
 participantContext(Repository repository, ParticipantAccess access) async {
   final profile = await repository.participantProfileRepository.findById(
     access.participation.participantProfileId,
@@ -31,6 +38,7 @@ participantContext(Repository repository, ParticipantAccess access) async {
       ? 'open'
       : 'closed';
   return (
+    tasks: ParticipantRoundTasks(disciplineProfile?.profile.type, revision),
     contest: ParticipantContestDto(
       contestId: contest.id,
       name: contest.name,
@@ -148,6 +156,9 @@ Future<ParticipantOverviewDto> participantOverview(
         group: original.group,
         lane: original.lane,
         assignmentId: original.assignmentId,
+        taskType: context.tasks.forRound(round.ordinal)?.code,
+        task: context.tasks.forRound(round.ordinal),
+        taskNotSet: context.tasks.notSet(round.ordinal),
         state: original.state,
         isNextToScore: original.isNextToScore,
         enteredBy: original.enteredBy,
@@ -229,6 +240,10 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     );
   }
   final task = roundTaskOf(profile, revision, flight.ordinal);
+  // A round with tasks takes the attempts of its own task only.
+  final attemptKeys = profile.tasks.isEmpty
+      ? null
+      : {for (final field in task?.scoreFields ?? const []) field.key};
   final hints = profile.formHints(revision.config.discipline, task: task);
   final allowsRestart = hints.motorRestartAllowed ?? true;
   final fractionalSeconds = hints.timeDecimals;
@@ -245,7 +260,14 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     pilotName: pilot.pilotName,
     pilotNumber: pilot.pilotNumber,
     submittedScore: hasScore
-        ? await _submittedScore(repository, access, flight)
+        ? await _submittedScore(
+            repository,
+            access,
+            flight,
+            profile: profile,
+            revision: revision,
+            task: task,
+          )
         : null,
     assignmentId: flight.assignmentId,
     round: flight.ordinal,
@@ -265,6 +287,8 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     group: flight.group,
     lane: flight.lane,
     taskType: task?.code,
+    task: participantTask(task?.code),
+    taskNotSet: attemptKeys != null && task == null ? true : null,
     matrixRevision: flights.matrixRevision,
     scoreRevision: flight.scoreRevision,
     rulesVersion: '${profile.discipline.name}-${profile.rulesVersion}',
@@ -278,8 +302,14 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         // penalty is the director's alone.
         if (field.acceptedInSubmission &&
             field.id != 'cumulative_penalty' &&
-            (allowsRestart || field.id != 'motor_restart'))
-          _field(field, fractionalSeconds: fractionalSeconds),
+            (allowsRestart || field.id != 'motor_restart') &&
+            (attemptKeys == null || attemptKeys.contains(field.id)))
+          _field(
+            field,
+            fractionalSeconds: fractionalSeconds,
+            // The longest time accepted, not the most that counts.
+            max: task == null ? null : F3kProfile.longestTimeSeconds(task),
+          ),
     ],
     landingTable: [
       for (final result in table?.results ?? const <LandingResult>[])
@@ -302,8 +332,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
 Future<ParticipantScoreDto?> _submittedScore(
   Repository repository,
   ParticipantAccess access,
-  _Flight flight,
-) async {
+  _Flight flight, {
+  required ScoringEngineProfile profile,
+  required ContestConfigurationRevision revision,
+  required TaskDefinition? task,
+}) async {
   final components = flight.components;
   if (components == null) return null;
   final calculation = await PreliminaryResultsService(repository)
@@ -328,7 +361,22 @@ Future<ParticipantScoreDto?> _submittedScore(
   final roundScore = slot == null
       ? null
       : roundScoreOf(calculation, slot.round.ordinal, pilotId);
+  // A flight the results do not count still shows its attempts.
+  final counted = result?.flight;
+  final attempts = task == null
+      ? null
+      : participantAttempts(
+          (counted is AttemptedFlightResult
+                  ? counted
+                  : profile.calculateFlight(
+                      components,
+                      overrides: revision.config.discipline,
+                      task: task,
+                    ) as AttemptedFlightResult)
+              .attempts,
+        );
   return ParticipantScoreDto(
+    attempts: attempts,
     assignmentId: flight.assignmentId,
     round: flight.ordinal,
     state: flight.state,
@@ -346,6 +394,7 @@ Future<ParticipantScoreDto?> _submittedScore(
 ScoreFieldDto _field(
   ScoringFieldDefinition field, {
   required int fractionalSeconds,
+  num? max,
 }) => ScoreFieldDto(
   key: field.id,
   label: field.label,
@@ -362,7 +411,7 @@ ScoreFieldDto _field(
       ? fractionalSeconds
       : field.precision,
   min: field.min,
-  max: field.max,
+  max: max ?? field.max,
 );
 
 ParticipantAccessDto _accessOf(ParticipantAccess access) {

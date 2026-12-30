@@ -7,6 +7,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../auth/participant_principal.dart';
 import '../middleware/request_id.dart';
 import 'health_handler.dart';
+import 'participant_tasks.dart';
 import 'request_body.dart';
 
 final _logger = Logger('ParticipantScores');
@@ -21,8 +22,10 @@ final _logger = Logger('ParticipantScores');
 ///   answers the first acceptance (200). A refusal answers a
 ///   [ParticipantErrorDto] as the bare body: `score_already_submitted` (409,
 ///   with the accepted score), `validation_failed` (400, with the fields),
-///   `stale_matrix`, `out_of_order`, `flight_replaced` (a claimed re-flight
-///   replaces the flight) and `mutation_conflict` (409). A closed
+///   `stale_matrix`, `out_of_order`, `task_changed` (the round's task is not
+///   the one the times were entered for; `current_task` names it),
+///   `task_not_set`, `flight_replaced` (a claimed re-flight replaces the
+///   flight) and `mutation_conflict` (409). A closed
 ///   or locked contest is 409 `scoring_closed` / `contest_locked`.
 ///
 /// The score is preliminary: an attempt and a `Submitted` slot, no official
@@ -58,6 +61,7 @@ void addParticipantScoreRoutes(
         components: body.components,
         sourceDevice: _sourceDevice(request),
         flight: body.flight,
+        taskCode: body.taskCode,
       );
       final name = await _pilotName(repository, principal);
       return _json(
@@ -87,6 +91,7 @@ void addParticipantScoreRoutes(
             for (final e in refusal.fieldErrors)
               FieldErrorDto(field: e.field, code: e.code),
           ],
+          currentTask: participantTask(refusal.currentTaskCode),
         ).toJson(),
         refusal.statusCode,
       );
@@ -133,6 +138,9 @@ ParticipantScoreDto _scoreDto(ParticipantSubmission stored, String pilotName) {
     enteredAt: stored.enteredAt,
     flightScore: stored.calculated.rawScore,
     rawScore: stored.calculated.rawScore,
+    attempts: stored.taskCode == null
+        ? null
+        : participantAttempts(stored.calculated.attempts),
   );
 }
 
