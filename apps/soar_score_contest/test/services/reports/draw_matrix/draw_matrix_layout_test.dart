@@ -6,6 +6,7 @@ import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_data
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_layout.dart';
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_options.dart';
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_style.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../support/draw_matrix_support.dart';
 import '../../../support/matrix_test_support.dart';
@@ -327,5 +328,43 @@ void main() {
       (2, 'A', null),
       (2, 'B', null),
     ]);
+  });
+
+  group('F3K tasks', () {
+    // Every task, one round each, so each description is filled in once.
+    final draw = syntheticDraw(rounds: f3kTaskCatalogue.length);
+    final data = DrawMatrixData(
+      hasLanes: draw.hasLanes,
+      rounds: [
+        for (final round in draw.rounds)
+          DrawMatrixRound(
+            ordinal: round.ordinal,
+            groups: round.groups,
+            task: f3kTaskCatalogue[round.ordinal - 1],
+          ),
+      ],
+    );
+
+    test('a round is described where it starts, not where it carries on', () {
+      final rows = items(plan(data)).whereType<DrawMatrixRoundRow>().toList();
+
+      expect(rows.any((row) => row.continued), isTrue);
+      for (final row in rows) {
+        expect(row.task, isNotNull);
+        expect(row.description == null, row.continued);
+        expect(row.description, isNot(contains('{')));
+      }
+    });
+
+    test('the description takes room from the page', () {
+      // A description that wraps far pushes rows on to more pages.
+      final short = plan(data);
+      final long = plan(
+        data,
+        lines: (text, width, fontSize) => text.length > 40 ? 20 : 1,
+      );
+
+      expect(long.pages.length, greaterThan(short.pages.length));
+    });
   });
 }

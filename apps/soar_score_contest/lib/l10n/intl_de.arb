@@ -2237,6 +2237,149 @@
     }
   },
   "exportSaved": "Gespeichert {name}",
+  "f3kTaskDescriptionA": "Beliebig viele Starts in {time}. Nur der letzte Versuch zählt, bis 5:00. Jeder neue Start verwirft die Zeit davor.",
+  "@f3kTaskDescriptionA": {
+    "description": "What F3K task A asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionB": "Beliebig viele Starts in {time}. Nur die letzten zwei Versuche zählen, jeweils bis {max}.",
+  "@f3kTaskDescriptionB": {
+    "description": "What F3K task B asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionC": "Die ganze Gruppe startet gemeinsam, {launches}-mal. Jeder Start muss innerhalb von 3 Sekunden nach Beginn des Signals erfolgen; ein zu früher oder zu später Start zählt null. Jeder Versuch zählt, bis 3:00.",
+  "@f3kTaskDescriptionC": {
+    "description": "What F3K task C asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionD": "Zwei Starts in 10:00. Beide Versuche zählen, jeweils bis 5:00.",
+  "@f3kTaskDescriptionD": {
+    "description": "What F3K task D asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionE": "Vor dem Start wird eine Zielzeit angesagt. Wird sie erreicht, zählt die Zielzeit, und die nächste kann angesagt werden; eine verfehlte Zielzeit muss erneut versucht werden und kann nicht geändert werden. Bis zu drei Zielzeiten zählen in {time}. Die letzte Ansage darf „Ende der Rahmenzeit“ sein: nur ein Start, der die geflogene Zeit zählt, wenn das Modell am Ende noch fliegt.",
+  "@f3kTaskDescriptionE": {
+    "description": "What F3K task E asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionF": "Bis zu sechs Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:00.",
+  "@f3kTaskDescriptionF": {
+    "description": "What F3K task F asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionG": "Beliebig viele Starts in 10:00. Die fünf längsten Versuche zählen, jeweils bis 2:00.",
+  "@f3kTaskDescriptionG": {
+    "description": "What F3K task G asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionH": "Beliebig viele Starts in 10:00, in beliebiger Reihenfolge. Die vier längsten Versuche zählen: der längste bis 4:00, der nächste bis 3:00, dann 2:00 und 1:00.",
+  "@f3kTaskDescriptionH": {
+    "description": "What F3K task H asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionI": "Beliebig viele Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:20.",
+  "@f3kTaskDescriptionI": {
+    "description": "What F3K task I asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionJ": "Beliebig viele Starts in 10:00. Nur die letzten drei Versuche zählen, jeweils bis 3:00.",
+  "@f3kTaskDescriptionJ": {
+    "description": "What F3K task J asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionK": "Fünf Starts in 10:00, mit Zielzeiten von 1:00, 1:30, 2:00, 2:30 und 3:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.",
+  "@f3kTaskDescriptionK": {
+    "description": "What F3K task K asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionL": "Ein Start in {time}. Er zählt bis {max}.",
+  "@f3kTaskDescriptionL": {
+    "description": "What F3K task L asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionM": "Drei Starts in 15:00, mit Zielzeiten von 3:00, 5:00 und 7:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.",
+  "@f3kTaskDescriptionM": {
+    "description": "What F3K task M asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskDescriptionN": "Beliebig viele Starts in 10:00. Nur der längste Versuch zählt, bis 9:59.",
+  "@f3kTaskDescriptionN": {
+    "description": "What F3K task N asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\"."
+  },
+  "f3kTaskNameA": "Letzter Flug",
+  "@f3kTaskNameA": {
+    "description": "Name of F3K task A. The letter is added by the app."
+  },
+  "f3kTaskNameB": "Letzte zwei Flüge",
+  "@f3kTaskNameB": {
+    "description": "Name of F3K task B. The letter is added by the app."
+  },
+  "f3kTaskNameC": "All up, last down",
+  "@f3kTaskNameC": {
+    "description": "Name of F3K task C. The letter is added by the app."
+  },
+  "f3kTaskNameD": "Zwei Flüge",
+  "@f3kTaskNameD": {
+    "description": "Name of F3K task D. The letter is added by the app."
+  },
+  "f3kTaskNameE": "Poker",
+  "@f3kTaskNameE": {
+    "description": "Name of F3K task E. The letter is added by the app."
+  },
+  "f3kTaskNameF": "Drei längste von sechs",
+  "@f3kTaskNameF": {
+    "description": "Name of F3K task F. The letter is added by the app."
+  },
+  "f3kTaskNameG": "Fünf längste Flüge",
+  "@f3kTaskNameG": {
+    "description": "Name of F3K task G. The letter is added by the app."
+  },
+  "f3kTaskNameH": "Eins, zwei, drei, vier",
+  "@f3kTaskNameH": {
+    "description": "Name of F3K task H. The letter is added by the app."
+  },
+  "f3kTaskNameI": "Drei längste Flüge",
+  "@f3kTaskNameI": {
+    "description": "Name of F3K task I. The letter is added by the app."
+  },
+  "f3kTaskNameJ": "Letzte drei Flüge",
+  "@f3kTaskNameJ": {
+    "description": "Name of F3K task J. The letter is added by the app."
+  },
+  "f3kTaskNameK": "Große Leiter",
+  "@f3kTaskNameK": {
+    "description": "Name of F3K task K. The letter is added by the app."
+  },
+  "f3kTaskNameL": "Ein Flug",
+  "@f3kTaskNameL": {
+    "description": "Name of F3K task L. The letter is added by the app."
+  },
+  "f3kTaskNameM": "Riesenleiter",
+  "@f3kTaskNameM": {
+    "description": "Name of F3K task M. The letter is added by the app."
+  },
+  "f3kTaskNameN": "Bester Flug",
+  "@f3kTaskNameN": {
+    "description": "Name of F3K task N. The letter is added by the app."
+  },
   "fileOperationRetryHint": "Wählen Sie einen anderen Speicherort und versuchen Sie es erneut.",
   "@fileOperationRetryHint": {
     "description": "Shown when a contest file could not be saved or opened and no system error message is available."

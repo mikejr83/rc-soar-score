@@ -8,6 +8,317 @@
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
   },
+  "f3kTaskDescriptionA": "Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.",
+  "@f3kTaskDescriptionA": {
+    "description": "What F3K task A asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Beliebig viele Starts in {time}. Nur der letzte Versuch zählt, bis 5:00. Jeder neue Start verwirft die Zeit davor.",
+      "es": "Cualquier número de lanzamientos en {time}. Solo cuenta el último intento, hasta 5:00. Cada nuevo lanzamiento anula el tiempo anterior.",
+      "fr": "Nombre de lancers libre en {time}. Seul le dernier essai compte, jusqu’à 5:00. Chaque nouveau lancer annule le temps précédent.",
+      "it": "Numero di lanci libero in {time}. Conta solo l’ultimo tentativo, fino a 5:00. Ogni nuovo lancio annulla il tempo precedente."
+    }
+  },
+  "f3kTaskDescriptionB": "Any number of launches in {time}. Only the last two attempts count, up to {max} each.",
+  "@f3kTaskDescriptionB": {
+    "description": "What F3K task B asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Beliebig viele Starts in {time}. Nur die letzten zwei Versuche zählen, jeweils bis {max}.",
+      "es": "Cualquier número de lanzamientos en {time}. Solo cuentan los dos últimos intentos, hasta {max} cada uno.",
+      "fr": "Nombre de lancers libre en {time}. Seuls les deux derniers essais comptent, jusqu’à {max} chacun.",
+      "it": "Numero di lanci libero in {time}. Contano solo gli ultimi due tentativi, fino a {max} ciascuno."
+    }
+  },
+  "f3kTaskDescriptionC": "The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.",
+  "@f3kTaskDescriptionC": {
+    "description": "What F3K task C asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Die ganze Gruppe startet gemeinsam, {launches}-mal. Jeder Start muss innerhalb von 3 Sekunden nach Beginn des Signals erfolgen; ein zu früher oder zu später Start zählt null. Jeder Versuch zählt, bis 3:00.",
+      "es": "Todo el grupo lanza a la vez, {launches} veces. Cada lanzamiento debe hacerse en los 3 segundos siguientes al inicio de la señal; un lanzamiento anticipado o tardío puntúa cero. Cuentan todos los intentos, hasta 3:00.",
+      "fr": "Tout le groupe lance en même temps, {launches} fois. Chaque lancer doit avoir lieu dans les 3 secondes après le début du signal ; un lancer trop tôt ou trop tard compte zéro. Tous les essais comptent, jusqu’à 3:00.",
+      "it": "Tutto il gruppo lancia insieme, {launches} volte. Ogni lancio deve avvenire entro 3 secondi dall’inizio del segnale; un lancio anticipato o in ritardo vale zero. Contano tutti i tentativi, fino a 3:00."
+    }
+  },
+  "f3kTaskDescriptionD": "Two launches in 10:00. Both attempts count, up to 5:00 each.",
+  "@f3kTaskDescriptionD": {
+    "description": "What F3K task D asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Zwei Starts in 10:00. Beide Versuche zählen, jeweils bis 5:00.",
+      "es": "Dos lanzamientos en 10:00. Cuentan los dos intentos, hasta 5:00 cada uno.",
+      "fr": "Deux lancers en 10:00. Les deux essais comptent, jusqu’à 5:00 chacun.",
+      "it": "Due lanci in 10:00. Contano entrambi i tentativi, fino a 5:00 ciascuno."
+    }
+  },
+  "f3kTaskDescriptionE": "Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.",
+  "@f3kTaskDescriptionE": {
+    "description": "What F3K task E asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vor dem Start wird eine Zielzeit angesagt. Wird sie erreicht, zählt die Zielzeit, und die nächste kann angesagt werden; eine verfehlte Zielzeit muss erneut versucht werden und kann nicht geändert werden. Bis zu drei Zielzeiten zählen in {time}. Die letzte Ansage darf „Ende der Rahmenzeit“ sein: nur ein Start, der die geflogene Zeit zählt, wenn das Modell am Ende noch fliegt.",
+      "es": "Se anuncia un tiempo objetivo antes de lanzar. Si se alcanza, puntúa el tiempo objetivo y se puede anunciar el siguiente; un objetivo fallado debe intentarse de nuevo y no se puede cambiar. Cuentan hasta tres objetivos en {time}. El último anuncio puede ser «fin del tiempo de trabajo»: un solo lanzamiento, que puntúa el tiempo volado si el modelo sigue volando al final.",
+      "fr": "Un temps cible est annoncé avant le lancer. S’il est atteint, le temps cible est marqué et le suivant peut être annoncé ; une cible manquée doit être retentée et ne peut pas être changée. Jusqu’à trois cibles comptent en {time}. La dernière annonce peut être « fin du temps de travail » : un seul lancer, qui marque le temps volé si le modèle vole encore à la fin.",
+      "it": "Prima del lancio si dichiara un tempo obiettivo. Se viene raggiunto, vale il tempo obiettivo e si può dichiarare il successivo; un obiettivo mancato va ritentato e non si può cambiare. Contano fino a tre obiettivi in {time}. L’ultima dichiarazione può essere «fine del tempo di lavoro»: un solo lancio, che vale il tempo volato se il modello è ancora in volo alla fine."
+    }
+  },
+  "f3kTaskDescriptionF": "Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.",
+  "@f3kTaskDescriptionF": {
+    "description": "What F3K task F asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Bis zu sechs Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:00.",
+      "es": "Hasta seis lanzamientos en 10:00. Cuentan los tres intentos más largos, hasta 3:00 cada uno.",
+      "fr": "Jusqu’à six lancers en 10:00. Les trois essais les plus longs comptent, jusqu’à 3:00 chacun.",
+      "it": "Fino a sei lanci in 10:00. Contano i tre tentativi più lunghi, fino a 3:00 ciascuno."
+    }
+  },
+  "f3kTaskDescriptionG": "Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.",
+  "@f3kTaskDescriptionG": {
+    "description": "What F3K task G asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Beliebig viele Starts in 10:00. Die fünf längsten Versuche zählen, jeweils bis 2:00.",
+      "es": "Cualquier número de lanzamientos en 10:00. Cuentan los cinco intentos más largos, hasta 2:00 cada uno.",
+      "fr": "Nombre de lancers libre en 10:00. Les cinq essais les plus longs comptent, jusqu’à 2:00 chacun.",
+      "it": "Numero di lanci libero in 10:00. Contano i cinque tentativi più lunghi, fino a 2:00 ciascuno."
+    }
+  },
+  "f3kTaskDescriptionH": "Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.",
+  "@f3kTaskDescriptionH": {
+    "description": "What F3K task H asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Beliebig viele Starts in 10:00, in beliebiger Reihenfolge. Die vier längsten Versuche zählen: der längste bis 4:00, der nächste bis 3:00, dann 2:00 und 1:00.",
+      "es": "Cualquier número de lanzamientos en 10:00, en cualquier orden. Cuentan los cuatro intentos más largos: el más largo hasta 4:00, el siguiente hasta 3:00, y luego 2:00 y 1:00.",
+      "fr": "Nombre de lancers libre en 10:00, dans n’importe quel ordre. Les quatre essais les plus longs comptent : le plus long jusqu’à 4:00, le suivant jusqu’à 3:00, puis 2:00 et 1:00.",
+      "it": "Numero di lanci libero in 10:00, in qualsiasi ordine. Contano i quattro tentativi più lunghi: il più lungo fino a 4:00, il successivo fino a 3:00, poi 2:00 e 1:00."
+    }
+  },
+  "f3kTaskDescriptionI": "Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.",
+  "@f3kTaskDescriptionI": {
+    "description": "What F3K task I asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Beliebig viele Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:20.",
+      "es": "Cualquier número de lanzamientos en 10:00. Cuentan los tres intentos más largos, hasta 3:20 cada uno.",
+      "fr": "Nombre de lancers libre en 10:00. Les trois essais les plus longs comptent, jusqu’à 3:20 chacun.",
+      "it": "Numero di lanci libero in 10:00. Contano i tre tentativi più lunghi, fino a 3:20 ciascuno."
+    }
+  },
+  "f3kTaskDescriptionJ": "Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.",
+  "@f3kTaskDescriptionJ": {
+    "description": "What F3K task J asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Beliebig viele Starts in 10:00. Nur die letzten drei Versuche zählen, jeweils bis 3:00.",
+      "es": "Cualquier número de lanzamientos en 10:00. Solo cuentan los tres últimos intentos, hasta 3:00 cada uno.",
+      "fr": "Nombre de lancers libre en 10:00. Seuls les trois derniers essais comptent, jusqu’à 3:00 chacun.",
+      "it": "Numero di lanci libero in 10:00. Contano solo gli ultimi tre tentativi, fino a 3:00 ciascuno."
+    }
+  },
+  "f3kTaskDescriptionK": "Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "@f3kTaskDescriptionK": {
+    "description": "What F3K task K asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Fünf Starts in 10:00, mit Zielzeiten von 1:00, 1:30, 2:00, 2:30 und 3:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.",
+      "es": "Cinco lanzamientos en 10:00, con objetivos de 1:00, 1:30, 2:00, 2:30 y 3:00 en ese orden. Cada intento puntúa el tiempo volado, hasta su objetivo. No es necesario alcanzar el objetivo.",
+      "fr": "Cinq lancers en 10:00, avec des cibles de 1:00, 1:30, 2:00, 2:30 et 3:00 dans cet ordre. Chaque essai marque le temps volé, jusqu’à sa cible. La cible n’a pas à être atteinte.",
+      "it": "Cinque lanci in 10:00, con obiettivi di 1:00, 1:30, 2:00, 2:30 e 3:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo."
+    }
+  },
+  "f3kTaskDescriptionL": "One launch in {time}. It counts up to {max}.",
+  "@f3kTaskDescriptionL": {
+    "description": "What F3K task L asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Ein Start in {time}. Er zählt bis {max}.",
+      "es": "Un lanzamiento en {time}. Cuenta hasta {max}.",
+      "fr": "Un lancer en {time}. Il compte jusqu’à {max}.",
+      "it": "Un lancio in {time}. Conta fino a {max}."
+    }
+  },
+  "f3kTaskDescriptionM": "Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "@f3kTaskDescriptionM": {
+    "description": "What F3K task M asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Drei Starts in 15:00, mit Zielzeiten von 3:00, 5:00 und 7:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.",
+      "es": "Tres lanzamientos en 15:00, con objetivos de 3:00, 5:00 y 7:00 en ese orden. Cada intento puntúa el tiempo volado, hasta su objetivo. No es necesario alcanzar el objetivo.",
+      "fr": "Trois lancers en 15:00, avec des cibles de 3:00, 5:00 et 7:00 dans cet ordre. Chaque essai marque le temps volé, jusqu’à sa cible. La cible n’a pas à être atteinte.",
+      "it": "Tre lanci in 15:00, con obiettivi di 3:00, 5:00 e 7:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo."
+    }
+  },
+  "f3kTaskDescriptionN": "Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.",
+  "@f3kTaskDescriptionN": {
+    "description": "What F3K task N asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
+    "x-translations": {
+      "de": "Beliebig viele Starts in 10:00. Nur der längste Versuch zählt, bis 9:59.",
+      "es": "Cualquier número de lanzamientos en 10:00. Solo cuenta el intento más largo, hasta 9:59.",
+      "fr": "Nombre de lancers libre en 10:00. Seul l’essai le plus long compte, jusqu’à 9:59.",
+      "it": "Numero di lanci libero in 10:00. Conta solo il tentativo più lungo, fino a 9:59."
+    }
+  },
+  "f3kTaskNameA": "Last flight",
+  "@f3kTaskNameA": {
+    "description": "Name of F3K task A. The letter is added by the app.",
+    "x-translations": {
+      "de": "Letzter Flug",
+      "es": "Último vuelo",
+      "fr": "Dernier vol",
+      "it": "Ultimo volo"
+    }
+  },
+  "f3kTaskNameB": "Last two flights",
+  "@f3kTaskNameB": {
+    "description": "Name of F3K task B. The letter is added by the app.",
+    "x-translations": {
+      "de": "Letzte zwei Flüge",
+      "es": "Dos últimos vuelos",
+      "fr": "Deux derniers vols",
+      "it": "Ultimi due voli"
+    }
+  },
+  "f3kTaskNameC": "All up, last down",
+  "@f3kTaskNameC": {
+    "description": "Name of F3K task C. The letter is added by the app.",
+    "x-translations": {
+      "de": "All up, last down",
+      "es": "All up, last down",
+      "fr": "All up, last down",
+      "it": "All up, last down"
+    }
+  },
+  "f3kTaskNameD": "Two flights",
+  "@f3kTaskNameD": {
+    "description": "Name of F3K task D. The letter is added by the app.",
+    "x-translations": {
+      "de": "Zwei Flüge",
+      "es": "Dos vuelos",
+      "fr": "Deux vols",
+      "it": "Due voli"
+    }
+  },
+  "f3kTaskNameE": "Poker",
+  "@f3kTaskNameE": {
+    "description": "Name of F3K task E. The letter is added by the app.",
+    "x-translations": {
+      "de": "Poker",
+      "es": "Póker",
+      "fr": "Poker",
+      "it": "Poker"
+    }
+  },
+  "f3kTaskNameF": "Three longest of six",
+  "@f3kTaskNameF": {
+    "description": "Name of F3K task F. The letter is added by the app.",
+    "x-translations": {
+      "de": "Drei längste von sechs",
+      "es": "Los tres más largos de seis",
+      "fr": "Les trois plus longs sur six",
+      "it": "I tre più lunghi su sei"
+    }
+  },
+  "f3kTaskNameG": "Five longest flights",
+  "@f3kTaskNameG": {
+    "description": "Name of F3K task G. The letter is added by the app.",
+    "x-translations": {
+      "de": "Fünf längste Flüge",
+      "es": "Cinco vuelos más largos",
+      "fr": "Cinq vols les plus longs",
+      "it": "I cinque voli più lunghi"
+    }
+  },
+  "f3kTaskNameH": "One, two, three, four",
+  "@f3kTaskNameH": {
+    "description": "Name of F3K task H. The letter is added by the app.",
+    "x-translations": {
+      "de": "Eins, zwei, drei, vier",
+      "es": "Uno, dos, tres, cuatro",
+      "fr": "Un, deux, trois, quatre",
+      "it": "Uno, due, tre, quattro"
+    }
+  },
+  "f3kTaskNameI": "Three longest flights",
+  "@f3kTaskNameI": {
+    "description": "Name of F3K task I. The letter is added by the app.",
+    "x-translations": {
+      "de": "Drei längste Flüge",
+      "es": "Tres vuelos más largos",
+      "fr": "Trois vols les plus longs",
+      "it": "I tre voli più lunghi"
+    }
+  },
+  "f3kTaskNameJ": "Last three flights",
+  "@f3kTaskNameJ": {
+    "description": "Name of F3K task J. The letter is added by the app.",
+    "x-translations": {
+      "de": "Letzte drei Flüge",
+      "es": "Tres últimos vuelos",
+      "fr": "Trois derniers vols",
+      "it": "Ultimi tre voli"
+    }
+  },
+  "f3kTaskNameK": "Big Ladder",
+  "@f3kTaskNameK": {
+    "description": "Name of F3K task K. The letter is added by the app.",
+    "x-translations": {
+      "de": "Große Leiter",
+      "es": "Escalera grande",
+      "fr": "Grande échelle",
+      "it": "Scala grande"
+    }
+  },
+  "f3kTaskNameL": "One flight",
+  "@f3kTaskNameL": {
+    "description": "Name of F3K task L. The letter is added by the app.",
+    "x-translations": {
+      "de": "Ein Flug",
+      "es": "Un vuelo",
+      "fr": "Un vol",
+      "it": "Un volo"
+    }
+  },
+  "f3kTaskNameM": "Huge Ladder",
+  "@f3kTaskNameM": {
+    "description": "Name of F3K task M. The letter is added by the app.",
+    "x-translations": {
+      "de": "Riesenleiter",
+      "es": "Escalera enorme",
+      "fr": "Échelle géante",
+      "it": "Scala enorme"
+    }
+  },
+  "f3kTaskNameN": "Best flight",
+  "@f3kTaskNameN": {
+    "description": "Name of F3K task N. The letter is added by the app.",
+    "x-translations": {
+      "de": "Bester Flug",
+      "es": "Mejor vuelo",
+      "fr": "Meilleur vol",
+      "it": "Miglior volo"
+    }
+  },
   "publicationPublishedListingUnconfirmed": "Results published, but the app couldn't confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.",
   "@publicationPublishedListingUnconfirmed": {
     "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
