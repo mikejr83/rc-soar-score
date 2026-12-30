@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/pages/home_page.dart';
 import 'package:soar_score_contest/pages/landing_page.dart';
@@ -16,7 +17,8 @@ import 'support/wizard_steps.dart';
 
 /// F3K from the wizard: a contest whose rounds each fly a task, created with
 /// tasks picked by hand and suggested, then copied, then drawn on the Matrix
-/// page with changed tasks.
+/// page with changed tasks. The Workspace and Configuration pages show the
+/// tasks, and the Workspace asks for one that goes missing.
 ///
 /// This flow keeps its own launch because the lifecycle journey is F5J
 /// specific: only F3K has the Tasks step, and its scores are attempts rather
@@ -26,7 +28,7 @@ import 'support/wizard_steps.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('F3K contest: wizard with tasks, copy, draw with tasks', (
+  testWidgets('F3K contest: wizard with tasks, copy, draw, missing task', (
     tester,
   ) async {
     final journey = Journey(tester, binding);
@@ -164,7 +166,33 @@ Future<void> _runJourney(Journey journey) async {
     });
   });
 
-  await journey.phase(3, 'Matrix: tasks and the draw', () async {
+  await journey.phase(3, 'Workspace and Configuration: the tasks', () async {
+    await journey.step('The Workspace is ready to draw', () async {
+      await goToMainPage(tester);
+      await openContest(tester, _contestName);
+      await tapRail(tester, 'Workspace');
+      await pumpUntilFound(
+        tester,
+        find.textContaining('$_rounds rounds, all with a task.'),
+      );
+      expect(find.text('Draw the matrix'), findsOneWidget);
+      expect(find.text('Every round has a task'), findsOneWidget);
+      expect(find.text('4 of 5 required items done'), findsOneWidget);
+    });
+
+    await journey.step('Configuration lists them, and links on', () async {
+      await tapRail(tester, 'Configuration');
+      final link = _key('config-tasks-matrix');
+      await pumpUntilFound(tester, link);
+      expect(find.textContaining('A: Last flight (7:00)'), findsOneWidget);
+      expect(_key('field-draw_mode'), findsNothing);
+      expect(_key('field-lane_mode'), findsNothing);
+      await tapVisible(tester, link);
+      await pumpUntilFound(tester, _key('draw-rounds'));
+    });
+  });
+
+  await journey.phase(4, 'Matrix: tasks and the draw', () async {
     Future<Map<int, String>> tasks() async => {
       for (final task in (await _configurationOf(
         tester,
@@ -174,10 +202,7 @@ Future<void> _runJourney(Journey journey) async {
     };
 
     await journey.step('A new round needs a task before the draw', () async {
-      await goToMainPage(tester);
-      await openContest(tester, _contestName);
-      await tapRail(tester, 'Matrix');
-      await pumpUntilFound(tester, _key('draw-rounds'));
+      expect(find.text('Lane mode'), findsNothing);
       await enterIn(tester, _key('draw-rounds'), '${_rounds + 1}');
       await enterIn(tester, _key('draw-groups'), '1');
       await pumpUntilFound(tester, find.text('Round 6 needs a task.'));
@@ -233,7 +258,54 @@ Future<void> _runJourney(Journey journey) async {
       await pumpUntilFound(tester, find.text('Rounds added.'));
       expect((await tasks()).keys, [1, 2, 3, 4, 5, 6]);
     });
+
+    await journey.step('The Workspace asks for a missing task', () async {
+      await _removeTask(tester, _contestName, round: 6);
+      await tapRail(tester, 'Workspace');
+      await pumpUntilFound(tester, find.text('Round 6 needs a task'));
+      await tapVisible(
+        tester,
+        find.widgetWithText(FilledButton, 'Choose tasks'),
+      );
+      await pumpUntilFound(tester, _key('round-task-6'));
+      // Without a task there is nothing to show first: the picker opens.
+      await tapVisible(tester, _key('round-task-6'));
+      await _use(tester, letter: 'K');
+      await pumpUntilFound(tester, _key('banner-task-change'));
+      expect((await tasks())[6], 'K');
+
+      await tapRail(tester, 'Workspace');
+      await pumpUntilFound(tester, find.text('Start scoring'));
+    });
   });
+}
+
+/// Takes the task of [round] away, as an import or another device could.
+Future<void> _removeTask(
+  WidgetTester tester,
+  String name, {
+  required int round,
+}) async {
+  final client = apiClientOf(tester.element(find.byType(Scaffold).first))!;
+  final before = await _configurationOf(tester, name);
+  await client.saveConfiguration(
+    before.contestId,
+    SaveConfigurationRequest(
+      baseRevisionNumber: before.revisionNumber,
+      disciplineProfileId: before.disciplineProfileId,
+      landingTableId: before.landingTableId,
+      config: ContestConfig(
+        core: {
+          ...before.config.core,
+          'round_tasks': [
+            for (final task in before.config.coreOptions.roundTasks)
+              if (task.round != round) task.toJson(),
+          ],
+        },
+        discipline: before.config.discipline,
+      ),
+    ),
+  );
 }
 
 /// Picks task [letter] for [round], in its [variant] when given.

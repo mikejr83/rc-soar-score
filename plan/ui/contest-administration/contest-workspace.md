@@ -12,9 +12,22 @@ Configuration is grouped into identity, discipline and scoring rules, participan
 
 After a successful draw, the configuration page shows the matrix revision, minimum and maximum group size, and which saved settings differ from those the matrix was drawn with. In seeded mode, the workspace shows whether the preliminary rounds are complete and whether another round can be drawn.
 
-## Round tasks (F3K only, planned)
+## Round tasks (F3K only)
 
-When an F3K contest has no tasks, or a round without one, the next step is `Choose tasks`, which comes before `Draw the matrix` and opens the Matrix page. The setup checklist has an item for tasks. The configuration page lists the tasks read-only and links to the Matrix page.
+Every round of an F3K contest needs a task, chosen in the wizard or on the Matrix page.
+
+**Next step.** `Choose tasks` comes after the configuration and at least two pilots, and before `Draw the matrix`. It shows when no task is chosen or a round before the last one has none, and it opens the Matrix page. `Draw the matrix` mentions the tasks ("6 rounds, all with a task."). On a drawn matrix, the card names the rounds that have neither a task nor a score ("Round 5 needs a task"):
+
+- Redrawing after a configuration change comes first.
+- While the contest is running, the card also has a button to continue scoring, because the other rounds can still be scored.
+- The suggestion to complete a contest after 48 hours without scores comes first. If the director dismisses it, the missing task shows again.
+- When administration is locked, the step becomes `Unlock administration`, as for the other steps.
+
+**Setup checklist.** F3K has five required items instead of four: tasks come after the pilots and before the matrix. The item is done, or names the rounds that need a task. F3K has no landing table, so the discipline item does not ask for one.
+
+**Configuration page.** The draw options end with a read-only list of rounds and tasks, with a `Change on the Matrix page` link. For F3K the page does not show the draw mode, preliminary rounds, intended total rounds, lanes or the landing table: the contest is always Man on Man, without lanes. The readiness panel says the matrix can't be drawn while a round has no task.
+
+**Completing.** The confirmation warns when fewer than five rounds have been flown. A round counts as flown when it has at least one score. The warning never blocks. It is left out when the scores can't be loaded.
 
 ## Layout by lifecycle
 
