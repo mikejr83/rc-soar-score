@@ -1,7 +1,7 @@
 # Graph Report - confident-goldberg-099744  (2026-12-30)
 
 ## Corpus Check
-- 3335 files · ~2,509,490 words
+- 3335 files · ~2,509,565 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 137 file(s) not represented in the graph (top: .arb 91, (none) 20, .ttf 16)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0c4d5ec3`
+- Built from commit: `e0b7243a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1085,8 +1085,8 @@
 2. `_` - 187 edges
 3. `IdConverter` - 122 edges
 4. `_` - 83 edges
-5. `UtcTimestampConverter` - 66 edges
-6. `Contest` - 66 edges
+5. `Contest` - 66 edges
+6. `UtcTimestampConverter` - 66 edges
 7. `Link` - 65 edges
 8. `next-intl` - 56 edges
 9. `_` - 56 edges
@@ -5112,16 +5112,16 @@ Nodes (4): DemoConfiguration, _disciplineDefaults, of, _profile
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Id` connect `Id` to `package:soar_score_data/soar_score_data.dart`, `mutation_processor.dart`, `score_lock_service.dart`, `api_client.dart`, `pages/participants_page.dart`, `configuration_page.dart`, `SyncScope get`, `discipline_rule.dart`, `package:soar_score_core/services/services.dart`, `directory_entry_dto.dart`, `directory_lookup_dto.dart`, `installation_activation.dart`, `TextField`, `services.dart`, `installation.dart`, `List`, `contest_results_input.dart`, `Equatable`, `directory_lookup_slice_test.dart`, `models/id.dart`, `public_publication_service_test.dart`, `review_supersession_applier_test.dart`, `scoring_controller.dart`, `models/id.dart`, `../shared/shared.dart`, `workspace_page.dart`, `draft_participant.dart`, `../id.dart`, `contest_archive_service_test.dart`, `scores_service.dart`, `results_service.dart`, `scoring_test_support.dart`, `matrix_drawn_view.dart`, `discipline_formula.dart`, `repositories/repository.dart`, `tombstone.dart`, `participants_controller.dart`, `DateTime`, `enter_scores_request.dart`, `discipline_config_field.dart`, `discipline_score_field.dart`, `bool get`, `int?`, `ValueChanged`, `report_viewer_controller.dart`, `_`, `SliceClient`, `acceptor_move_test.dart`, `demo_review_seeder.dart`, `draw_import_draft.dart`, `contest_import_plan.dart`, `String get`, `demo_re_flight_seeder.dart`, `create_random_draw_request.dart`, `landing_table.dart`, `flight_result.dart`, `contest_exchange.dart`, `String?`, `publication_pending_repository.dart`, `support/matrix_test_support.dart`, `Contest`, `invitation_email_service.dart`, `RC Soar Score Architecture - Offline Synchronization`, `submission_review_slice_test.dart`, `demo_contest_plan.dart`, `fake_store.dart`, `round_group.dart`, `Object?`, `basic_draw.dart`, `package:material_ui/material_ui.dart`, `participant_links_slice_test.dart`, `participant_submission.dart`, `matrix_page.dart`, `participant_editor_controller.dart`, `contest_draft.dart`, `pilot_invitations.dart`, `re_flight.dart`, `re_flight_draw_page.dart`, `public_publication_dto.dart`, `shell_status_panel.dart`, `contest_importer.dart`, `participants_page_support.dart`, `pilot_models_backend.dart`, `import_provenance.dart`, `participants_step.dart`, `participant_entry_dto.dart`, `embedded_server.dart`, `participant_cells.dart`, `matrix_revision_summary.dart`, `sync_acceptor_store.dart`, `re_flight_participant.dart`, `refly_existing_dialog.dart`, `submission_review.dart`, `report_spec.dart`, `ApiClient`, `participant_overview_dto.dart`, `sync_state.dart`, `re_flight_draw_draft.dart`, `native_sync.dart`, `review_request.dart`, `discipline_profile.dart`, `account_sessions_slice_test.dart`, `publication_identity.dart`, `score_placeholder.dart`, `draw_job.dart`, `refused_change.dart`, `local_account_reassign_test.dart`, `acceptor_promotion_race_test.dart`, `sync_engine_config.dart`, `acceptor_publish_test.dart`, `demo_data_seeder.dart`, `create_participant_request.dart`, `directory_entry_slice_test.dart`, `redraw_matrix_request.dart`, `mutation_record.dart`, `stored_participant.dart`, `refly_move_dialog.dart`, `contest.dart`, `package:soar_score_server/handler.dart`, `glider_score_import_service_test.dart`, `pilot_import_match.dart`, `configuration_validation.dart`, `soar_score_contest/lib/pages/home_page.dart`, `participant_submit_dto.dart`, `activity_page.dart`, `matrix_grid_model.dart`, `Future`, `contest_configuration_preset.dart`, `account_participation_dto.dart`, `profile_delayed_operations_test.dart`, `participant_team_overview_dto.dart`, `helper_access_slice_test.dart`, `conflict_record.dart`, `invitation.dart`, `contest_participation.dart`, `score_locks_slice_test.dart`, `res_slice_test.dart`, `re_flight_page.dart`, `promote_submission_slice_test.dart`, `account_links_slice_test.dart`, `sync_slice_support.dart`, `matrix_grid.dart`, `pilot_models_dialog.dart`, `standings_fixtures.dart`, `submission_review_dto.dart`, `account.dart`, `move_plan.dart`, `participant_disciplines_slice_test.dart`, `participants_dialogs.dart`, `competition_import_fakes.dart`, `id.dart`, `landing_editor_page.dart`, `slice_client.dart`, `move_pilot_dialog.dart`, `acceptor_container_locks_test.dart`, `exchange_support.dart`, `matrix_assignment.dart`, `contest_creator.dart`, `demo_score_seeder.dart`, `sync_poller.dart`, `director_review_dto.dart`, `submission_review_controller.dart`, `matrix_revision.dart`, `Handler`, `statement_count_test.dart`, `import_pilots_request.dart`, `participant_candidate.dart`, `sync_change_dto.dart`, `reviewed_participants.dart`, `pilot_import_service_test.dart`, `participants_page_directory_test.dart`, `scores_handlers.dart`, `participant_invitation_dto.dart`, `participant_profile.dart`, `matrix_embedded_flow_test.dart`, `sync_exchange.dart`, `package:json_annotation/json_annotation.dart`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **What connects `guard`, `wideWidth`, `_ownStore` to the rest of the system?**
   _27354 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package:soar_score_data/soar_score_data.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.006644542610785111 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `_` to `package:soar_score_data/soar_score_data.dart`, `package:soar_score_api/soar_score_api.dart`, `score_lock_service.dart`, `SyncScope get`, `services.dart`, `List`, `static const String`, `models_service.dart`, `models/id.dart`, `package:drift/native.dart`, `models/id.dart`, `draw_optimizer.dart`, `soar_score_data/lib/repositories/re_flight_repository.dart`, `matrix_redraw_service.dart`, `re_flight_participant.dart`, `acceptor_move_test.dart`, `Map`, `bool get`, `static const int`, `int?`, `String get`, `create_random_draw_request.dart`, `String?`, `Contest`, `Id`, `Set`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `README.md (root repository overview)` connect `INDEX.md` to `RC Soar Score - Discipline Scoring Rules - ALES`, `data-model/README.md`, `contest-administration/README.md`, `RC Soar Score Contest Scoring Rules - F3J`, `RC Soar Score Architecture - Offline Synchronization`, `Repository scripts README`, `0008-res-scoring-profiles.md`, `RC Soar Score Contest Scoring Rules - F5J`, `RC Soar Score Implementation Plan`, `public-site-launch.md`, `Design brief: Public site (shell, homepage, contest search and results) — Soar Score`, `RC Soar Score - Discipline Scoring Rules - Thermal Duration`, `Documentation index (docs/README)`, `DESIGN.md (design tokens and design system)`, `RC Soar Score Architecture - Flight Matrix Draw Algorithm`, `reflights.md`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `package:soar_score_api/soar_score_api.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.01762985896112831 - nodes in this community are weakly interconnected._
+- **Why does `Entity JSON Examples` connect `Entity JSON Examples` to `data-model/README.md`, `Scores, Results and Reviews`, `Disciplines and Landing Tables`, `Teams, Roles and Models`, `Matrix, Assignments and Re-flights`, `Identity, Participants and Access`, `Publication`, `Synchronization and Audit`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Should `mutation_processor.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.008422416585681892 - nodes in this community are weakly interconnected._
-- **Should `package:soar_score_core/soar_score_core.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.0048935335449584475 - nodes in this community are weakly interconnected._

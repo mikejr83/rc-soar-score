@@ -143,6 +143,24 @@ void main() {
     expect(_key('summary-${_l10n.wizardStepTasks}'), findsNothing);
   });
 
+  testWidgets('changing discipline counts the tasks of the current rounds', (
+    tester,
+  ) async {
+    final store = await _store(
+      at: 8,
+      tasks: {..._six, 7: 'A7', 8: 'G'},
+      draw: const DrawSettings(rounds: '8'),
+    );
+    await pumpWizard(tester, respond: stepApi, store: store);
+    await _tap(tester, _key('wizard-step-6'));
+    await _rounds(tester, '5');
+    await _tap(tester, _key('wizard-step-2'));
+    await _tap(tester, _key('discipline-F5J'));
+    expect(find.text(_l10n.wizardChangeDisciplineTasks(5)), findsOneWidget);
+    await _tap(tester, find.text(_l10n.wizardChangeDisciplineConfirm));
+    expect(store.draft.roundTasks, isEmpty);
+  });
+
   testWidgets('changing to F3K says a seeded draw and lanes go', (
     tester,
   ) async {

@@ -353,6 +353,8 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
       return;
     }
     final losesTasks = current.usesTasks && !discipline.usesTasks;
+    // Only the rounds the contest has now. The director already gave up the
+    // others by lowering the number of rounds.
     final chosen = _draft.tasksInEffect.length;
     final losesSeeded = discipline.usesTasks && _draft.drawSettings.seeded;
     final losesLanes =
