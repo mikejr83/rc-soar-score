@@ -44,6 +44,11 @@ class ContestDraftCodec {
     'participants': [for (final p in draft.participants) _encodeParticipant(p)],
     'scoring': draft.scoring == null ? null : _encodeScoring(draft.scoring!),
     'draw': _encodeDraw(draft.draw),
+    'round_tasks': [
+      for (final round in draft.roundTasks.keys.toList()..sort())
+        {'round': round, 'task': draft.roundTasks[round]},
+    ],
+    'tasks_copied_from': draft.tasksCopiedFrom,
     'visited_through': draft.visitedThrough,
   };
 
@@ -79,6 +84,9 @@ class ContestDraftCodec {
         ],
         scoring: scoring == null ? null : _decodeScoring(_map(scoring)),
         draw: _decodeDraw(_map(map['draw'])),
+        // A draft saved before F3K could be chosen has no tasks.
+        roundTasks: _decodeTasks(map['round_tasks'] as List? ?? const []),
+        tasksCopiedFrom: map['tasks_copied_from'] as String?,
         visitedThrough: map['visited_through']! as int,
       );
     } on FormatException {
@@ -198,6 +206,7 @@ class ContestDraftCodec {
     'review_requests': s.reviewRequests,
     'public_update_mode': s.publicUpdateMode.name,
     'scores_become_official': s.scoresBecomeOfficial.json,
+    'tiebreaker_enabled': s.tiebreakerEnabled,
   };
 
   static ScoringSettings _decodeScoring(Map<String, Object?> map) =>
@@ -227,11 +236,29 @@ class ContestDraftCodec {
                 ),
               )
             : CoreOptions.freshContestScoresBecomeOfficial,
+        // A draft saved before the setting existed is for a discipline
+        // without a tie-breaker.
+        tiebreakerEnabled: map['tiebreaker_enabled'] as bool? ?? false,
       );
+
+  static Map<int, String> _decodeTasks(List<Object?> data) => {
+    for (final entry in data)
+      _positive(_map(entry)['round']): _taskCode(_map(entry)['task']),
+  };
+
+  static int _positive(Object? round) => round is int && round >= 1
+      ? round
+      : throw FormatException('Not a round number: $round');
+
+  static String _taskCode(Object? code) =>
+      code is String && f3kTaskForCode(code) != null
+      ? code
+      : throw FormatException('Unknown task: $code');
 
   static Map<String, Object?> _encodeDraw(DrawSettings d) => {
     'draw_mode': d.drawMode.name,
     'groups': d.groups,
+    'groups_before_protection': d.groupsBeforeProtection,
     'rounds': d.rounds,
     'lane_mode': d.laneMode.name,
     'team_protection': d.teamProtection,
@@ -242,6 +269,7 @@ class ContestDraftCodec {
   static DrawSettings _decodeDraw(Map<String, Object?> map) => DrawSettings(
     drawMode: DrawMode.values.byName(map['draw_mode']! as String),
     groups: map['groups'] as String?,
+    groupsBeforeProtection: map['groups_before_protection'] as String?,
     rounds: map['rounds'] as String?,
     laneMode: LaneMode.values.byName(map['lane_mode']! as String),
     teamProtection: map['team_protection']! as bool,

@@ -81,23 +81,28 @@ enum WizardDiscipline {
     ],
   ),
   f3b(name: 'F3B', task: 'Multi-task: duration, distance and speed'),
-  f3k(name: 'F3K', task: 'Hand launch, a different task each round');
+  f3k(name: 'F3K');
 
   const WizardDiscipline({
     required this.name,
-    required this.task,
+    this.task,
     this.time,
     this.landing,
     this.rules = const [],
   });
 
   final String name;
-  final String task;
 
-  /// The default target or working time; `null` when not supported.
+  /// The task type; `null` when the card's text is translated (see
+  /// `wizard_discipline_text.dart`).
+  final String? task;
+
+  /// The default target or working time; `null` when not supported or
+  /// translated.
   final String? time;
 
-  /// The landing-bonus summary; `null` when not supported.
+  /// The landing-bonus summary; `null` when not supported or when the
+  /// discipline has no landing bonus.
   final String? landing;
 
   final List<String> rules;
@@ -107,6 +112,12 @@ enum WizardDiscipline {
   /// Whether the system ships a profile for this discipline.
   bool get supported => profileId != null;
 
+  /// Whether each round is flown for a task the director chooses.
+  bool get usesTasks => this == f3k;
+
+  /// Whether pilots can be given launch lanes. F3K is flown without them.
+  bool get usesLanes => this != f3k;
+
   /// The system discipline profile behind this card.
   Id? get profileId => switch (this) {
     ales => SystemDisciplineProfiles.alesId,
@@ -115,7 +126,8 @@ enum WizardDiscipline {
     thermalDuration => SystemDisciplineProfiles.thermalId,
     f3l => SystemDisciplineProfiles.f3lId,
     f5l => SystemDisciplineProfiles.f5lId,
-    f3b || f3k => null,
+    f3k => SystemDisciplineProfiles.f3kId,
+    f3b => null,
   };
 
   /// The card for the system profile [id], if it is one of the supported

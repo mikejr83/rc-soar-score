@@ -2,18 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/new_contest/draw_settings.dart';
+import '../tasks/task_note.dart';
 
 /// The live pilots-per-group calculation for step 6 (a polite live region),
-/// with each constraint marked OK or Blocked by icon and text.
+/// with each constraint marked OK, a warning or Blocked by icon and text.
 class GroupCalculationPanel extends StatelessWidget {
   const GroupCalculationPanel({
     super.key,
     required this.plan,
     required this.teamsOn,
+    this.disciplineName = '',
   });
 
   final GroupPlan plan;
   final bool teamsOn;
+
+  /// Whose rules a too small group is measured against.
+  final String disciplineName;
 
   @override
   Widget build(BuildContext context) {
@@ -22,24 +27,36 @@ class GroupCalculationPanel extends StatelessWidget {
     final scheme = theme.colorScheme;
     final muted = scheme.onSurfaceVariant;
     final groups = plan.groups;
+    final recommended = plan.recommendedSize ?? 0;
 
+    // When no number of groups works, saying which is too many or too few
+    // would send the director back and forth between the two.
+    final impossible = plan.protectionImpossible;
     final constraints = <(IconData, Color, String, String)>[
-      plan.bigEnough
-          ? (
-              Icons.check_circle,
-              scheme.secondary,
-              'OK:',
-              l10n.wizardPilotsPerGroupOk,
-            )
-          : (
-              Icons.error,
-              scheme.error,
-              'Blocked:',
-              plan.groupsValid
-                  ? l10n.wizardPilotsPerGroupBlocked(groups, plan.maxGroups)
-                  : l10n.wizardPilotsPerGroupEnter1,
-            ),
-      if (plan.teamProtection)
+      if (!impossible)
+        plan.bigEnough
+            ? (
+                Icons.check_circle,
+                scheme.secondary,
+                'OK:',
+                l10n.wizardPilotsPerGroupOk,
+              )
+            : (
+                Icons.error,
+                scheme.error,
+                'Blocked:',
+                plan.groupsValid
+                    ? l10n.wizardPilotsPerGroupBlocked(groups, plan.maxGroups)
+                    : l10n.wizardPilotsPerGroupEnter1,
+              ),
+      if (impossible)
+        (
+          Icons.error,
+          scheme.error,
+          'Blocked:',
+          '${l10n.wizardProtectionImpossible}.',
+        )
+      else if (plan.teamProtection)
         (
           plan.protectionMet ? Icons.check_circle : Icons.error,
           plan.protectionMet ? scheme.secondary : scheme.error,
@@ -48,6 +65,29 @@ class GroupCalculationPanel extends StatelessWidget {
         )
       else if (teamsOn)
         (Icons.info, muted, '', l10n.wizardPilotsPerGroupProtectionOff),
+      if (plan.smallGroupCause case final cause?)
+        (
+          Icons.warning_amber,
+          TaskNote.warningColor(context),
+          '${l10n.wizardSmallGroups(plan.smallGroups, recommended)}.',
+          switch (cause) {
+            SmallGroupCause.tooManyGroups => l10n.wizardSmallGroupsTooMany(
+              disciplineName,
+              recommended,
+              plan.recommendedGroups,
+            ),
+            SmallGroupCause.teamProtection => l10n.wizardSmallGroupsProtection(
+              plan.minGroups,
+              disciplineName,
+              recommended,
+            ),
+            SmallGroupCause.tooFewPilots => l10n.wizardSmallGroupsPilots(
+              disciplineName,
+              recommended,
+              plan.scoring,
+            ),
+          },
+        ),
     ];
 
     return Semantics(
@@ -107,8 +147,10 @@ class GroupCalculationPanel extends StatelessWidget {
                         border: Border.all(
                           color: size < 2
                               ? scheme.error
+                              : size < recommended
+                              ? TaskNote.warningColor(context)
                               : scheme.outlineVariant,
-                          width: size < 2 ? 2 : 1,
+                          width: size < 2 || size < recommended ? 2 : 1,
                         ),
                         borderRadius: BorderRadius.circular(8),
                       ),

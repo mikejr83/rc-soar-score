@@ -9991,6 +9991,241 @@ class AppLocalizationsFr extends AppLocalizations {
       'La synchronisation n\'est utilisée que dans l\'application Windows.';
 
   @override
+  String get taskChange => 'Modifier';
+
+  @override
+  String taskChangeLabel(int round) {
+    return 'Modifier la tâche de la manche $round';
+  }
+
+  @override
+  String get taskChoose => 'Choisir une tâche';
+
+  @override
+  String taskChooseLabel(int round) {
+    return 'Choisir une tâche pour la manche $round';
+  }
+
+  @override
+  String taskEach(String time) {
+    return '$time chacun';
+  }
+
+  @override
+  String get taskFixed => 'Fixe : cette manche a des scores';
+
+  @override
+  String get taskFlyOffWarning =>
+      'Les règles F3K définissent la tâche M pour les fly-offs. Vous pouvez quand même l’utiliser.';
+
+  @override
+  String get taskForFlyOffs => 'Pour les fly-offs';
+
+  @override
+  String taskHideDescription(int round) {
+    return 'Masquer la description de la tâche de la manche $round';
+  }
+
+  @override
+  String taskLaunches(String launches) {
+    return '$launches lancers';
+  }
+
+  @override
+  String taskListAnd(String first, String last) {
+    return '$first et $last';
+  }
+
+  @override
+  String get taskListComplete => 'Chaque manche a une tâche';
+
+  @override
+  String get taskListEmptyHint =>
+      'Choisissez une tâche pour chaque manche, ou laissez « Suggérer des tâches » les remplir au hasard. Dans les deux cas, vous pourrez ensuite modifier chaque manche.';
+
+  @override
+  String taskListFixedCount(int count) {
+    return '$count fixes';
+  }
+
+  @override
+  String taskListOr(String first, String last) {
+    return '$first ou $last';
+  }
+
+  @override
+  String taskListStatus(int done, int rounds, int missing) {
+    return '$done manches sur $rounds ont une tâche · $missing à choisir';
+  }
+
+  @override
+  String taskListTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tâches · $count manches',
+      one: 'Tâches · 1 manche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskMissing => 'Aucune tâche pour l\'instant';
+
+  @override
+  String taskMissingError(int round) {
+    return 'Choisissez une tâche pour la manche $round';
+  }
+
+  @override
+  String taskPickerIntro(int round) {
+    return 'Chaque groupe de la manche $round vole cette tâche. La choisir ne change pas la composition des groupes.';
+  }
+
+  @override
+  String taskPickerTitle(int round) {
+    return 'Tâche pour la manche $round';
+  }
+
+  @override
+  String taskReplaceBody(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds auront de nouvelles tâches aléatoires.',
+      one: 'La manche $rounds aura une nouvelle tâche aléatoire.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskReplaceCancel => 'Garder mes tâches';
+
+  @override
+  String get taskReplaceConfirm => 'Remplacer les tâches';
+
+  @override
+  String taskReplaceKeepsFixed(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds ont des scores et gardent leurs tâches.',
+      one: 'La manche $rounds a des scores et garde sa tâche.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskReplaceKeepsFlyOff(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds gardent la tâche M.',
+      one: 'La manche $rounds garde la tâche M.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskReplaceTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Remplacer $count tâches ?',
+      one: 'Remplacer 1 tâche ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskRound(int round) {
+    return 'Manche $round';
+  }
+
+  @override
+  String taskSameAs(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Même tâche que les manches voisines $rounds',
+      one: 'Même tâche que la manche voisine $rounds',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskShowDescription(int round) {
+    return 'Afficher la description de la tâche de la manche $round';
+  }
+
+  @override
+  String get taskSuggest => 'Suggérer des tâches';
+
+  @override
+  String get taskSuggestAgain => 'Suggérer à nouveau';
+
+  @override
+  String taskSuggested(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tâches suggérées. Vous pouvez modifier n\'importe quelle manche.',
+      one: '1 tâche suggérée. Vous pouvez modifier n\'importe quelle manche.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskTooFewDifferent(int count, int rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seulement $count tâches différentes en $rounds manches',
+      one: 'Une seule tâche en $rounds manches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskTooFewDifferentBody =>
+      'Les règles F3K exigent au moins cinq tâches différentes dans une compétition préliminaire. Vous pouvez quand même continuer, par exemple pour une compétition de club.';
+
+  @override
+  String get taskTooFewRounds => 'Moins de 5 manches';
+
+  @override
+  String get taskTooFewRoundsBody =>
+      'Une compétition préliminaire F3K devrait comporter 5 manches ou plus. Un fly-off peut en comporter moins. Vous pouvez quand même continuer.';
+
+  @override
+  String taskUpTo(String time) {
+    return 'jusqu\'à $time';
+  }
+
+  @override
+  String get taskUse => 'Utiliser cette tâche';
+
+  @override
+  String taskUsedIn(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Utilisée dans les manches $rounds',
+      one: 'Utilisée dans la manche $rounds',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskVariant => 'Variante';
+
+  @override
+  String taskWorkingTime(String time) {
+    return 'Temps de travail $time';
+  }
+
+  @override
   String get teamCaseIgnored => ' · équipe existante, insensible à la casse';
 
   @override
@@ -10579,6 +10814,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les détails, les participants et les options de tirage restent inchangés.';
 
   @override
+  String get wizardChangeDisciplineFootnoteDraw =>
+      'Les détails, les participants et les autres options de tirage restent inchangées.';
+
+  @override
   String get wizardChangeDisciplineGroupScore =>
       'Mode de score d\'équipe et précision, réinitialisés aux nouvelles valeurs par défaut';
 
@@ -10588,8 +10827,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String wizardChangeDisciplineLanes(String discipline) {
+    return 'Voies aléatoires : $discipline se vole sans voies de lancement';
+  }
+
+  @override
   String wizardChangeDisciplineRules(String discipline, String rules) {
     return 'Règles spécifiques à $discipline ($rules)';
+  }
+
+  @override
+  String wizardChangeDisciplineSeeded(String discipline) {
+    return 'Tirage qualifié : $discipline est toujours tiré en Man on Man';
+  }
+
+  @override
+  String wizardChangeDisciplineTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les tâches que vous avez choisies pour $count manches',
+      one: 'La tâche que vous avez choisie pour 1 manche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardChangeDisciplineTasksStep(String discipline) {
+    return 'L\'étape Tâches, que $discipline n\'a pas';
   }
 
   @override
@@ -10884,6 +11149,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardDrawMode => 'Mode de tirage';
 
   @override
+  String wizardDrawModeFixed(String discipline) {
+    return '$discipline est toujours tiré en Man on Man.';
+  }
+
+  @override
   String get wizardDrawModeManOnMan => 'Man on Man';
 
   @override
@@ -10944,6 +11214,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardEndDateLabel => 'Date de fin *';
+
+  @override
+  String get wizardF3kRuleGroups => 'Au moins 5 pilotes par groupe';
+
+  @override
+  String get wizardF3kRuleTasks =>
+      '14 tâches au choix, de A à N ; une par manche';
+
+  @override
+  String get wizardF3kRuleTimes =>
+      'Les temps sont enregistrés à 0,1 s et jamais arrondis vers le haut';
+
+  @override
+  String get wizardF3kTask =>
+      'Planeurs lancés à la main. Chaque manche se vole sur une tâche différente, comme dernier vol ou cinq vols les plus longs.';
+
+  @override
+  String get wizardF3kTime =>
+      '10:00 Temps de travail dans la plupart des tâches · 1 décimale';
 
   @override
   String wizardFewPilotsBanner(int count) {
@@ -11074,6 +11363,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiez chaque section, puis créez le concours.';
 
   @override
+  String get wizardIntroTasks =>
+      'Choisissez la tâche de chaque manche. Tous les groupes d’une manche volent la même tâche. La tâche ne change jamais qui vole avec qui.';
+
+  @override
   String get wizardKeepEditing => 'Continuer l\'édition';
 
   @override
@@ -11095,6 +11388,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get wizardLaneModeDesc =>
       'Si les pilotes obtiennent une voie de lancement dans leur groupe.';
+
+  @override
+  String wizardLaneModeFixed(String discipline) {
+    return '$discipline se vole sans voies de lancement.';
+  }
 
   @override
   String get wizardLaneNone => 'Aucun';
@@ -11463,7 +11761,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardPrecisionLabel => 'Précision décimale du score total';
 
   @override
-  String get wizardPreliminaryRounds => 'Manches préliminaires';
+  String get wizardProtectionImpossible =>
+      'La protection d’équipe est impossible avec ces équipes';
+
+  @override
+  String wizardProtectionImpossibleBody(int team, int pilots, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max groupes',
+      one: '1 groupe',
+    );
+    return 'Votre plus grande équipe compte $team pilotes notés, il lui faut donc $team groupes. $pilots pilotes notés remplissent au plus $_temp0 de 2 ou plus. Désactivez la protection d’équipe, modifiez les équipes ou ajoutez des pilotes.';
+  }
 
   @override
   String get wizardPublic => 'Public';
@@ -11558,6 +11868,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardRoundsGroups => 'Manches et groupes';
 
   @override
+  String get wizardRoundsTasksNote =>
+      'Chaque manche aura une tâche à l\'étape suivante.';
+
+  @override
   String wizardRowsSelected(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -11628,6 +11942,38 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String wizardShowingMatching(int shown, int total, String query) {
     return 'Affichage de $shown sur $total correspondant à « $query »';
+  }
+
+  @override
+  String wizardSmallGroups(int count, int size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groupes comptent moins de $size pilotes',
+      one: '1 groupe compte moins de $size pilotes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardSmallGroupsPilots(String discipline, int size, int pilots) {
+    return 'Les règles $discipline demandent au moins $size pilotes par groupe, et ce concours compte $pilots pilotes notés. Vous pouvez quand même continuer.';
+  }
+
+  @override
+  String wizardSmallGroupsProtection(int minimum, String discipline, int size) {
+    return 'La protection des équipes est la cause : elle exige au moins $minimum groupes. Les règles $discipline exigent au moins $size pilotes par groupe. Vous pouvez quand même continuer, ou désactiver la protection des équipes.';
+  }
+
+  @override
+  String wizardSmallGroupsTooMany(String discipline, int size, int groups) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: 'Avec $groups groupes',
+      one: 'Avec 1 groupe',
+    );
+    return 'Les règles $discipline demandent au moins $size pilotes par groupe. $_temp0, chaque groupe en a assez. Vous pouvez quand même continuer.';
   }
 
   @override
@@ -11706,6 +12052,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardStepSummaryCreate => 'Résumé et création';
 
   @override
+  String get wizardStepTasks => 'Tâches';
+
+  @override
   String get wizardStepVisited => 'Visité';
 
   @override
@@ -11715,6 +12064,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardTask => 'Tâche';
+
+  @override
+  String wizardTasksAdded(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les manches $rounds ont besoin d\'une tâche',
+      one: 'La manche $rounds a besoin d\'une tâche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardTasksAddedBody =>
+      'Vous avez augmenté le nombre de manches dans « Options de tirage ».';
+
+  @override
+  String get wizardTasksClear => 'Effacer toutes les tâches';
+
+  @override
+  String get wizardTasksCleared => 'Toutes les tâches ont été effacées.';
+
+  @override
+  String wizardTasksCopied(String contest) {
+    return 'Tâches copiées de $contest';
+  }
+
+  @override
+  String get wizardTasksCopiedBody =>
+      'Vérifiez qu’elles conviennent à ce concours. Pour un fly-off, vous en voudrez peut-être d’autres.';
+
+  @override
+  String get wizardTasksNeedRounds =>
+      'Saisissez d’abord un nombre de manches valide dans « Options de tirage ».';
+
+  @override
+  String wizardTasksRestored(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vos tâches pour les manches $rounds sont restaurées',
+      one: 'Votre tâche pour la manche $rounds est restaurée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardTasksStepAdded =>
+      'Ajoute une étape « Tâches » après « Options de tirage »';
+
+  @override
+  String get wizardTasksUndo => 'Annuler';
 
   @override
   String wizardTeamCount(String count) {
@@ -11852,6 +12253,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String wizardValidationMustBeAfterRound(int round) {
     return 'Doit être après la manche $round.';
+  }
+
+  @override
+  String get wizardValidationProtectionImpossible =>
+      'Aucun nombre de groupes ne convient avec la protection d’équipe. Désactivez-la, modifiez les équipes ou ajoutez des pilotes.';
+
+  @override
+  String wizardValidationRoundsMax(int max) {
+    return 'Saisissez $max manches ou moins.';
   }
 
   @override

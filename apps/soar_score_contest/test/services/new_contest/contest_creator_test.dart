@@ -161,6 +161,34 @@ void main() {
     );
   }
 
+  test('a new F3K contest has the official defaults and its tasks', () async {
+    final contest = await ContestCreator(client).create(
+      draft(
+        discipline: WizardDiscipline.f3k,
+        // Seeding left over from another discipline would be refused.
+        draw: const DrawSettings(
+          drawMode: DrawMode.seededManOnMan,
+          rounds: '3',
+        ),
+      ).copyWith(roundTasks: {1: 'G', 2: 'A7', 3: 'C3', 4: 'M'}),
+      CreationIds('test'),
+    );
+
+    final configuration = await client.configuration(contest.id);
+    expect(configuration.disciplineProfileId, SystemDisciplineProfiles.f3kId);
+    expect(configuration.landingTableId, isNull);
+    final core = configuration.config.coreOptions;
+    expect(core.roundTasks, const [
+      RoundTask(round: 1, task: 'G'),
+      RoundTask(round: 2, task: 'A7'),
+      RoundTask(round: 3, task: 'C3'),
+    ]);
+    expect(core.drawMode, DrawMode.standardManOnMan);
+    expect(core.dropAfterRounds, [6]);
+    expect(core.decimalPlaces, 1);
+    expect(core.tiebreakerEnabled, isTrue);
+  });
+
   test('a seeded ALES draw keeps its seeded and planned rounds', () async {
     final contest = await ContestCreator(client).create(
       draft(

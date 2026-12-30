@@ -154,7 +154,7 @@ class SettingRow extends StatelessWidget {
           if (below != null) ...[const SizedBox(height: 4), below!],
           for (final note in notes) ...[
             const SizedBox(height: 12),
-            _Note(note: note),
+            SettingNoteBox(note: note),
           ],
         ],
       ),
@@ -162,8 +162,9 @@ class SettingRow extends StatelessWidget {
   }
 }
 
-class _Note extends StatelessWidget {
-  const _Note({required this.note});
+/// A [SettingNote] on its own background, for use outside a [SettingRow].
+class SettingNoteBox extends StatelessWidget {
+  const SettingNoteBox({super.key, required this.note});
 
   final SettingNote note;
 

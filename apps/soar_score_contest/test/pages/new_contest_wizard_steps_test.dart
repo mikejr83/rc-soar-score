@@ -136,7 +136,7 @@ void main() {
     expect(find.text(l10n.wizardValidationChooseDiscipline), findsOneWidget);
 
     // The first pick needs no confirmation; unsupported ones can't be picked.
-    await _pick(tester, 'F3K');
+    await _pick(tester, 'F3B');
     expect(wizard.store.draft.discipline, isNull);
     await _pick(tester, 'F5J');
     expect(find.byType(AlertDialog), findsNothing);

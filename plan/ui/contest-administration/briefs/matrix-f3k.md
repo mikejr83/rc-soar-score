@@ -97,7 +97,7 @@ The director must be able to:
 A button that fills the rounds with random tasks.
 
 - With empty rounds, it fills only those. Tasks already chosen stay.
-- With no empty rounds, it becomes **Suggest again** and replaces every task that can still change. It asks first, because it discards the director's choices.
+- With no empty rounds, it becomes **Suggest again** and replaces every task that can still change, except Task M. It asks first, because it discards the director's choices, and says which rounds keep Task M.
 - It never gives two rounds in a row the same task. A task may come back later in the contest.
 - It uses at least five different tasks when the contest has five or more rounds, because the F3K rules need five. It never picks Task M.
 - For a task with variants it picks 10:00, or 3 launches for Task C. The director can change the variant.
@@ -115,7 +115,7 @@ Announce the result to screen readers, for example "6 tasks suggested".
 | **Task M chosen**            | The director picked it                        | A warning: the rules define it for fly-offs                                             |
 | **Fixed**                    | The round has at least one score              | Not editable. Says "Fixed: this round has scores"                                       |
 
-A task that comes back later is normal and gets no warning; the picker's "Used in round 2" is enough. The list as a whole shows one more warning when a contest of five or more rounds has **fewer than five different tasks**. All of these are **warnings and never block**. A **missing task always blocks** continuing and drawing.
+A task that comes back later is normal and gets no warning; the picker's "Used in round 2" is enough. The list as a whole shows one more warning when a contest of five or more rounds has **fewer than five different tasks**, and another when the contest has **fewer than five rounds**. All of these are **warnings and never block**. A **missing task always blocks** continuing and drawing.
 
 ### The layout question
 

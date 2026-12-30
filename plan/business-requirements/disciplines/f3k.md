@@ -2,7 +2,7 @@
 
 This document describes the FAI class F3K: hand-launched gliders flying a different task in each round. It is the official profile when F3K is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: scoring implemented; the contest setup and screens are not yet.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
+**Status: scoring and the New Contest wizard are implemented; the other screens are not yet.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
 
 ## Terms
 
@@ -70,6 +70,7 @@ The wording below is the English source for all of them. They have separate tran
 - The director chooses the tasks in the New Contest wizard, which has a Tasks step for F3K, and changes them on the Matrix page: before the draw, after it, or between rounds (decided 2026-12-29).
 - **The apps require a task for every round** before the wizard continues, before the matrix is drawn, and before rounds are added (decided 2026-12-29). This is a rule of the user interface. The data model keeps tasks and the draw separate, so a round without a task can still arrive from an import or another installation.
 - **Suggest tasks** fills the rounds at random. It keeps tasks already chosen, never gives two rounds in a row the same task, and never picks Task M. A task may come back later in the contest (decided 2026-12-29). With five or more rounds it uses at least five different tasks, so that the contest is valid (F3K.10). It has no filters: the director changes a suggestion they do not want.
+- When every round has a task, **Suggest again** replaces them after asking. It **keeps Task M** where the director chose it, and any task that is fixed by scores (decided 2026-12-30). Adding Task M would assume the contest is a fly-off, and removing it would assume that it is not.
 - A round without a task cannot take scores. Score entry says which round needs one, and the workspace asks the director to choose it.
 - A task can change until the round has its **first score**, including while the contest is running. The rules let the organiser shorten a task for weather or numbers (F3K.11). From the first score on, that round's task is fixed. Clearing every score of the round releases it.
 - A redraw keeps the planned tasks. They belong to the round number, not to the draw. A redraw with fewer rounds removes the tasks of the rounds it removes.
@@ -80,9 +81,12 @@ The application warns, and never blocks, when:
 
 - two rounds in a row have the same task, counting variants of one letter as the same task. A task that comes back later gives no warning;
 - a contest of five or more rounds has fewer than five different tasks. A valid contest needs at least five rounds, each with a different task (F3K.10);
+- the contest is set up with fewer than five rounds. A preliminary contest should have five or more, but the fly-off is a separate contest and normally has fewer (decided 2026-12-30);
 - the contest is completed with fewer than five rounds;
 - a drawn group has fewer than 5 pilots (F3K.9.1);
 - Task M is chosen. The rules define it for fly-offs.
+
+The warnings guide a director who wants a contest close to the FAI rules. They do not get in the way of a club contest, which may fly five rounds of the same task for fun.
 
 A change of task never re-reads a score that was entered for another task:
 

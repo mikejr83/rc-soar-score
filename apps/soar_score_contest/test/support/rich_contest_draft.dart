@@ -78,16 +78,20 @@ ContestDraft richDraft() {
       reviewRequests: false,
       publicUpdateMode: PublicUpdateMode.roundCompletion,
       scoresBecomeOfficial: OfficializationMode.endOfGroup,
+      tiebreakerEnabled: true,
     ),
     draw: const DrawSettings(
       drawMode: DrawMode.seededManOnMan,
       groups: '3',
+      groupsBeforeProtection: '2',
       rounds: '9',
       laneMode: LaneMode.random,
       teamProtection: true,
       allowBackToBack: false,
       seededRounds: '2',
     ),
+    roundTasks: const {1: 'A7', 2: 'G', 9: 'M'},
+    tasksCopiedFrom: 'Spring Hand Launch',
     visitedThrough: 5,
   );
 }

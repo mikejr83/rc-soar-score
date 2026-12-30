@@ -5,7 +5,9 @@ import '../../l10n/app_localizations.dart';
 import '../../services/new_contest/contest_draft.dart';
 import '../../services/new_contest/draft_validation.dart';
 import '../../services/new_contest/draw_settings.dart';
+import '../../services/new_contest/draft_tasks.dart';
 import '../../services/participants/participant_option.dart';
+import '../../services/tasks/round_task_rules.dart';
 import 'group_calculation_panel.dart';
 import 'setting_row.dart';
 import 'wizard_number_field.dart';
@@ -14,7 +16,9 @@ import 'wizard_number_field.dart';
 ///
 /// Groups per round shows the live pilots-per-group calculation and blocks
 /// groups with fewer than 2 scoring pilots. Team protection and a seeded
-/// draw can't be combined: choosing one disables the other and says why.
+/// draw can't be combined: choosing one disables the other and says why. A
+/// discipline whose rounds have tasks is always drawn Man on Man, so it gets
+/// no choice of draw mode, and one flown without lanes can't turn them on.
 class DrawStep extends StatelessWidget {
   const DrawStep({super.key, required this.draft, required this.onChanged});
 
@@ -35,6 +39,10 @@ class DrawStep extends StatelessWidget {
     final teamsOn = draft.has(ParticipantOption.teams);
     final protection = settings.teamProtection;
     final exclusive = whyExclusive(l10n);
+    final usesTasks = draft.usesTasks;
+    final disciplineName = draft.discipline?.name ?? '';
+    final usesLanes = draft.discipline?.usesLanes ?? true;
+    final rounds = draft.taskRounds;
 
     void set(DrawSettings value) => onChanged(draft.copyWith(draw: value));
 
@@ -63,45 +71,60 @@ class DrawStep extends StatelessWidget {
         children: [
           Text(l10n.wizardDrawMode, style: title),
           const SizedBox(height: 12),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final columns = constraints.maxWidth >= 532 ? 2 : 1;
-              final width =
-                  (constraints.maxWidth - 12 * (columns - 1)) / columns;
-              return Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: [
-                  for (final (mode, name, description) in [
-                    (
-                      DrawMode.standardManOnMan,
-                      l10n.wizardDrawModeManOnMan,
-                      l10n.wizardDrawModeManOnManDesc,
-                    ),
-                    (
-                      DrawMode.seededManOnMan,
-                      l10n.wizardDrawModeSeeded,
-                      l10n.wizardDrawModeSeededDesc,
-                    ),
-                  ])
-                    SizedBox(
-                      width: width,
-                      child: _DrawModeTile(
-                        key: ValueKey('draw-mode-${mode.name}'),
-                        name: name,
-                        description: description,
-                        selected: settings.drawMode == mode,
-                        disabledReason:
-                            mode == DrawMode.seededManOnMan && protection
-                            ? l10n.wizardDrawModeUnavailable(exclusive)
-                            : null,
-                        onTap: () => set(settings.copyWith(drawMode: mode)),
+          if (usesTasks)
+            Row(
+              children: [
+                Icon(Icons.info_outline, size: 20, color: muted),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.wizardDrawModeFixed(disciplineName),
+                    key: const ValueKey('draw-mode-fixed'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+              ],
+            )
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 532 ? 2 : 1;
+                final width =
+                    (constraints.maxWidth - 12 * (columns - 1)) / columns;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (mode, name, description) in [
+                      (
+                        DrawMode.standardManOnMan,
+                        l10n.wizardDrawModeManOnMan,
+                        l10n.wizardDrawModeManOnManDesc,
                       ),
-                    ),
-                ],
-              );
-            },
-          ),
+                      (
+                        DrawMode.seededManOnMan,
+                        l10n.wizardDrawModeSeeded,
+                        l10n.wizardDrawModeSeededDesc,
+                      ),
+                    ])
+                      SizedBox(
+                        width: width,
+                        child: _DrawModeTile(
+                          key: ValueKey('draw-mode-${mode.name}'),
+                          name: name,
+                          description: description,
+                          selected: settings.drawMode == mode,
+                          disabledReason:
+                              mode == DrawMode.seededManOnMan && protection
+                              ? l10n.wizardDrawModeUnavailable(exclusive)
+                              : null,
+                          onTap: () => set(settings.copyWith(drawMode: mode)),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
         ],
       ),
     );
@@ -120,7 +143,7 @@ class DrawStep extends StatelessWidget {
               : plan.maxGroups,
           error: errors.groups != null,
           semanticLabel: l10n.wizardGroupsPerRound,
-          onChanged: (value) => set(settings.copyWith(groups: value)),
+          onChanged: (value) => set(settings.withGroups(value)),
         ),
         const SizedBox(height: 8),
         Text(
@@ -137,13 +160,13 @@ class DrawStep extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text(l10n.wizardPreliminaryRounds, style: theme.textTheme.bodyLarge),
+        Text(l10n.wizardRounds, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 8),
         WizardNumberField(
           key: const ValueKey('preliminary-rounds'),
           value: draft.roundsText,
           error: errors.rounds != null,
-          semanticLabel: l10n.wizardPreliminaryRounds,
+          semanticLabel: l10n.wizardRounds,
           onChanged: (value) => set(settings.copyWith(rounds: value)),
         ),
         const SizedBox(height: 8),
@@ -154,7 +177,11 @@ class DrawStep extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                errors.rounds ?? l10n.wizardRoundsAppendNote,
+                errors.rounds ??
+                    (usesTasks
+                        ? '${l10n.wizardRoundsTasksNote} '
+                              '${l10n.wizardRoundsAppendNote}'
+                        : l10n.wizardRoundsAppendNote),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: errors.rounds != null ? scheme.error : muted,
                 ),
@@ -162,6 +189,16 @@ class DrawStep extends StatelessWidget {
             ),
           ],
         ),
+        if (rounds > 0 && rounds < f3kMinimumRounds) ...[
+          const SizedBox(height: 12),
+          SettingNoteBox(
+            note: SettingNote.warning(
+              Icons.warning_amber,
+              l10n.taskTooFewRounds,
+              l10n.taskTooFewRoundsBody,
+            ),
+          ),
+        ],
       ],
     );
 
@@ -169,7 +206,11 @@ class DrawStep extends StatelessWidget {
       l10n.wizardGroupsAndRounds,
       LayoutBuilder(
         builder: (context, constraints) {
-          final panel = GroupCalculationPanel(plan: plan, teamsOn: teamsOn);
+          final panel = GroupCalculationPanel(
+            plan: plan,
+            teamsOn: teamsOn,
+            disciplineName: disciplineName,
+          );
           if (constraints.maxWidth < 600) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -211,7 +252,10 @@ class DrawStep extends StatelessWidget {
         ),
       SettingRow(
         label: l10n.wizardLaneMode,
-        description: l10n.wizardLaneModeDesc,
+        enabled: usesLanes,
+        description: usesLanes
+            ? l10n.wizardLaneModeDesc
+            : l10n.wizardLaneModeFixed(disciplineName),
         control: SegmentedButton<LaneMode>(
           key: const ValueKey('lane-mode'),
           segments: [
@@ -225,8 +269,9 @@ class DrawStep extends StatelessWidget {
             ),
           ],
           selected: {settings.laneMode},
-          onSelectionChanged: (picked) =>
-              set(settings.copyWith(laneMode: picked.single)),
+          onSelectionChanged: usesLanes
+              ? (picked) => set(settings.copyWith(laneMode: picked.single))
+              : null,
         ),
       ),
       SettingRow(
@@ -241,15 +286,11 @@ class DrawStep extends StatelessWidget {
             key: const ValueKey('team-protection'),
             value: protection,
             onChanged: teamsOn && !settings.seeded
-                ? (on) {
-                    var updated = settings.copyWith(teamProtection: on);
-                    if (on && plan.groups < draft.largestTeamPilots) {
-                      updated = updated.copyWith(
-                        groups: '${draft.largestTeamPilots}',
-                      );
-                    }
-                    set(updated);
-                  }
+                ? (on) => set(
+                    on
+                        ? settings.withTeamProtection(draft.largestTeamPilots)
+                        : settings.withoutTeamProtection(),
+                  )
                 : null,
           ),
         ),
@@ -266,7 +307,17 @@ class DrawStep extends StatelessWidget {
               l10n.wizardSeededUnavailableNote,
               l10n.wizardSeededUnavailableNoteBody(exclusive),
             )
-          else if (protection)
+          else if (plan.protectionImpossible)
+            SettingNote.error(
+              Icons.error,
+              l10n.wizardProtectionImpossible,
+              l10n.wizardProtectionImpossibleBody(
+                plan.largestTeam,
+                plan.scoring,
+                plan.maxGroups,
+              ),
+            )
+          else if (protection && !usesTasks)
             SettingNote.info(
               Icons.info,
               l10n.wizardSeededUnavailableNote2,

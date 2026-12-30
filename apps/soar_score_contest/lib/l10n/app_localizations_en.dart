@@ -9852,6 +9852,240 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncWindowsOnly => 'Syncing is only used in the Windows app.';
 
   @override
+  String get taskChange => 'Change';
+
+  @override
+  String taskChangeLabel(int round) {
+    return 'Change task for round $round';
+  }
+
+  @override
+  String get taskChoose => 'Choose task';
+
+  @override
+  String taskChooseLabel(int round) {
+    return 'Choose task for round $round';
+  }
+
+  @override
+  String taskEach(String time) {
+    return '$time each';
+  }
+
+  @override
+  String get taskFixed => 'Fixed: this round has scores';
+
+  @override
+  String get taskFlyOffWarning =>
+      'The F3K rules define Task M for fly-offs. You can still use it.';
+
+  @override
+  String get taskForFlyOffs => 'For fly-offs';
+
+  @override
+  String taskHideDescription(int round) {
+    return 'Hide what round $round flies';
+  }
+
+  @override
+  String taskLaunches(String launches) {
+    return '$launches launches';
+  }
+
+  @override
+  String taskListAnd(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String get taskListComplete => 'Every round has a task';
+
+  @override
+  String get taskListEmptyHint =>
+      'Choose a task for each round, or let Suggest tasks fill them at random. Either way, you can change any round afterwards.';
+
+  @override
+  String taskListFixedCount(int count) {
+    return '$count fixed';
+  }
+
+  @override
+  String taskListOr(String first, String last) {
+    return '$first or $last';
+  }
+
+  @override
+  String taskListStatus(int done, int rounds, int missing) {
+    return '$done of $rounds rounds have a task · $missing still needed';
+  }
+
+  @override
+  String taskListTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tasks · $count rounds',
+      one: 'Tasks · 1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskMissing => 'No task yet';
+
+  @override
+  String taskMissingError(int round) {
+    return 'Choose a task for round $round';
+  }
+
+  @override
+  String taskPickerIntro(int round) {
+    return 'Every group in round $round flies this task. Choosing it doesn’t change who flies with whom.';
+  }
+
+  @override
+  String taskPickerTitle(int round) {
+    return 'Task for round $round';
+  }
+
+  @override
+  String taskReplaceBody(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds get new random tasks.',
+      one: 'Round $rounds gets a new random task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskReplaceCancel => 'Keep my tasks';
+
+  @override
+  String get taskReplaceConfirm => 'Replace tasks';
+
+  @override
+  String taskReplaceKeepsFixed(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds have scores and keep their tasks.',
+      one: 'Round $rounds has scores and keeps its task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskReplaceKeepsFlyOff(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds keep Task M.',
+      one: 'Round $rounds keeps Task M.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskReplaceTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Replace $count tasks?',
+      one: 'Replace 1 task?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskRound(int round) {
+    return 'Round $round';
+  }
+
+  @override
+  String taskSameAs(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Same task as rounds $rounds, next to this one',
+      one: 'Same task as round $rounds, next to this one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskShowDescription(int round) {
+    return 'Show what round $round flies';
+  }
+
+  @override
+  String get taskSuggest => 'Suggest tasks';
+
+  @override
+  String get taskSuggestAgain => 'Suggest again';
+
+  @override
+  String taskSuggested(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks suggested. You can change any round.',
+      one: '1 task suggested. You can change any round.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskTooFewDifferent(int count, int rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Only $count different tasks in $rounds rounds',
+      one: 'Only 1 different task in $rounds rounds',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskTooFewDifferentBody =>
+      'The F3K rules ask for at least five different tasks in a preliminary contest. You can still continue, for example for a club contest.';
+
+  @override
+  String get taskTooFewRounds => 'Fewer than 5 rounds';
+
+  @override
+  String get taskTooFewRoundsBody =>
+      'An F3K preliminary contest should have 5 or more rounds. A fly-off can have fewer. You can still continue.';
+
+  @override
+  String taskUpTo(String time) {
+    return 'up to $time';
+  }
+
+  @override
+  String get taskUse => 'Use this task';
+
+  @override
+  String taskUsedIn(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Used in rounds $rounds',
+      one: 'Used in round $rounds',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskVariant => 'Variant';
+
+  @override
+  String taskWorkingTime(String time) {
+    return 'Working time $time';
+  }
+
+  @override
   String get teamCaseIgnored => ' · existing team, case ignored';
 
   @override
@@ -10429,6 +10663,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Details, participants and draw options stay as they are.';
 
   @override
+  String get wizardChangeDisciplineFootnoteDraw =>
+      'Details, participants and the other draw options stay as they are.';
+
+  @override
   String get wizardChangeDisciplineGroupScore =>
       'Group-score mode and precision, reset to the new defaults';
 
@@ -10438,8 +10676,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String wizardChangeDisciplineLanes(String discipline) {
+    return 'Random lanes: $discipline is flown without launch lanes';
+  }
+
+  @override
   String wizardChangeDisciplineRules(String discipline, String rules) {
     return '$discipline-specific rules ($rules)';
+  }
+
+  @override
+  String wizardChangeDisciplineSeeded(String discipline) {
+    return 'Seeded draw: $discipline always draws Man on Man';
+  }
+
+  @override
+  String wizardChangeDisciplineTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The tasks you chose for $count rounds',
+      one: 'The task you chose for 1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardChangeDisciplineTasksStep(String discipline) {
+    return 'The Tasks step, which $discipline doesn’t have';
   }
 
   @override
@@ -10731,6 +10995,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardDrawMode => 'Draw mode';
 
   @override
+  String wizardDrawModeFixed(String discipline) {
+    return '$discipline always draws Man on Man.';
+  }
+
+  @override
   String get wizardDrawModeManOnMan => 'Man on Man';
 
   @override
@@ -10790,6 +11059,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardEndDateLabel => 'End date *';
+
+  @override
+  String get wizardF3kRuleGroups => 'At least 5 pilots in a group';
+
+  @override
+  String get wizardF3kRuleTasks =>
+      '14 tasks to choose from, A to N; one for each round';
+
+  @override
+  String get wizardF3kRuleTimes =>
+      'Times are recorded to 0.1 s and never rounded up';
+
+  @override
+  String get wizardF3kTask =>
+      'Hand-launched gliders. Each round flies a different task, such as last flight or five longest flights.';
+
+  @override
+  String get wizardF3kTime =>
+      '10:00 Working time in most tasks · 1 decimal place';
 
   @override
   String wizardFewPilotsBanner(int count) {
@@ -10919,6 +11207,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check each section, then create the contest.';
 
   @override
+  String get wizardIntroTasks =>
+      'Choose what each round flies. Every group in a round flies the same task. The task never changes who flies with whom.';
+
+  @override
   String get wizardKeepEditing => 'Keep editing';
 
   @override
@@ -10940,6 +11232,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wizardLaneModeDesc =>
       'Whether pilots get a launch lane within their group.';
+
+  @override
+  String wizardLaneModeFixed(String discipline) {
+    return '$discipline is flown without launch lanes.';
+  }
 
   @override
   String get wizardLaneNone => 'None';
@@ -11304,7 +11601,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardPrecisionLabel => 'Total score decimal precision';
 
   @override
-  String get wizardPreliminaryRounds => 'Preliminary rounds';
+  String get wizardProtectionImpossible =>
+      'Team protection can’t work with these teams';
+
+  @override
+  String wizardProtectionImpossibleBody(int team, int pilots, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max groups',
+      one: '1 group',
+    );
+    return 'Your largest team has $team scoring pilots, so it needs $team groups. $pilots scoring pilots fill at most $_temp0 of 2 or more. Turn team protection off, change the teams or add pilots.';
+  }
 
   @override
   String get wizardPublic => 'Public';
@@ -11399,6 +11708,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardRoundsGroups => 'Rounds and groups';
 
   @override
+  String get wizardRoundsTasksNote =>
+      'Each round gets a task in the next step.';
+
+  @override
   String wizardRowsSelected(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -11469,6 +11782,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String wizardShowingMatching(int shown, int total, String query) {
     return 'Showing $shown of $total matching “$query”';
+  }
+
+  @override
+  String wizardSmallGroups(int count, int size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups have fewer than $size pilots',
+      one: '1 group has fewer than $size pilots',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wizardSmallGroupsPilots(String discipline, int size, int pilots) {
+    return 'The $discipline rules ask for at least $size in a group, and this contest has $pilots scoring pilots. You can still continue.';
+  }
+
+  @override
+  String wizardSmallGroupsProtection(int minimum, String discipline, int size) {
+    return 'Team protection is the cause: it needs at least $minimum groups. The $discipline rules ask for at least $size pilots in a group. You can still continue, or turn team protection off.';
+  }
+
+  @override
+  String wizardSmallGroupsTooMany(String discipline, int size, int groups) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: 'With $groups groups',
+      one: 'With 1 group',
+    );
+    return 'The $discipline rules ask for at least $size in a group. $_temp0, every group has enough. You can still continue.';
   }
 
   @override
@@ -11546,6 +11891,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepSummaryCreate => 'Summary & create';
 
   @override
+  String get wizardStepTasks => 'Tasks';
+
+  @override
   String get wizardStepVisited => 'Visited';
 
   @override
@@ -11555,6 +11903,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardTask => 'Task';
+
+  @override
+  String wizardTasksAdded(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds need a task',
+      one: 'Round $rounds needs a task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardTasksAddedBody =>
+      'You raised the number of rounds in Draw options.';
+
+  @override
+  String get wizardTasksClear => 'Clear all tasks';
+
+  @override
+  String get wizardTasksCleared => 'All tasks cleared.';
+
+  @override
+  String wizardTasksCopied(String contest) {
+    return 'Tasks copied from $contest';
+  }
+
+  @override
+  String get wizardTasksCopiedBody =>
+      'Check that they suit this contest. For a fly-off you may want different ones.';
+
+  @override
+  String get wizardTasksNeedRounds =>
+      'Enter a valid number of rounds in Draw options first.';
+
+  @override
+  String wizardTasksRestored(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your tasks for rounds $rounds are back',
+      one: 'Your task for round $rounds is back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wizardTasksStepAdded => 'Adds a Tasks step after Draw options';
+
+  @override
+  String get wizardTasksUndo => 'Undo';
 
   @override
   String wizardTeamCount(String count) {
@@ -11690,6 +12089,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String wizardValidationMustBeAfterRound(int round) {
     return 'Must be after round $round.';
+  }
+
+  @override
+  String get wizardValidationProtectionImpossible =>
+      'No number of groups works with team protection. Turn it off, change the teams or add pilots.';
+
+  @override
+  String wizardValidationRoundsMax(int max) {
+    return 'Enter $max rounds or fewer.';
   }
 
   @override

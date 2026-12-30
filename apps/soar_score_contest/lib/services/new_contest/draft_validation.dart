@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'contest_draft.dart';
+import 'draft_tasks.dart';
 import 'draw_settings.dart';
 import '../participants/participant_option.dart';
 import 'participant_rules.dart';
@@ -130,14 +131,21 @@ abstract final class DraftValidation {
         ? whole(settings.groups!, wholeMsg)
         : null;
     return (
-      groups:
-          groups ??
-          (!plan.bigEnough
-              ? l10n.wizardValidationGroupsMax(plan.maxGroups)
-              : !plan.protectionMet
-              ? l10n.wizardValidationGroupsMin(plan.minGroups)
+      groups: plan.protectionImpossible
+          ? l10n.wizardValidationProtectionImpossible
+          : groups ??
+                (!plan.bigEnough
+                    ? l10n.wizardValidationGroupsMax(plan.maxGroups)
+                    : !plan.protectionMet
+                    ? l10n.wizardValidationGroupsMin(plan.minGroups)
+                    : null),
+      rounds:
+          whole(draft.roundsText, wholeMsg) ??
+          (draft.usesTasks &&
+                  int.parse(draft.roundsText.trim()) >
+                      DrawSettings.maxTaskRounds
+              ? l10n.wizardValidationRoundsMax(DrawSettings.maxTaskRounds)
               : null),
-      rounds: whole(draft.roundsText, wholeMsg),
       seededRounds: settings.seeded
           ? whole(settings.seededRounds, l10n.wizardValidationSeededRounds)
           : null,
@@ -151,6 +159,11 @@ abstract final class DraftValidation {
         errors.rounds == null &&
         errors.seededRounds == null;
   }
+
+  /// Whether the Tasks step can be left: every round has a task, and there
+  /// is at least one round.
+  static bool tasks(ContestDraft draft) =>
+      draft.taskRounds > 0 && draft.roundsWithoutTask.isEmpty;
 
   /// The fewest scoring pilots a contest can have.
   static const int minScoringPilots = 2;

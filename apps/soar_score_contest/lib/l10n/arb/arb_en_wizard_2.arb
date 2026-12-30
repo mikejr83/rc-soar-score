@@ -714,5 +714,369 @@
   "wizardAfterCreateDraw": "Create contest and draw matrix also draws the flight matrix, then opens the workspace.",
   "@wizardAfterCreateDraw": {
     "description": "After-create note about the create and draw button."
+  },
+  "wizardStepTasks": "Tasks",
+  "@wizardStepTasks": {
+    "description": "F3K is a contest class for hand-launched gliders; each round is flown for a task. Title of the wizard step where the director chooses the task of each round, and of its section in the summary."
+  },
+  "wizardIntroTasks": "Choose what each round flies. Every group in a round flies the same task. The task never changes who flies with whom.",
+  "@wizardIntroTasks": {
+    "description": "Under the title of the Tasks step.",
+    "x-translations": {
+      "de": "Wählen Sie, welche Aufgabe in jeder Runde geflogen wird. Alle Gruppen einer Runde fliegen dieselbe Aufgabe. Die Aufgabe ändert nie, wer mit wem fliegt.",
+      "es": "Elige qué se vuela en cada ronda. Todos los grupos de una ronda vuelan la misma tarea. La tarea nunca cambia quién vuela con quién.",
+      "fr": "Choisissez la tâche de chaque manche. Tous les groupes d’une manche volent la même tâche. La tâche ne change jamais qui vole avec qui.",
+      "it": "Scegli cosa si vola in ogni round. Tutti i gruppi di un round volano lo stesso compito. Il compito non cambia mai chi vola con chi."
+    }
+  },
+  "wizardF3kTask": "Hand-launched gliders. Each round flies a different task, such as last flight or five longest flights.",
+  "@wizardF3kTask": {
+    "description": "What F3K is, on its card in the Discipline step.",
+    "x-translations": {
+      "de": "Handgestartete Segelflugmodelle. In jeder Runde wird eine andere Aufgabe geflogen, etwa letzter Flug oder fünf längste Flüge.",
+      "es": "Planeadores lanzados a mano. En cada ronda se vuela una tarea diferente, como último vuelo o los cinco vuelos más largos.",
+      "fr": "Planeurs lancés à la main. Chaque manche se vole sur une tâche différente, comme dernier vol ou cinq vols les plus longs.",
+      "it": "Alianti lanciati a mano. In ogni round si vola un compito diverso, come ultimo volo o i cinque voli più lunghi."
+    }
+  },
+  "wizardF3kTime": "10:00 Working time in most tasks · 1 decimal place",
+  "@wizardF3kTime": {
+    "description": "The working time and precision of F3K, on its card and in the summary.",
+    "x-translations": {
+      "de": "10:00 Arbeitszeit bei den meisten Aufgaben · 1 Nachkommastelle"
+    }
+  },
+  "wizardF3kRuleTasks": "14 tasks to choose from, A to N; one for each round",
+  "@wizardF3kRuleTasks": {
+    "description": "F3K rule on its card in the Discipline step.",
+    "x-translations": {
+      "it": "14 compiti tra cui scegliere, da A a N; uno per ogni round"
+    }
+  },
+  "wizardF3kRuleGroups": "At least 5 pilots in a group",
+  "@wizardF3kRuleGroups": {
+    "description": "F3K rule on its card in the Discipline step."
+  },
+  "wizardF3kRuleTimes": "Times are recorded to 0.1 s and never rounded up",
+  "@wizardF3kRuleTimes": {
+    "description": "F3K rule on its card in the Discipline step.",
+    "x-translations": {
+      "de": "Zeiten werden auf 0,1 s erfasst und nie aufgerundet",
+      "es": "Los tiempos se registran a 0,1 s y nunca se redondean hacia arriba",
+      "fr": "Les temps sont enregistrés à 0,1 s et jamais arrondis vers le haut"
+    }
+  },
+  "wizardTasksStepAdded": "Adds a Tasks step after Draw options",
+  "@wizardTasksStepAdded": {
+    "description": "Note on the card of a selected discipline whose rounds each have a task.",
+    "x-translations": {
+      "de": "Fügt nach „Auslosungsoptionen“ einen Schritt „Aufgaben“ hinzu",
+      "es": "Añade un paso «Tareas» después de «Opciones de sorteo»",
+      "fr": "Ajoute une étape « Tâches » après « Options de tirage »",
+      "it": "Aggiunge un passaggio «Compiti» dopo «Opzioni di sorteggio»"
+    }
+  },
+  "wizardValidationRoundsMax": "Enter {max} rounds or fewer.",
+  "@wizardValidationRoundsMax": {
+    "description": "Error when far too many rounds are entered.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "Inserisci {max} round o meno."
+    }
+  },
+  "wizardDrawModeFixed": "{discipline} always draws Man on Man.",
+  "@wizardDrawModeFixed": {
+    "description": "Shown instead of the choice of draw mode. Man on Man is the name of a draw mode.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{discipline} wird immer Mann gegen Mann ausgelost.",
+      "es": "{discipline} siempre se sortea Hombre contra Hombre.",
+      "fr": "{discipline} est toujours tiré en Man on Man.",
+      "it": "{discipline} si sorteggia sempre Man on Man."
+    }
+  },
+  "wizardRoundsTasksNote": "Each round gets a task in the next step.",
+  "@wizardRoundsTasksNote": {
+    "description": "Under the number of rounds, for a discipline whose rounds each have a task.",
+    "x-translations": {
+      "it": "Ogni round avrà un compito nel passaggio successivo."
+    }
+  },
+  "wizardSmallGroups": "{count, plural, =1{1 group has fewer than {size} pilots} other{{count} groups have fewer than {size} pilots}}",
+  "@wizardSmallGroups": {
+    "description": "Title of a warning about the groups of a round.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsTooMany": "The {discipline} rules ask for at least {size} in a group. {groups, plural, =1{With 1 group} other{With {groups} groups}}, every group has enough. You can still continue.",
+  "@wizardSmallGroupsTooMany": {
+    "description": "Warning body when fewer groups would fix it.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die {discipline}-Regeln verlangen mindestens {size} Piloten in einer Gruppe. {groups, plural, =1{Mit 1 Gruppe} other{Mit {groups} Gruppen}} hat jede Gruppe genug. Sie können trotzdem fortfahren.",
+      "es": "Las reglas de {discipline} piden al menos {size} pilotos en un grupo. {groups, plural, =1{Con 1 grupo} other{Con {groups} grupos}}, cada grupo tiene suficientes. Aun así, puedes continuar.",
+      "fr": "Les règles {discipline} demandent au moins {size} pilotes par groupe. {groups, plural, =1{Avec 1 groupe} other{Avec {groups} groupes}}, chaque groupe en a assez. Vous pouvez quand même continuer.",
+      "it": "Le regole {discipline} richiedono almeno {size} piloti per gruppo. {groups, plural, =1{Con 1 gruppo} other{Con {groups} gruppi}}, ogni gruppo ne ha abbastanza. Puoi comunque continuare."
+    }
+  },
+  "wizardSmallGroupsProtection": "Team protection is the cause: it needs at least {minimum} groups. The {discipline} rules ask for at least {size} pilots in a group. You can still continue, or turn team protection off.",
+  "@wizardSmallGroupsProtection": {
+    "description": "Warning body when team protection makes the groups small.",
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSmallGroupsPilots": "The {discipline} rules ask for at least {size} in a group, and this contest has {pilots} scoring pilots. You can still continue.",
+  "@wizardSmallGroupsPilots": {
+    "description": "Warning body when there are too few pilots for one full group.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die {discipline}-Regeln verlangen mindestens {size} Piloten in einer Gruppe, und dieser Wettbewerb hat {pilots} Wertungspiloten. Sie können trotzdem fortfahren.",
+      "fr": "Les règles {discipline} demandent au moins {size} pilotes par groupe, et ce concours compte {pilots} pilotes notés. Vous pouvez quand même continuer.",
+      "it": "Le regole {discipline} richiedono almeno {size} piloti per gruppo e questa gara ha {pilots} piloti in gara. Puoi comunque continuare."
+    }
+  },
+  "wizardChangeDisciplineTasks": "{count, plural, =1{The task you chose for 1 round} other{The tasks you chose for {count} rounds}}",
+  "@wizardChangeDisciplineTasks": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "it": "{count, plural, =1{Il compito che hai scelto per 1 round} other{I compiti che hai scelto per {count} round}}"
+    }
+  },
+  "wizardChangeDisciplineTasksStep": "The Tasks step, which {discipline} doesn’t have",
+  "@wizardChangeDisciplineTasksStep": {
+    "description": "Item in the list of what changing the discipline removes.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Der Schritt „Aufgaben“, den es bei {discipline} nicht gibt"
+    }
+  },
+  "wizardChangeDisciplineSeeded": "Seeded draw: {discipline} always draws Man on Man",
+  "@wizardChangeDisciplineSeeded": {
+    "description": "Item in the list of what changing the discipline clears.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vorauslosung: {discipline} wird immer Mann gegen Mann ausgelost",
+      "es": "Sorteo con sembrado: {discipline} siempre se sortea Hombre contra Hombre",
+      "fr": "Tirage qualifié : {discipline} est toujours tiré en Man on Man",
+      "it": "Sorteggio con seeding: {discipline} si sorteggia sempre Man on Man"
+    }
+  },
+  "wizardChangeDisciplineFootnoteDraw": "Details, participants and the other draw options stay as they are.",
+  "@wizardChangeDisciplineFootnoteDraw": {
+    "description": "Under the list of what changing the discipline clears, when the draw mode is one of them.",
+    "x-translations": {
+      "de": "Details, Teilnehmer und die anderen Auslosungsoptionen bleiben unverändert."
+    }
+  },
+  "wizardTasksCopied": "Tasks copied from {contest}",
+  "@wizardTasksCopied": {
+    "description": "Title of a note in the Tasks step.",
+    "placeholders": {
+      "contest": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Aufgaben aus „{contest}“ übernommen"
+    }
+  },
+  "wizardTasksCopiedBody": "Check that they suit this contest. For a fly-off you may want different ones.",
+  "@wizardTasksCopiedBody": {
+    "description": "Under the note about copied tasks. A fly-off is the final between the best pilots.",
+    "x-translations": {
+      "es": "Comprueba que se ajusten a este concurso. Para un desempate quizá quieras otras.",
+      "fr": "Vérifiez qu’elles conviennent à ce concours. Pour un fly-off, vous en voudrez peut-être d’autres."
+    }
+  },
+  "wizardTasksClear": "Clear all tasks",
+  "@wizardTasksClear": {
+    "description": "Button that removes the task of every round."
+  },
+  "wizardTasksCleared": "All tasks cleared.",
+  "@wizardTasksCleared": {
+    "description": "Message after clearing the tasks."
+  },
+  "wizardTasksUndo": "Undo",
+  "@wizardTasksUndo": {
+    "description": "Button on the message after clearing the tasks; brings them back."
+  },
+  "wizardTasksAdded": "{count, plural, =1{Round {rounds} needs a task} other{Rounds {rounds} need a task}}",
+  "@wizardTasksAdded": {
+    "description": "Rounds without a task: a note in the Tasks step after the number of rounds was raised, and the problem shown in the summary. rounds is one number or a list such as \"7 and 8\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Runde {rounds} braucht eine Aufgabe} other{Die Runden {rounds} brauchen eine Aufgabe}}",
+      "it": "{count, plural, =1{Il round {rounds} ha bisogno di un compito} other{I round {rounds} hanno bisogno di un compito}}"
+    }
+  },
+  "wizardTasksAddedBody": "You raised the number of rounds in Draw options.",
+  "@wizardTasksAddedBody": {
+    "description": "Under the note about rounds that need a task.",
+    "x-translations": {
+      "de": "Sie haben die Anzahl der Runden unter „Auslosungsoptionen“ erhöht.",
+      "es": "Has aumentado el número de rondas en «Opciones de sorteo».",
+      "fr": "Vous avez augmenté le nombre de manches dans « Options de tirage ».",
+      "it": "Hai aumentato il numero di round in «Opzioni di sorteggio»."
+    }
+  },
+  "wizardTasksRestored": "{count, plural, =1{Your task for round {rounds} is back} other{Your tasks for rounds {rounds} are back}}",
+  "@wizardTasksRestored": {
+    "description": "Note in the Tasks step after the number of rounds was lowered and raised again.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "es": "{count, plural, =1{Tu tarea de la ronda {rounds} está de nuevo} other{Tus tareas de las rondas {rounds} están de nuevo}}",
+      "it": "{count, plural, =1{Il tuo compito per il round {rounds} è di nuovo presente} other{I tuoi compiti per i round {rounds} sono di nuovo presenti}}"
+    }
+  },
+  "wizardTasksNeedRounds": "Enter a valid number of rounds in Draw options first.",
+  "@wizardTasksNeedRounds": {
+    "description": "Shown in the Tasks step when the number of rounds is not valid.",
+    "x-translations": {
+      "de": "Geben Sie zuerst unter „Auslosungsoptionen“ eine gültige Anzahl von Runden ein.",
+      "es": "Primero introduce un número de rondas válido en «Opciones de sorteo».",
+      "fr": "Saisissez d’abord un nombre de manches valide dans « Options de tirage ».",
+      "it": "Inserisci prima un numero di round valido in «Opzioni di sorteggio»."
+    }
+  },
+  "wizardLaneModeFixed": "{discipline} is flown without launch lanes.",
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{discipline} wird ohne Startbahnen geflogen.",
+      "es": "{discipline} se vuela sin pistas de lanzamiento.",
+      "fr": "{discipline} se vole sans voies de lancement.",
+      "it": "{discipline} si vola senza corsie di lancio."
+    }
+  },
+  "wizardChangeDisciplineLanes": "Random lanes: {discipline} is flown without launch lanes",
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Zufällige Bahnen: {discipline} wird ohne Startbahnen geflogen",
+      "es": "Pistas aleatorias: {discipline} se vuela sin pistas de lanzamiento",
+      "fr": "Voies aléatoires : {discipline} se vole sans voies de lancement",
+      "it": "Corsie casuali: {discipline} si vola senza corsie di lancio"
+    }
+  },
+  "wizardProtectionImpossible": "Team protection can’t work with these teams",
+  "@wizardProtectionImpossible": {
+    "description": "Error in Draw options: the largest team needs more groups than the pilots can fill, so no number of groups is valid.",
+    "x-translations": {
+      "de": "Der Teamschutz ist mit diesen Teams nicht möglich",
+      "es": "La protección de equipos no es posible con estos equipos",
+      "fr": "La protection d’équipe est impossible avec ces équipes",
+      "it": "La protezione delle squadre non è possibile con queste squadre"
+    }
+  },
+  "wizardProtectionImpossibleBody": "Your largest team has {team} scoring pilots, so it needs {team} groups. {pilots} scoring pilots fill at most {max, plural, =1{1 group} other{{max} groups}} of 2 or more. Turn team protection off, change the teams or add pilots.",
+  "@wizardProtectionImpossibleBody": {
+    "description": "Why team protection can’t work, and what to do.",
+    "placeholders": {
+      "team": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ihr größtes Team hat {team} Wertungspiloten und braucht daher {team} Gruppen. {pilots} Wertungspiloten füllen höchstens {max, plural, =1{1 Gruppe} other{{max} Gruppen}} mit 2 oder mehr Piloten. Schalten Sie den Teamschutz aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+      "es": "Tu equipo más grande tiene {team} pilotos con puntaje, así que necesita {team} grupos. {pilots} pilotos con puntaje llenan como máximo {max, plural, =1{1 grupo} other{{max} grupos}} de 2 o más. Desactiva la protección de equipos, cambia los equipos o añade pilotos.",
+      "fr": "Votre plus grande équipe compte {team} pilotes notés, il lui faut donc {team} groupes. {pilots} pilotes notés remplissent au plus {max, plural, =1{1 groupe} other{{max} groupes}} de 2 ou plus. Désactivez la protection d’équipe, modifiez les équipes ou ajoutez des pilotes.",
+      "it": "La tua squadra più grande ha {team} piloti in gara, quindi servono {team} gruppi. {pilots} piloti in gara riempiono al massimo {max, plural, =1{1 gruppo} other{{max} gruppi}} di 2 o più. Disattiva la protezione delle squadre, cambia le squadre o aggiungi piloti."
+    }
+  },
+  "wizardValidationProtectionImpossible": "No number of groups works with team protection. Turn it off, change the teams or add pilots.",
+  "@wizardValidationProtectionImpossible": {
+    "description": "Error under Groups per round, and in the summary at the top of the step.",
+    "x-translations": {
+      "de": "Mit Teamschutz ist keine Gruppenzahl möglich. Schalten Sie ihn aus, ändern Sie die Teams oder fügen Sie Piloten hinzu.",
+      "es": "Con la protección de equipos no sirve ningún número de grupos. Desactívala, cambia los equipos o añade pilotos.",
+      "fr": "Aucun nombre de groupes ne convient avec la protection d’équipe. Désactivez-la, modifiez les équipes ou ajoutez des pilotes.",
+      "it": "Con la protezione delle squadre nessun numero di gruppi va bene. Disattivala, cambia le squadre o aggiungi piloti."
+    }
   }
 }
