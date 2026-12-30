@@ -38,7 +38,7 @@ class ScoreEntrySettings extends Equatable {
     );
   }
 
-  /// The scoring profile of each duration discipline. F3K ships none yet.
+  /// The scoring profile of each duration discipline. F3K is not one.
   static final Map<DisciplineType, DurationScoringProfile> _profiles = {
     for (final profile in ScoringProfileRegistry.standard().profiles)
       if (profile is DurationScoringProfile) profile.discipline: profile,
@@ -52,8 +52,8 @@ class ScoreEntrySettings extends Equatable {
 
   /// The discipline profile's official default for the `fractional_seconds`
   /// option, used when the contest's stored options omit it: F3J scores one
-  /// decimal place, the other disciplines whole seconds. F3K ships no scoring
-  /// profile yet and resolves to 0.
+  /// decimal place, the other disciplines whole seconds. F3K is not a
+  /// duration profile and resolves to 0.
   static int _profileTimeDecimals(DisciplineType disciplineType) {
     final decimals =
         _profiles[disciplineType]?.defaultOptions['fractional_seconds'];

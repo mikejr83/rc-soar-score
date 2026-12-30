@@ -7,19 +7,7 @@ import '../../support/backends.dart';
 
 void main() => forEachBackend(_tests);
 
-/// The F3K profile is not system data yet (#1276), so the test stores one.
-final _f3kId = core.Id.create();
-
-core.DisciplineProfile _f3k() => core.DisciplineProfile(
-  id: _f3kId,
-  type: core.DisciplineType.f3k,
-  version: 1,
-  name: 'F3K',
-  category: core.DisciplineCategory.multiple,
-  status: core.ProfileStatus.published,
-  createdBy: core.SystemDisciplineProfiles.f5j.profile.createdBy,
-  createdAt: DateTime.utc(2026, 12, 1),
-);
+final _f3kId = core.SystemDisciplineProfiles.f3kId;
 
 List<Map<String, Object?>> _tasks(Map<int, String> byRound) => [
   for (final entry in byRound.entries)
@@ -138,9 +126,6 @@ void _tests(Backend backend) {
   setUp(() async {
     requests = 0;
     harness = await AcceptorHarness.open(backend);
-    for (final stores in [harness.server.stores, harness.client.stores]) {
-      await stores.of('DisciplineProfile').insertJson(_f3k().toJson());
-    }
     // Round 2 is left without a task: that still uploads.
     contestId = await harness.drawContestOnClient(
       disciplineProfileId: _f3kId,

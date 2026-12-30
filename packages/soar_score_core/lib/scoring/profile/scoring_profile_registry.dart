@@ -2,6 +2,7 @@ import '../../enums/discipline_type.dart';
 import '../../errors/unknown_scoring_profile_error.dart';
 import '../ales/ales_profile.dart';
 import '../f3j/f3j_profile.dart';
+import '../f3k/f3k_profile.dart';
 import '../f5j/f5j_profile.dart';
 import '../res/f3l_profile.dart';
 import '../res/f5l_profile.dart';
@@ -20,7 +21,7 @@ class ScoringProfileRegistry {
 
   /// The profiles supported by the server today, one per discipline.
   ///
-  /// A new duration discipline joins here in its own change; the services
+  /// A new discipline joins here in its own change; the services
   /// never branch on the discipline themselves.
   factory ScoringProfileRegistry.standard() => ScoringProfileRegistry([
     F5jProfile(),
@@ -29,6 +30,7 @@ class ScoringProfileRegistry {
     ThermalProfile(),
     F3lProfile(),
     F5lProfile(),
+    F3kProfile(),
   ]);
 
   final Map<(DisciplineType, int), ScoringProfile> _profiles = {};

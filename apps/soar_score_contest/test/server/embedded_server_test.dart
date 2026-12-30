@@ -390,6 +390,7 @@ void main() {
         expect(profiles.map((p) => p.profile.type), [
           DisciplineType.ales,
           DisciplineType.f3j,
+          DisciplineType.f3k,
           DisciplineType.f3l,
           DisciplineType.f5j,
           DisciplineType.f5l,

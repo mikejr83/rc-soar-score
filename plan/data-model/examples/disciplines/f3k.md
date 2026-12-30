@@ -2,7 +2,7 @@
 
 F3K is an FAI class: gliders launched by hand, flying a different task in each round. Rules: [f3k.md](../../../business-requirements/disciplines/f3k.md). Design: [ADR 0009](../../../../docs/adr/0009-f3k-tasks-and-attempts.md).
 
-**Planned, not shipped.** These rows define the data to add. When the profile is implemented, this document and the shipped profile must match. `F3K` is already an allowed discipline type.
+The shipped profile mirrors these rows, and a test compares them.
 
 ## DisciplineProfile
 
@@ -218,6 +218,10 @@ The tasks are part of the profile in code and are not stored as rows. A code and
 ## DisciplineValidation
 
 None. The profile checks its rules in code, because they depend on the round's task: the number of attempts, no gap before a filled attempt, no 0 in poker, and the time limits.
+
+```json
+[]
+```
 
 ## DisciplineFormula
 
