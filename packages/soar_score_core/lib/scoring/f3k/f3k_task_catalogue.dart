@@ -5,6 +5,9 @@ import 'f3k_task.dart';
 /// Fewest pilots in an F3K group (F3K.9.1).
 const int f3kMinimumGroupSize = 5;
 
+/// The recommended size of a new group drawn for a re-flight.
+const int f3kReFlightGroupSize = 4;
+
 /// The 20 F3K task codes (ADR 0009). A code and its meaning never change
 /// within a rules version.
 ///

@@ -207,9 +207,14 @@ extension ReFlightRandomDraw on ReFlightService {
     await _requireClaimants(context, round, sources);
     await _requireNoPendingDraw(context, awardedParticipationIds);
 
-    final recommended = _recommendedSize(round, live);
+    final recommended = _recommendedSize(
+      round,
+      live,
+      fixed: context.fixedReFlightSize,
+    );
     final maximum = _rules.groupCapacity(round, rows);
-    final size = requestedGroupSize ?? max(recommended, sources.length);
+    final size =
+        requestedGroupSize ?? max(min(recommended, maximum), sources.length);
     _requireSize(size, claimants: sources.length);
     if (size > maximum && !sizeExceptionConfirmed) {
       throw ContestStateError(
@@ -836,10 +841,15 @@ extension ReFlightRandomDraw on ReFlightService {
     }
   }
 
-  /// The median size of the groups the draw made in [round];
-  /// the upper one of the two middle sizes for an even count. The discipline's
-  /// size, until the discipline profile carries it.
-  int _recommendedSize(Round round, List<MatrixAssignment> live) {
+  /// The size the discipline's rules recommend ([fixed]), else the median size
+  /// of the groups the draw made in [round]; the upper one of the two middle
+  /// sizes for an even count.
+  int _recommendedSize(
+    Round round,
+    List<MatrixAssignment> live, {
+    required int? fixed,
+  }) {
+    if (fixed != null) return fixed;
     final sizes = <int, int>{};
     for (final a in live) {
       if (a.assignmentType == AssignmentType.original &&
@@ -854,7 +864,11 @@ extension ReFlightRandomDraw on ReFlightService {
 
   Future<int> _recommendedFor(_Context context, Round round) async {
     final rows = await _rules.assignmentsOfRound(round);
-    return _recommendedSize(round, context.counting(rows));
+    return _recommendedSize(
+      round,
+      context.counting(rows),
+      fixed: context.fixedReFlightSize,
+    );
   }
 
   Future<ReFlightDrawState> _drawState(ReFlight reFlight) async {
@@ -869,7 +883,14 @@ extension ReFlightRandomDraw on ReFlightService {
     var recommended = ReFlightService.minimumGroupSize;
     if (round != null) {
       final rows = await _rules.assignmentsOfRound(round);
-      recommended = _recommendedSize(round, _rules.live(rows));
+      final configuration = await repository
+          .contestConfigurationRevisionRepository
+          .latestForContest(round.contestId);
+      recommended = _recommendedSize(
+        round,
+        _rules.live(rows),
+        fixed: await _fixedSize(configuration?.disciplineProfileId),
+      );
     }
     return _stateOf(reFlight, participants, recommended);
   }
