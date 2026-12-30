@@ -41,11 +41,12 @@ class DrawMatrixReport extends DataReportDefinition<DrawMatrixData> {
   String filterSummary(Map<String, String> filters, ReportsFacts facts) =>
       DrawMatrixOptions.of(filters, facts).summary;
 
-  /// One read serves every range and option; a redraw changes the revision,
-  /// and so the key.
+  /// One read serves every range and option; a redraw changes the matrix
+  /// revision and a change of task the configuration's, and so the key.
   @override
   String? dataKey(Map<String, String> filters, ReportsFacts facts) =>
-      'matrix=${facts.matrixRevision}';
+      'matrix=${facts.matrixRevision}'
+      '&configuration=${facts.configurationRevision}';
 
   @override
   Future<ReportLoad<DrawMatrixData>> loadData(ReportDataRequest request) async {
@@ -81,6 +82,7 @@ class DrawMatrixReport extends DataReportDefinition<DrawMatrixData> {
       teams: facts.teamsEnabled && options.teamChosen,
       numbers: facts.numbersEnabled && options.numberChosen,
       classes: facts.classesEnabled && options.classChosen,
+      l10n: context.l10n,
     );
     return ReportDocument(
       title: 'Flight Matrix - ${facts.contest.name}',

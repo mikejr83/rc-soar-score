@@ -12,6 +12,109 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String f3kTaskDescriptionA(String time) {
+    return 'Any number of launches in $time. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.';
+  }
+
+  @override
+  String f3kTaskDescriptionB(String time, String max) {
+    return 'Any number of launches in $time. Only the last two attempts count, up to $max each.';
+  }
+
+  @override
+  String f3kTaskDescriptionC(String launches) {
+    return 'The whole group launches together, $launches times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.';
+  }
+
+  @override
+  String get f3kTaskDescriptionD =>
+      'Two launches in 10:00. Both attempts count, up to 5:00 each.';
+
+  @override
+  String f3kTaskDescriptionE(String time) {
+    return 'Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in $time. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.';
+  }
+
+  @override
+  String get f3kTaskDescriptionF =>
+      'Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.';
+
+  @override
+  String get f3kTaskDescriptionG =>
+      'Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.';
+
+  @override
+  String get f3kTaskDescriptionH =>
+      'Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.';
+
+  @override
+  String get f3kTaskDescriptionI =>
+      'Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.';
+
+  @override
+  String get f3kTaskDescriptionJ =>
+      'Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.';
+
+  @override
+  String get f3kTaskDescriptionK =>
+      'Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.';
+
+  @override
+  String f3kTaskDescriptionL(String time, String max) {
+    return 'One launch in $time. It counts up to $max.';
+  }
+
+  @override
+  String get f3kTaskDescriptionM =>
+      'Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.';
+
+  @override
+  String get f3kTaskDescriptionN =>
+      'Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.';
+
+  @override
+  String get f3kTaskNameA => 'Last flight';
+
+  @override
+  String get f3kTaskNameB => 'Last two flights';
+
+  @override
+  String get f3kTaskNameC => 'All up, last down';
+
+  @override
+  String get f3kTaskNameD => 'Two flights';
+
+  @override
+  String get f3kTaskNameE => 'Poker';
+
+  @override
+  String get f3kTaskNameF => 'Three longest of six';
+
+  @override
+  String get f3kTaskNameG => 'Five longest flights';
+
+  @override
+  String get f3kTaskNameH => 'One, two, three, four';
+
+  @override
+  String get f3kTaskNameI => 'Three longest flights';
+
+  @override
+  String get f3kTaskNameJ => 'Last three flights';
+
+  @override
+  String get f3kTaskNameK => 'Big Ladder';
+
+  @override
+  String get f3kTaskNameL => 'One flight';
+
+  @override
+  String get f3kTaskNameM => 'Huge Ladder';
+
+  @override
+  String get f3kTaskNameN => 'Best flight';
+
+  @override
   String get aboutHeading => 'About';
 
   @override

@@ -12,6 +12,109 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String f3kTaskDescriptionA(String time) {
+    return 'Numero di lanci libero in $time. Conta solo l’ultimo tentativo, fino a 5:00. Ogni nuovo lancio annulla il tempo precedente.';
+  }
+
+  @override
+  String f3kTaskDescriptionB(String time, String max) {
+    return 'Numero di lanci libero in $time. Contano solo gli ultimi due tentativi, fino a $max ciascuno.';
+  }
+
+  @override
+  String f3kTaskDescriptionC(String launches) {
+    return 'Tutto il gruppo lancia insieme, $launches volte. Ogni lancio deve avvenire entro 3 secondi dall’inizio del segnale; un lancio anticipato o in ritardo vale zero. Contano tutti i tentativi, fino a 3:00.';
+  }
+
+  @override
+  String get f3kTaskDescriptionD =>
+      'Due lanci in 10:00. Contano entrambi i tentativi, fino a 5:00 ciascuno.';
+
+  @override
+  String f3kTaskDescriptionE(String time) {
+    return 'Prima del lancio si dichiara un tempo obiettivo. Se viene raggiunto, vale il tempo obiettivo e si può dichiarare il successivo; un obiettivo mancato va ritentato e non si può cambiare. Contano fino a tre obiettivi in $time. L’ultima dichiarazione può essere «fine del tempo di lavoro»: un solo lancio, che vale il tempo volato se il modello è ancora in volo alla fine.';
+  }
+
+  @override
+  String get f3kTaskDescriptionF =>
+      'Fino a sei lanci in 10:00. Contano i tre tentativi più lunghi, fino a 3:00 ciascuno.';
+
+  @override
+  String get f3kTaskDescriptionG =>
+      'Numero di lanci libero in 10:00. Contano i cinque tentativi più lunghi, fino a 2:00 ciascuno.';
+
+  @override
+  String get f3kTaskDescriptionH =>
+      'Numero di lanci libero in 10:00, in qualsiasi ordine. Contano i quattro tentativi più lunghi: il più lungo fino a 4:00, il successivo fino a 3:00, poi 2:00 e 1:00.';
+
+  @override
+  String get f3kTaskDescriptionI =>
+      'Numero di lanci libero in 10:00. Contano i tre tentativi più lunghi, fino a 3:20 ciascuno.';
+
+  @override
+  String get f3kTaskDescriptionJ =>
+      'Numero di lanci libero in 10:00. Contano solo gli ultimi tre tentativi, fino a 3:00 ciascuno.';
+
+  @override
+  String get f3kTaskDescriptionK =>
+      'Cinque lanci in 10:00, con obiettivi di 1:00, 1:30, 2:00, 2:30 e 3:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo.';
+
+  @override
+  String f3kTaskDescriptionL(String time, String max) {
+    return 'Un lancio in $time. Conta fino a $max.';
+  }
+
+  @override
+  String get f3kTaskDescriptionM =>
+      'Tre lanci in 15:00, con obiettivi di 3:00, 5:00 e 7:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo.';
+
+  @override
+  String get f3kTaskDescriptionN =>
+      'Numero di lanci libero in 10:00. Conta solo il tentativo più lungo, fino a 9:59.';
+
+  @override
+  String get f3kTaskNameA => 'Ultimo volo';
+
+  @override
+  String get f3kTaskNameB => 'Ultimi due voli';
+
+  @override
+  String get f3kTaskNameC => 'All up, last down';
+
+  @override
+  String get f3kTaskNameD => 'Due voli';
+
+  @override
+  String get f3kTaskNameE => 'Poker';
+
+  @override
+  String get f3kTaskNameF => 'I tre più lunghi su sei';
+
+  @override
+  String get f3kTaskNameG => 'I cinque voli più lunghi';
+
+  @override
+  String get f3kTaskNameH => 'Uno, due, tre, quattro';
+
+  @override
+  String get f3kTaskNameI => 'I tre voli più lunghi';
+
+  @override
+  String get f3kTaskNameJ => 'Ultimi tre voli';
+
+  @override
+  String get f3kTaskNameK => 'Scala grande';
+
+  @override
+  String get f3kTaskNameL => 'Un volo';
+
+  @override
+  String get f3kTaskNameM => 'Scala enorme';
+
+  @override
+  String get f3kTaskNameN => 'Miglior volo';
+
+  @override
   String get aboutHeading => 'Informazioni';
 
   @override

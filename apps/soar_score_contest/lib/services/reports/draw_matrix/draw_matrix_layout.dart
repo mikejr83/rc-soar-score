@@ -2,6 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/app_localizations_en.dart';
+import '../../tasks/round_task_text.dart';
+
 import 'draw_matrix_columns.dart';
 import 'draw_matrix_data.dart';
 import 'draw_matrix_options.dart';
@@ -18,9 +22,17 @@ final class DrawMatrixRoundRow extends DrawMatrixItem {
     required this.ordinal,
     this.continued = false,
     this.gapAbove = false,
+    this.task,
+    this.description,
   });
 
   final int ordinal;
+
+  /// The round's task ("A: Last flight"); null without one.
+  final String? task;
+
+  /// What the task asks for. Only where the round starts.
+  final String? description;
 
   /// The round carries on from the column or page before.
   final bool continued;
@@ -100,7 +112,9 @@ class DrawMatrixLayout {
     required bool classes,
     DrawMatrixLineCounter? lineCounter,
     DrawMatrixTextMeter? textMeter,
+    AppLocalizations? l10n,
   }) {
+    final words = l10n ?? AppLocalizationsEn();
     final style = options.compact
         ? DrawMatrixStyle.compact
         : DrawMatrixStyle.normal;
@@ -164,6 +178,52 @@ class DrawMatrixLayout {
       return lines;
     }
 
+    // The round header of [round] and the height it takes.
+    (DrawMatrixRoundRow, double) header(
+      DrawMatrixRound round, {
+      required bool gap,
+      bool continued = false,
+    }) {
+      final task = round.task;
+      final title = task == null ? null : taskTitle(words, task);
+      final description = task == null || continued
+          ? null
+          : taskDescription(words, task);
+      var height = style.roundHeight(gap: gap);
+      final width = tableWidth - 2 * style.padX;
+      if (title != null) {
+        // The heading is bold, which the counter does not measure.
+        final heading =
+            '${words.matrixRoundRow(round.ordinal)} · $title'
+            '${continued ? words.matrixContinued : ''}';
+        height +=
+            (count(heading, width * 0.9, style.roundFont) - 1) *
+            style.roundLine;
+      }
+      if (description != null) {
+        height += count(description, width, style.fontSize) * style.lineHeight;
+      }
+      return (
+        DrawMatrixRoundRow(
+          ordinal: round.ordinal,
+          continued: continued,
+          gapAbove: gap,
+          task: title,
+          description: description,
+        ),
+        height,
+      );
+    }
+
+    void pushHeader(
+      DrawMatrixRound round, {
+      required bool gap,
+      bool continued = false,
+    }) {
+      final (row, height) = header(round, gap: gap, continued: continued);
+      push(row, height);
+    }
+
     newTable();
     for (final round in data.rounds) {
       if (!options.rounds.contains(round.ordinal)) {
@@ -179,7 +239,7 @@ class DrawMatrixLayout {
             style.groupHeight +
             rows.fold(0.0, (sum, row) => sum + style.rowHeight(row.lines));
         final roundHeight = g == 0
-            ? style.roundHeight(gap: table.isNotEmpty)
+            ? header(round, gap: table.isNotEmpty).$2
             : 0.0;
         final groupRow = DrawMatrixGroupRow(
           label: group.label,
@@ -189,28 +249,18 @@ class DrawMatrixLayout {
         if (used + roundHeight + groupHeight > capacity && table.isNotEmpty) {
           newTable();
           if (g > 0) {
-            push(
-              DrawMatrixRoundRow(ordinal: round.ordinal, continued: true),
-              style.roundHeight(gap: false),
-            );
+            pushHeader(round, gap: false, continued: true);
           }
         }
         if (g == 0) {
-          final gap = table.isNotEmpty;
-          push(
-            DrawMatrixRoundRow(ordinal: round.ordinal, gapAbove: gap),
-            style.roundHeight(gap: gap),
-          );
+          pushHeader(round, gap: table.isNotEmpty);
         }
         push(groupRow, style.groupHeight);
         for (final row in rows) {
           final height = style.rowHeight(row.lines);
           if (used + height > capacity) {
             newTable();
-            push(
-              DrawMatrixRoundRow(ordinal: round.ordinal, continued: true),
-              style.roundHeight(gap: false),
-            );
+            pushHeader(round, gap: false, continued: true);
             push(
               DrawMatrixGroupRow(
                 label: group.label,

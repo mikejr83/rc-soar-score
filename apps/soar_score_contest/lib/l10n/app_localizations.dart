@@ -102,6 +102,174 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
+  /// What F3K task A asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.'**
+  String f3kTaskDescriptionA(String time);
+
+  /// What F3K task B asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in {time}. Only the last two attempts count, up to {max} each.'**
+  String f3kTaskDescriptionB(String time, String max);
+
+  /// What F3K task C asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.'**
+  String f3kTaskDescriptionC(String launches);
+
+  /// What F3K task D asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Two launches in 10:00. Both attempts count, up to 5:00 each.'**
+  String get f3kTaskDescriptionD;
+
+  /// What F3K task E asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.'**
+  String f3kTaskDescriptionE(String time);
+
+  /// What F3K task F asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.'**
+  String get f3kTaskDescriptionF;
+
+  /// What F3K task G asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.'**
+  String get f3kTaskDescriptionG;
+
+  /// What F3K task H asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.'**
+  String get f3kTaskDescriptionH;
+
+  /// What F3K task I asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.'**
+  String get f3kTaskDescriptionI;
+
+  /// What F3K task J asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.'**
+  String get f3kTaskDescriptionJ;
+
+  /// What F3K task K asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.'**
+  String get f3kTaskDescriptionK;
+
+  /// What F3K task L asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'One launch in {time}. It counts up to {max}.'**
+  String f3kTaskDescriptionL(String time, String max);
+
+  /// What F3K task M asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.'**
+  String get f3kTaskDescriptionM;
+
+  /// What F3K task N asks of a pilot. Written for pilots, helpers and spectators: no "you" or "the pilot".
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.'**
+  String get f3kTaskDescriptionN;
+
+  /// Name of F3K task A. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Last flight'**
+  String get f3kTaskNameA;
+
+  /// Name of F3K task B. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Last two flights'**
+  String get f3kTaskNameB;
+
+  /// Name of F3K task C. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'All up, last down'**
+  String get f3kTaskNameC;
+
+  /// Name of F3K task D. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Two flights'**
+  String get f3kTaskNameD;
+
+  /// Name of F3K task E. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Poker'**
+  String get f3kTaskNameE;
+
+  /// Name of F3K task F. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Three longest of six'**
+  String get f3kTaskNameF;
+
+  /// Name of F3K task G. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Five longest flights'**
+  String get f3kTaskNameG;
+
+  /// Name of F3K task H. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'One, two, three, four'**
+  String get f3kTaskNameH;
+
+  /// Name of F3K task I. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Three longest flights'**
+  String get f3kTaskNameI;
+
+  /// Name of F3K task J. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Last three flights'**
+  String get f3kTaskNameJ;
+
+  /// Name of F3K task K. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Big Ladder'**
+  String get f3kTaskNameK;
+
+  /// Name of F3K task L. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'One flight'**
+  String get f3kTaskNameL;
+
+  /// Name of F3K task M. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Huge Ladder'**
+  String get f3kTaskNameM;
+
+  /// Name of F3K task N. The letter is added by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Best flight'**
+  String get f3kTaskNameN;
+
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:
