@@ -8,9 +8,28 @@ The director can inspect the fairness summary, add future rounds, redraw permitt
 
 For seeded man-on-man, the view shows preliminary rounds, whether scores are complete and validated, and whether the next seeded round can be drawn. A draw operation shows the target rounds, configuration revision, matrix revision, and warning before confirmation. The result displays success, rejected constraints, or a recoverable failure without losing the prior matrix.
 
-## Round tasks (F3K only, planned)
+## Round tasks (F3K only)
 
-This page is where the director changes the task of a round after the wizard. The draw form and the Add rounds form list the rounds with their tasks, and drawing needs a task in every round. Each round heading shows its task, which can change until the round has a score. A task change saves at once, leaves the groups alone and does not mark the matrix as out of date. A redraw keeps the tasks. If a draw fails or is cancelled after the tasks were saved, the page says that the tasks are saved and the matrix was not drawn. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md).
+This page is where the director changes the task of a round after the wizard. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md). Tasks are saved in the contest configuration by round number, apart from the draw.
+
+**In the forms:**
+
+- The first draw, Add rounds and Redraw forms list the rounds they draw with their tasks. Add rounds and Redraw also name the task of the round before, and their warnings and suggestions count the whole contest.
+- Drawing needs a task in every round. Until then the draw button is off, with the rounds that need one and a link to the first of them beside it.
+- The first draw starts with as many rounds as there are saved tasks, and takes at most 50. **Save tasks** saves them without drawing. It also works while something else blocks the draw, such as too few pilots, but not when the contest is locked or completed.
+- Lowering the rounds names the tasks that go. Raising them again before saving or drawing brings the tasks back.
+- The confirmation lists the tasks. The tasks are saved before the draw starts. If the draw then fails or is cancelled, the page says that the tasks are saved and nothing was drawn, and the form stays filled in.
+- A redraw keeps the tasks. With fewer rounds it removes the tasks of the removed rounds, and names them in the form and the confirmation. They are removed only after the redraw succeeded, so a failed redraw never leaves a drawn round without its task.
+- A group of fewer than 5 pilots gets a warning that names the cause, as in the wizard. It never blocks.
+- Leaving with unsaved tasks asks first.
+
+**On the drawn matrix:**
+
+- Each round heading shows the task and its working time or launches. It is the only place that shows the tasks after the draw; there is no separate task list.
+- Pressing it shows what the task asks for, with **Change task**. A change saves at once and leaves the groups alone. The page then says so, and reminds the director that printed score cards and sheets still show the old task. There is no Undo: the director changes the task again.
+- The task of a round with a score is fixed. The dialog says why, and that removing every score of the round releases it.
+- A drawn round without a task, for example from an import, is marked and named above the matrix.
+- A task change is not reported as a configuration change since the draw.
 
 ## Moving a pilot (#263)
 

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/new_contest/draw_settings.dart';
+import '../../services/new_contest/small_group_text.dart';
 import '../tasks/task_note.dart';
 
 /// The live pilots-per-group calculation for step 6 (a polite live region),
@@ -65,28 +66,12 @@ class GroupCalculationPanel extends StatelessWidget {
         )
       else if (teamsOn)
         (Icons.info, muted, '', l10n.wizardPilotsPerGroupProtectionOff),
-      if (plan.smallGroupCause case final cause?)
+      if (smallGroupText(l10n, plan, disciplineName) case final small?)
         (
           Icons.warning_amber,
           TaskNote.warningColor(context),
-          '${l10n.wizardSmallGroups(plan.smallGroups, recommended)}.',
-          switch (cause) {
-            SmallGroupCause.tooManyGroups => l10n.wizardSmallGroupsTooMany(
-              disciplineName,
-              recommended,
-              plan.recommendedGroups,
-            ),
-            SmallGroupCause.teamProtection => l10n.wizardSmallGroupsProtection(
-              plan.minGroups,
-              disciplineName,
-              recommended,
-            ),
-            SmallGroupCause.tooFewPilots => l10n.wizardSmallGroupsPilots(
-              disciplineName,
-              recommended,
-              plan.scoring,
-            ),
-          },
+          '${small.title}.',
+          small.body,
         ),
     ];
 

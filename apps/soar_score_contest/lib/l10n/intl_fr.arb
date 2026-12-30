@@ -6501,6 +6501,184 @@
     }
   },
   "matrixTableLabelColumn": "Page {page}, colonne {column}",
+  "matrixTasksConfirmList": "Tâches, enregistrées avant le tirage",
+  "@matrixTasksConfirmList": {
+    "description": "Heading of the list of tasks in the confirmation before drawing or adding rounds."
+  },
+  "@matrixTasksConfirmStay": {
+    "description": "Heading of the list of tasks in the confirmation before a redraw."
+  },
+  "matrixTasksConfirmStay": "Ces tâches restent",
+  "@matrixTasksContestSaved": {
+    "description": "Title of the banner when the draw that follows the New Contest wizard did not happen."
+  },
+  "matrixTasksContestSaved": "Votre concours et ses tâches sont enregistrés",
+  "@matrixTasksGoToRound": {
+    "description": "Link that moves to the first round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksGoToRound": "Aller à la manche {round}",
+  "matrixTasksIntroAdd": "Les suggestions et les avertissements tiennent aussi compte des manches déjà dans la matrice.",
+  "@matrixTasksIntroAdd": {
+    "description": "Text above the task list in the form that adds rounds."
+  },
+  "matrixTasksIntroDraw": "Le tirage décide qui vole avec qui. Les tâches décident ce que vole chaque manche. Lors du tirage, vos tâches sont d’abord enregistrées.",
+  "@matrixTasksIntroDraw": {
+    "description": "Text above the task list in the form that draws the first matrix."
+  },
+  "matrixTasksIntroRedraw": "Les groupes sont tirés de nouveau. Les tâches restent, et vous pouvez encore les modifier ici.",
+  "@matrixTasksIntroRedraw": {
+    "description": "Text above the task list in the form that redraws rounds."
+  },
+  "@matrixTasksKeptAdd": {
+    "description": "Title of the banner when adding rounds failed or was cancelled after the tasks were saved."
+  },
+  "matrixTasksKeptAdd": "Vos tâches sont enregistrées. Les manches n’ont pas été ajoutées.",
+  "@matrixTasksKeptCancelled": {
+    "description": "Text of the banner after the director cancelled a draw."
+  },
+  "matrixTasksKeptCancelled": "Vous avez annulé le tirage. Tout ci-dessous est comme vous l’avez laissé.",
+  "@matrixTasksKeptDraw": {
+    "description": "Title of the banner when the draw failed or was cancelled after the tasks were saved."
+  },
+  "matrixTasksKeptDraw": "Vos tâches sont enregistrées. La matrice n’a pas été tirée.",
+  "matrixTasksKeptFailed": "Tout ci-dessous est comme vous l’avez laissé, vous pouvez donc réessayer.",
+  "@matrixTasksKeptFailed": {
+    "description": "Text of the banner after a draw failed."
+  },
+  "matrixTasksKeptNoAnswer": "Le serveur n’a pas répondu. Tout ci-dessous est comme vous l’avez laissé, vous pouvez donc réessayer.",
+  "@matrixTasksKeptNoAnswer": {
+    "description": "Text of the banner when the server could not be reached."
+  },
+  "matrixTasksKeptRedraw": "Vos tâches sont enregistrées. Les manches n’ont pas été tirées de nouveau.",
+  "@matrixTasksKeptRedraw": {
+    "description": "Title of the banner when a redraw failed or was cancelled after the tasks were saved."
+  },
+  "@matrixTasksLeaveBody": {
+    "description": "Text of the question when the director leaves the page with unsaved tasks."
+  },
+  "matrixTasksLeaveBody": "Les tâches que vous avez modifiées ne sont pas enregistrées et seront perdues.",
+  "@matrixTasksLeaveDiscard": {
+    "description": "Button that leaves the page and loses the unsaved tasks."
+  },
+  "matrixTasksLeaveDiscard": "Quitter sans enregistrer",
+  "matrixTasksLeaveKeep": "Continuer la modification",
+  "@matrixTasksLeaveKeep": {
+    "description": "Button that stays on the page."
+  },
+  "@matrixTasksLeaveTitle": {
+    "description": "Title of the question when the director leaves the page with unsaved tasks."
+  },
+  "matrixTasksLeaveTitle": "Quitter sans enregistrer les tâches ?",
+  "matrixTasksNeedRounds": "Saisissez un nombre de manches valide pour choisir leurs tâches.",
+  "@matrixTasksNeedRounds": {
+    "description": "Shown instead of the task list while the number of rounds is empty or not valid."
+  },
+  "@matrixTasksNeeded": {
+    "description": "Why the draw button is off. {rounds} is a list such as \"5 and 6\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTasksNeeded": "{count, plural, =1{La manche {rounds} a besoin d’une tâche.} other{Les manches {rounds} ont besoin d’une tâche.}}",
+  "@matrixTasksNotSaved": {
+    "description": "Title of the banner when saving the tasks failed."
+  },
+  "matrixTasksNotSaved": "Vos tâches n’ont pas été enregistrées",
+  "@matrixTasksNotSavedBody": {
+    "description": "Text of the banner when saving the tasks failed. {reason} is a full sentence from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTasksNotSavedBody": "{reason} Les tâches que vous avez choisies sont conservées ici.",
+  "@matrixTasksNotSavedChanged": {
+    "description": "Text of the banner when the tasks could not be saved because another device changed the contest."
+  },
+  "matrixTasksNotSavedChanged": "Le concours a changé sur le serveur. Rechargez pour obtenir la dernière version. Les tâches que vous avez choisies sont conservées ici.",
+  "matrixTasksNotSavedDraw": "Vos tâches n’ont pas été enregistrées, donc rien n’a été tiré",
+  "@matrixTasksNotSavedDraw": {
+    "description": "Title of the banner when saving the tasks failed after the director pressed the draw button."
+  },
+  "matrixTasksRemovalFailed": "Les manches ont été tirées de nouveau, mais les tâches des manches supprimées n’ont pas pu être supprimées. Elles seront proposées quand vous ajouterez des manches.",
+  "@matrixTasksRemovalFailed": {
+    "description": "Message after a redraw with fewer rounds."
+  },
+  "matrixTasksRemovedDraw": "{count, plural, =1{L’enregistrement ou le tirage supprime cette tâche :} other{L’enregistrement ou le tirage supprime ces tâches :}}",
+  "@matrixTasksRemovedDraw": {
+    "description": "Heading of the tasks that go because the director lowered the number of rounds before the first draw.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRemovedHint": "Augmentez de nouveau le nombre de manches pour annuler cela.",
+  "@matrixTasksRemovedHint": {
+    "description": "Text under the list of tasks that will be removed."
+  },
+  "@matrixTasksRemovedRedraw": {
+    "description": "Heading of the rounds and tasks that go because a redraw has fewer rounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRemovedRedraw": "{count, plural, =1{Le nouveau tirage supprime cette manche et sa tâche :} other{Le nouveau tirage supprime ces manches et leurs tâches :}}",
+  "matrixTasksRoundsEdited": "{count, plural, =1{Les tâches enregistrées concernent 1 manche.} other{Les tâches enregistrées concernent {count} manches.}}",
+  "@matrixTasksRoundsEdited": {
+    "description": "Note under the number of rounds once it differs from the number of saved tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRoundsEmpty": "Chaque manche reçoit une tâche ci-dessous.",
+  "@matrixTasksRoundsEmpty": {
+    "description": "Note under the number of rounds when no task is saved yet."
+  },
+  "@matrixTasksRoundsFromTasks": {
+    "description": "Note under the number of rounds, which starts at the number of saved tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRoundsFromTasks": "À partir des tâches enregistrées : {count, plural, =1{1 manche} other{{count} manches}}",
+  "@matrixTasksSave": {
+    "description": "Button that saves the task of each round without drawing the matrix."
+  },
+  "matrixTasksSave": "Enregistrer les tâches",
+  "@matrixTasksSavedOnly": {
+    "description": "Message after saving the tasks without drawing."
+  },
+  "matrixTasksSavedOnly": "Tâches enregistrées. La matrice n’est pas encore tirée.",
+  "@matrixTasksSaving": {
+    "description": "Label of the save button while the tasks are being saved."
+  },
+  "matrixTasksSaving": "Enregistrement des tâches…",
+  "@matrixTasksStored": {
+    "description": "Shown beside the save button when there is nothing to save."
+  },
+  "matrixTasksStored": "Les tâches sont enregistrées",
+  "@matrixTasksUnsaved": {
+    "description": "Shown beside the save button."
+  },
+  "matrixTasksUnsaved": "Vos modifications des tâches ne sont pas encore enregistrées",
   "@matrixTeamFilterLabel": {
     "description": "Label of the team filter when a team is chosen.",
     "placeholders": {
@@ -10230,6 +10408,136 @@
   "@rolesYourRole": {
     "description": "Subtitle for a director's role."
   },
+  "roundTaskChangeButton": "Modifier la tâche",
+  "@roundTaskChangeButton": {
+    "description": "Button in the window that shows the task of a round."
+  },
+  "@roundTaskChangeNote": {
+    "description": "Note in the window that shows the task of a round that can still change."
+  },
+  "roundTaskChangeNote": "Une modification est enregistrée immédiatement. Les groupes restent tels quels.",
+  "roundTaskChanged": "La manche {round} vole maintenant {task}",
+  "@roundTaskChanged": {
+    "description": "Title of the banner after the director changed the task of a drawn round. {task} is such as \"B: Last two flights (7:00 · 3:00 each)\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "@roundTaskChangedBody": {
+    "description": "Text of the banner after a task change. {task} is the task before the change.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskChangedBody": "Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt affichent encore {task} pour cette manche.",
+  "roundTaskChosenBody": "Les groupes sont inchangés. Les cartes de score et les feuilles imprimées plus tôt n’affichent aucune tâche pour cette manche.",
+  "@roundTaskChosenBody": {
+    "description": "Text of the banner after a task was chosen for a drawn round that had none."
+  },
+  "@roundTaskClose": {
+    "description": "Button that closes the window that shows the task of a round."
+  },
+  "roundTaskClose": "Fermer",
+  "roundTaskCompleted": "Le concours est terminé, donc ses tâches ne peuvent pas changer.",
+  "@roundTaskCompleted": {
+    "description": "Why the task of a round can’t change."
+  },
+  "roundTaskDismiss": "Fermer",
+  "@roundTaskDismiss": {
+    "description": "Button that closes a banner."
+  },
+  "roundTaskFixedBody": "La tâche pourra de nouveau changer quand tous les scores de la manche {round} seront supprimés.",
+  "@roundTaskFixedBody": {
+    "description": "Explains under \"Fixed: this round has scores\" what makes the task changeable again.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskLocked": "Le concours est verrouillé, donc ses tâches ne peuvent pas changer. Déverrouillez-le dans Configuration.",
+  "@roundTaskLocked": {
+    "description": "Why the task of a round can’t change. \"Configuration\" is the name of a page."
+  },
+  "roundTaskMissingBody": "Une manche sans tâche ne peut pas recevoir de scores. Choisir une tâche laisse les groupes tels quels.",
+  "@roundTaskMissingBody": {
+    "description": "Text of the banner above the matrix when drawn rounds have no task."
+  },
+  "roundTaskMissingTitle": "{count, plural, =1{La manche {rounds} a besoin d’une tâche} other{Les manches {rounds} ont besoin d’une tâche}}",
+  "@roundTaskMissingTitle": {
+    "description": "Title of the banner above the matrix when drawn rounds have no task. {rounds} is a list such as \"5 and 6\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskNeeded": "A besoin d’une tâche",
+  "@roundTaskNeeded": {
+    "description": "Shown in the heading of a drawn round that has no task."
+  },
+  "@roundTaskNotChanged": {
+    "description": "Title of the banner when a task change failed.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskNotChanged": "La tâche de la manche {round} n’a pas été modifiée",
+  "roundTaskOpen": "Tâche de la manche {round} : {task}, {time}. Afficher les détails",
+  "@roundTaskOpen": {
+    "description": "Read by screen readers on the task button in a round heading. {task} is such as \"A: Last flight\" and {time} such as \"Working time 10:00\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskOpenFixed": "Tâche de la manche {round} : {task}, {time}. Ne peut pas être modifiée. Afficher les détails",
+  "@roundTaskOpenFixed": {
+    "description": "Read by screen readers on the task button in the heading of a round whose task can’t be changed.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@roundTaskOpenMissing": {
+    "description": "Read by screen readers on the task button in the heading of a round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskOpenMissing": "La manche {round} a besoin d’une tâche. Choisir une tâche",
+  "roundTaskRefused": "Le concours a changé depuis l’ouverture de cette page, par exemple parce qu’un score est arrivé. La page affiche maintenant la dernière version.",
+  "@roundTaskRefused": {
+    "description": "Text of the banner when the server refused a task change because something changed meanwhile."
+  },
   "scoreAcceptedAutomatically": "Officiel · auto",
   "@scoreAcceptedAutomatically": {
     "description": "Status chip of a scoring row whose official score the contest accepted on its own and the director has not confirmed."
@@ -13470,6 +13778,18 @@
       }
     }
   },
+  "@taskListBefore": {
+    "description": "Line above the list of new rounds, so that the director can avoid the same task twice in a row. {task} is a task such as \"H: One, two, three, four\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskListBefore": "Avant celles-ci, la manche {round} vole {task}",
   "@taskListComplete": {
     "description": "Shown under the title of the task list when it is complete."
   },
@@ -13499,6 +13819,25 @@
     }
   },
   "taskListOr": "{first} ou {last}",
+  "@taskListRange": {
+    "description": "Heading of the task list when it shows only some rounds: the ones being added or redrawn. {first} and {last} are round numbers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListRange": "{count, plural, =1{Tâche de la manche {first}} other{Tâches des manches {first} à {last}}}",
+  "taskListRangeComplete": "Chaque manche de cette liste a une tâche",
+  "@taskListRangeComplete": {
+    "description": "Status line of the task list when it shows only some rounds and each of them has a task."
+  },
   "@taskListStatus": {
     "description": "How complete the task list is, under its title.",
     "placeholders": {

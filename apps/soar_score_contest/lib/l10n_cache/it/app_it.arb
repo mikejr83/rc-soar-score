@@ -16940,5 +16940,344 @@
   "wizardValidationProtectionImpossible": "Con la protezione delle squadre nessun numero di gruppi va bene. Disattivala, cambia le squadre o aggiungi piloti.",
   "@wizardValidationProtectionImpossible": {
     "description": "Error under Groups per round, and in the summary at the top of the step."
+  },
+  "taskListRange": "{count, plural, =1{Compito per il round {first}} other{Compiti per i round da {first} a {last}}}",
+  "@taskListRange": {
+    "description": "Heading of the task list when it shows only some rounds: the ones being added or redrawn. {first} and {last} are round numbers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "taskListRangeComplete": "Ogni round di questo elenco ha un compito",
+  "@taskListRangeComplete": {
+    "description": "Status line of the task list when it shows only some rounds and each of them has a task."
+  },
+  "taskListBefore": "Prima di questi, il round {round} vola {task}",
+  "@taskListBefore": {
+    "description": "Line above the list of new rounds, so that the director can avoid the same task twice in a row. {task} is a task such as \"H: One, two, three, four\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTasksIntroDraw": "L’estrazione decide chi vola con chi. I compiti decidono cosa si vola in ogni round. Quando estrai, i tuoi compiti vengono salvati prima.",
+  "@matrixTasksIntroDraw": {
+    "description": "Text above the task list in the form that draws the first matrix."
+  },
+  "matrixTasksIntroAdd": "I suggerimenti e gli avvisi tengono anche conto dei round già presenti nella matrice.",
+  "@matrixTasksIntroAdd": {
+    "description": "Text above the task list in the form that adds rounds."
+  },
+  "matrixTasksIntroRedraw": "I gruppi vengono estratti di nuovo. I compiti restano e puoi ancora modificarli qui.",
+  "@matrixTasksIntroRedraw": {
+    "description": "Text above the task list in the form that redraws rounds."
+  },
+  "matrixTasksNeedRounds": "Inserisci un numero valido di round per scegliere i loro compiti.",
+  "@matrixTasksNeedRounds": {
+    "description": "Shown instead of the task list while the number of rounds is empty or not valid."
+  },
+  "matrixTasksNeeded": "{count, plural, =1{Il round {rounds} ha bisogno di un compito.} other{I round {rounds} hanno bisogno di un compito.}}",
+  "@matrixTasksNeeded": {
+    "description": "Why the draw button is off. {rounds} is a list such as \"5 and 6\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTasksGoToRound": "Vai al round {round}",
+  "@matrixTasksGoToRound": {
+    "description": "Link that moves to the first round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksSave": "Salva compiti",
+  "@matrixTasksSave": {
+    "description": "Button that saves the task of each round without drawing the matrix."
+  },
+  "matrixTasksSaving": "Salvataggio dei compiti…",
+  "@matrixTasksSaving": {
+    "description": "Label of the save button while the tasks are being saved."
+  },
+  "matrixTasksUnsaved": "Le modifiche ai compiti non sono ancora salvate",
+  "@matrixTasksUnsaved": {
+    "description": "Shown beside the save button."
+  },
+  "matrixTasksStored": "I compiti sono salvati",
+  "@matrixTasksStored": {
+    "description": "Shown beside the save button when there is nothing to save."
+  },
+  "matrixTasksSavedOnly": "Compiti salvati. La matrice non è ancora estratta.",
+  "@matrixTasksSavedOnly": {
+    "description": "Message after saving the tasks without drawing."
+  },
+  "matrixTasksRoundsFromTasks": "Dai compiti salvati: {count, plural, =1{1 round} other{{count} round}}",
+  "@matrixTasksRoundsFromTasks": {
+    "description": "Note under the number of rounds, which starts at the number of saved tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRoundsEdited": "{count, plural, =1{I compiti salvati riguardano 1 round.} other{I compiti salvati riguardano {count} round.}}",
+  "@matrixTasksRoundsEdited": {
+    "description": "Note under the number of rounds once it differs from the number of saved tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRoundsEmpty": "Ogni round riceve un compito qui sotto.",
+  "@matrixTasksRoundsEmpty": {
+    "description": "Note under the number of rounds when no task is saved yet."
+  },
+  "matrixTasksRemovedDraw": "{count, plural, =1{Salvando o estraendo si elimina questo compito:} other{Salvando o estraendo si eliminano questi compiti:}}",
+  "@matrixTasksRemovedDraw": {
+    "description": "Heading of the tasks that go because the director lowered the number of rounds before the first draw.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRemovedRedraw": "{count, plural, =1{La nuova estrazione elimina questo round e il suo compito:} other{La nuova estrazione elimina questi round e i loro compiti:}}",
+  "@matrixTasksRemovedRedraw": {
+    "description": "Heading of the rounds and tasks that go because a redraw has fewer rounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRemovedHint": "Aumenta di nuovo il numero di round per annullare questa azione.",
+  "@matrixTasksRemovedHint": {
+    "description": "Text under the list of tasks that will be removed."
+  },
+  "matrixTasksConfirmList": "Compiti, salvati prima dell'estrazione",
+  "@matrixTasksConfirmList": {
+    "description": "Heading of the list of tasks in the confirmation before drawing or adding rounds."
+  },
+  "matrixTasksConfirmStay": "Questi compiti restano",
+  "@matrixTasksConfirmStay": {
+    "description": "Heading of the list of tasks in the confirmation before a redraw."
+  },
+  "matrixTasksKeptDraw": "I tuoi compiti sono salvati. La matrice non è stata estratta.",
+  "@matrixTasksKeptDraw": {
+    "description": "Title of the banner when the draw failed or was cancelled after the tasks were saved."
+  },
+  "matrixTasksKeptAdd": "I tuoi compiti sono salvati. I round non sono stati aggiunti.",
+  "@matrixTasksKeptAdd": {
+    "description": "Title of the banner when adding rounds failed or was cancelled after the tasks were saved."
+  },
+  "matrixTasksKeptRedraw": "I tuoi compiti sono salvati. I round non sono stati estratti di nuovo.",
+  "@matrixTasksKeptRedraw": {
+    "description": "Title of the banner when a redraw failed or was cancelled after the tasks were saved."
+  },
+  "matrixTasksKeptCancelled": "Hai annullato l'estrazione. Tutto qui sotto è come lo avevi lasciato.",
+  "@matrixTasksKeptCancelled": {
+    "description": "Text of the banner after the director cancelled a draw."
+  },
+  "matrixTasksKeptFailed": "Tutto qui sotto è come lo avevi lasciato, quindi puoi riprovare.",
+  "@matrixTasksKeptFailed": {
+    "description": "Text of the banner after a draw failed."
+  },
+  "matrixTasksKeptNoAnswer": "Il server non ha risposto. Tutto qui sotto è come lo avevi lasciato, quindi puoi riprovare.",
+  "@matrixTasksKeptNoAnswer": {
+    "description": "Text of the banner when the server could not be reached."
+  },
+  "matrixTasksNotSaved": "I tuoi compiti non sono stati salvati",
+  "@matrixTasksNotSaved": {
+    "description": "Title of the banner when saving the tasks failed."
+  },
+  "matrixTasksNotSavedDraw": "I tuoi compiti non sono stati salvati, quindi non è stato estratto nulla",
+  "@matrixTasksNotSavedDraw": {
+    "description": "Title of the banner when saving the tasks failed after the director pressed the draw button."
+  },
+  "matrixTasksNotSavedBody": "{reason} I compiti che hai scelto restano qui.",
+  "@matrixTasksNotSavedBody": {
+    "description": "Text of the banner when saving the tasks failed. {reason} is a full sentence from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixTasksNotSavedChanged": "La gara è stata modificata sul server. Ricarica per ottenere la versione più recente. I compiti che hai scelto restano qui.",
+  "@matrixTasksNotSavedChanged": {
+    "description": "Text of the banner when the tasks could not be saved because another device changed the contest."
+  },
+  "matrixTasksContestSaved": "La tua gara e i suoi compiti sono salvati",
+  "@matrixTasksContestSaved": {
+    "description": "Title of the banner when the draw that follows the New Contest wizard did not happen."
+  },
+  "matrixTasksRemovalFailed": "I round sono stati estratti di nuovo, ma i compiti dei round eliminati non hanno potuto essere rimossi. Verranno suggeriti quando aggiungerai round.",
+  "@matrixTasksRemovalFailed": {
+    "description": "Message after a redraw with fewer rounds."
+  },
+  "matrixTasksLeaveTitle": "Vuoi uscire senza salvare i compiti?",
+  "@matrixTasksLeaveTitle": {
+    "description": "Title of the question when the director leaves the page with unsaved tasks."
+  },
+  "matrixTasksLeaveBody": "I compiti che hai modificato non sono salvati e andranno perduti.",
+  "@matrixTasksLeaveBody": {
+    "description": "Text of the question when the director leaves the page with unsaved tasks."
+  },
+  "matrixTasksLeaveKeep": "Continua a modificare",
+  "@matrixTasksLeaveKeep": {
+    "description": "Button that stays on the page."
+  },
+  "matrixTasksLeaveDiscard": "Esci senza salvare",
+  "@matrixTasksLeaveDiscard": {
+    "description": "Button that leaves the page and loses the unsaved tasks."
+  },
+  "roundTaskNeeded": "Ha bisogno di un compito",
+  "@roundTaskNeeded": {
+    "description": "Shown in the heading of a drawn round that has no task."
+  },
+  "roundTaskOpen": "Compito del round {round}: {task}, {time}. Mostra dettagli",
+  "@roundTaskOpen": {
+    "description": "Read by screen readers on the task button in a round heading. {task} is such as \"A: Last flight\" and {time} such as \"Working time 10:00\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskOpenFixed": "Compito del round {round}: {task}, {time}. Non può essere modificato. Mostra dettagli",
+  "@roundTaskOpenFixed": {
+    "description": "Read by screen readers on the task button in the heading of a round whose task can’t be changed.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskOpenMissing": "Il round {round} ha bisogno di un compito. Scegli un compito",
+  "@roundTaskOpenMissing": {
+    "description": "Read by screen readers on the task button in the heading of a round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskChangeButton": "Cambia compito",
+  "@roundTaskChangeButton": {
+    "description": "Button in the window that shows the task of a round."
+  },
+  "roundTaskClose": "Chiudi",
+  "@roundTaskClose": {
+    "description": "Button that closes the window that shows the task of a round."
+  },
+  "roundTaskChangeNote": "Una modifica viene salvata subito. I gruppi restano come sono.",
+  "@roundTaskChangeNote": {
+    "description": "Note in the window that shows the task of a round that can still change."
+  },
+  "roundTaskFixedBody": "Il compito può cambiare di nuovo quando verrà rimosso ogni punteggio del round {round}.",
+  "@roundTaskFixedBody": {
+    "description": "Explains under \"Fixed: this round has scores\" what makes the task changeable again.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskLocked": "La gara è bloccata, quindi i suoi compiti non possono cambiare. Sbloccala in Configurazione.",
+  "@roundTaskLocked": {
+    "description": "Why the task of a round can’t change. \"Configuration\" is the name of a page."
+  },
+  "roundTaskCompleted": "La gara è completata, quindi i suoi compiti non possono cambiare.",
+  "@roundTaskCompleted": {
+    "description": "Why the task of a round can’t change."
+  },
+  "roundTaskChanged": "Il round {round} ora vola {task}",
+  "@roundTaskChanged": {
+    "description": "Title of the banner after the director changed the task of a drawn round. {task} is such as \"B: Last two flights (7:00 · 3:00 each)\".",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskChangedBody": "I gruppi restano invariati. Le cartelle di punteggio e i fogli stampati in precedenza mostrano ancora {task} per questo round.",
+  "@roundTaskChangedBody": {
+    "description": "Text of the banner after a task change. {task} is the task before the change.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskChosenBody": "I gruppi restano invariati. Le cartelle di punteggio e i fogli stampati in precedenza non mostrano alcun compito per questo round.",
+  "@roundTaskChosenBody": {
+    "description": "Text of the banner after a task was chosen for a drawn round that had none."
+  },
+  "roundTaskNotChanged": "Il compito del round {round} non è stato modificato",
+  "@roundTaskNotChanged": {
+    "description": "Title of the banner when a task change failed.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "roundTaskRefused": "La gara è cambiata da quando questa pagina è stata aperta, ad esempio perché è arrivato un punteggio. La pagina ora mostra la versione più recente.",
+  "@roundTaskRefused": {
+    "description": "Text of the banner when the server refused a task change because something changed meanwhile."
+  },
+  "roundTaskDismiss": "Chiudi",
+  "@roundTaskDismiss": {
+    "description": "Button that closes a banner."
+  },
+  "roundTaskMissingTitle": "{count, plural, =1{Il round {rounds} ha bisogno di un compito} other{I round {rounds} hanno bisogno di un compito}}",
+  "@roundTaskMissingTitle": {
+    "description": "Title of the banner above the matrix when drawn rounds have no task. {rounds} is a list such as \"5 and 6\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "roundTaskMissingBody": "Un round senza compito non può ricevere punteggi. Sceglierne uno lascia i gruppi come sono.",
+  "@roundTaskMissingBody": {
+    "description": "Text of the banner above the matrix when drawn rounds have no task."
   }
 }

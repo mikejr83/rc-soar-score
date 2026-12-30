@@ -8,6 +8,7 @@ import '../../services/matrix/matrix_grid_model.dart';
 import '../../services/matrix/team_marker.dart';
 import 'pilot_row_tile.dart';
 import 'round_header_cell.dart';
+import 'round_task_button.dart';
 
 /// Lets the page scroll the grid to a cell, for "Jump to first".
 class MatrixGridController {
@@ -34,6 +35,7 @@ class MatrixGrid extends StatefulWidget {
     this.onAddRounds,
     this.onMove,
     this.moveBlock,
+    this.taskOf,
   });
 
   final MatrixGridModel model;
@@ -49,6 +51,10 @@ class MatrixGrid extends StatefulWidget {
 
   /// Why moving is off for the whole contest, or `null`.
   final String? moveBlock;
+
+  /// Builds the task shown in the heading of a round; `null` for a
+  /// discipline without tasks.
+  final Widget Function(int round)? taskOf;
   final TeamMarkers markers;
   final Id? selected;
   final String query;
@@ -103,6 +109,30 @@ class _MatrixGridState extends State<MatrixGrid> {
     }
   }
 
+  /// Scrolls sideways until the whole column of [round] shows. Moving focus
+  /// scrolls too, but does not know that the group column covers the start of
+  /// the body.
+  void _revealRound(int round) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_body.hasClients) {
+        return;
+      }
+      final position = _body.position;
+      final start = round * _roundWidth;
+      final end =
+          start + _roundWidth - (position.viewportDimension - _labelWidth);
+      final target = position.pixels > start || end > start
+          ? start
+          : position.pixels < end
+          ? end
+          : position.pixels;
+      if (target != position.pixels) {
+        _body.jumpTo(target.clamp(0, position.maxScrollExtent));
+      }
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
   bool _visible(GridSlot slot) =>
       widget.teamFilter == null || slot.pilot.teamId == widget.teamFilter;
 
@@ -132,7 +162,9 @@ class _MatrixGridState extends State<MatrixGrid> {
     _scale = MediaQuery.textScalerOf(context).scale(1).clamp(1, 2).toDouble();
     final groups = model.groupCount;
     _rowHeights = [for (var g = 0; g < groups; g++) _rowHeight(g)];
-    final headerHeight = 100 * _scale;
+    const taskHeight = RoundTaskButton.height;
+    final taskOf = widget.taskOf;
+    final headerHeight = (100 + (taskOf == null ? 0 : taskHeight)) * _scale;
     final border = BorderSide(color: scheme.outlineVariant);
 
     Widget label(int g) {
@@ -283,6 +315,21 @@ class _MatrixGridState extends State<MatrixGrid> {
                           model.rounds[column - 1].ordinal,
                         ) +
                         1,
+                    task: taskOf == null
+                        ? null
+                        : SizedBox(
+                            height: (taskHeight - 4) * _scale,
+                            child: Focus(
+                              canRequestFocus: false,
+                              skipTraversal: true,
+                              onFocusChange: (focused) {
+                                if (focused) {
+                                  _revealRound(column - 1);
+                                }
+                              },
+                              child: taskOf(model.rounds[column - 1].ordinal),
+                            ),
+                          ),
                   ),
                 ),
               );

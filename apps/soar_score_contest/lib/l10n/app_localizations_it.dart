@@ -4905,6 +4905,175 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get matrixTasksConfirmList =>
+      'Compiti, salvati prima dell\'estrazione';
+
+  @override
+  String get matrixTasksConfirmStay => 'Questi compiti restano';
+
+  @override
+  String get matrixTasksContestSaved =>
+      'La tua gara e i suoi compiti sono salvati';
+
+  @override
+  String matrixTasksGoToRound(int round) {
+    return 'Vai al round $round';
+  }
+
+  @override
+  String get matrixTasksIntroAdd =>
+      'I suggerimenti e gli avvisi tengono anche conto dei round già presenti nella matrice.';
+
+  @override
+  String get matrixTasksIntroDraw =>
+      'L’estrazione decide chi vola con chi. I compiti decidono cosa si vola in ogni round. Quando estrai, i tuoi compiti vengono salvati prima.';
+
+  @override
+  String get matrixTasksIntroRedraw =>
+      'I gruppi vengono estratti di nuovo. I compiti restano e puoi ancora modificarli qui.';
+
+  @override
+  String get matrixTasksKeptAdd =>
+      'I tuoi compiti sono salvati. I round non sono stati aggiunti.';
+
+  @override
+  String get matrixTasksKeptCancelled =>
+      'Hai annullato l\'estrazione. Tutto qui sotto è come lo avevi lasciato.';
+
+  @override
+  String get matrixTasksKeptDraw =>
+      'I tuoi compiti sono salvati. La matrice non è stata estratta.';
+
+  @override
+  String get matrixTasksKeptFailed =>
+      'Tutto qui sotto è come lo avevi lasciato, quindi puoi riprovare.';
+
+  @override
+  String get matrixTasksKeptNoAnswer =>
+      'Il server non ha risposto. Tutto qui sotto è come lo avevi lasciato, quindi puoi riprovare.';
+
+  @override
+  String get matrixTasksKeptRedraw =>
+      'I tuoi compiti sono salvati. I round non sono stati estratti di nuovo.';
+
+  @override
+  String get matrixTasksLeaveBody =>
+      'I compiti che hai modificato non sono salvati e andranno perduti.';
+
+  @override
+  String get matrixTasksLeaveDiscard => 'Esci senza salvare';
+
+  @override
+  String get matrixTasksLeaveKeep => 'Continua a modificare';
+
+  @override
+  String get matrixTasksLeaveTitle => 'Vuoi uscire senza salvare i compiti?';
+
+  @override
+  String get matrixTasksNeedRounds =>
+      'Inserisci un numero valido di round per scegliere i loro compiti.';
+
+  @override
+  String matrixTasksNeeded(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I round $rounds hanno bisogno di un compito.',
+      one: 'Il round $rounds ha bisogno di un compito.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksNotSaved => 'I tuoi compiti non sono stati salvati';
+
+  @override
+  String matrixTasksNotSavedBody(String reason) {
+    return '$reason I compiti che hai scelto restano qui.';
+  }
+
+  @override
+  String get matrixTasksNotSavedChanged =>
+      'La gara è stata modificata sul server. Ricarica per ottenere la versione più recente. I compiti che hai scelto restano qui.';
+
+  @override
+  String get matrixTasksNotSavedDraw =>
+      'I tuoi compiti non sono stati salvati, quindi non è stato estratto nulla';
+
+  @override
+  String get matrixTasksRemovalFailed =>
+      'I round sono stati estratti di nuovo, ma i compiti dei round eliminati non hanno potuto essere rimossi. Verranno suggeriti quando aggiungerai round.';
+
+  @override
+  String matrixTasksRemovedDraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Salvando o estraendo si eliminano questi compiti:',
+      one: 'Salvando o estraendo si elimina questo compito:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRemovedHint =>
+      'Aumenta di nuovo il numero di round per annullare questa azione.';
+
+  @override
+  String matrixTasksRemovedRedraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'La nuova estrazione elimina questi round e i loro compiti:',
+      one: 'La nuova estrazione elimina questo round e il suo compito:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsEdited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I compiti salvati riguardano $count round.',
+      one: 'I compiti salvati riguardano 1 round.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRoundsEmpty =>
+      'Ogni round riceve un compito qui sotto.';
+
+  @override
+  String matrixTasksRoundsFromTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count round',
+      one: '1 round',
+    );
+    return 'Dai compiti salvati: $_temp0';
+  }
+
+  @override
+  String get matrixTasksSave => 'Salva compiti';
+
+  @override
+  String get matrixTasksSavedOnly =>
+      'Compiti salvati. La matrice non è ancora estratta.';
+
+  @override
+  String get matrixTasksSaving => 'Salvataggio dei compiti…';
+
+  @override
+  String get matrixTasksStored => 'I compiti sono salvati';
+
+  @override
+  String get matrixTasksUnsaved =>
+      'Le modifiche ai compiti non sono ancora salvate';
+
+  @override
   String matrixTeamFilterLabel(String name) {
     return 'Squadra: $name';
   }
@@ -7636,6 +7805,88 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rolesYourRole => 'Il tuo ruolo';
 
   @override
+  String get roundTaskChangeButton => 'Cambia compito';
+
+  @override
+  String get roundTaskChangeNote =>
+      'Una modifica viene salvata subito. I gruppi restano come sono.';
+
+  @override
+  String roundTaskChanged(int round, String task) {
+    return 'Il round $round ora vola $task';
+  }
+
+  @override
+  String roundTaskChangedBody(String task) {
+    return 'I gruppi restano invariati. Le cartelle di punteggio e i fogli stampati in precedenza mostrano ancora $task per questo round.';
+  }
+
+  @override
+  String get roundTaskChosenBody =>
+      'I gruppi restano invariati. Le cartelle di punteggio e i fogli stampati in precedenza non mostrano alcun compito per questo round.';
+
+  @override
+  String get roundTaskClose => 'Chiudi';
+
+  @override
+  String get roundTaskCompleted =>
+      'La gara è completata, quindi i suoi compiti non possono cambiare.';
+
+  @override
+  String get roundTaskDismiss => 'Chiudi';
+
+  @override
+  String roundTaskFixedBody(int round) {
+    return 'Il compito può cambiare di nuovo quando verrà rimosso ogni punteggio del round $round.';
+  }
+
+  @override
+  String get roundTaskLocked =>
+      'La gara è bloccata, quindi i suoi compiti non possono cambiare. Sbloccala in Configurazione.';
+
+  @override
+  String get roundTaskMissingBody =>
+      'Un round senza compito non può ricevere punteggi. Sceglierne uno lascia i gruppi come sono.';
+
+  @override
+  String roundTaskMissingTitle(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I round $rounds hanno bisogno di un compito',
+      one: 'Il round $rounds ha bisogno di un compito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundTaskNeeded => 'Ha bisogno di un compito';
+
+  @override
+  String roundTaskNotChanged(int round) {
+    return 'Il compito del round $round non è stato modificato';
+  }
+
+  @override
+  String roundTaskOpen(int round, String task, String time) {
+    return 'Compito del round $round: $task, $time. Mostra dettagli';
+  }
+
+  @override
+  String roundTaskOpenFixed(int round, String task, String time) {
+    return 'Compito del round $round: $task, $time. Non può essere modificato. Mostra dettagli';
+  }
+
+  @override
+  String roundTaskOpenMissing(int round) {
+    return 'Il round $round ha bisogno di un compito. Scegli un compito';
+  }
+
+  @override
+  String get roundTaskRefused =>
+      'La gara è cambiata da quando questa pagina è stata aperta, ad esempio perché è arrivato un punteggio. La pagina ora mostra la versione più recente.';
+
+  @override
   String get scoreAcceptedAutomatically => 'Ufficiale · auto';
 
   @override
@@ -9998,6 +10249,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String taskListBefore(int round, String task) {
+    return 'Prima di questi, il round $round vola $task';
+  }
+
+  @override
   String get taskListComplete => 'Ogni round ha un compito';
 
   @override
@@ -10013,6 +10269,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String taskListOr(String first, String last) {
     return '$first o $last';
   }
+
+  @override
+  String taskListRange(int count, int first, int last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compiti per i round da $first a $last',
+      one: 'Compito per il round $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskListRangeComplete =>
+      'Ogni round di questo elenco ha un compito';
 
   @override
   String taskListStatus(int done, int rounds, int missing) {

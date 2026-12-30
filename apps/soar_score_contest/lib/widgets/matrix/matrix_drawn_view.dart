@@ -7,12 +7,15 @@ import '../../services/matrix/config_drift.dart';
 import '../../services/matrix/matrix_grid_model.dart';
 import '../../services/matrix/matrix_page_data.dart';
 import '../../services/matrix/matrix_rounds_plan.dart';
+import '../../services/matrix/matrix_tasks.dart';
+import '../../services/tasks/round_task_text.dart';
 import 'fairness_panel.dart';
 import 'find_filter_bar.dart';
 import '../page_states/page_banner.dart';
 import 'matrix_banner.dart';
 import 'matrix_grid.dart';
 import 'pilot_panel.dart';
+import 'round_task_button.dart';
 
 /// The page once a matrix exists (mode 2): the configuration-changed
 /// notice, the add rounds and redraw buttons, the fairness summary, find and
@@ -28,6 +31,8 @@ class MatrixDrawnView extends StatefulWidget {
     this.actionBlock,
     this.onMovePilot,
     this.moveBlock,
+    this.onTask,
+    this.notice,
   });
 
   final MatrixPageData data;
@@ -48,6 +53,13 @@ class MatrixDrawnView extends StatefulWidget {
 
   /// Why moving a pilot is off for the whole contest, or `null`.
   final String? moveBlock;
+
+  /// Shows the task of a round and lets the director change it; only used for
+  /// a discipline whose rounds have tasks.
+  final ValueChanged<int>? onTask;
+
+  /// What came of the last task change, above everything else.
+  final Widget? notice;
 
   @override
   State<MatrixDrawnView> createState() => _MatrixDrawnViewState();
@@ -150,6 +162,10 @@ class _MatrixDrawnViewState extends State<MatrixDrawnView> {
       options: data.options,
     );
     final l10n = AppLocalizations.of(context);
+    final usesTasks = data.usesTasks;
+    final tasks = usesTasks ? data.tasks : const <int, F3kTask>{};
+    final scored = data.scoredRounds;
+    final withoutTask = usesTasks ? data.drawnRoundsWithoutTask : const <int>[];
     final redrawBlock = widget.actionBlock ?? _redrawBlock(l10n);
     final query = _search.text;
     final matches = _model.pilots.where((p) => p.matches(query)).length;
@@ -191,6 +207,14 @@ class _MatrixDrawnViewState extends State<MatrixDrawnView> {
           onAddRounds: widget.actionBlock == null ? widget.onAddRounds : null,
           onMove: widget.onMovePilot,
           moveBlock: widget.moveBlock,
+          taskOf: usesTasks
+              ? (round) => RoundTaskButton(
+                  round: round,
+                  task: tasks[round],
+                  fixed: !data.tasksEditable || scored.contains(round),
+                  onPressed: () => widget.onTask?.call(round),
+                )
+              : null,
         );
         return CallbackShortcuts(
           bindings: {
@@ -224,6 +248,30 @@ class _MatrixDrawnViewState extends State<MatrixDrawnView> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: 12,
                         children: [
+                          ?widget.notice,
+                          if (withoutTask.isNotEmpty)
+                            MatrixBanner(
+                              key: const ValueKey('banner-tasks-missing'),
+                              kind: MatrixBannerKind.warning,
+                              icon: Icons.assignment_late_outlined,
+                              title: l10n.roundTaskMissingTitle(
+                                withoutTask.length,
+                                roundNumbers(l10n, withoutTask),
+                              ),
+                              body: l10n.roundTaskMissingBody,
+                              actions: [
+                                PageBannerAction(
+                                  l10n.matrixTasksGoToRound(withoutTask.first),
+                                  () => _grid.jumpTo(
+                                    round: _model.rounds.indexWhere(
+                                      (r) => r.ordinal == withoutTask.first,
+                                    ),
+                                    group: 0,
+                                  ),
+                                  emphasis: PageBannerEmphasis.outlined,
+                                ),
+                              ],
+                            ),
                           if (drift.isNotEmpty)
                             MatrixBanner(
                               kind: MatrixBannerKind.warning,

@@ -21,12 +21,14 @@ class _Host extends StatefulWidget {
     required this.initial,
     this.fixed = const {},
     this.showErrors = false,
+    this.first = 1,
   });
 
   final int rounds;
   final Map<int, String> initial;
   final Set<int> fixed;
   final bool showErrors;
+  final int first;
 
   @override
   State<_Host> createState() => _HostState();
@@ -40,6 +42,7 @@ class _HostState extends State<_Host> {
 
   @override
   Widget build(BuildContext context) => TaskListEditor(
+    firstRound: widget.first,
     rounds: widget.rounds,
     tasks: tasks,
     fixedRounds: widget.fixed,
@@ -285,4 +288,46 @@ void main() {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     });
   }
+
+  group('only some rounds', () {
+    testWidgets('shows them with the round before, and counts only them', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const _Host(first: 4, rounds: 5, initial: {1: 'A10', 3: 'D', 4: 'D'}),
+      );
+
+      expect(_row(3), findsNothing);
+      expect(_row(4), findsOneWidget);
+      expect(find.text(_l10n.taskListRange(2, 4, 5)), findsOneWidget);
+      expect(find.text(_l10n.taskListStatus(1, 2, 1)), findsOneWidget);
+      expect(
+        find.text(_l10n.taskListBefore(3, taskTitle(_l10n, _task('D')))),
+        findsOneWidget,
+      );
+      // The round before the list counts as a neighbour.
+      expect(_in(4, _l10n.taskSameAs(1, '3')), findsOneWidget);
+    });
+
+    testWidgets('Suggest and Suggest again leave the hidden rounds alone', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const _Host(first: 4, rounds: 5, initial: {1: 'A10', 3: 'D'}),
+      );
+      await _tap(tester, find.byKey(const ValueKey('suggest-tasks')));
+      expect(_codes(tester).keys, unorderedEquals([1, 3, 4, 5]));
+      expect(find.text(_l10n.taskListRangeComplete), findsOneWidget);
+
+      await _tap(tester, find.byKey(const ValueKey('suggest-tasks')));
+      expect(find.text(_l10n.taskReplaceTitle(2)), findsOneWidget);
+      await _tap(tester, find.text(_l10n.taskReplaceConfirm));
+      final codes = _codes(tester);
+      expect(codes[1], 'A10');
+      expect(codes[3], 'D');
+      expect(codes[2], isNull);
+    });
+  });
 }

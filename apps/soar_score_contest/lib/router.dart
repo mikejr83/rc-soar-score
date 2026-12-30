@@ -199,6 +199,7 @@ GoRouter buildAppRouter({
   final wizardGuard = UnsavedChangesGuard();
   final importGuard = UnsavedChangesGuard();
   final configurationGuard = UnsavedChangesGuard();
+  final matrixGuard = UnsavedChangesGuard();
   final scoringGuard = UnsavedChangesGuard();
   final reFlightGuard = UnsavedChangesGuard();
   final reFlightDrawGuard = UnsavedChangesGuard();
@@ -380,7 +381,9 @@ GoRouter buildAppRouter({
               initialIntent: MatrixIntent.fromQuery(
                 state.uri.queryParameters['action'],
               ),
+              guard: matrixGuard,
             ),
+            onExit: (context, state) => matrixGuard.confirmLeave(),
           ),
           _shellRoute(
             path: '$contestsPath/:contestId/workspace',

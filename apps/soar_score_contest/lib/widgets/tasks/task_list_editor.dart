@@ -17,7 +17,9 @@ import 'task_round_row.dart';
 /// Chooses the task of each round of an F3K contest: one row per round, and
 /// Suggest tasks to fill the empty ones.
 ///
-/// It only edits [tasks]; the number of rounds comes from its parent. Rounds
+/// It only edits [tasks]; the number of rounds comes from its parent, which can
+/// leave out the first ones with [firstRound]. Those still count for warnings
+/// and suggestions. Rounds
 /// in [fixedRounds] have scores, so their task is shown but can't change.
 /// Warnings never block. A parent that needs a complete list sets
 /// [showErrors] once the director tried to continue, and can move to a round
@@ -28,13 +30,17 @@ class TaskListEditor extends StatefulWidget {
     required this.rounds,
     required this.tasks,
     required this.onChanged,
+    this.firstRound = 1,
     this.fixedRounds = const {},
     this.showErrors = false,
     this.random,
   });
 
-  /// How many rounds the list has.
+  /// The last round of the list, and so how many rounds the contest has.
   final int rounds;
+
+  /// The first round of the list.
+  final int firstRound;
 
   /// The tasks chosen so far, by round number.
   final Map<int, F3kTask> tasks;
@@ -98,12 +104,12 @@ class TaskListEditorState extends State<TaskListEditor> {
     final l10n = AppLocalizations.of(context);
     final replace = _replaceable;
     final flyOff = [
-      for (var round = 1; round <= widget.rounds; round++)
+      for (var round = widget.firstRound; round <= widget.rounds; round++)
         if (!replace.contains(round) && !widget.fixedRounds.contains(round))
           round,
     ];
     final fixed = [
-      for (var round = 1; round <= widget.rounds; round++)
+      for (var round = widget.firstRound; round <= widget.rounds; round++)
         if (widget.fixedRounds.contains(round)) round,
     ];
     final confirmed = await showWizardConfirmDialog(
@@ -137,14 +143,18 @@ class TaskListEditorState extends State<TaskListEditor> {
   /// The rounds Suggest tasks fills: those without a task that can get one.
   List<int> get _fillable => [
     for (final round in TaskSuggester.emptyRounds(widget.rounds, widget.tasks))
-      if (!widget.fixedRounds.contains(round)) round,
+      if (round >= widget.firstRound && !widget.fixedRounds.contains(round))
+        round,
   ];
 
-  List<int> get _replaceable => TaskSuggester.replaceableRounds(
-    widget.rounds,
-    widget.tasks,
-    fixed: widget.fixedRounds,
-  );
+  List<int> get _replaceable => [
+    for (final round in TaskSuggester.replaceableRounds(
+      widget.rounds,
+      widget.tasks,
+      fixed: widget.fixedRounds,
+    ))
+      if (round >= widget.firstRound) round,
+  ];
 
   void _apply(List<int> open) {
     // Only this contest's rounds count: a hidden task is not a neighbour.
@@ -168,14 +178,23 @@ class TaskListEditorState extends State<TaskListEditor> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final rounds = widget.rounds;
-    final empty = TaskSuggester.emptyRounds(rounds, widget.tasks).length;
+    final first = widget.firstRound;
+    final partial = first > 1;
+    final shown = rounds - first + 1;
+    final empty = TaskSuggester.emptyRounds(
+      rounds,
+      widget.tasks,
+    ).where((round) => round >= first).length;
+    final before = widget.tasks[first - 1];
     final warnings = RoundTaskWarnings.of(rounds, widget.tasks);
-    final fixed = widget.fixedRounds.where((round) => round <= rounds).length;
+    final fixed = widget.fixedRounds
+        .where((round) => round >= first && round <= rounds)
+        .length;
     final status = [
       if (empty > 0)
-        l10n.taskListStatus(rounds - empty, rounds, empty)
+        l10n.taskListStatus(shown - empty, shown, empty)
       else
-        l10n.taskListComplete,
+        partial ? l10n.taskListRangeComplete : l10n.taskListComplete,
       if (fixed > 0) l10n.taskListFixedCount(fixed),
     ].join(' · ');
     final again = _fillable.isEmpty;
@@ -196,7 +215,9 @@ class TaskListEditorState extends State<TaskListEditor> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    l10n.taskListTitle(rounds),
+                    partial
+                        ? l10n.taskListRange(shown, first, rounds)
+                        : l10n.taskListTitle(rounds),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                     ),
@@ -225,7 +246,7 @@ class TaskListEditorState extends State<TaskListEditor> {
           ),
         ),
         for (final note in [
-          if (empty == rounds)
+          if (empty == shown)
             SettingNote.info(Icons.info_outline, l10n.taskListEmptyHint),
           if (warnings.tooFewRounds)
             SettingNote.warning(
@@ -244,7 +265,18 @@ class TaskListEditorState extends State<TaskListEditor> {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
             child: SettingNoteBox(note: note),
           ),
-        for (var round = 1; round <= rounds; round++) ...[
+        if (before != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            child: Text(
+              l10n.taskListBefore(first - 1, taskTitle(l10n, before)),
+              key: const ValueKey('task-list-before'),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        for (var round = first; round <= rounds; round++) ...[
           Divider(height: 1, color: scheme.outlineVariant),
           TaskRoundRow(
             key: ValueKey('task-round-$round'),

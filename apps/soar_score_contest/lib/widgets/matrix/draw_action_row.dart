@@ -22,6 +22,10 @@ class DrawActionRow extends StatelessWidget {
     this.cancelFailed = false,
     this.onCancel,
     this.intent,
+    this.tasksReason,
+    this.firstMissingTask,
+    this.onGoToTask,
+    this.waiting = false,
   });
 
   final bool busy;
@@ -49,12 +53,22 @@ class DrawActionRow extends StatelessWidget {
   /// Shown instead of a blocker after a conflict, until the page reloads.
   final String? reloadReason;
 
+  /// Which rounds to draw still need a task, or `null` when none does, and
+  /// the way to the first of them.
+  final String? tasksReason;
+  final int? firstMissingTask;
+  final VoidCallback? onGoToTask;
+
+  /// Whether something else than a draw is running, so the button is off.
+  final bool waiting;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final disabled = blocker != null || reloadReason != null;
-    final reasonText = reloadReason ?? blocker?.text;
+    final reasonText = reloadReason ?? blocker?.text ?? tasksReason;
+    final disabled = reasonText != null || waiting;
+    final forTask = reloadReason == null && blocker == null;
     final l10n = AppLocalizations.of(context);
     final buttons = Wrap(
       spacing: 12,
@@ -100,7 +114,7 @@ class DrawActionRow extends StatelessWidget {
                       Icon(
                         reloadReason != null
                             ? Icons.sync_problem
-                            : blocker!.icon,
+                            : blocker?.icon ?? Icons.assignment_late_outlined,
                         size: 20,
                         color: scheme.onSurfaceVariant,
                       ),
@@ -108,7 +122,19 @@ class DrawActionRow extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 360),
                         child: Text(reasonText),
                       ),
-                      if (reloadReason == null && blocker!.fix != null)
+                      if (forTask && firstMissingTask != null)
+                        TextButton.icon(
+                          key: const ValueKey('go-to-task'),
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                          ),
+                          onPressed: onGoToTask,
+                          icon: const Icon(Icons.arrow_upward, size: 16),
+                          label: Text(
+                            l10n.matrixTasksGoToRound(firstMissingTask!),
+                          ),
+                        ),
+                      if (reloadReason == null && blocker?.fix != null)
                         TextButton.icon(
                           onPressed: () => onFix(blocker!.fix!),
                           iconAlignment: IconAlignment.end,

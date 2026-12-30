@@ -14,6 +14,7 @@ class GroupSizePreview extends StatelessWidget {
     this.minimumGroups = 0,
     this.largestTeam,
     this.seededRounds,
+    this.recommendedSize = 2,
   });
 
   final DrawFormCheck check;
@@ -25,6 +26,10 @@ class GroupSizePreview extends StatelessWidget {
 
   /// Set for Seeded Man on Man: how many preliminary rounds are drawn now.
   final int? seededRounds;
+
+  /// Groups with fewer pilots are marked: the 2 a group needs, or what the
+  /// discipline's rules ask for.
+  final int recommendedSize;
 
   @override
   Widget build(BuildContext context) {
@@ -87,10 +92,10 @@ class GroupSizePreview extends StatelessWidget {
                         color: scheme.surface,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: sizes[i] < 2
+                          color: sizes[i] < recommendedSize
                               ? colors.warn
                               : scheme.outlineVariant,
-                          width: sizes[i] < 2 ? 2 : 1,
+                          width: sizes[i] < recommendedSize ? 2 : 1,
                         ),
                       ),
                       child: Column(
@@ -105,7 +110,7 @@ class GroupSizePreview extends StatelessWidget {
                                 ),
                                 style: theme.textTheme.labelMedium,
                               ),
-                              if (sizes[i] < 2) ...[
+                              if (sizes[i] < recommendedSize) ...[
                                 const SizedBox(width: 4),
                                 Icon(
                                   Icons.warning_amber,

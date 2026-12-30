@@ -5,17 +5,34 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../../services/configuration/draw_readiness.dart';
 import '../../services/matrix/draw_form_check.dart';
 import '../../services/matrix/draw_form_controller.dart';
+import '../../services/matrix/draw_form_tasks.dart';
+import '../../services/matrix/matrix_tasks.dart';
+import '../../services/new_contest/draw_settings.dart';
+import '../../services/new_contest/small_group_text.dart';
+import '../../services/tasks/round_task_rules.dart';
+import '../../services/tasks/round_task_text.dart';
+import '../new_contest/setting_row.dart';
+import '../tasks/task_list_editor.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/matrix/matrix_page_data.dart';
 import '../../services/matrix/matrix_rounds_plan.dart';
 import 'draw_action_row.dart';
 import 'draw_advanced_section.dart';
 import 'draw_config_rows.dart';
+import 'draw_form_task_section.dart';
 import 'draw_number_field.dart';
 import 'group_size_preview.dart';
 import '../page_states/page_banner.dart';
 import 'matrix_banner.dart';
 import 'round_span.dart';
+
+/// Why the rounds were not drawn although their tasks are saved.
+enum TasksKept { cancelled, failed, noAnswer }
+
+/// Why saving the tasks failed. [drawing] tells a save before a draw from a
+/// save on its own; [stale] that the contest changed on the server, so the
+/// director has to reload first.
+typedef TasksProblem = ({bool drawing, bool stale, String reason});
 
 /// The empty state and the first-draw form (mode 1 of the matrix page).
 ///
@@ -42,6 +59,11 @@ class DrawFormPanel extends StatelessWidget {
     this.intent,
     this.plan,
     this.onBack,
+    this.editorKey,
+    this.onSaveTasks,
+    this.savingTasks = false,
+    this.tasksKept,
+    this.tasksProblem,
   });
 
   final MatrixPageData data;
@@ -73,6 +95,21 @@ class DrawFormPanel extends StatelessWidget {
   /// Leaves the form for the matrix (add rounds and redraw only).
   final VoidCallback? onBack;
 
+  /// Reaches the task list, to move focus to a round without a task.
+  final GlobalKey<TaskListEditorState>? editorKey;
+
+  /// Saves the tasks without drawing.
+  final VoidCallback? onSaveTasks;
+
+  /// Whether the tasks are being saved on their own (no draw follows).
+  final bool savingTasks;
+
+  /// Set when the tasks are saved but the draw did not happen.
+  final TasksKept? tasksKept;
+
+  /// Set when the tasks could not be saved.
+  final TasksProblem? tasksProblem;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -81,12 +118,14 @@ class DrawFormPanel extends StatelessWidget {
     final seeded = options?.drawMode == DrawMode.seededManOnMan;
     final protection = options?.teamProtection ?? false;
     final minimum = protection ? data.largestTeam : 0;
+    final usesTasks = data.usesTasks;
     final check = DrawFormCheck.evaluate(
       roundsText: controller.rounds.text,
       groupsText: controller.groups.text,
       pilots: data.scoringPilots,
       minimumGroups: minimum,
       submitted: controller.submitted,
+      maxRounds: usesTasks ? f3kMaximumRounds : null,
     );
     final l10n = AppLocalizations.of(context);
     final plan = this.plan;
@@ -98,6 +137,9 @@ class DrawFormPanel extends StatelessWidget {
     // Seeded rounds come from the standings, so they are drawn one at a time.
     final roundsError =
         check.roundsError ??
+        (check.tooManyRounds
+            ? l10n.wizardValidationRoundsMax(f3kMaximumRounds)
+            : null) ??
         (rounding &&
                 preliminary != null &&
                 firstRound > preliminary &&
@@ -124,6 +166,32 @@ class DrawFormPanel extends StatelessWidget {
         ),
     ];
     final locked = blocker != null || busy;
+    // Tasks can be prepared while something else still blocks the draw, such
+    // as too few pilots.
+    final tasksLocked =
+        busy || !data.tasksEditable || (rounding && blocker != null);
+    final formTasks = usesTasks
+        ? DrawFormTasks.of(
+            chosen: controller.tasks,
+            saved: data.tasks,
+            rounds: check.usableRounds,
+            intent: intent,
+            plan: plan,
+          )
+        : null;
+    final missing = formTasks?.missing ?? const <int>[];
+    final groupPlan = usesTasks && check.groupsError == null
+        ? GroupPlan(
+            scoring: data.scoringPilots,
+            groups: check.groups ?? 0,
+            teamProtection: protection,
+            largestTeam: data.largestTeam,
+            recommendedSize: f3kMinimumGroupSize,
+          )
+        : null;
+    final smallGroups = groupPlan == null
+        ? null
+        : smallGroupText(l10n, groupPlan, data.taskDisciplineName);
     final configuredRounds = controller.configuredRounds;
     final configuredGroups = controller.configuredGroups;
 
@@ -135,8 +203,14 @@ class DrawFormPanel extends StatelessWidget {
         ? l10n.matrixNoteNoValue
         : l10n.matrixNoteEdited(configured);
 
-    final firstRoundsNote =
-        DrawFormController.isEdited(controller.rounds.text, configuredRounds)
+    final fromTasks = usesTasks && data.taskRounds != null;
+    final firstRoundsNote = fromTasks
+        ? controller.roundsEdited
+              ? l10n.matrixTasksRoundsEdited(data.taskRounds!)
+              : l10n.matrixTasksRoundsFromTasks(data.taskRounds!)
+        : usesTasks && configuredRounds == null
+        ? l10n.matrixTasksRoundsEmpty
+        : DrawFormController.isEdited(controller.rounds.text, configuredRounds)
         ? edited(configuredRounds)
         : note(
             configuredRounds,
@@ -194,7 +268,53 @@ class DrawFormPanel extends StatelessWidget {
               label: Text(l10n.matrixBackToMatrix),
             ),
           ),
-        if (networkFailure)
+        if (tasksProblem case final problem?)
+          MatrixBanner(
+            key: const ValueKey('banner-tasks-not-saved'),
+            kind: MatrixBannerKind.error,
+            icon: problem.stale ? Icons.sync_problem : Icons.error_outline,
+            title: problem.drawing
+                ? l10n.matrixTasksNotSavedDraw
+                : l10n.matrixTasksNotSaved,
+            body: problem.stale
+                ? l10n.matrixTasksNotSavedChanged
+                : l10n.matrixTasksNotSavedBody(problem.reason),
+            actions: [
+              if (problem.stale)
+                PageBannerAction(
+                  l10n.matrixReload,
+                  onReload,
+                  emphasis: PageBannerEmphasis.filled,
+                  key: const ValueKey('reload-tasks'),
+                ),
+            ],
+          ),
+        if (tasksKept case final kept?)
+          MatrixBanner(
+            key: const ValueKey('banner-tasks-kept'),
+            kind: MatrixBannerKind.warning,
+            icon: Icons.check_circle_outline,
+            title: switch (intent) {
+              null => l10n.matrixTasksKeptDraw,
+              MatrixIntent.addRounds => l10n.matrixTasksKeptAdd,
+              MatrixIntent.redraw => l10n.matrixTasksKeptRedraw,
+            },
+            body: switch (kept) {
+              TasksKept.cancelled => l10n.matrixTasksKeptCancelled,
+              TasksKept.failed => l10n.matrixTasksKeptFailed,
+              TasksKept.noAnswer => l10n.matrixTasksKeptNoAnswer,
+            },
+            actions: [
+              if (kept == TasksKept.noAnswer)
+                PageBannerAction(
+                  l10n.matrixTryAgain,
+                  missing.isEmpty ? onDraw : null,
+                  emphasis: PageBannerEmphasis.filled,
+                  key: const ValueKey('try-again'),
+                ),
+            ],
+          ),
+        if (networkFailure && tasksKept == null)
           MatrixBanner(
             kind: MatrixBannerKind.error,
             icon: Icons.cloud_off,
@@ -306,91 +426,130 @@ class DrawFormPanel extends StatelessWidget {
                         '${problems.map((p) => p.$1).join('\n')}\n'
                         '${l10n.matrixErrorsKept}',
                   ),
-                ExcludeFocus(
-                  excluding: locked,
-                  child: IgnorePointer(
-                    ignoring: locked,
-                    child: Opacity(
-                      opacity: locked ? .55 : 1,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: 20,
-                        children: [
-                          Wrap(
-                            spacing: 20,
-                            runSpacing: 20,
-                            children: [
-                              SizedBox(
-                                width: 330,
-                                child: DrawNumberField(
-                                  fieldKey: const ValueKey('draw-rounds'),
-                                  label: roundsLabel,
-                                  controller: controller.rounds,
-                                  note: roundsNote,
-                                  error: roundsError,
-                                  edited: !rounding && controller.roundsEdited,
-                                  resetLabel: l10n.matrixResetTo(
-                                    '$configuredRounds',
-                                  ),
-                                  onReset: () => controller.rounds.text =
-                                      '$configuredRounds',
-                                  onOpenConfiguration: onOpenConfiguration,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 330,
-                                child: DrawNumberField(
-                                  fieldKey: const ValueKey('draw-groups'),
-                                  label: l10n.matrixGroupsLabel,
-                                  controller: controller.groups,
-                                  note: groupsNote,
-                                  error: groupsError,
-                                  warning: check.groupsWarning,
-                                  edited: !rounding && controller.groupsEdited,
-                                  resetLabel: l10n.matrixResetTo(
-                                    '${controller.configuredGroups}',
-                                  ),
-                                  onReset: () => controller.groups.text =
-                                      '${controller.configuredGroups}',
-                                  onOpenConfiguration: onOpenConfiguration,
-                                ),
-                              ),
-                            ],
-                          ),
-                          GroupSizePreview(
-                            check: check,
-                            pilots: data.scoringPilots,
-                            minimumGroups: minimum,
-                            largestTeam: data.largestTeamName,
-                            seededRounds: seeded
-                                ? (configuredRounds ??
-                                      options?.preliminaryRounds)
-                                : null,
-                          ),
-                          DrawConfigRows(
-                            data: data,
-                            onOpenConfiguration: onOpenConfiguration,
-                          ),
-                          if (rounding)
-                            TextField(
-                              key: const ValueKey('draw-reason'),
-                              controller: controller.reason,
-                              decoration: InputDecoration(
-                                labelText: l10n.matrixReasonLabel,
-                                hintText: l10n.matrixReasonHint,
-                                border: const OutlineInputBorder(),
-                              ),
-                            ),
-                          DrawAdvancedSection(controller: controller),
-                        ],
+                Wrap(
+                  spacing: 20,
+                  runSpacing: 20,
+                  children: [
+                    _Lock(
+                      locked: usesTasks ? tasksLocked : locked,
+                      child: SizedBox(
+                        width: 330,
+                        child: DrawNumberField(
+                          fieldKey: const ValueKey('draw-rounds'),
+                          label: roundsLabel,
+                          controller: controller.rounds,
+                          note: roundsNote,
+                          error: roundsError,
+                          edited: !rounding && controller.roundsEdited,
+                          resetLabel: l10n.matrixResetTo('$configuredRounds'),
+                          onReset: () =>
+                              controller.rounds.text = '$configuredRounds',
+                          onOpenConfiguration: onOpenConfiguration,
+                        ),
                       ),
                     ),
+                    _Lock(
+                      locked: locked,
+                      child: SizedBox(
+                        width: 330,
+                        child: DrawNumberField(
+                          fieldKey: const ValueKey('draw-groups'),
+                          label: l10n.matrixGroupsLabel,
+                          controller: controller.groups,
+                          note: groupsNote,
+                          error: groupsError,
+                          warning: check.groupsWarning,
+                          edited: !rounding && controller.groupsEdited,
+                          resetLabel: l10n.matrixResetTo(
+                            '${controller.configuredGroups}',
+                          ),
+                          onReset: () => controller.groups.text =
+                              '${controller.configuredGroups}',
+                          onOpenConfiguration: onOpenConfiguration,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                _Lock(
+                  locked: locked,
+                  child: GroupSizePreview(
+                    check: check,
+                    pilots: data.scoringPilots,
+                    minimumGroups: minimum,
+                    largestTeam: data.largestTeamName,
+                    seededRounds: seeded
+                        ? (configuredRounds ?? options?.preliminaryRounds)
+                        : null,
+                    recommendedSize: usesTasks ? f3kMinimumGroupSize : 2,
+                  ),
+                ),
+                if (smallGroups != null)
+                  SettingNoteBox(
+                    key: const ValueKey('small-groups'),
+                    note: SettingNote.warning(
+                      Icons.warning_amber,
+                      smallGroups.title,
+                      smallGroups.body,
+                    ),
+                  ),
+                if (formTasks != null)
+                  _Lock(
+                    locked: tasksLocked,
+                    child: DrawFormTaskSection(
+                      tasks: formTasks,
+                      fixedRounds: data.scoredRounds,
+                      hasSaved: data.taskRounds != null,
+                      showErrors: controller.showTaskErrors,
+                      onChanged: controller.setTasks,
+                      editorKey: editorKey!,
+                      intent: intent,
+                      onSave: onSaveTasks,
+                      saving: savingTasks,
+                    ),
+                  ),
+                _Lock(
+                  locked: locked,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 20,
+                    children: [
+                      DrawConfigRows(
+                        data: data,
+                        onOpenConfiguration: onOpenConfiguration,
+                      ),
+                      if (rounding)
+                        TextField(
+                          key: const ValueKey('draw-reason'),
+                          controller: controller.reason,
+                          decoration: InputDecoration(
+                            labelText: l10n.matrixReasonLabel,
+                            hintText: l10n.matrixReasonHint,
+                            border: const OutlineInputBorder(),
+                          ),
+                        ),
+                      DrawAdvancedSection(controller: controller),
+                    ],
                   ),
                 ),
                 Divider(color: scheme.outlineVariant),
                 DrawActionRow(
                   intent: intent,
-                  busy: busy,
+                  busy: busy && !savingTasks,
+                  waiting: savingTasks,
+                  tasksReason: missing.isEmpty
+                      ? null
+                      : l10n.matrixTasksNeeded(
+                          missing.length,
+                          roundNumbers(l10n, missing),
+                        ),
+                  firstMissingTask: missing.firstOrNull,
+                  onGoToTask: busy
+                      ? null
+                      : () {
+                          controller.showTaskErrors = true;
+                          editorKey?.currentState?.focusRound(missing.first);
+                        },
                   blocker: blocker,
                   reloadReason: conflict ? l10n.matrixActionReload : null,
                   onDraw: onDraw,
@@ -407,4 +566,21 @@ class DrawFormPanel extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Turns [child] off, faded and out of the Tab order, while [locked].
+class _Lock extends StatelessWidget {
+  const _Lock({required this.locked, required this.child});
+
+  final bool locked;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ExcludeFocus(
+    excluding: locked,
+    child: IgnorePointer(
+      ignoring: locked,
+      child: Opacity(opacity: locked ? .55 : 1, child: child),
+    ),
+  );
 }

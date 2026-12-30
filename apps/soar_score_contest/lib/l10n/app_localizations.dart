@@ -6958,6 +6958,216 @@ abstract class AppLocalizations {
   /// **'Page {page}, column {column}'**
   String matrixTableLabelColumn(int page, int column);
 
+  /// Heading of the list of tasks in the confirmation before drawing or adding rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, saved before the draw'**
+  String get matrixTasksConfirmList;
+
+  /// Heading of the list of tasks in the confirmation before a redraw.
+  ///
+  /// In en, this message translates to:
+  /// **'These tasks stay'**
+  String get matrixTasksConfirmStay;
+
+  /// Title of the banner when the draw that follows the New Contest wizard did not happen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contest and its tasks are saved'**
+  String get matrixTasksContestSaved;
+
+  /// Link that moves to the first round without a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to round {round}'**
+  String matrixTasksGoToRound(int round);
+
+  /// Text above the task list in the form that adds rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'The suggestions and warnings also take the rounds already in the matrix into account.'**
+  String get matrixTasksIntroAdd;
+
+  /// Text above the task list in the form that draws the first matrix.
+  ///
+  /// In en, this message translates to:
+  /// **'The draw decides who flies with whom. The tasks decide what each round flies. When you draw, your tasks are saved first.'**
+  String get matrixTasksIntroDraw;
+
+  /// Text above the task list in the form that redraws rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups are drawn again. The tasks stay, and you can still change them here.'**
+  String get matrixTasksIntroRedraw;
+
+  /// Title of the banner when adding rounds failed or was cancelled after the tasks were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are saved. The rounds were not added.'**
+  String get matrixTasksKeptAdd;
+
+  /// Text of the banner after the director cancelled a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled the draw. Everything below is as you left it.'**
+  String get matrixTasksKeptCancelled;
+
+  /// Title of the banner when the draw failed or was cancelled after the tasks were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are saved. The matrix was not drawn.'**
+  String get matrixTasksKeptDraw;
+
+  /// Text of the banner after a draw failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything below is as you left it, so you can try again.'**
+  String get matrixTasksKeptFailed;
+
+  /// Text of the banner when the server could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. Everything below is as you left it, so you can try again.'**
+  String get matrixTasksKeptNoAnswer;
+
+  /// Title of the banner when a redraw failed or was cancelled after the tasks were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks are saved. The rounds were not redrawn.'**
+  String get matrixTasksKeptRedraw;
+
+  /// Text of the question when the director leaves the page with unsaved tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks you changed are not saved and will be lost.'**
+  String get matrixTasksLeaveBody;
+
+  /// Button that leaves the page and loses the unsaved tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving'**
+  String get matrixTasksLeaveDiscard;
+
+  /// Button that stays on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get matrixTasksLeaveKeep;
+
+  /// Title of the question when the director leaves the page with unsaved tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving the tasks?'**
+  String get matrixTasksLeaveTitle;
+
+  /// Shown instead of the task list while the number of rounds is empty or not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of rounds to choose their tasks.'**
+  String get matrixTasksNeedRounds;
+
+  /// Why the draw button is off. {rounds} is a list such as "5 and 6".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} needs a task.} other{Rounds {rounds} need a task.}}'**
+  String matrixTasksNeeded(int count, String rounds);
+
+  /// Title of the banner when saving the tasks failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks were not saved'**
+  String get matrixTasksNotSaved;
+
+  /// Text of the banner when saving the tasks failed. {reason} is a full sentence from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} The tasks you chose are kept here.'**
+  String matrixTasksNotSavedBody(String reason);
+
+  /// Text of the banner when the tasks could not be saved because another device changed the contest.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest changed on the server. Reload to get the latest version. The tasks you chose are kept here.'**
+  String get matrixTasksNotSavedChanged;
+
+  /// Title of the banner when saving the tasks failed after the director pressed the draw button.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks were not saved, so nothing was drawn'**
+  String get matrixTasksNotSavedDraw;
+
+  /// Message after a redraw with fewer rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'The rounds were redrawn, but the tasks of the removed rounds could not be removed. They will be suggested when you add rounds.'**
+  String get matrixTasksRemovalFailed;
+
+  /// Heading of the tasks that go because the director lowered the number of rounds before the first draw.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Saving or drawing removes this task:} other{Saving or drawing removes these tasks:}}'**
+  String matrixTasksRemovedDraw(int count);
+
+  /// Text under the list of tasks that will be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the number of rounds again to undo this.'**
+  String get matrixTasksRemovedHint;
+
+  /// Heading of the rounds and tasks that go because a redraw has fewer rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The redraw removes this round and its task:} other{The redraw removes these rounds and their tasks:}}'**
+  String matrixTasksRemovedRedraw(int count);
+
+  /// Note under the number of rounds once it differs from the number of saved tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The saved tasks are for 1 round.} other{The saved tasks are for {count} rounds.}}'**
+  String matrixTasksRoundsEdited(int count);
+
+  /// Note under the number of rounds when no task is saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round gets a task below.'**
+  String get matrixTasksRoundsEmpty;
+
+  /// Note under the number of rounds, which starts at the number of saved tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'From the saved tasks: {count, plural, =1{1 round} other{{count} rounds}}'**
+  String matrixTasksRoundsFromTasks(int count);
+
+  /// Button that saves the task of each round without drawing the matrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Save tasks'**
+  String get matrixTasksSave;
+
+  /// Message after saving the tasks without drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks saved. The matrix is not drawn yet.'**
+  String get matrixTasksSavedOnly;
+
+  /// Label of the save button while the tasks are being saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving tasks…'**
+  String get matrixTasksSaving;
+
+  /// Shown beside the save button when there is nothing to save.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks are saved'**
+  String get matrixTasksStored;
+
+  /// Shown beside the save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to the tasks are not saved yet'**
+  String get matrixTasksUnsaved;
+
   /// Label of the team filter when a team is chosen.
   ///
   /// In en, this message translates to:
@@ -11183,6 +11393,114 @@ abstract class AppLocalizations {
   /// **'Your role'**
   String get rolesYourRole;
 
+  /// Button in the window that shows the task of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Change task'**
+  String get roundTaskChangeButton;
+
+  /// Note in the window that shows the task of a round that can still change.
+  ///
+  /// In en, this message translates to:
+  /// **'A change is saved at once. The groups stay as they are.'**
+  String get roundTaskChangeNote;
+
+  /// Title of the banner after the director changed the task of a drawn round. {task} is such as "B: Last two flights (7:00 · 3:00 each)".
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} now flies {task}'**
+  String roundTaskChanged(int round, String task);
+
+  /// Text of the banner after a task change. {task} is the task before the change.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups are unchanged. Score cards and sheets printed earlier still show {task} for this round.'**
+  String roundTaskChangedBody(String task);
+
+  /// Text of the banner after a task was chosen for a drawn round that had none.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups are unchanged. Score cards and sheets printed earlier show no task for this round.'**
+  String get roundTaskChosenBody;
+
+  /// Button that closes the window that shows the task of a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get roundTaskClose;
+
+  /// Why the task of a round can’t change.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest is completed, so its tasks can’t change.'**
+  String get roundTaskCompleted;
+
+  /// Button that closes a banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get roundTaskDismiss;
+
+  /// Explains under "Fixed: this round has scores" what makes the task changeable again.
+  ///
+  /// In en, this message translates to:
+  /// **'The task can change again when every score of round {round} is removed.'**
+  String roundTaskFixedBody(int round);
+
+  /// Why the task of a round can’t change. "Configuration" is the name of a page.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest is locked, so its tasks can’t change. Unlock it in Configuration.'**
+  String get roundTaskLocked;
+
+  /// Text of the banner above the matrix when drawn rounds have no task.
+  ///
+  /// In en, this message translates to:
+  /// **'A round without a task can’t take scores. Choosing one leaves the groups as they are.'**
+  String get roundTaskMissingBody;
+
+  /// Title of the banner above the matrix when drawn rounds have no task. {rounds} is a list such as "5 and 6".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Round {rounds} needs a task} other{Rounds {rounds} need a task}}'**
+  String roundTaskMissingTitle(int count, String rounds);
+
+  /// Shown in the heading of a drawn round that has no task.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a task'**
+  String get roundTaskNeeded;
+
+  /// Title of the banner when a task change failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task of round {round} was not changed'**
+  String roundTaskNotChanged(int round);
+
+  /// Read by screen readers on the task button in a round heading. {task} is such as "A: Last flight" and {time} such as "Working time 10:00".
+  ///
+  /// In en, this message translates to:
+  /// **'Task of round {round}: {task}, {time}. Show details'**
+  String roundTaskOpen(int round, String task, String time);
+
+  /// Read by screen readers on the task button in the heading of a round whose task can’t be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Task of round {round}: {task}, {time}. Can’t be changed. Show details'**
+  String roundTaskOpenFixed(int round, String task, String time);
+
+  /// Read by screen readers on the task button in the heading of a round without a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} needs a task. Choose a task'**
+  String roundTaskOpenMissing(int round);
+
+  /// Text of the banner when the server refused a task change because something changed meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest changed since this page opened, for example because a score came in. The page now shows the latest version.'**
+  String get roundTaskRefused;
+
   /// Status chip of a scoring row whose official score the contest accepted on its own and the director has not confirmed.
   ///
   /// In en, this message translates to:
@@ -14675,6 +14993,12 @@ abstract class AppLocalizations {
   /// **'{first} and {last}'**
   String taskListAnd(String first, String last);
 
+  /// Line above the list of new rounds, so that the director can avoid the same task twice in a row. {task} is a task such as "H: One, two, three, four".
+  ///
+  /// In en, this message translates to:
+  /// **'Before these, round {round} flies {task}'**
+  String taskListBefore(int round, String task);
+
   /// Shown under the title of the task list when it is complete.
   ///
   /// In en, this message translates to:
@@ -14698,6 +15022,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{first} or {last}'**
   String taskListOr(String first, String last);
+
+  /// Heading of the task list when it shows only some rounds: the ones being added or redrawn. {first} and {last} are round numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Task for round {first}} other{Tasks for rounds {first} to {last}}}'**
+  String taskListRange(int count, int first, int last);
+
+  /// Status line of the task list when it shows only some rounds and each of them has a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Every round here has a task'**
+  String get taskListRangeComplete;
 
   /// How complete the task list is, under its title.
   ///

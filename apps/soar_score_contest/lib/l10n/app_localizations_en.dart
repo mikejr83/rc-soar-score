@@ -4860,6 +4860,172 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get matrixTasksConfirmList => 'Tasks, saved before the draw';
+
+  @override
+  String get matrixTasksConfirmStay => 'These tasks stay';
+
+  @override
+  String get matrixTasksContestSaved => 'Your contest and its tasks are saved';
+
+  @override
+  String matrixTasksGoToRound(int round) {
+    return 'Go to round $round';
+  }
+
+  @override
+  String get matrixTasksIntroAdd =>
+      'The suggestions and warnings also take the rounds already in the matrix into account.';
+
+  @override
+  String get matrixTasksIntroDraw =>
+      'The draw decides who flies with whom. The tasks decide what each round flies. When you draw, your tasks are saved first.';
+
+  @override
+  String get matrixTasksIntroRedraw =>
+      'The groups are drawn again. The tasks stay, and you can still change them here.';
+
+  @override
+  String get matrixTasksKeptAdd =>
+      'Your tasks are saved. The rounds were not added.';
+
+  @override
+  String get matrixTasksKeptCancelled =>
+      'You cancelled the draw. Everything below is as you left it.';
+
+  @override
+  String get matrixTasksKeptDraw =>
+      'Your tasks are saved. The matrix was not drawn.';
+
+  @override
+  String get matrixTasksKeptFailed =>
+      'Everything below is as you left it, so you can try again.';
+
+  @override
+  String get matrixTasksKeptNoAnswer =>
+      'The server did not answer. Everything below is as you left it, so you can try again.';
+
+  @override
+  String get matrixTasksKeptRedraw =>
+      'Your tasks are saved. The rounds were not redrawn.';
+
+  @override
+  String get matrixTasksLeaveBody =>
+      'The tasks you changed are not saved and will be lost.';
+
+  @override
+  String get matrixTasksLeaveDiscard => 'Leave without saving';
+
+  @override
+  String get matrixTasksLeaveKeep => 'Keep editing';
+
+  @override
+  String get matrixTasksLeaveTitle => 'Leave without saving the tasks?';
+
+  @override
+  String get matrixTasksNeedRounds =>
+      'Enter a valid number of rounds to choose their tasks.';
+
+  @override
+  String matrixTasksNeeded(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds need a task.',
+      one: 'Round $rounds needs a task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksNotSaved => 'Your tasks were not saved';
+
+  @override
+  String matrixTasksNotSavedBody(String reason) {
+    return '$reason The tasks you chose are kept here.';
+  }
+
+  @override
+  String get matrixTasksNotSavedChanged =>
+      'The contest changed on the server. Reload to get the latest version. The tasks you chose are kept here.';
+
+  @override
+  String get matrixTasksNotSavedDraw =>
+      'Your tasks were not saved, so nothing was drawn';
+
+  @override
+  String get matrixTasksRemovalFailed =>
+      'The rounds were redrawn, but the tasks of the removed rounds could not be removed. They will be suggested when you add rounds.';
+
+  @override
+  String matrixTasksRemovedDraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saving or drawing removes these tasks:',
+      one: 'Saving or drawing removes this task:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRemovedHint =>
+      'Raise the number of rounds again to undo this.';
+
+  @override
+  String matrixTasksRemovedRedraw(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The redraw removes these rounds and their tasks:',
+      one: 'The redraw removes this round and its task:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsEdited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The saved tasks are for $count rounds.',
+      one: 'The saved tasks are for 1 round.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matrixTasksRoundsEmpty => 'Each round gets a task below.';
+
+  @override
+  String matrixTasksRoundsFromTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return 'From the saved tasks: $_temp0';
+  }
+
+  @override
+  String get matrixTasksSave => 'Save tasks';
+
+  @override
+  String get matrixTasksSavedOnly =>
+      'Tasks saved. The matrix is not drawn yet.';
+
+  @override
+  String get matrixTasksSaving => 'Saving tasks…';
+
+  @override
+  String get matrixTasksStored => 'The tasks are saved';
+
+  @override
+  String get matrixTasksUnsaved =>
+      'Your changes to the tasks are not saved yet';
+
+  @override
   String matrixTeamFilterLabel(String name) {
     return 'Team: $name';
   }
@@ -7562,6 +7728,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rolesYourRole => 'Your role';
 
   @override
+  String get roundTaskChangeButton => 'Change task';
+
+  @override
+  String get roundTaskChangeNote =>
+      'A change is saved at once. The groups stay as they are.';
+
+  @override
+  String roundTaskChanged(int round, String task) {
+    return 'Round $round now flies $task';
+  }
+
+  @override
+  String roundTaskChangedBody(String task) {
+    return 'The groups are unchanged. Score cards and sheets printed earlier still show $task for this round.';
+  }
+
+  @override
+  String get roundTaskChosenBody =>
+      'The groups are unchanged. Score cards and sheets printed earlier show no task for this round.';
+
+  @override
+  String get roundTaskClose => 'Close';
+
+  @override
+  String get roundTaskCompleted =>
+      'The contest is completed, so its tasks can’t change.';
+
+  @override
+  String get roundTaskDismiss => 'Dismiss';
+
+  @override
+  String roundTaskFixedBody(int round) {
+    return 'The task can change again when every score of round $round is removed.';
+  }
+
+  @override
+  String get roundTaskLocked =>
+      'The contest is locked, so its tasks can’t change. Unlock it in Configuration.';
+
+  @override
+  String get roundTaskMissingBody =>
+      'A round without a task can’t take scores. Choosing one leaves the groups as they are.';
+
+  @override
+  String roundTaskMissingTitle(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rounds $rounds need a task',
+      one: 'Round $rounds needs a task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roundTaskNeeded => 'Needs a task';
+
+  @override
+  String roundTaskNotChanged(int round) {
+    return 'The task of round $round was not changed';
+  }
+
+  @override
+  String roundTaskOpen(int round, String task, String time) {
+    return 'Task of round $round: $task, $time. Show details';
+  }
+
+  @override
+  String roundTaskOpenFixed(int round, String task, String time) {
+    return 'Task of round $round: $task, $time. Can’t be changed. Show details';
+  }
+
+  @override
+  String roundTaskOpenMissing(int round) {
+    return 'Round $round needs a task. Choose a task';
+  }
+
+  @override
+  String get roundTaskRefused =>
+      'The contest changed since this page opened, for example because a score came in. The page now shows the latest version.';
+
+  @override
   String get scoreAcceptedAutomatically => 'Official · auto';
 
   @override
@@ -9898,6 +10146,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String taskListBefore(int round, String task) {
+    return 'Before these, round $round flies $task';
+  }
+
+  @override
   String get taskListComplete => 'Every round has a task';
 
   @override
@@ -9913,6 +10166,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String taskListOr(String first, String last) {
     return '$first or $last';
   }
+
+  @override
+  String taskListRange(int count, int first, int last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tasks for rounds $first to $last',
+      one: 'Task for round $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskListRangeComplete => 'Every round here has a task';
 
   @override
   String taskListStatus(int done, int rounds, int missing) {
