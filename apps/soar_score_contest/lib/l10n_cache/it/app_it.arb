@@ -7588,10 +7588,6 @@
   "@wizardGroupsPerRound": {
     "description": "Label for the groups field."
   },
-  "wizardPreliminaryRounds": "Mance preliminari",
-  "@wizardPreliminaryRounds": {
-    "description": "Label for the rounds field."
-  },
   "wizardSeededRounds": "Mance con seeding",
   "@wizardSeededRounds": {
     "description": "Label for the seeded rounds field."
@@ -16903,5 +16899,23 @@
   "wizardTasksNeedRounds": "Inserisci prima un numero di round valido in «Opzioni di sorteggio».",
   "@wizardTasksNeedRounds": {
     "description": "Shown in the Tasks step when the number of rounds is not valid."
+  },
+  "wizardLaneModeFixed": "{discipline} si vola senza corsie di lancio.",
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineLanes": "Corsie casuali: {discipline} si vola senza corsie di lancio",
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
   }
 }

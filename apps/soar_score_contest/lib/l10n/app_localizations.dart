@@ -15803,6 +15803,12 @@ abstract class AppLocalizations {
   /// **'{discipline} landing-bonus table'**
   String wizardChangeDisciplineLanding(String discipline);
 
+  /// Item in the change-discipline dialog: the lane assignment is lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Random lanes: {discipline} is flown without launch lanes'**
+  String wizardChangeDisciplineLanes(String discipline);
+
   /// Item in the discipline-change dialog.
   ///
   /// In en, this message translates to:
@@ -16709,6 +16715,12 @@ abstract class AppLocalizations {
   /// **'Whether pilots get a launch lane within their group.'**
   String get wizardLaneModeDesc;
 
+  /// Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.
+  ///
+  /// In en, this message translates to:
+  /// **'{discipline} is flown without launch lanes.'**
+  String wizardLaneModeFixed(String discipline);
+
   /// LaneMode label for none.
   ///
   /// In en, this message translates to:
@@ -17242,12 +17254,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total score decimal precision'**
   String get wizardPrecisionLabel;
-
-  /// Label for the rounds field.
-  ///
-  /// In en, this message translates to:
-  /// **'Preliminary rounds'**
-  String get wizardPreliminaryRounds;
 
   /// Tab label when online.
   ///

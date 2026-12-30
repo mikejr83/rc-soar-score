@@ -18,7 +18,7 @@ import 'wizard_number_field.dart';
 /// groups with fewer than 2 scoring pilots. Team protection and a seeded
 /// draw can't be combined: choosing one disables the other and says why. A
 /// discipline whose rounds have tasks is always drawn Man on Man, so it gets
-/// no choice of draw mode.
+/// no choice of draw mode, and one flown without lanes can't turn them on.
 class DrawStep extends StatelessWidget {
   const DrawStep({super.key, required this.draft, required this.onChanged});
 
@@ -41,6 +41,7 @@ class DrawStep extends StatelessWidget {
     final exclusive = whyExclusive(l10n);
     final usesTasks = draft.usesTasks;
     final disciplineName = draft.discipline?.name ?? '';
+    final usesLanes = draft.discipline?.usesLanes ?? true;
     final rounds = draft.taskRounds;
 
     void set(DrawSettings value) => onChanged(draft.copyWith(draw: value));
@@ -159,13 +160,13 @@ class DrawStep extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text(l10n.wizardPreliminaryRounds, style: theme.textTheme.bodyLarge),
+        Text(l10n.wizardRounds, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 8),
         WizardNumberField(
           key: const ValueKey('preliminary-rounds'),
           value: draft.roundsText,
           error: errors.rounds != null,
-          semanticLabel: l10n.wizardPreliminaryRounds,
+          semanticLabel: l10n.wizardRounds,
           onChanged: (value) => set(settings.copyWith(rounds: value)),
         ),
         const SizedBox(height: 8),
@@ -251,7 +252,10 @@ class DrawStep extends StatelessWidget {
         ),
       SettingRow(
         label: l10n.wizardLaneMode,
-        description: l10n.wizardLaneModeDesc,
+        enabled: usesLanes,
+        description: usesLanes
+            ? l10n.wizardLaneModeDesc
+            : l10n.wizardLaneModeFixed(disciplineName),
         control: SegmentedButton<LaneMode>(
           key: const ValueKey('lane-mode'),
           segments: [
@@ -265,8 +269,9 @@ class DrawStep extends StatelessWidget {
             ),
           ],
           selected: {settings.laneMode},
-          onSelectionChanged: (picked) =>
-              set(settings.copyWith(laneMode: picked.single)),
+          onSelectionChanged: usesLanes
+              ? (picked) => set(settings.copyWith(laneMode: picked.single))
+              : null,
         ),
       ),
       SettingRow(

@@ -116,10 +116,11 @@ class ContestDraft {
 
   /// The step 6 values in effect: team protection needs teams, and can't be
   /// combined with a seeded draw. A discipline whose rounds have tasks is
-  /// always drawn Man on Man.
+  /// always drawn Man on Man, and one without lanes assigns none.
   DrawSettings get drawSettings => draw.copyWith(
     teamProtection: draw.teamProtection && has(ParticipantOption.teams),
     drawMode: discipline?.usesTasks ?? false ? DrawMode.standardManOnMan : null,
+    laneMode: discipline?.usesLanes ?? true ? null : LaneMode.none,
   );
 
   /// The discipline's step 5 defaults, for comparison and reset.

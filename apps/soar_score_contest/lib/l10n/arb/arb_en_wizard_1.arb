@@ -209,10 +209,6 @@
   "@wizardCreatedUnpublished": {
     "description": "Banner title on step 5."
   },
-  "wizardPreliminaryRounds": "Preliminary rounds",
-  "@wizardPreliminaryRounds": {
-    "description": "Label for the rounds field."
-  },
   "wizardDraftNotSaved": "Draft not saved",
   "@wizardDraftNotSaved": {
     "description": "Banner title when save failed."

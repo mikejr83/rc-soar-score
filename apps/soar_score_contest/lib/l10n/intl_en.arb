@@ -13698,6 +13698,20 @@
       }
     }
   },
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Zufällige Bahnen: {discipline} wird ohne Startbahnen geflogen",
+      "es": "Pistas aleatorias: {discipline} se vuela sin pistas de lanzamiento",
+      "fr": "Voies aléatoires : {discipline} se vole sans voies de lancement",
+      "it": "Corsie casuali: {discipline} si vola senza corsie di lancio"
+    }
+  },
   "@wizardChangeDisciplineRules": {
     "description": "Item in the discipline-change dialog.",
     "placeholders": {
@@ -14325,6 +14339,20 @@
   "@wizardLaneModeDesc": {
     "description": "Description for lane mode."
   },
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{discipline} wird ohne Startbahnen geflogen.",
+      "es": "{discipline} se vuela sin pistas de lanzamiento.",
+      "fr": "{discipline} se vole sans voies de lancement.",
+      "it": "{discipline} si vola senza corsie di lancio."
+    }
+  },
   "@wizardLaneNone": {
     "description": "LaneMode label for none."
   },
@@ -14727,9 +14755,6 @@
   },
   "@wizardPrecisionLabel": {
     "description": "Setting label for precision."
-  },
-  "@wizardPreliminaryRounds": {
-    "description": "Label for the rounds field."
   },
   "@wizardPublic": {
     "description": "Tab label when online."
@@ -18280,6 +18305,7 @@
   "wizardChangeDisciplineFootnoteDraw": "Details, participants and the other draw options stay as they are.",
   "wizardChangeDisciplineGroupScore": "Group-score mode and precision, reset to the new defaults",
   "wizardChangeDisciplineLanding": "{discipline} landing-bonus table",
+  "wizardChangeDisciplineLanes": "Random lanes: {discipline} is flown without launch lanes",
   "wizardChangeDisciplineRules": "{discipline}-specific rules ({rules})",
   "wizardChangeDisciplineSeeded": "Seeded draw: {discipline} always draws Man on Man",
   "wizardChangeDisciplineTasks": "{count, plural, =1{The task you chose for 1 round} other{The tasks you chose for {count} rounds}}",
@@ -18431,6 +18457,7 @@
   "wizardLandingLabel": "Landing",
   "wizardLaneMode": "Lane mode",
   "wizardLaneModeDesc": "Whether pilots get a launch lane within their group.",
+  "wizardLaneModeFixed": "{discipline} is flown without launch lanes.",
   "wizardLaneNone": "None",
   "wizardLaneRandom": "Random",
   "wizardLanes": "Lanes",
@@ -18519,7 +18546,6 @@
   "wizardPrecisionDesc": "Digits shown and stored after the decimal point.",
   "wizardPrecisionExample": "Example: 987.4567 → {result}",
   "wizardPrecisionLabel": "Total score decimal precision",
-  "wizardPreliminaryRounds": "Preliminary rounds",
   "wizardPublic": "Public",
   "wizardPublicNeedsConnection": "Public (needs connection)",
   "wizardPublicUnavailable": "Searching public contests isn’t available yet. Copy from {local} for now.",

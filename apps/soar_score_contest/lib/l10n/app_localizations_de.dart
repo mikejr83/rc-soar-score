@@ -10815,6 +10815,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String wizardChangeDisciplineLanes(String discipline) {
+    return 'Zufällige Bahnen: $discipline wird ohne Startbahnen geflogen';
+  }
+
+  @override
   String wizardChangeDisciplineRules(String discipline, String rules) {
     return '$discipline-spezifische Regeln ($rules)';
   }
@@ -11374,6 +11379,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ob Piloten innerhalb ihrer Gruppe eine Startbahn erhalten.';
 
   @override
+  String wizardLaneModeFixed(String discipline) {
+    return '$discipline wird ohne Startbahnen geflogen.';
+  }
+
+  @override
   String get wizardLaneNone => 'Keine';
 
   @override
@@ -11737,9 +11747,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardPrecisionLabel => 'Dezimalpräzision der Gesamtwertung';
-
-  @override
-  String get wizardPreliminaryRounds => 'Vorrunden';
 
   @override
   String get wizardPublic => 'Öffentlich';

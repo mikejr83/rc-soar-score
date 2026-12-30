@@ -90,17 +90,17 @@ The step collects:
 
 - Draw mode: `Man on Man` or `Seeded Man on Man`.
 - Groups per round.
-- Preliminary number of rounds.
-- Lane mode: none or random.
+- Rounds. The field is not called preliminary rounds, because the contest may be a fly-off.
+- Lane mode: none or random. F3K is flown without launch lanes, so it is none and cannot be changed.
 - Team protection when teams are enabled. It is not available together with `Seeded Man on Man`; selecting one disables the other and explains why.
 - Allow back-to-back flights (a pilot may fly the last group of one round and the first of the next). It is on by default. Turning it off applies the constraint, shows a notice that the fairness of the draw will decrease, and the wizard warns when the contest is too small for the constraint.
 - Preliminary seeded rounds when seeded mode is selected.
 
 Groups per round is a positive integer. The control displays the calculated minimum and maximum pilots per group and updates them as the value changes. It must prevent a configuration with fewer than two scoring pilots in a group. Team protection may increase the minimum groups per round and the UI must show that constraint.
 
-The preliminary number of rounds is a planning value. In seeded mode, the preliminary seeded-round count defaults to one and cannot be less than one. The wizard labels values that may be changed or extended after the contest starts.
+The number of rounds is a planning value. In seeded mode, the preliminary seeded-round count defaults to one and cannot be less than one. The wizard labels values that may be changed or extended after the contest starts.
 
-Draw mode, team protection, lane mode and the preliminary seeded rounds are stored in the contest configuration. Groups per round, the back-to-back constraint and the preliminary number of rounds (outside seeded mode) are set when the matrix is drawn (see `plan/data-model/contest-options.md`), so the wizard keeps them as suggestions that prefill the draw.
+Draw mode, team protection, lane mode and the preliminary seeded rounds are stored in the contest configuration. Groups per round, the back-to-back constraint and the number of rounds (outside seeded mode) are set when the matrix is drawn (see `plan/data-model/contest-options.md`), so the wizard keeps them as suggestions that prefill the draw.
 
 The wizard itself does not draw a matrix. Matrix creation is an explicit director action after the contest exists and all configuration is valid: either `Create contest and draw matrix` on the last step, or `Draw matrix` afterwards.
 

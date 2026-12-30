@@ -131,6 +131,24 @@ void main() {
       );
     });
 
+    test('F3K never has lanes, chosen, copied or stored', () {
+      const lanes = DrawSettings(laneMode: LaneMode.random);
+      const f5j = ContestDraft(discipline: WizardDiscipline.f5j, draw: lanes);
+      expect(f5j.drawSettings.laneMode, LaneMode.random);
+      expect(
+        f5j.withDiscipline(WizardDiscipline.f3k).draw.laneMode,
+        LaneMode.none,
+      );
+      final copied = const ContestDraft().withSource(
+        _source(WizardDiscipline.f3k, CoreOptions(laneMode: LaneMode.random)),
+      );
+      expect(copied.draw.laneMode, LaneMode.none);
+      expect(
+        ContestCreator.coreOptionsOf(_f3k(draw: lanes))['lane_mode'],
+        LaneMode.none.json,
+      );
+    });
+
     test('only F3K saves the tie-breaker', () {
       expect(
         ContestCreator.coreOptionsOf(_f3k())['tiebreaker_enabled'],

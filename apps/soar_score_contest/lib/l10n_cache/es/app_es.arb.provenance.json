@@ -17958,18 +17958,6 @@
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
   },
-  "wizardPreliminaryRounds": {
-    "sourceFingerprint": "4e1e59cccfc4d6d8",
-    "contextFingerprint": "2d20199cde1d134b",
-    "provider": "local_llm",
-    "endpointClass": "http://127.0.0.1",
-    "model": "qwen3.8-27b-ista-translate:latest",
-    "promptVersion": "structured-resource-v1",
-    "sourceTopic": "arb_en_wizard_1.arb",
-    "placeholderMetadata": {},
-    "glossary": {},
-    "algorithmVersion": "structured-resource-v1"
-  },
   "wizardSeededRounds": {
     "sourceFingerprint": "7c76ba4d1b6d23aa",
     "contextFingerprint": "2d20199cde1d134b",
@@ -40613,6 +40601,38 @@
     "promptVersion": "structured-resource-v1",
     "sourceTopic": "arb_en_workspace_1.arb",
     "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardLaneModeFixed": {
+    "sourceFingerprint": "48034d966d3b572f",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  },
+  "wizardChangeDisciplineLanes": {
+    "sourceFingerprint": "2882a3904abce2df",
+    "contextFingerprint": "0df7c07f15ea78fe",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_wizard_2.arb",
+    "placeholderMetadata": {
+      "discipline": {
+        "type": "String"
+      }
+    },
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
   }

@@ -54,17 +54,21 @@ extension DraftTasks on ContestDraft {
       copyWith(roundTasks: const {}, tasksCopiedFrom: null);
 
   /// The draft with everything [discipline] can't have removed: tasks when
-  /// it has none, a seeded draw when it has tasks, and steps it doesn't show.
+  /// it has none, a seeded draw when it has tasks, lanes when it is flown
+  /// without them, and steps it doesn't show.
   ///
   /// Call it after the discipline changed, by hand or by copying.
   ContestDraft fittedToDiscipline() {
     final steps = WizardStep.of(discipline).length;
     final draft = copyWith(
       visitedThrough: visitedThrough > steps ? steps : visitedThrough,
+      draw: discipline?.usesLanes ?? true
+          ? draw
+          : draw.copyWith(laneMode: LaneMode.none),
     );
     return usesTasks
         ? draft.copyWith(
-            draw: draw.copyWith(drawMode: DrawMode.standardManOnMan),
+            draw: draft.draw.copyWith(drawMode: DrawMode.standardManOnMan),
           )
         : draft.withoutTasks();
   }

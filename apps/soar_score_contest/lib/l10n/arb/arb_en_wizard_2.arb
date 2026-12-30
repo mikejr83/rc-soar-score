@@ -1007,5 +1007,35 @@
       "fr": "Saisissez d’abord un nombre de manches valide dans « Options de tirage ».",
       "it": "Inserisci prima un numero di round valido in «Opzioni di sorteggio»."
     }
+  },
+  "wizardLaneModeFixed": "{discipline} is flown without launch lanes.",
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{discipline} wird ohne Startbahnen geflogen.",
+      "es": "{discipline} se vuela sin pistas de lanzamiento.",
+      "fr": "{discipline} se vole sans voies de lancement.",
+      "it": "{discipline} si vola senza corsie di lancio."
+    }
+  },
+  "wizardChangeDisciplineLanes": "Random lanes: {discipline} is flown without launch lanes",
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Zufällige Bahnen: {discipline} wird ohne Startbahnen geflogen",
+      "es": "Pistas aleatorias: {discipline} se vuela sin pistas de lanzamiento",
+      "fr": "Voies aléatoires : {discipline} se vole sans voies de lancement",
+      "it": "Corsie casuali: {discipline} si vola senza corsie di lancio"
+    }
   }
 }

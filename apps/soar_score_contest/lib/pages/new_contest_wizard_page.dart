@@ -341,6 +341,8 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     final losesTasks = current.usesTasks && !discipline.usesTasks;
     final chosen = _draft.tasksInEffect.length;
     final losesSeeded = discipline.usesTasks && _draft.drawSettings.seeded;
+    final losesLanes =
+        !discipline.usesLanes && _draft.drawSettings.laneMode != LaneMode.none;
     final change = await showWizardConfirmDialog(
       context,
       icon: Icons.swap_horiz,
@@ -353,6 +355,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             l10n.wizardChangeDisciplineTasksStep(discipline.name),
           ],
           if (losesSeeded) l10n.wizardChangeDisciplineSeeded(discipline.name),
+          if (losesLanes) l10n.wizardChangeDisciplineLanes(discipline.name),
           if (current.landing != null)
             l10n.wizardChangeDisciplineLanding(current.name),
           l10n.wizardChangeDisciplineRules(
@@ -363,7 +366,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         ])
           WizardConfirmItem(Icons.remove_circle_outline, text),
       ],
-      footnote: losesSeeded
+      footnote: losesSeeded || losesLanes
           ? l10n.wizardChangeDisciplineFootnoteDraw
           : l10n.wizardChangeDisciplineFootnote,
       cancelLabel: l10n.wizardChangeDisciplineCancel(current.name),
@@ -550,7 +553,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         final draw = DraftValidation.draw(_draft, l10n);
         for (final (label, error) in [
           (l10n.wizardGroupsPerRound, draw.groups),
-          (l10n.wizardPreliminaryRounds, draw.rounds),
+          (l10n.wizardRounds, draw.rounds),
           (l10n.wizardSeededRounds, draw.seededRounds),
         ]) {
           if (error != null) {

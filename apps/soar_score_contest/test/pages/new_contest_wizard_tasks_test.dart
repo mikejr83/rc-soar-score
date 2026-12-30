@@ -143,11 +143,16 @@ void main() {
     expect(_key('summary-${_l10n.wizardStepTasks}'), findsNothing);
   });
 
-  testWidgets('changing to F3K says a seeded draw goes', (tester) async {
+  testWidgets('changing to F3K says a seeded draw and lanes go', (
+    tester,
+  ) async {
     final store = await _store(
       at: 7,
       discipline: WizardDiscipline.f5j,
-      draw: const DrawSettings(drawMode: DrawMode.seededManOnMan),
+      draw: const DrawSettings(
+        drawMode: DrawMode.seededManOnMan,
+        laneMode: LaneMode.random,
+      ),
     );
     await pumpWizard(tester, respond: stepApi, store: store);
     await _tap(tester, _key('wizard-step-2'));
@@ -156,9 +161,11 @@ void main() {
       find.text(_l10n.wizardChangeDisciplineSeeded('F3K')),
       findsOneWidget,
     );
+    expect(find.text(_l10n.wizardChangeDisciplineLanes('F3K')), findsOneWidget);
     expect(find.text(_l10n.wizardChangeDisciplineFootnote), findsNothing);
     await _tap(tester, find.text(_l10n.wizardChangeDisciplineConfirm));
     expect(store.draft.draw.seeded, isFalse);
+    expect(store.draft.draw.laneMode, LaneMode.none);
     // The Tasks step took the place of a visited one, and has nothing in it.
     expect(_status(7, _l10n.wizardStepNeedsAttention), findsOneWidget);
   });
@@ -253,6 +260,11 @@ void main() {
     expect(find.text(_l10n.wizardDrawModeFixed('F3K')), findsOneWidget);
     expect(_key('draw-mode-seededManOnMan'), findsNothing);
     expect(find.text(_l10n.wizardDrawModeSeeded), findsNothing);
+    final lanes = tester.widget<SegmentedButton<LaneMode>>(_key('lane-mode'));
+    expect(lanes.selected, {LaneMode.none});
+    expect(lanes.onSelectionChanged, isNull);
+    expect(find.text(_l10n.wizardLaneModeFixed('F3K')), findsOneWidget);
+    expect(find.text(_l10n.wizardRounds), findsOneWidget);
     expect(
       find.textContaining(_l10n.wizardSmallGroups(3, 5), findRichText: true),
       findsNothing,

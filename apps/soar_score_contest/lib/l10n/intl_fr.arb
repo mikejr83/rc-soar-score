@@ -14544,6 +14544,15 @@
     "description": "Item in the discipline-change dialog."
   },
   "wizardChangeDisciplineLanding": "Tableau des primes d'atterrissage {discipline}",
+  "wizardChangeDisciplineLanes": "Voies aléatoires : {discipline} se vole sans voies de lancement",
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
   "@wizardChangeDisciplineLanding": {
     "description": "Item in the discipline-change dialog.",
     "placeholders": {
@@ -15285,6 +15294,15 @@
     "description": "Description for lane mode."
   },
   "wizardLaneModeDesc": "Si les pilotes obtiennent une voie de lancement dans leur groupe.",
+  "wizardLaneModeFixed": "{discipline} se vole sans voies de lancement.",
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
   "@wizardLaneNone": {
     "description": "LaneMode label for none."
   },
@@ -15776,10 +15794,6 @@
   "@wizardPrecisionLabel": {
     "description": "Setting label for precision."
   },
-  "@wizardPreliminaryRounds": {
-    "description": "Label for the rounds field."
-  },
-  "wizardPreliminaryRounds": "Manches préliminaires",
   "@wizardPublic": {
     "description": "Tab label when online."
   },

@@ -115,6 +115,9 @@ enum WizardDiscipline {
   /// Whether each round is flown for a task the director chooses.
   bool get usesTasks => this == f3k;
 
+  /// Whether pilots can be given launch lanes. F3K is flown without them.
+  bool get usesLanes => this != f3k;
+
   /// The system discipline profile behind this card.
   Id? get profileId => switch (this) {
     ales => SystemDisciplineProfiles.alesId,

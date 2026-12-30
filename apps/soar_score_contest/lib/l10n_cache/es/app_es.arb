@@ -7588,10 +7588,6 @@
   "@wizardGroupsPerRound": {
     "description": "Label for the groups field."
   },
-  "wizardPreliminaryRounds": "Rondas preliminares",
-  "@wizardPreliminaryRounds": {
-    "description": "Label for the rounds field."
-  },
   "wizardSeededRounds": "Rondas con sembrado",
   "@wizardSeededRounds": {
     "description": "Label for the seeded rounds field."
@@ -16903,5 +16899,23 @@
   "wizardTasksNeedRounds": "Primero introduce un número de rondas válido en «Opciones de sorteo».",
   "@wizardTasksNeedRounds": {
     "description": "Shown in the Tasks step when the number of rounds is not valid."
+  },
+  "wizardLaneModeFixed": "{discipline} se vuela sin pistas de lanzamiento.",
+  "@wizardLaneModeFixed": {
+    "description": "Under Lane mode in Draw options when the discipline has no lanes, so the choice is off.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineLanes": "Pistas aleatorias: {discipline} se vuela sin pistas de lanzamiento",
+  "@wizardChangeDisciplineLanes": {
+    "description": "Item in the change-discipline dialog: the lane assignment is lost.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
   }
 }
