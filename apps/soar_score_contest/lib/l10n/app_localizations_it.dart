@@ -115,6 +115,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get f3kTaskNameN => 'Miglior volo';
 
   @override
+  String sheetTargetTime(String time) {
+    return 'Tempo obiettivo $time';
+  }
+
+  @override
   String get aboutHeading => 'Informazioni';
 
   @override

@@ -11314,6 +11314,15 @@
       }
     }
   },
+  "sheetTargetTime": "Tiempo objetivo {time}",
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sheetTableBlank": "{label}. Las celdas de puntuación están en blanco para que los oficiales las rellenen.",
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",

@@ -433,7 +433,8 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       return;
     }
     final ok = await c.save(row);
-    if (!ok || !mounted) return;
+    // The results load before this: a row opened meanwhile stays open.
+    if (!ok || !mounted || c.activeId != row.id) return;
     final rows = c.rows;
     final at = rows.indexWhere((r) => r.id == row.id);
     if (at >= 0 && at < rows.length - 1) {

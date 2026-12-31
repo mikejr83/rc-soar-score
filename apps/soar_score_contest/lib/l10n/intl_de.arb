@@ -12589,6 +12589,15 @@
     }
   },
   "sheetRetiredLeftOut": "{count} {count, plural, =1{Pilot ist}other{Piloten sind}} nach ihrem Rücktritt aus den Runden ausgeschlossen.",
+  "sheetTargetTime": "Zielzeit {time}",
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",
     "placeholders": {

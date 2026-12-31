@@ -11989,6 +11989,21 @@
       }
     }
   },
+  "sheetTargetTime": "Target Time {time}",
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "x-translations": {
+      "de": "Zielzeit {time}",
+      "es": "Tiempo objetivo {time}",
+      "fr": "Temps cible {time}",
+      "it": "Tempo obiettivo {time}"
+    },
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",
     "placeholders": {

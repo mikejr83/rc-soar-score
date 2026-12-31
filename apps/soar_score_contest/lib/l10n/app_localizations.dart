@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Best flight'**
   String get f3kTaskNameN;
 
+  /// Target time of the discipline on a round row.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Time {time}'**
+  String sheetTargetTime(String time);
+
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:

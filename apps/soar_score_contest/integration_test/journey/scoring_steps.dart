@@ -241,6 +241,32 @@ Future<void> saveFlightOf(
   await _pumpUntilOfficial(tester, before + 1, row.pilot.name);
 }
 
+/// Opens the entry form of [row] in the open group.
+///
+/// Every row in the list shows its fields, open or not, so the band below them
+/// (the landings and switches) tells which one is open. Saving a row opens the
+/// next one, and the list scrolls to it over a few frames: a row that is there
+/// at first can leave the built part of the list. So look again before each tap.
+Future<void> openScoringRow(WidgetTester tester, ScoringRow row) async {
+  final id = row.id.value;
+  final band = _key('score-band-$id');
+  for (var attempt = 0; attempt < 3; attempt++) {
+    await tester.pump(const Duration(milliseconds: 500));
+    if (band.evaluate().isNotEmpty) return;
+    if (_key('score-row-$id').evaluate().isEmpty) {
+      await rowOf(tester, row.pilot.name);
+    }
+    await tapVisible(tester, _key('score-row-$id'));
+  }
+  if (band.evaluate().isEmpty) {
+    final rows = [
+      for (final tile in _built(tester))
+        '${tile.row.pilot.name} ${tile.row.id.value} ${tile.row.status}',
+    ];
+    fail('Could not open the row of ${row.pilot.name} ($id). Built: $rows');
+  }
+}
+
 /// Types the flight of [row] (and [penalty] when given) without saving it.
 Future<void> _enterFlight(
   WidgetTester tester,
@@ -251,31 +277,8 @@ Future<void> _enterFlight(
   final id = row.id.value;
   final name = row.pilot.name;
   final flight = flightOf(data, name);
-  // Built when needed: fieldWithKey answers differently for a row that is
-  // not open yet, and that answer never matches once it opens.
+  await openScoringRow(tester, row);
   Finder time() => fieldWithKey('score-time-$id');
-  // Saving one row opens the next a moment later, but a group Save or a
-  // retirement leaves no row open: let the page settle, then open this one.
-  // A tap on a row that is already open closes it, so look again each time.
-  for (var attempt = 0; attempt < 3; attempt++) {
-    await tester.pump(const Duration(milliseconds: 500));
-    if (time().evaluate().isNotEmpty) {
-      break;
-    }
-    // The row may be scrolled out of the built part of the list.
-    if (_key('score-row-$id').evaluate().isEmpty) {
-      await rowOf(tester, name);
-    }
-    await tapVisible(tester, _key('score-row-$id'));
-  }
-  if (time().evaluate().isEmpty) {
-    final rows = [
-      for (final tile in _built(tester))
-        '${tile.row.pilot.name} ${tile.row.id.value} ${tile.row.status}',
-    ];
-    fail('Could not open the row of $name ($id). Built rows: $rows');
-  }
-  await pumpUntilFound(tester, time());
   await tapVisible(tester, time());
   await enterIn(tester, time(), flight.time);
   await enterIn(tester, fieldWithKey('score-height-$id'), flight.height);

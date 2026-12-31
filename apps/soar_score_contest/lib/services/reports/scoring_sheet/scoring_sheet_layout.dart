@@ -103,6 +103,7 @@ class ScoringSheetLayout {
     required this.strips,
     required this.legend,
     required this.workingTime,
+    required this.targetTime,
     required this.bands,
     required this.prefilled,
   });
@@ -243,6 +244,7 @@ class ScoringSheetLayout {
       strips: strips,
       legend: legend,
       workingTime: data.workingTime,
+      targetTime: data.targetTime,
       bands: nonEmpty.length,
       prefilled: options.prefill,
     );
@@ -287,8 +289,11 @@ class ScoringSheetLayout {
   /// What the marks on the sheet mean, printed under the table.
   final String? legend;
 
-  /// "10:00", for every group heading.
-  final String workingTime;
+  /// "10:00", for every round heading; `null` when there is none.
+  final String? workingTime;
+
+  /// "6:00", for every round heading; `null` when there is none.
+  final String? targetTime;
 
   /// The bands of rows; each is repeated for every strip.
   final int bands;

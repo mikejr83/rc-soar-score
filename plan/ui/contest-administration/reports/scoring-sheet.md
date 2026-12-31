@@ -44,6 +44,12 @@ These columns then follow:
 
 The table should be ordered by round and then by the groups within the round. A header should appear at the point where the round starts. A header should appear at the point where a group starts.
 
+The round header shows the discipline's times:
+
+- F5J and F3J: "Working Time 10:00".
+- ALES and Thermal Duration: "Target Time 10:00".
+- F3L and F5L: "Working Time 9:00 - Target Time 6:00".
+
 The pilots should be ordered in ascending lane assignment number if lane assignments have been enabled for the contest.
 
 ## Options
