@@ -546,6 +546,10 @@ class ScoringServer {
   /// knew then, but only after this completes. It is used once.
   Completer<void>? holdNextScoresRead;
 
+  /// When set, the next read of a round's results waits for this before it is
+  /// answered. It is used once.
+  Completer<void>? holdNextResultsRead;
+
   /// When true, the held read is answered with a 503 once released.
   bool failHeldScoresRead = false;
 
@@ -1211,6 +1215,9 @@ class ScoringServer {
       return answer;
     }
     if (request.method == 'GET' && path.contains('/results/rounds/')) {
+      final hold = holdNextResultsRead;
+      holdNextResultsRead = null;
+      await hold?.future;
       final served = roundResults[int.tryParse(path.split('/').last)];
       if (served != null) return _json(served.toJson());
       return _json({

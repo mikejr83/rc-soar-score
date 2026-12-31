@@ -322,6 +322,64 @@ void main() {
     expect(find.text(_l10n.scoreStatusOfficial), findsOneWidget);
   });
 
+  group('after a save', () {
+    // Everyone flies in group A of round 1.
+    ScoringServer oneGroup() {
+      final json = drawnMatrix().toJson();
+      final matrix = CurrentMatrix.fromJson({
+        ...json,
+        'assignments': [
+          for (final item in json['assignments']! as List)
+            {...item as Map<String, Object?>, 'group': 1},
+        ],
+      });
+      return ScoringServer(matrix: matrix);
+    }
+
+    Finder band(int pilot) => find.byKey(
+      ValueKey('score-band-${scoringAssignmentId(1, pilot).value}'),
+    );
+
+    Future<void> saveFirst(WidgetTester tester) async {
+      await _activate(tester, 1, 1);
+      await tester.enterText(_time(1, 1), '630');
+      await tester.enterText(_height(1, 1), '180');
+      await tester.pump();
+      await tester.tap(_save(1, 1));
+      await tester.pump();
+    }
+
+    testWidgets('the next pilot opens', (tester) async {
+      await pumpScoringPage(tester, oneGroup(), round: 1, group: 1);
+      await saveFirst(tester);
+      await tester.pumpAndSettle();
+      expect(band(2), findsOneWidget);
+    });
+
+    testWidgets('a row opened meanwhile stays open', (tester) async {
+      final server = oneGroup();
+      await pumpScoringPage(
+        tester,
+        server,
+        size: const Size(1280, 2000),
+        round: 1,
+        group: 1,
+      );
+      final results = server.holdNextResultsRead = Completer<void>();
+      await saveFirst(tester);
+      await tester.pump();
+      expect(server.entries, hasLength(1));
+
+      // The results are still loading when the director picks another pilot.
+      await _activate(tester, 1, 3);
+      expect(band(3), findsOneWidget);
+      results.complete();
+      await tester.pumpAndSettle();
+      expect(band(3), findsOneWidget);
+      expect(band(2), findsNothing);
+    });
+  });
+
   testWidgets('late landing clears and disables the landing', (tester) async {
     await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
     await _activate(tester, 1, 1);

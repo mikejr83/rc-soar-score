@@ -255,7 +255,7 @@ Future<void> _runContest(
         await openRoundGroup(tester, 1, 1);
         final row = await _row(tester, contest.flights.keys.first);
         final id = row.id.value;
-        await _openRow(tester, row);
+        await openScoringRow(tester, row);
         for (final name in contest.switches) {
           expect(_key('score-$name-$id'), findsOneWidget, reason: name);
         }
@@ -309,7 +309,7 @@ Future<void> _runContest(
       () => inContest(() async {
         await openRoundGroup(tester, 1, 1);
         final row = await _row(tester, contest.corrected);
-        await _openRow(tester, row);
+        await openScoringRow(tester, row);
         final before = contest.flights[contest.corrected]!;
         if (before.status case final status?) {
           await tapVisible(tester, _key('score-$status-${row.id.value}'));
@@ -369,23 +369,6 @@ Future<ScoringRow> _row(WidgetTester tester, String name) async {
   return row!;
 }
 
-/// Opens the entry form of [row]. The row shows its time field before it is
-/// open, so the band below it (the landings and switches) tells. Saving one row
-/// opens the next a moment later, and a tap on an open row closes it, so look
-/// before each tap.
-Future<void> _openRow(WidgetTester tester, ScoringRow row) async {
-  final id = row.id.value;
-  for (var attempt = 0; attempt < 3; attempt++) {
-    await tester.pump(const Duration(milliseconds: 500));
-    if (_key('score-band-$id').evaluate().isNotEmpty) return;
-    if (_key('score-row-$id').evaluate().isEmpty) {
-      await rowOf(tester, row.pilot.name);
-    }
-    await tapVisible(tester, _key('score-row-$id'));
-  }
-  await pumpUntilFound(tester, _key('score-band-$id'));
-}
-
 /// Enters [flight] in the open form of [row].
 Future<void> _type(WidgetTester tester, ScoringRow row, _Flight flight) async {
   final id = row.id.value;
@@ -417,7 +400,7 @@ Future<void> _enterFlight(
   ScoringRow row,
   _Flight flight,
 ) async {
-  await _openRow(tester, row);
+  await openScoringRow(tester, row);
   await _type(tester, row, flight);
   final expected = groupStripCounts(tester).$3 + 1;
   await tapVisible(tester, _key('score-save-${row.id.value}'));

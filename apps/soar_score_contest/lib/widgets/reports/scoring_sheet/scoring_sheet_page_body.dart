@@ -50,6 +50,7 @@ class ScoringSheetPageBody extends StatelessWidget {
               child: ScoringSheetTableView(
                 page: page,
                 workingTime: layout.workingTime,
+                targetTime: layout.targetTime,
                 label: l10n.matrixTableLabel(number),
                 prefilled: layout.prefilled,
               ),

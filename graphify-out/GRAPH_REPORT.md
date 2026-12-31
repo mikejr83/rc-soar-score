@@ -1,5362 +1,4903 @@
-# Graph Report - sharp-euclid-6451e1  (2026-12-30)
+# Graph Report - rc-soar-score  (2026-12-31)
 
 ## Corpus Check
-- 3346 files · ~2,524,517 words
+- 2123 files · ~2,533,147 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 137 file(s) not represented in the graph (top: .arb 91, (none) 20, .ttf 16)
 
 ## Summary
-- 41546 nodes · 64429 edges · 1137 communities (1043 shown, 94 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 104 edges (avg confidence: 0.79)
+- 42583 nodes · 65746 edges · 1009 communities (951 shown, 58 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 230 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `8167d9e5`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- package:soar_score_data/soar_score_data.dart
-- package:soar_score_api/soar_score_api.dart
-- static const
-- package:soar_score_core/soar_score_core.dart
-- recorded_score.dart
-- api_client.dart
-- pages/participants_page.dart
-- configuration_page.dart
-- report_viewer_page_test.dart
-- pilot_import_service.dart
-- String? get
-- ../support/acceptor_harness.dart
-- dart:async
-- package:soar_score_contest/l10n/app_localizations_en.dart
-- publication_dialogs.dart
-- package:shelf/shelf.dart
-- contest_workspace_invitations_test.dart
-- package:soar_score_contest/router.dart
-- scoring_res_test.dart
-- services.dart
-- workspace_facts_loader_test.dart
-- draw_action_row.dart
-- score_preview.dart
-- List
-- Widget
-- collapsible_areas_controller.dart
-- phase_4_setup.dart
-- Equatable
-- StatelessWidget
-- new_contest_test_support.dart
-- repositories/repository.dart
-- models/id.dart
-- soar_score_core.dart
-- review_supersession_applier_test.dart
-- ValueChanged
-- scoring_controller.dart
-- glider_score_restore_builder.dart
-- participant_directory_entry.dart
-- workspace_page.dart
-- contest_archive_service_test.dart
-- auth_callback_pages.dart
-- stub_repository.dart
-- scores_service.dart
-- scoring_sheet_support.dart
-- wizard_step_list.dart
-- publication_projection_builder.dart
-- scoring_test_support.dart
-- draw_form_panel.dart
-- results_control_card.dart
-- soar_score_data/lib/repositories/official_score_repository.dart
-- participant_link_service.dart
-- ../../l10n/app_localizations.dart
-- participants_controller.dart
-- DateTime
-- stand_in_report.dart
-- late_placement_service.dart
-- score_row_tile.dart
-- soar_score_core/lib/repositories/repository.dart
-- director_review_decision_slice_test.dart
-- Map
-- workspace_layout_plan_test.dart
-- reports_page.dart
-- participant_editor_page.dart
-- standings_report.dart
-- pilot_cards_page_body.dart
-- bool get
-- README.md (root repository overview)
-- new_contest_wizard_page.dart
-- int?
-- landing_detail_pane.dart
-- v7_postgres.sql
-- report_viewer_controller.dart
-- _
-- SliceClient
-- acceptor_move_test.dart
-- public_update_service.dart
-- contest-search.tsx
-- draw_import_draft.dart
-- package:soar_score_api_handlers/soar_score_api_handlers.dart
-- handlers.dart
-- restore_plan.dart
-- standing-cells.tsx
-- pilot_link_review_test.dart
-- contest_import_plan.dart
-- v3_postgres.sql
-- v3_sqlite.sql
-- v4_postgres.sql
-- v4_sqlite.sql
-- v5_postgres.sql
-- v5_sqlite.sql
-- contest_configuration_page_test.dart
-- account_page_test.dart
-- recording_http_client.dart
-- scrub_gliderscore_pilots.dart
-- package:soar_score_sync/soar_score_sync.dart
-- generate_licences.dart
-- dart:io
-- contest_import_draft.dart
-- page_banner.dart
-- flight_result.dart
-- contest_exchange.dart
-- linked_participation.dart
-- native_bootstrap.dart
-- support/matrix_test_support.dart
-- flight_results_table.dart
-- invitation_email_service.dart
-- scoring_steps.dart
-- submission_review_slice_test.dart
-- demo_contest_plan.dart
-- profile_bound_sync_engine_test.dart
-- v7_sqlite.sql
-- Link
-- v2_postgres.sql
-- v2_sqlite.sql
-- public_publication.dart
-- account_profile_refresher_test.dart
-- contest-search.tsx
-- ScoringValidationError
-- v1_postgres.sql
-- v1_sqlite.sql
-- Object?
-- landing_connectivity_test.dart
-- contests_page_test.dart
-- setting_keys.dart
-- score_submit_test.dart
-- participant_views.dart
-- IconData
-- contest_list.dart
-- scoring_sheet_table_view.dart
-- VoidCallback?
-- data-model/README.md
-- scoring_page.dart
-- participant_links_slice_test.dart
-- participant_submission.dart
-- revision_app_sync.dart
-- matrix_page.dart
-- participant_editor_controller.dart
-- sync_engine.dart
-- soar_score_contest/lib/app.dart
-- contest_draft.dart
-- participant_handlers.dart
-- sns_verifier.dart
-- report_sheet_area.dart
-- discipline_profiles_table.dart
-- package:soar_score_ui_storage/soar_score_ui_storage.dart
-- report_viewer_page.dart
-- pilot_invitations.dart
-- contest/participants_page.dart
-- support_handler.dart
-- re_flight.dart
-- re_flight_draw_page.dart
-- soar_score_contest/lib/router.dart
-- competition_import.dart
-- shell_status_panel.dart
-- PublishedContest
-- pilot_models_dialog_test.dart
-- draw_matrix_layout.dart
-- configuration_sections.dart
-- score_row_draft.dart
-- contest_importer.dart
-- score_entry_form.dart
-- pilot_import.dart
-- int get
-- web_bootstrap.dart
-- participants_page_support.dart
-- api_self_score_repository.dart
-- api.ts
-- soar_score_data/lib/repositories/account_repository.dart
-- double get
-- import_provenance.dart
-- soar_score_data/lib/repositories/repository.dart
-- participants_page_directory_test.dart
-- participants_step.dart
-- official_results_test.dart
-- State
-- recalculation_view.dart
-- participant_entry_dto.dart
-- next_step_widget_support.dart
-- embedded_server.dart
-- participant_cells.dart
-- startup_splash_test.dart
-- api_self_score_repository_test.dart
-- support_config.dart
-- sync_acceptor_store.dart
-- v8_postgres.sql
-- re_flight_participant.dart
-- soar_score_contest/integration_test/journey/journey.dart
-- drift_unit_of_work.dart
-- account_bound_sync_gateway.dart
-- v8_sqlite.sql
-- static const double
-- errors/scoring_validation_error.dart
-- submission_review.dart
-- static const int
-- account_principal_resolver.dart
-- activity_log_reader.dart
-- pilot_cards_data.dart
-- report_spec.dart
-- setting_field.dart
-- phase_10_disciplines.dart
-- app_connectivity.dart
-- viewer_panel.dart
-- v9_postgres.sql
-- participant_overview_dto.dart
-- matrix_assignments_table.dart
-- soar_score_self_score/lib/main.dart
-- server.dart
-- enum_values.dart
-- v9_sqlite.sql
-- _
-- re_flight_draw_draft.dart
-- _
-- v6_postgres.sql
-- participant_access.dart
-- native_sync.dart
-- review_request.dart
-- pilot_account_finder.dart
-- pilot_import_dialog.dart
-- discipline_profile.dart
-- account_sessions_slice_test.dart
-- director_api.dart
-- pilot_round_card.dart
-- app_log.dart
-- url_scheme_registrar_test.dart
-- publication_identity.dart
-- score_history_dialog.dart
-- score_history.dart
-- contest-administration/README.md
-- refly_move_dialog.dart
-- pilot_cards_options.dart
-- standings_table_view.dart
-- support-form.tsx
-- buildApiHandler routing table factory
-- acceptor_promotion_race_test.dart
-- discipline_forms_test.dart
-- v6_sqlite.sql
-- ses_v2_sender_test.dart
-- e2e_server.dart
-- test/review_request_test.dart
-- drift_sync_acceptor_store.dart
-- acceptor_publish_test.dart
-- participant_results_dto.dart
-- phase_2_participants.dart
-- scoring_page_data.dart
-- pilot_cards_report.dart
-- pilot_import_page.dart
-- directory_entry_slice_test.dart
-- mutation_record.dart
-- soar_score_self_score/integration_test/support/launch_app.dart
-- standings/standings_table.dart
-- participants_toolbar.dart
-- report_definition.dart
-- contest.dart
-- review_form.dart
-- DriftRepository
-- glider_score_restore_mapper.dart
-- exchange_file.dart
-- team_cell.dart
-- soar_score_data/lib/repositories/contest_participation_repository.dart
-- l10n_check.dart
-- glider_score_duration_mapping.dart
-- participant_disciplines_slice_test.dart
-- stub_matrix_repositories.dart
-- glider_score_import_service_test.dart
-- re_flight_page.dart
-- pilot_import_match.dart
-- scoring_sheet_report.dart
-- configuration_validation.dart
-- gated_repository.dart
-- GliderScore to Soar Score mapping
-- report_sheet_page.dart
-- soar_score_sync/test/support/fixtures.dart
-- soar_score_contest/lib/pages/home_page.dart
-- server_config.dart
-- participant_submit_dto.dart
-- activity_log_reader.dart
-- core_options.dart
-- fake_app_connectivity.dart
-- matrix_grid_model.dart
-- directory_updates.dart
-- workspace_invitations.dart
-- contest_configuration_preset.dart
-- account_participation_dto.dart
-- participant_team_overview_dto.dart
-- preferences_controller.dart
-- discipline_score_field.dart
-- dependencies
-- helper_access_slice_test.dart
-- conflict_record.dart
-- invitation.dart
-- contest_participation.dart
-- pilot_import_draft.dart
-- rank_teams.dart
-- contest_draft_store.dart
-- scoring_sheet_layout.dart
-- memory_repositories.dart
-- score_locks_slice_test.dart
-- team_overview_calculator.dart
-- matrix_assignments_table.dart
-- pubspec.yaml
-- res_slice_test.dart
-- interact.dart
-- pilot_import_dialog.dart
-- stored_list_rules.dart
-- promote_submission_slice_test.dart
-- score_draft_store.dart
-- acting_account.dart
-- account_links_slice_test.dart
-- directory_pilot_source.dart
-- sync_slice_support.dart
-- package:flutter_test/flutter_test.dart
-- review_requests_table.dart
-- auth0_web_session.dart
-- auth0_windows_session.dart
-- package:soar_score_core/services/services.dart
-- f3k_participant_slice_test.dart
-- scoring_sheet_columns.dart
-- matrix_grid.dart
-- pilot_models_dialog.dart
-- standings_fixtures.dart
-- auth0_session.dart
-- public_publication_handlers_test.dart
-- submission_review_dto.dart
-- account.dart
-- participant_reflights_slice_test.dart
-- viewer_app_bar.dart
-- engine_app_sync.dart
-- move_plan.dart
-- score_export_source.dart
-- workspace_facts.dart
-- duration_scoring_profile.dart
-- _
-- auth0_session_test.dart
-- draw_job.dart
-- contest-view.tsx
-- profile_bound_sync.dart
-- Design brief: Public site (shell, homepage, contest search and results) — Soar Score
-- workspace_loading_skeleton.dart
-- workspace_focus_controller.dart
-- directory_lookup_dto.dart
-- _
-- progress_summary.dart
-- re_flight_row_view.dart
-- participants_dialogs.dart
-- past_contests_section_test.dart
-- PRODUCT.md (product context and positioning)
-- participant_search_field.dart
-- app_theme.dart
-- reflights.md
-- participant_results_views.dart
-- Reports & Documents - Pilot Scoring Cards
-- participant_retirement_slice_test.dart
-- draft_validation.dart
-- flight_details_format.dart
-- scoring_row.dart
-- fake_app_sync.dart
-- send_invitations_flow.dart
-- competition_import_fakes.dart
-- Future
-- auth0_token_verifier_test.dart
-- package.json
-- config_change_classifier.dart
-- stub_participant_repositories.dart
-- environment
-- id.dart
-- no_app_sync.dart
-- re_flights_table.dart
-- theme_controller.dart
-- indexed_db_local_ui_backend.dart
-- draw_settings.dart
-- drift_unit_of_work.dart
-- invitation_email_slice_test.dart
-- draw_bench.dart
-- matrix_summary.dart
-- f3j_profile.dart
-- url_scheme_registrar.dart
-- landing_editor_page.dart
-- draw_matrix_table_view.dart
-- dependencies
-- Table
-- RC Soar Score Architecture - Sync Protocol
-- activity_page.dart
-- wizard_steps.dart
-- slice_client.dart
-- move_pilot_dialog.dart
-- draw_matrix_style.dart
-- report_thumbnail.dart
-- score_entry_panel.dart
-- dependencies
-- ses_feedback_slice_test.dart
-- acceptor_container_locks_test.dart
-- exchange_support.dart
-- landing_table_view.dart
-- draw_matrix_support.dart
-- system_landing_tables.dart
-- matrix_assignment.dart
-- recalculate_contest.dart
-- preferred_text_scaler.dart
-- configuration_draft.dart
-- contest_creator.dart
-- buffered_acceptor_transaction.dart
-- publication_actions.dart
-- _
-- f3k_profile.dart
-- connectivity_indicator_test.dart
-- soar_score_self_score/lib/router.dart
-- sync_poller.dart
-- soar_score_data/test/support/fixtures.dart
-- participants_table.dart
-- standings_layout.dart
-- invitation_throttle.dart
-- setting_def.dart
-- glider_score_score_mapping.dart
-- director_review_dto.dart
-- guest_session_store.dart
-- self_score_repository.dart
-- sns_message.dart
-- current_matrix.dart
-- brand_logos.dart
-- submission_review_controller.dart
-- landing_section_body.dart
-- pilot_submission.dart
-- configuration_fixtures.dart
-- matrix_page_data.dart
-- participant_row.dart
-- HandlerHarness
-- draw_matrix_options.dart
-- setting_text_input.dart
-- profile_bound_sync_test.dart
-- draw_optimizer.dart
-- next_step_copy.dart
-- matrix_revision.dart
-- app_connectivity_test.dart
-- review_decision_dialog.dart
-- scores_bulk_handlers_test.dart
-- conflict_records_table.dart
-- statement_count_test.dart
-- soar_score_data/lib/repositories/contest_repository.dart
-- glider_score_landing.dart
-- import_pilots_request.dart
-- automatic_officialization_slice_test.dart
-- RC Soar Score Architecture - Flight Matrix Draw Algorithm
-- import_summary_step.dart
-- participant_candidate.dart
-- pilot_panel.dart
-- score_submission.dart
-- participant_profiles_table.dart
-- stub_score_repositories.dart
-- score_csv_exporter_test.dart
-- static const
-- confirm_automatic_score_slice_test.dart
-- pilot_import_service_test.dart
-- competition_import_page.dart
-- mutation_records_table.dart
-- soar_score_ui/pubspec.yaml
-- error_mapping.dart
-- e2e_signed_in_session.dart
-- auth_session_factory_native.dart
-- setting_effect.dart
-- required_checklist_rows.dart
-- card_sizing.dart
-- sync_scope_summary.dart
-- team_overview_slice_test.dart
-- participants_page_directory_test.dart
-- discipline_profile_with_rules.dart
-- native_competition_import_store.dart
-- open-source-view.tsx
-- exchange_files.dart
-- handlers/matrix_test_support.dart
-- widgets/retire_pilot_dialog.dart
-- accounts_table.dart
-- sync_scope_state.dart
-- copy_source_section.dart
-- wizard_banner.dart
-- Plan: #1268 Import F3L and F5L contests from GliderScore
-- draw_matrix_data.dart
-- retire_impact.dart
-- package:material_ui/material_ui.dart
-- models/pilot_round.dart
-- pilot_card_quiet_zone_test.dart
-- soar_score_contest/lib/pages/home_page.dart
-- ses_feedback_handler.dart
-- text_size_setting.dart
-- backend_failure_test.dart
-- participant_team_standings_slice_test.dart
-- invitations_table.dart
-- publication_projections_table.dart
-- soar_score_data/lib/repositories/pilot_import_link_repository.dart
-- Id
-- sync_payload_contract_test.dart
-- scoring_sheet_options.dart
-- matrix_moves_handlers_test.dart
-- soar_score_data/lib/repositories/invitation_repository.dart
-- local_ui_draft_persistence_test.dart
-- self_score_lifecycle_journey_test.dart
-- matrix_grid_model_test.dart
-- fake_pilot_invitation_source.dart
-- entry_context.dart
-- publication_page_data.dart
-- contest_total_calculator.dart
-- pilot_cards_data_test.dart
-- sqlite_local_ui_backend.dart
-- sync_exchange.dart
-- package:json_annotation/json_annotation.dart
-- table_mapper.dart
-- Plan: #1266 Demo contests and end-to-end journeys for F3L and F5L
-- scope_table_test.dart
-- contests_table.dart
-- matrix_revisions_table.dart
-- workspace_round_fact.dart
-- refly_cancel_dialog.dart
-- participant_row_style.dart
-- score_export_options.dart
-- task_test_profile.dart
-- contest_exchange_dialogs.dart
-- report_launcher.dart
-- next_step_buttons.dart
-- next_step_section.dart
-- Plan: #1259 F5L discipline type and schema version 8
-- Plan: #1261 create F3L and F5L contests in the contest app
-- l10n_project_check.dart
-- contest_configuration_service.dart
-- discipline_rule.dart
-- dependencies
-- draw_engine.dart
-- summary_step.dart
-- isolate_draw_runner.dart
-- discipline_score_fields_table.dart
-- contests_view.dart
-- participant_field_rules.dart
-- director_review_controller.dart
-- scoring_sheet_data.dart
-- participant_review_handlers.dart
-- completeness_menu.dart
-- installation.dart
-- scoring_sheet_table_view_test.dart
-- drift_repository.dart
-- participant_review_dto.dart
-- complete_dialog.dart
-- backend_local_ui_store.dart
-- score_values.dart
-- package:soar_score_api_handlers/soar_score_api_handlers.dart
-- draw_form_tasks_test.dart
-- soar_score_self_score/integration_test/journey/journey.dart
-- soar_score_core/pubspec.yaml
-- audit_events_table.dart
-- entity_store.dart
-- soar_score_data/pubspec.yaml
-- Repository scripts README
-- soar_score_self_score/lib/main.dart
-- sync_exchange_response.dart
-- import_wizard_state.dart
-- reload_on_sync.dart
-- smart_arb_translator
-- participant_routes_slice_test.dart
-- Plan: #1264 Self-scoring forms for F3L and F5L
-- invitation_mailer.dart
-- Plan: #1265 Public results for F3L and F5L
-- drawn_contest.dart
-- soar_score_contest/lib/main.dart
-- discipline_formula.dart
-- task_list_editor.dart
-- tombstone.dart
-- _
-- discipline_config_field.dart
-- contest_input.dart
-- glider_score_draw_mapper_test.dart
-- publication_page.dart
-- import_provenance_table.dart
-- publication_identities_table.dart
-- Publishing And Online Configuration
-- RC Soar Score Contest Scoring Rules - F3K
-- matrix_move_support.dart
-- participant_extras.dart
-- ales_profile.dart
-- participants/participant_review.dart
-- platform_report_printer.dart
-- postgres_config.dart
-- ChangeNotifier
-- workspace_facts_loader.dart
-- compilerOptions
-- sync_entity_catalog.dart
-- pilot_row_tile.dart
-- landing_autocomplete.dart
-- contest_creator.dart
-- draw_form_controller.dart
-- participant_invitation_dto.dart
-- group_size_preview.dart
-- Plan: #1263 Participant scoring API and preliminary results for F3L and F5L
-- soar_score_contest/lib/auth/auth_config.dart
-- readiness_summary.dart
-- row_save.dart
-- ../../api_client_provider.dart
-- section_nav.dart
-- fake_auth_session.dart
-- report_pilot.dart
-- f5j_profile.dart
-- find_filter_bar.dart
-- thermal_profile.dart
-- participant_review_slice_test.dart
-- create_random_draw_request.dart
-- Documentation index (docs/README)
-- invitation_codec.dart
-- client_address.dart
-- soar_score_api/pubspec.yaml
-- Score States
-- client_version_source.dart
-- sync_exchange_request.dart
-- standings_report_data.dart
-- editor_header.dart
-- group_result_row.dart
-- String?
-- fake_store.dart
-- RC Soar Score Architecture - Offline Synchronization
-- UI documents
-- Design brief: Reports page and report viewer — Soar Score (Contest Administration app)
-- publication_projection.dart
-- configuration_data.dart
-- ../../enums/discipline_type.dart
-- re_flight_row.dart
-- participant_team_views.dart
-- next_step_resolver.dart
-- contest_invitations_dto.dart
-- engine_app_sync_conflict_test.dart
-- sync_page.dart
-- legal-page.tsx
-- guest_session_auth.dart
-- standings_options.dart
-- score_review.dart
-- soar_score_sync/pubspec.yaml
-- Sections
-- participant_retirement_dto.dart
-- competition_import_row.dart
-- 2. Investigation findings
-- page_state_view.dart
-- open_demo_contest.dart
-- welcome_notice_gate.dart
-- conflict_resolver_lock_test.dart
-- score_entry_settings.dart
-- draft_participant.dart
-- generate_release_notes.py
-- contest_time_zones.dart
-- scoring_confirm_automatic_test.dart
-- outbox_batches.dart
-- glider_score_restore_comparison.dart
-- brand_typography.dart
-- soar_score_ui_storage/pubspec.yaml
-- RC Soar Score Architecture - Discipline Scoring
-- RC Soar Score Business Requirements - Self Scoring
-- RC Soar Score Contest Scoring Rules - F5J
-- PublicationIdentity
-- Mode 2: Matrix drawn
-- Design brief: Overall Standings report — Soar Score (Contest Administration app)
-- Design brief: Pilot Scoring Cards report — Soar Score (Contest Administration app)
-- Contest Controls — Implementation Analysis
-- soar_score_contest/lib/auth/auth_session.dart
-- bulk_score_entry.dart
-- late_placement_result.dart
-- ses_v2_sender.dart
-- statement_counter.dart
-- next_step_action.dart
-- fake_gateway.dart
-- next_step.dart
-- next_step_reason.dart
-- ../recalculation/recalculation_view.dart
-- contest_participations_table.dart
-- invitation_page_test.dart
-- gs_measure.dart
-- brand_colors.dart
-- discipline_config_fields_table.dart
-- section_status.dart
-- matrix_test_support.dart
-- group_score_calculator.dart
-- teams_handlers_test.dart
-- RC Soar Score Architecture - Contest State and Transitions
-- fake_account_repositories.dart
-- soar_score_contest/integration_test/support/launch_app.dart
-- stub_invitations.dart
-- fake-f3k-publication.ts
-- pilot_models_backend.dart
-- locale_setting.dart
-- _
-- team_pilot.dart
-- backend_failure_test.dart
-- results_view.dart
-- add-results-indexes.sql
-- discipline_rules_table.dart
-- glider_score_import_process_runner.dart
-- Design brief: F3K self-scoring (score entry by pilots and helpers) — Soar Score self-scoring app
-- inspection_owners.dart
-- Design brief: Scoring Sheet report — Soar Score (Contest Administration app)
-- Page behaviour
-- Page behaviour
-- browser_storage_web.dart
-- matrix_revision_summary.dart
-- participant_task_dto.dart
-- sync_info_dto.dart
-- soar_score_core/lib/repositories/publication_identity_repository.dart
-- next_step_support.dart
-- _
-- glider_score_contest_mapper.dart
-- refly_existing_dialog.dart
-- proxy-config.test.ts
-- _
-- ADR 0007 transactional email via Amazon SES
-- ADR 0006 persistence of imported GliderScore contests
-- soar_score_data/lib/repositories/participant_account_link_repository.dart
-- contest_archiver.dart
-- File
-- auth0_client.dart
-- inspection_owner_guard.dart
-- local_ui_draft_persistence.dart
-- demo_ids.dart
-- Design brief: F3K tasks and matrix — Soar Score (Contest Administration app)
-- double?
-- matrix_handlers_test.dart
-- Design brief: Draw Matrix report — Soar Score (Contest Administration app)
-- Design brief: Contest Workspace — Soar Score (Contest Administration app)
-- Progress and Needs Attention — Implementation Analysis
-- RC Soar Score User Interface - Participant Scoring
-- sns_verifier_test.dart
-- scoring_field_definition.dart
-- task_list_editor_test.dart
-- Design brief: F3K scoring screen (official score entry for one group) — Soar Score (Contest Administration app)
-- schema_v9_migration_test.dart
-- next_step_actions.dart
-- soar_score_contest/pubspec.yaml
-- dev_dependencies
-- participant_form.dart
-- model_entry.dart
-- package:flutter/widgets.dart
-- basic_draw.dart
-- publication_actions_row.dart
-- ADR 0009: F3K round tasks and attempts
-- _
-- status_summary.dart
-- soar_score_data/lib/repositories/publication_identity_repository.dart
-- import_provenance table of source-neutral stamp rows
-- standings_status.dart
-- soar_score_server/lib/main.dart
-- matrix_late_adds_handlers_test.dart
-- participant_review_test.dart
-- entry_form.dart
-- sync_failed_page_revision_test.dart
-- matrix_redraws_handlers_test.dart
-- local_account_reassign_test.dart
-- soar_score_data/lib/repositories/delist_request_repository.dart
-- Step-by-step requirements
-- Setup Checklist — Implementation Analysis
-- setting_values.dart
-- models_handlers_test.dart
-- thermal_scores_handlers_test.dart
-- msix_config
-- saved_configuration.dart
-- demo_data_seeder.dart
-- soar_score_data/lib/repositories/re_flight_repository.dart
-- Plan: #1260 F3L and F5L scoring profiles and system data
-- glider_score_contest_mapper_test.dart
-- identity_provider_check.dart
-- stored_participant.dart
-- contest_import_restore_repository_test.dart
-- public_publication_dto.dart
-- score_preview_parity_test.dart
-- discipline_formulas_table.dart
-- Id get
-- import_handlers_test.dart
-- landing_picker_dialog.dart
-- team_overview_calculator_test.dart
-- RC Soar Score System Management Business Requirements
-- Backend plan: call the GliderScore tooling from the Dart application
-- 1. Findings that change the design
-- round_task_text.dart
-- group_results.dart
-- soar_score_data/lib/repositories/local_account_repository.dart
-- participant_account_link.dart
-- participant_tasks.dart
-- ADR 0003 managed hosting decision for release 1
-- ADR 0004 localization approach for the contest administration app
-- RC Soar Score Architecture Requirements - Venues and Historical Weather
-- exchange_tables.dart
-- matrix_late_placements_handlers_test.dart
-- Goals
-- Accounts and Ownership
-- score_csv_exporter.dart
-- Contest Options
-- OfficialScore
-- ALES (Altitude Limited Electronic Soaring) Discipline Example
-- F3J (FAI Thermal Duration) Discipline Example
-- F5J (Electric Thermal Duration) Discipline Example
-- Thermal Duration Discipline Example
-- Identity, Participants and Access
-- Synchronization and Audit
-- Plan Index
-- profile_delayed_operations_test.dart
-- matrix_revisions_handlers_test.dart
-- participations_handlers_test.dart
-- generate-licences script (site licences.json generator)
-- Plan: #1262 F3L and F5L director score entry, standings and printed reports
-- _
-- completion_dismissals.dart
-- e2e_auth_session.dart
-- F3L and F5L: Rules, GliderScore and Gaps
-- unsaved_changes_guard.dart
-- glider_score_import_runner.dart
-- Account
-- InstallationActivation
-- re_flights_slice_test.dart
-- Disciplines and Landing Tables
-- user_profile.dart
-- drift_dev
-- shell_round_loader.dart
-- results_hiding.dart
-- roles_handlers_test.dart
-- drift_dev
-- ADR 0005 the public site is a Next.js app
-- soar_score_core/lib/repositories/account_identity_repository.dart
-- Pure-Dart scoring engine with no data layer dependency
-- enter_scores_request.dart
-- config_change.dart
-- sync_status_text.dart
-- memory_throttle_store.dart
-- drift_dev
-- pilot_limit_repository_test.dart
-- AccountAlias
-- AccountIdentity
-- AccountPublicProfile
-- Audit Event
-- ConflictRecord
-- Contest
-- ContestConfigurationPreset
-- ContestConfigurationRevision
-- ContestModelLink
-- ContestParticipation
-- ContestRoundModel
-- DelistRequest
-- FlightResult
-- ImportProvenance
-- Installation
-- Invitation
-- LandingResult
-- LandingTable
-- MatrixAssignment
-- MatrixRevision
-- ModelCatalog
-- MutationRecord
-- ParticipantAccountLink
-- ParticipantDirectoryEntry
-- ParticipantProfile
-- ParticipationStanding
-- ReFlight
-- ReFlightParticipant
-- ReviewRequest
-- Role
-- Round
-- RoundGroup
-- ScoreAttempt
-- ScorePlaceholder
-- SyncCursor
-- Team
-- TeamMembership
-- TeamStanding
-- Tombstone
-- Entity JSON Examples
-- Scores, Results and Reviews
-- mdb-json.exe
-- contest_gate_test.dart
-- schema_v8_migration_test.dart
-- One database transaction per competition operation
-- Plan: #1267 Release F3L and F5L as a breaking synchronization release
-- schema_v8_upgrade.dart
-- Entity Catalog
-- stable_hash.dart
-- draw_readiness.dart
-- General Design
-- time_zones.dart
-- RC Soar Score Business Requirements - Contest Documents
-- DisciplineConfigField
-- DisciplineFormula
-- DisciplineProfile
-- DisciplineRule
-- DisciplineScoreField
-- DisciplineValidation
-- Matrix, Assignments and Re-flights
-- setting_radio_group.dart
-- soar_score_contest/analysis_options.yaml
-- Step 2: the scoring classes
-- landing_bonus.dart
-- matrix_pilot.dart
-- soar_score_self_score/analysis_options.yaml
-- Public site route table
-- penalty_removal_dialog.dart
-- next_step_card.dart
-- team_overview.dart
-- GliderScore fixtures
-- package:flutter/widgets.dart
-- Contest
-- Disciplines and Configuration
-- Set
-- publication_participant.dart
-- Publication
-- RC Soar Score User Interface - Contest Selection
-- sync_refused_error.dart
-- soar_score_data/lib/repositories/matrix_assignment_repository.dart
-- Teams, Roles and Models
-- e2e-contest.sh
-- proxy.ts
-- Pilot invitation email HTML (ticket 790)
-- devtools_options.yaml
-- ARB translation files under lib/l10n
-- SyncEngine pull-first per-scope sync engine
-- package:path/path.dart
-- _
-- Publication
-- Data Model Reconciliation Status
-- scoring/retire_pilot_dialog.dart
-- suggest-account-linking.js
-- e2e-score.sh
-- Separate GPL process isolation rationale
-- open_review_fact.dart
-- account_link.dart
-- score_format.dart
-- SoarScoreThemeTokens shared theme tokens
-- time_precision.dart
-- calculation_version.dart
-- pilot_retirement_rule.dart
-- F5J scoring fixtures
-- local_account_references.dart
-- soar_score_ui/analysis_options.yaml
-- discard_changes_dialog.dart
-- test-postgres.sh
-- winpthreads copyright and permission notice
-- reason_text.dart
-- configuration_recalculation_test.dart
-- Archivo fonts and logo assets shared with the public site
-- scores_handlers_test.dart
-- sync_limits.dart
-- PilotImportStore
-- guest_account_references.dart
-- report_contest_line.dart
-- open_native.dart
-- e2e-setup.sh script
-- gs_fixture_file_web.dart
-- before_unload_probe_native.dart
-- sync_fixture_stub.dart
-- workspace_fact_source.dart
-- flutter
-- flutter_localizations
-- soar_score_api
-- soar_score_core
-- soar_score_data
-- soar_score_sync
-- soar_score_ui
-- soar_score_ui_storage
-- renewal_policy.dart
-- Email content blocks (heading, greeting, paragraph, button, fallback URL, notice)
-- Outlook VML primary button (fixed 320x52)
-- Controller and processor roles (director vs service operator)
-- Handling of access, erasure and delisting requests by email
-- Process for adding an ADR
-- Invitation link route with guest session
-- Promotion of a stored submission to official
-- Architecture overview of package dependencies
-- f5j_height_penalty.dart
-- Duration time-to-points rules
-- custom_indexes.dart
-- table_group.dart
-- system_seed_outcome.dart
-- F5J is the only official discipline today
-- GliderScore (incumbent scoring tool)
-- AGPL-3.0 software licence
-- Layer diagram (UI, API, handlers, core, data)
-- draw-bench.sh script
-- generate-licences.sh script
-- reset-server-db.sh script
-- Local data location (%APPDATA% Laminar Stack RC Soar Score)
-- Shared HTML email shell (every email copies it unchanged)
-- Visible email strings extracted for translation (issue 1028)
-- security.txt vulnerability disclosure contact file
-- Security disclosure contacts (GitHub advisories and support email)
-- Vercel page-view analytics (cookieless claim to verify before launch)
-- Offline Windows app: data stays on user computer, no account needed
-- ContestOpenAction picks the page by lifecycle state
-- soar_score_ui_storage per-account UI key-value store
-- Per-discipline rule logic placeholder
-- Domain error types placeholder
-- Group score modes Raw, Normalized and Time
-- Domain models Contest, Pilot, Flight, Score
-- Golden test fixtures for f5j and gliderscore
-- League Spartan font license (OFL 1.1)
-- Saira Stencil One font license (OFL 1.1)
-- Soar Score UI components README
-- Composite components folder
-- Alpha stage (unsigned Windows build, no sign-in)
-- Contest directors (user group)
-- Pilots and helpers at the field (user group)
-- Public viewers (user group)
-- Flight matrix generator (simulated annealing, team protection)
-- Dart/Flutter monorepo managed with Melos
-- Official scoring and self-scoring modes
-- Step 8: documents
-- ContestStateError
-- Goals
-- DateTime get
-- re_flight_link.dart
-- results_snapshot.dart
-- move_plan_test.dart
-- copy_mode.dart
-- 0008-res-scoring-profiles.md
-- pilot_session.dart
-- group/pilot_round.dart
-- account_claim_handlers_test.dart
-- participants_handlers_test.dart
-- paper_style.dart
-- RC Soar Score Contest Scoring Rules - F3L
-- Venues
-- package_identity.dart
-- participant_reflight_views.dart
-- demo_score_seeder.dart
-- example_files.dart
-- landing_table_handlers_test.dart
-- handler_test_support.dart
-- Step 5: the tests
-- participant_principal.dart
-- progress_lag.dart
-- acceptor_harness.dart
-- static const String
-- ../../services/participants/participant_row.dart
-- storage_monitor.dart
-- native_promotion_queue_test.dart
-- workspace_focus_link.dart
-- startup_mode.dart
-- score_export_tasks_test.dart
-- demo_flight.dart
-- pilot_import_matcher_test.dart
-- DESIGN.md (design tokens and design system)
-- soar_score_data/lib/repositories/flight_result_repository.dart
-- PilotInvitationSource
-- glider_score_res_mapping_test.dart
-- soar_score_data/lib/repositories/import_provenance_repository.dart
-- soar_score_data/lib/repositories/installation_activation_repository.dart
-- res_scores_handlers_test.dart
-- soar_score_data/lib/repositories/re_flight_participant_repository.dart
-- soar_score_data/lib/repositories/sync_cursor_repository.dart
-- ContestDraftStore
-- INDEX.md
-- re_flight_detail_dialog.dart
-- F3K Discipline Example
-- Step 6: update the existing tests
-- CurrentMatrix
-- stub_team_repositories.dart
-- round_task_rules_test.dart
-- startup_splash_setting.dart
-- soar_score_data/lib/repositories/audit_event_repository.dart
-- unique_violation_test.dart
-- profile_names.dart
-- Matrix and Assignments
-- Participants and Participation
-- Data Model
-- Synchronization and Audit
-- Discipline final check (ALES, F3J, F5J, Thermal Duration, F3L, F5L)
-- draw_status_dto.dart
-- Design brief: GliderScore Import Wizard (redesign) — Soar Score contest app
-- round_header_cell.dart
-- save_csv_native.dart
-- PublicationParticipant
-- Step 7: the new tests
-- 5.5 `Scores` and the flight structure -> matrix, scores
-- _
-- demo_re_flight_seeder.dart
-- GliderScore reference database: findings
-- enum_values_test.dart
-- results_handlers_test.dart
-- glider_score_duration_mapping_test.dart
-- 5. Entity-by-entity mapping
-- Validation Report: GS-vs-Soar Score Delta
-- glider_score_import_service_test.dart
-- draw_import_fixtures.dart
-- Step 6: the documents
-- api_client_sync_gateway.dart
-- internet_probe.dart
-- row_outcome.dart
-- startup_splash_store.dart
-- Persistence Compatibility
-- landing_entries_table.dart
-- RC Soar Score Architecture - Contest Publishing
-- e2e_signed_out_session.dart
-- cell_focus_registry.dart
-- Step 4: the discipline profiles
-- store_link.dart
-- re_flight_draw_draft_test.dart
-- Step 3: the score form
-- table_groups.dart
-- tie_breaker.dart
-- participation_update_result.dart
-- glider_score_restore_mapper_test.dart
-- gs_compare.dart
-- config_drift.dart
-- wizard_step.dart
-- time_hint.dart
-- participations_late_add_room_handlers_test.dart
-- soar_score_core/lib/repositories/participation_standing_repository.dart
-- Step 4: standings, score cards and scoring sheets
-- soar_score_core/lib/repositories/team_standing_repository.dart
-- demo_review_seeder.dart
-- RC Soar Score Architecture - Self-Scoring Invitations
-- demo_contest_plan.dart
-- imported_contest_note.dart
-- utc_timestamp.dart
-- @visibleForTesting
-- GliderScoreImportRunner
+- Community 0
+- Community 1
+- Community 2
+- Community 3
+- Community 4
+- Community 5
+- Community 6
+- Community 7
+- Community 8
+- Community 9
+- Community 10
+- Community 11
+- Community 12
+- Community 13
+- Community 14
+- Community 15
+- Community 16
+- Community 17
+- Community 18
+- Community 19
+- Community 20
+- Community 21
+- Community 22
+- Community 23
+- Community 24
+- Community 25
+- Community 26
+- Community 27
+- Community 28
+- Community 29
+- Community 30
+- Community 31
+- Community 32
+- Community 33
+- Community 34
+- Community 35
+- Community 36
+- Community 37
+- Community 38
+- Community 39
+- Community 40
+- Community 41
+- Community 42
+- Community 43
+- Community 44
+- Community 45
+- Community 46
+- Community 47
+- Community 48
+- Community 49
+- Community 50
+- Community 51
+- Community 52
+- Community 53
+- Community 54
+- Community 55
+- Community 56
+- Community 57
+- Community 58
+- Community 59
+- Community 60
+- Community 61
+- Community 62
+- Community 63
+- Community 64
+- Community 65
+- Community 66
+- Community 67
+- Community 68
+- Community 69
+- Community 70
+- Community 71
+- Community 72
+- Community 73
+- Community 74
+- Community 75
+- Community 76
+- Community 77
+- Community 78
+- Community 79
+- Community 80
+- Community 81
+- Community 82
+- Community 83
+- Community 84
+- Community 85
+- Community 86
+- Community 87
+- Community 88
+- Community 89
+- Community 91
+- Community 92
+- Community 93
+- Community 94
+- Community 95
+- Community 96
+- Community 97
+- Community 98
+- Community 99
+- Community 100
+- Community 101
+- Community 102
+- Community 103
+- Community 104
+- Community 105
+- Community 106
+- Community 107
+- Community 108
+- Community 109
+- Community 110
+- Community 111
+- Community 112
+- Community 113
+- Community 114
+- Community 115
+- Community 116
+- Community 117
+- Community 118
+- Community 119
+- Community 120
+- Community 121
+- Community 122
+- Community 123
+- Community 124
+- Community 125
+- Community 126
+- Community 127
+- Community 128
+- Community 129
+- Community 130
+- Community 131
+- Community 132
+- Community 133
+- Community 134
+- Community 135
+- Community 136
+- Community 137
+- Community 138
+- Community 139
+- Community 140
+- Community 141
+- Community 142
+- Community 143
+- Community 144
+- Community 145
+- Community 146
+- Community 147
+- Community 148
+- Community 149
+- Community 150
+- Community 151
+- Community 152
+- Community 153
+- Community 154
+- Community 155
+- Community 156
+- Community 157
+- Community 158
+- Community 159
+- Community 160
+- Community 161
+- Community 162
+- Community 163
+- Community 164
+- Community 165
+- Community 166
+- Community 167
+- Community 168
+- Community 169
+- Community 170
+- Community 171
+- Community 172
+- Community 173
+- Community 174
+- Community 175
+- Community 176
+- Community 177
+- Community 178
+- Community 179
+- Community 180
+- Community 181
+- Community 182
+- Community 183
+- Community 184
+- Community 185
+- Community 186
+- Community 187
+- Community 188
+- Community 189
+- Community 190
+- Community 191
+- Community 192
+- Community 193
+- Community 194
+- Community 195
+- Community 196
+- Community 197
+- Community 198
+- Community 199
+- Community 200
+- Community 201
+- Community 202
+- Community 203
+- Community 204
+- Community 205
+- Community 206
+- Community 207
+- Community 208
+- Community 209
+- Community 210
+- Community 211
+- Community 212
+- Community 213
+- Community 215
+- Community 216
+- Community 217
+- Community 218
+- Community 219
+- Community 220
+- Community 221
+- Community 222
+- Community 223
+- Community 224
+- Community 225
+- Community 226
+- Community 227
+- Community 228
+- Community 229
+- Community 230
+- Community 231
+- Community 232
+- Community 233
+- Community 234
+- Community 235
+- Community 236
+- Community 237
+- Community 238
+- Community 239
+- Community 240
+- Community 241
+- Community 242
+- Community 243
+- Community 244
+- Community 245
+- Community 246
+- Community 247
+- Community 248
+- Community 249
+- Community 250
+- Community 251
+- Community 252
+- Community 253
+- Community 254
+- Community 255
+- Community 256
+- Community 257
+- Community 258
+- Community 259
+- Community 260
+- Community 261
+- Community 262
+- Community 263
+- Community 264
+- Community 265
+- Community 266
+- Community 267
+- Community 268
+- Community 269
+- Community 270
+- Community 271
+- Community 272
+- Community 273
+- Community 274
+- Community 275
+- Community 276
+- Community 277
+- Community 278
+- Community 279
+- Community 280
+- Community 281
+- Community 282
+- Community 283
+- Community 284
+- Community 285
+- Community 286
+- Community 287
+- Community 288
+- Community 289
+- Community 290
+- Community 291
+- Community 292
+- Community 293
+- Community 294
+- Community 295
+- Community 296
+- Community 297
+- Community 298
+- Community 299
+- Community 300
+- Community 301
+- Community 302
+- Community 303
+- Community 304
+- Community 305
+- Community 306
+- Community 307
+- Community 308
+- Community 309
+- Community 310
+- Community 311
+- Community 312
+- Community 313
+- Community 314
+- Community 315
+- Community 316
+- Community 317
+- Community 318
+- Community 319
+- Community 320
+- Community 321
+- Community 322
+- Community 323
+- Community 324
+- Community 325
+- Community 326
+- Community 327
+- Community 328
+- Community 329
+- Community 330
+- Community 331
+- Community 332
+- Community 333
+- Community 334
+- Community 335
+- Community 336
+- Community 337
+- Community 338
+- Community 339
+- Community 340
+- Community 341
+- Community 342
+- Community 343
+- Community 344
+- Community 345
+- Community 346
+- Community 347
+- Community 348
+- Community 349
+- Community 350
+- Community 351
+- Community 352
+- Community 353
+- Community 354
+- Community 355
+- Community 356
+- Community 357
+- Community 358
+- Community 359
+- Community 360
+- Community 361
+- Community 362
+- Community 363
+- Community 364
+- Community 365
+- Community 366
+- Community 367
+- Community 368
+- Community 369
+- Community 370
+- Community 371
+- Community 372
+- Community 373
+- Community 374
+- Community 375
+- Community 376
+- Community 377
+- Community 378
+- Community 379
+- Community 380
+- Community 381
+- Community 382
+- Community 383
+- Community 384
+- Community 385
+- Community 386
+- Community 387
+- Community 388
+- Community 389
+- Community 390
+- Community 391
+- Community 392
+- Community 393
+- Community 394
+- Community 395
+- Community 396
+- Community 397
+- Community 398
+- Community 399
+- Community 400
+- Community 401
+- Community 402
+- Community 403
+- Community 404
+- Community 405
+- Community 406
+- Community 407
+- Community 408
+- Community 409
+- Community 410
+- Community 411
+- Community 412
+- Community 413
+- Community 414
+- Community 415
+- Community 416
+- Community 417
+- Community 418
+- Community 419
+- Community 420
+- Community 421
+- Community 422
+- Community 423
+- Community 424
+- Community 425
+- Community 426
+- Community 427
+- Community 428
+- Community 429
+- Community 430
+- Community 431
+- Community 432
+- Community 433
+- Community 434
+- Community 435
+- Community 436
+- Community 437
+- Community 438
+- Community 439
+- Community 440
+- Community 441
+- Community 442
+- Community 443
+- Community 444
+- Community 445
+- Community 446
+- Community 447
+- Community 448
+- Community 449
+- Community 450
+- Community 451
+- Community 452
+- Community 453
+- Community 454
+- Community 455
+- Community 456
+- Community 457
+- Community 458
+- Community 459
+- Community 460
+- Community 461
+- Community 462
+- Community 463
+- Community 464
+- Community 465
+- Community 466
+- Community 467
+- Community 468
+- Community 469
+- Community 470
+- Community 471
+- Community 472
+- Community 473
+- Community 474
+- Community 475
+- Community 476
+- Community 477
+- Community 478
+- Community 479
+- Community 480
+- Community 481
+- Community 482
+- Community 483
+- Community 484
+- Community 485
+- Community 486
+- Community 487
+- Community 488
+- Community 489
+- Community 490
+- Community 491
+- Community 492
+- Community 493
+- Community 494
+- Community 495
+- Community 496
+- Community 497
+- Community 498
+- Community 499
+- Community 500
+- Community 501
+- Community 502
+- Community 503
+- Community 504
+- Community 505
+- Community 506
+- Community 507
+- Community 508
+- Community 509
+- Community 510
+- Community 511
+- Community 512
+- Community 513
+- Community 514
+- Community 515
+- Community 516
+- Community 517
+- Community 518
+- Community 519
+- Community 520
+- Community 521
+- Community 522
+- Community 523
+- Community 524
+- Community 525
+- Community 526
+- Community 527
+- Community 528
+- Community 529
+- Community 530
+- Community 531
+- Community 532
+- Community 533
+- Community 534
+- Community 535
+- Community 536
+- Community 537
+- Community 538
+- Community 539
+- Community 540
+- Community 541
+- Community 542
+- Community 543
+- Community 544
+- Community 545
+- Community 546
+- Community 547
+- Community 548
+- Community 549
+- Community 550
+- Community 551
+- Community 552
+- Community 553
+- Community 554
+- Community 555
+- Community 556
+- Community 557
+- Community 558
+- Community 559
+- Community 560
+- Community 561
+- Community 562
+- Community 563
+- Community 564
+- Community 565
+- Community 566
+- Community 567
+- Community 568
+- Community 569
+- Community 570
+- Community 571
+- Community 572
+- Community 573
+- Community 574
+- Community 575
+- Community 576
+- Community 577
+- Community 578
+- Community 579
+- Community 580
+- Community 581
+- Community 582
+- Community 583
+- Community 584
+- Community 585
+- Community 586
+- Community 587
+- Community 588
+- Community 589
+- Community 590
+- Community 591
+- Community 592
+- Community 593
+- Community 594
+- Community 595
+- Community 596
+- Community 597
+- Community 598
+- Community 599
+- Community 600
+- Community 601
+- Community 602
+- Community 603
+- Community 604
+- Community 605
+- Community 606
+- Community 607
+- Community 608
+- Community 609
+- Community 610
+- Community 611
+- Community 612
+- Community 613
+- Community 614
+- Community 615
+- Community 616
+- Community 617
+- Community 618
+- Community 619
+- Community 620
+- Community 621
+- Community 622
+- Community 623
+- Community 624
+- Community 625
+- Community 626
+- Community 627
+- Community 628
+- Community 629
+- Community 630
+- Community 631
+- Community 632
+- Community 633
+- Community 634
+- Community 635
+- Community 636
+- Community 637
+- Community 638
+- Community 639
+- Community 640
+- Community 641
+- Community 642
+- Community 643
+- Community 644
+- Community 645
+- Community 646
+- Community 647
+- Community 648
+- Community 649
+- Community 650
+- Community 651
+- Community 652
+- Community 653
+- Community 654
+- Community 655
+- Community 656
+- Community 657
+- Community 658
+- Community 659
+- Community 660
+- Community 661
+- Community 662
+- Community 663
+- Community 664
+- Community 665
+- Community 666
+- Community 667
+- Community 668
+- Community 669
+- Community 670
+- Community 671
+- Community 672
+- Community 673
+- Community 674
+- Community 675
+- Community 676
+- Community 677
+- Community 678
+- Community 679
+- Community 680
+- Community 681
+- Community 682
+- Community 683
+- Community 684
+- Community 685
+- Community 686
+- Community 687
+- Community 688
+- Community 689
+- Community 690
+- Community 691
+- Community 692
+- Community 693
+- Community 694
+- Community 695
+- Community 696
+- Community 697
+- Community 698
+- Community 699
+- Community 700
+- Community 701
+- Community 702
+- Community 703
+- Community 704
+- Community 705
+- Community 706
+- Community 707
+- Community 708
+- Community 709
+- Community 710
+- Community 711
+- Community 712
+- Community 713
+- Community 715
+- Community 716
+- Community 717
+- Community 718
+- Community 719
+- Community 720
+- Community 721
+- Community 722
+- Community 723
+- Community 724
+- Community 725
+- Community 726
+- Community 727
+- Community 728
+- Community 729
+- Community 730
+- Community 731
+- Community 732
+- Community 733
+- Community 734
+- Community 735
+- Community 736
+- Community 737
+- Community 738
+- Community 739
+- Community 740
+- Community 741
+- Community 742
+- Community 743
+- Community 744
+- Community 745
+- Community 746
+- Community 747
+- Community 748
+- Community 749
+- Community 750
+- Community 751
+- Community 752
+- Community 753
+- Community 754
+- Community 755
+- Community 756
+- Community 757
+- Community 758
+- Community 759
+- Community 760
+- Community 761
+- Community 762
+- Community 763
+- Community 764
+- Community 765
+- Community 766
+- Community 767
+- Community 768
+- Community 769
+- Community 770
+- Community 771
+- Community 772
+- Community 773
+- Community 774
+- Community 775
+- Community 776
+- Community 777
+- Community 778
+- Community 779
+- Community 780
+- Community 781
+- Community 782
+- Community 783
+- Community 784
+- Community 785
+- Community 786
+- Community 787
+- Community 788
+- Community 789
+- Community 790
+- Community 792
+- Community 793
+- Community 794
+- Community 795
+- Community 796
+- Community 797
+- Community 798
+- Community 799
+- Community 800
+- Community 801
+- Community 802
+- Community 803
+- Community 804
+- Community 805
+- Community 806
+- Community 807
+- Community 808
+- Community 809
+- Community 810
+- Community 811
+- Community 812
+- Community 813
+- Community 814
+- Community 815
+- Community 816
+- Community 817
+- Community 818
+- Community 819
+- Community 820
+- Community 821
+- Community 822
+- Community 823
+- Community 824
+- Community 825
+- Community 826
+- Community 827
+- Community 828
+- Community 829
+- Community 830
+- Community 831
+- Community 832
+- Community 833
+- Community 834
+- Community 835
+- Community 836
+- Community 837
+- Community 838
+- Community 839
+- Community 840
+- Community 841
+- Community 842
+- Community 843
+- Community 844
+- Community 845
+- Community 846
+- Community 847
+- Community 848
+- Community 849
+- Community 850
+- Community 852
+- Community 853
+- Community 854
+- Community 855
+- Community 856
+- Community 857
+- Community 858
+- Community 859
+- Community 860
+- Community 861
+- Community 862
+- Community 864
+- Community 865
+- Community 866
+- Community 867
+- Community 868
+- Community 869
+- Community 870
+- Community 871
+- Community 872
+- Community 873
+- Community 874
+- Community 875
+- Community 876
+- Community 877
+- Community 878
+- Community 879
+- Community 880
+- Community 881
+- Community 882
+- Community 883
+- Community 884
+- Community 885
+- Community 886
+- Community 887
+- Community 888
+- Community 889
+- Community 890
+- Community 891
+- Community 892
+- Community 893
+- Community 894
+- Community 895
+- Community 896
+- Community 898
+- Community 899
+- Community 900
+- Community 901
+- Community 902
+- Community 903
+- Community 904
+- Community 905
+- Community 907
+- Community 908
+- Community 909
+- Community 910
+- Community 911
+- Community 912
+- Community 913
+- Community 914
+- Community 915
+- Community 916
+- Community 917
+- Community 918
+- Community 919
+- Community 920
+- Community 921
+- Community 922
+- Community 923
+- Community 924
+- Community 925
+- Community 926
+- Community 927
+- Community 928
+- Community 929
+- Community 930
+- Community 931
+- Community 933
+- Community 936
+- Community 937
+- Community 938
+- Community 939
+- Community 940
+- Community 941
+- Community 942
+- Community 943
+- Community 944
+- Community 945
+- Community 946
+- Community 947
+- Community 948
+- Community 949
+- Community 950
+- Community 951
+- Community 952
+- Community 953
+- Community 954
+- Community 955
+- Community 956
+- Community 957
+- Community 958
+- Community 959
+- Community 960
+- Community 965
+- Community 967
+- Community 969
+- Community 973
+- Community 974
+- Community 975
+- Community 976
+- Community 977
+- Community 978
+- Community 979
+- Community 980
+- Community 981
+- Community 982
+- Community 983
+- Community 984
+- Community 985
+- Community 986
+- Community 987
+- Community 988
+- Community 989
+- Community 990
+- Community 991
+- Community 992
+- Community 993
+- Community 994
+- Community 995
+- Community 996
+- Community 997
+- Community 998
+- Community 999
+- Community 1000
+- Community 1001
+- Community 1002
+- Community 1003
+- Community 1004
+- Community 1005
+- Community 1006
+- Community 1007
 
 ## God Nodes (most connected - your core abstractions)
-1. `Id` - 290 edges
-2. `_` - 187 edges
-3. `IdConverter` - 122 edges
+1. `_` - 187 edges
+2. `Id` - 169 edges
+3. `IdConverter` - 107 edges
 4. `_` - 83 edges
-5. `Contest` - 66 edges
-6. `UtcTimestampConverter` - 66 edges
-7. `Link` - 65 edges
-8. `next-intl` - 56 edges
-9. `_` - 56 edges
+5. `UtcTimestampConverter` - 63 edges
+6. `Installation` - 63 edges
+7. `_` - 56 edges
+8. `Link` - 56 edges
+9. `next-intl` - 56 edges
 10. `promotion` - 52 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Key classes` --references--> `ApiHttpError`  [INFERRED]
+  packages/soar_score_api/README.md → apps/soar_score_web/src/lib/results/api.ts
 - `Interaction model (per the brief)` --references--> `ApiHttpError`  [INFERRED]
   plan/ui/contest-administration/design-analysis/ContestControlsAnalysis.md → apps/soar_score_web/src/lib/results/api.ts
-- `0. This is not the file the plan was written against` --references--> `State`  [INFERRED]
-  plan/research/gliderscore-mdb-import/findings.md → apps/soar_score_web/src/components/results/contest-search.tsx
-- `1. What the mapper consumes` --references--> `State`  [INFERRED]
-  plan/research/gliderscore-mdb-import/mapping-plan.md → apps/soar_score_web/src/components/results/contest-search.tsx
-- `5.3 `Pilots` -> `ParticipantProfile`` --references--> `State`  [INFERRED]
-  plan/research/gliderscore-mdb-import/mapping-plan.md → apps/soar_score_web/src/components/results/contest-search.tsx
-- `Decision` --references--> `FlightAttempt`  [INFERRED]
-  docs/adr/0009-f3k-tasks-and-attempts.md → apps/soar_score_web/src/lib/results/published-contest.ts
+- `Packages` --references--> `ContestStatus`  [INFERRED]
+  packages/soar_score_core/README.md → apps/soar_score_web/src/lib/results/contest-summary.ts
+- `soar_score_api` --references--> `ApiHttpError`  [INFERRED]
+  packages/soar_score_api/README.md → apps/soar_score_web/src/lib/results/api.ts
+- `Key types` --references--> `ContestStatus`  [INFERRED]
+  packages/soar_score_core/README.md → apps/soar_score_web/src/lib/results/contest-summary.ts
 
 ## Import Cycles
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Contest app report family sharing the report viewer frame** — docs_architecture_contest_app_architecture_report_viewer, docs_architecture_contest_app_architecture_standings_report, docs_architecture_contest_app_architecture_draw_matrix_report, docs_architecture_contest_app_architecture_pilot_cards_report, docs_architecture_contest_app_architecture_scoring_sheet_report [EXTRACTED 1.00]
-- **Vendored binary license set** — tools_gs_importer_gpl_3_0_text, tools_gs_importer_lgpl_2_1_text, tools_gs_importer_winpthreads_copying_notice [EXTRACTED 1.00]
-- **Release publish pipeline** — docs_releasing_git_tag_versioning, docs_releasing_release_notes_workflow, docs_deploying_release_triggered_deploy, docs_install_alpha_windows_alpha_zip, docs_releasing_hotfix_branch [EXTRACTED 1.00]
-- **Design palette rules reused across design system and email templates** — design_one_needle_rule, design_deep_orange_small_text, design_status_text_and_icon, apps_soar_score_server_email_readme_email_template_dark_mode [INFERRED 0.75]
-- **Sync cadence and API load control** — docs_sync_schedule_health_checks, docs_sync_schedule_sync_checks, docs_sync_schedule_web_revision_refresh, docs_deploy_api_fly_request_limits, docs_deploy_api_fly_public_read_cache [INFERRED 0.75]
-- **Windows sign-in and callback flow** — docs_auth0_setup_windows_callback_listener, docs_auth0_setup_session_renewal, docs_windows_installer_requirements_url_scheme, docs_environment_setup_contest_app_sign_in, docs_auth0_setup_api_audience [INFERRED 0.75]
-- **GliderScore restore pipeline pieces written in one competition operation** — docs_adr_0006_gliderscore_import_persistence_one_transaction_per_competition, docs_adr_0006_gliderscore_import_persistence_comparison_gate, docs_adr_0006_gliderscore_import_persistence_restore_attempt, docs_adr_0006_gliderscore_import_persistence_import_provenance_table, docs_adr_0006_gliderscore_import_persistence_identity_and_reimport [INFERRED 0.85]
-- **Invitation link lifecycle (24-hour validity, credential handling, email delivery)** — apps_soar_score_web_src_content_legal_privacy_invitation_link_security, apps_soar_score_web_src_content_legal_terms_invitation_links, apps_soar_score_server_email_readme_email_template_placeholders, apps_soar_score_server_email_invitation_email [INFERRED 0.85]
+- **Independent contest controls (lifecycle, scoring access, lock, hiding, publication)** — plan_architecture_requirements_contest_state_and_transitions_execution_lifecycle, plan_architecture_requirements_contest_state_and_transitions_scoring_access, plan_architecture_requirements_contest_state_and_transitions_administration_lock, plan_architecture_requirements_contest_state_and_transitions_results_hiding, plan_architecture_requirements_contest_state_and_transitions_publication_and_visibility [EXTRACTED 1.00]
+- **F3L and F5L GliderScore import chain** — S1_res_class_mapper, S1_res_score_mapper, S1_select_landing_table, S1_res_synthetic_fixture [EXTRACTED 1.00]
+- **Pilot score submission and review flow** — plan_ui_participant_scoring_participant_scoring_pilot_overview, plan_ui_participant_scoring_participant_scoring_entry_and_review, plan_ui_participant_scoring_participant_scoring_request_review, plan_ui_participant_scoring_participant_scoring_results [EXTRACTED 1.00]
+- **Public site spec family** — plan_ui_public_site_homepage, plan_ui_public_site_contest_search, plan_ui_public_site_view_contest, plan_ui_public_site_docs_help, plan_ui_public_site_support, plan_ui_public_site_contest_not_found [EXTRACTED 1.00]
+- **Publication projection extensions for re-flights and F3K attempts** — plan_data_model_entities_publication_projection_publicationprojection, plan_data_model_entities_publication_projection_re_flights_in_the_projection, plan_data_model_entities_publication_projection_f3k_tasks_and_attempts [EXTRACTED 1.00]
+- **Re-flight group creation transaction** — plan_data_model_entities_re_flight_reflight, plan_data_model_entities_re_flight_participant_reflightparticipant, plan_data_model_entities_round_group_roundgroup, plan_data_model_entities_score_placeholder_scoreplaceholder, plan_data_model_entities_round_round [EXTRACTED 1.00]
+- **Re-flight indicators across participant and public results** — plan_ui_participant_scoring_participant_scoring_reflights, plan_ui_public_site_view_contest_reflight_indicators, plan_ui_public_site_view_contest_team_scores, plan_ui_public_site_view_contest_flight_group_scores [EXTRACTED 1.00]
+- **RES scoring family (shared ResProfile and its types)** — plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_resprofile, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_f3lprofile, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_f5lprofile, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_resoptions, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_resflightresult, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_reszeroreason [EXTRACTED 1.00]
+- **RES system data shipped at sequence 5** — plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_system_f3l_f5l_profiles, plan_data_model_examples_disciplines_f3l_res_landing_tables, plan_implementation_f3l_f5l_1260_scoring_profiles_and_system_data_system_seed_sequence_5 [EXTRACTED 1.00]
+- **RES worked examples typed in the director form** — apps_soar_score_contest_test_server_res_scoring_embedded_test, plan_implementation_f3l_f5l_1262_director_entry_and_standings_f3l_worked_examples, plan_implementation_f3l_f5l_1262_director_entry_and_standings_f5l_worked_examples [EXTRACTED 1.00]
+- **RES zero conditions exclude each other** — plan_implementation_f3l_f5l_1262_director_entry_and_standings_zero_conditions, plan_implementation_f3l_f5l_1262_director_entry_and_standings_out_of_bounds, plan_implementation_f3l_f5l_1262_director_entry_and_standings_over_thirty_seconds_late, plan_implementation_f3l_f5l_1262_director_entry_and_standings_launch_limiter_invalid, plan_implementation_f3l_f5l_1262_director_entry_and_standings_late_landing [EXTRACTED 1.00]
+- **Score workflow facts (attempt, official version, placeholder, review)** — plan_data_model_entities_score_attempt_scoreattempt, plan_data_model_entities_official_score_officialscore, plan_data_model_entities_score_placeholder_scoreplaceholder, plan_data_model_entities_review_request_reviewrequest [EXTRACTED 1.00]
+- **Shared report frame (viewer, print flow, footer, result stamp)** — plan_ui_contest_administration_briefs_reports, plan_ui_contest_administration_briefs_reports_overall_standings, plan_ui_contest_administration_briefs_reports_draw_matrix, plan_ui_contest_administration_briefs_reports_scoring_sheet, plan_ui_contest_administration_briefs_reports_pilot_scoring_cards [EXTRACTED 1.00]
+- **Wizard setup for F3L and F5L contests** — plan_implementation_f3l_f5l_1261_create_contests_wizarddiscipline, plan_implementation_f3l_f5l_1261_create_contests_scoringsettings, plan_implementation_f3l_f5l_1261_create_contests_wizard_default_dropped_round, plan_implementation_f3l_f5l_1261_create_contests_contest_creator_defaults [EXTRACTED 1.00]
+- **Breaking sync release ordering** — docs_releasing_sync_compatibility, docs_adr_0008_res_scoring_profiles_shared_res_profile, docs_adr_0009_f3k_tasks_and_attempts_round_tasks [INFERRED 0.75]
+- **Disabled-with-reason control pattern** — plan_ui_contest_administration_briefs_matrix_disabled_reason_pattern, plan_ui_contest_administration_briefs_workspace_contest_controls, plan_ui_contest_administration_briefs_scoring_lock_scope [INFERRED 0.75]
+- **Duration discipline profiles with landing bonus tables** — plan_data_model_examples_disciplines_ales_ales_profile, plan_data_model_examples_disciplines_f3j_f3j_profile, plan_data_model_examples_disciplines_thermal_thermal_profile [INFERRED 0.75]
+- **F3K card marking and book-mode pad** — S17_book_mode, S17_marking_counting_attempts, S17_qr_code, S3_only_counting_attempts [INFERRED 0.75]
+- **F3L and F5L demo data and tests** — packages_soar_score_data_lib_seeding_demo_demo_contest_plan, packages_soar_score_data_lib_seeding_demo_demo_flight, packages_soar_score_data_lib_seeding_demo_demo_data_seeder, packages_soar_score_data_test_seeding_demo_res_scores_test, apps_soar_score_server_test_api_slice_demo_res_slice_test [INFERRED 0.75]
+- **F3L and F5L self-score form components** — apps_soar_score_self_score_lib_models_entry_context_entrycontext, apps_soar_score_self_score_lib_widgets_entry_score_entry_form, apps_soar_score_self_score_lib_widgets_review_review_form, apps_soar_score_self_score_lib_widgets_entry_time_hint, apps_soar_score_self_score_lib_services_score_components, apps_soar_score_self_score_lib_session_score_draft_store [INFERRED 0.75]
+- **GliderScore import pipeline** — plan_research_gliderscore_mdb_import_backend_plan_port_runner, plan_research_gliderscore_mdb_import_backend_plan_process_runner, plan_research_gliderscore_mdb_import_backend_plan_import_service, plan_research_gliderscore_mdb_import_backend_plan_import_endpoint [INFERRED 0.75]
+- **Re-flight rule set** — plan_business_requirements_flight_group_management_reflights_reflight_rules, plan_business_requirements_flight_group_management_reflights_random_draw_re_flight, plan_business_requirements_flight_group_management_reflights_re_fly_entire_group, plan_business_requirements_flight_group_management_reflights_re_flight_scoring [INFERRED 0.75]
+- **Breaking release gap components** — plan_implementation_f3l_f5l_1267_breaking_release_schema_8_floor, _github_workflows_deploy, _github_workflows_release_windows, plan_implementation_f3l_f5l_1267_breaking_release_store_certification_gap, plan_implementation_f3l_f5l_1267_breaking_release_sync_info_endpoint [INFERRED 0.75]
+- **Penalty kinds in scoring** — plan_architecture_requirements_discipline_scoring_flight_penalty, plan_architecture_requirements_discipline_scoring_cumulative_penalty, plan_business_requirements_disciplines_f3j_late_landing_penalty, plan_business_requirements_disciplines_f3k_penalty_table [INFERRED 0.80]
+- **Sync operations and intents** — plan_architecture_requirements_sync_protocol_sync_exchange, plan_architecture_requirements_sync_protocol_first_upload_operation, plan_architecture_requirements_sync_protocol_promote_score_operation, plan_architecture_requirements_sync_protocol_director_score_discard [INFERRED 0.80]
+- **Account lifecycle and guest claim flow** — plan_architecture_requirements_data_accounts_account_kinds, plan_business_requirements_accounts_guest_identity, plan_architecture_requirements_data_accounts_claiming, plan_architecture_requirements_data_accounts_deleting_account, plan_business_requirements_accounts_closing_an_account [INFERRED 0.85]
+- **Lifecycle and administration lock gating of edits** — plan_ui_contest_administration_briefs_workspace, plan_ui_contest_administration_briefs_configuration, plan_ui_contest_administration_briefs_participants, plan_ui_contest_administration_briefs_matrix, plan_ui_contest_administration_briefs_scoring [INFERRED 0.85]
+- **F3K round task flow across wizard, matrix, workspace and report** — S15_task_list_editor, S12_tasks_step_f3k, S11_round_tasks_f3k, S10_choose_tasks_card [INFERRED 0.85]
+- **F3K round task model** — plan_ui_participant_scoring_briefs_self_scoring_f3k_task_table, plan_ui_participant_scoring_briefs_self_scoring_f3k_task_header, plan_ui_participant_scoring_briefs_self_scoring_f3k_attempt_field, plan_ui_participant_scoring_briefs_self_scoring_f3k_task_description [INFERRED 0.85]
+- **F5J entry form rules** — plan_ui_participant_scoring_briefs_self_scoring_f5j_entry_form, plan_ui_participant_scoring_briefs_self_scoring_time_compact_input, plan_ui_participant_scoring_briefs_self_scoring_flight_penalty, plan_ui_participant_scoring_briefs_self_scoring_cumulative_penalty, plan_ui_participant_scoring_briefs_self_scoring_review_request, plan_ui_participant_scoring_briefs_self_scoring_submit_model [INFERRED 0.85]
+- **GliderScore restore flow** — docs_import_competitions_from_gliderscore_restore_import, docs_import_competitions_from_gliderscore_comparison_gate, docs_adr_0006_gliderscore_import_persistence_point_in_time_restore, docs_import_pilots_from_gliderscore_pilot_import [INFERRED 0.85]
+- **Ways a score becomes official** — plan_architecture_requirements_score_review_and_validity_state_official_state, plan_architecture_requirements_score_review_and_validity_state_automatic_acceptance, plan_architecture_requirements_score_review_and_validity_state_review_eligibility, plan_business_requirements_contest_configuration_scores_become_official [INFERRED 0.85]
+- **Score calculation pipeline** — plan_architecture_requirements_data_scores_and_results_calculation_pipeline, plan_architecture_requirements_data_scores_and_results_flight_penalty, plan_architecture_requirements_data_scores_and_results_cumulative_penalty, plan_architecture_requirements_data_disciplines_and_configuration_discipline_profile, plan_architecture_requirements_data_readme_calculation_pipeline [INFERRED 0.85]
+- **Score review and official decision flow** — plan_architecture_requirements_data_reviews_and_invitations_review_request, plan_business_requirements_score_review_requests_review_process, plan_architecture_requirements_data_scores_and_results_lock_hierarchy, plan_business_requirements_contest_configuration_scores_become_official [INFERRED 0.85]
+- **Shared duration scoring pipeline** — docs_shared_discipline_scoring_pipeline_plan_duration_scoring_profile, docs_shared_discipline_scoring_pipeline_plan_pipeline_plan, docs_adr_0008_res_scoring_profiles_shared_res_profile, docs_adr_0009_f3k_tasks_and_attempts_round_tasks [INFERRED 0.85]
 
-## Communities (1137 total, 94 thin omitted)
+## Communities (1009 total, 58 thin omitted)
 
-### Community 0 - "package:soar_score_data/soar_score_data.dart"
+### Community 0 - "Community 0"
 Cohesion: 0.01
-Nodes (353): AlreadyStoredError, StaleRevisionError, _EmptyRepository, _FakeRepository, DemoDataSeeder, account, inst, main (+345 more)
+Nodes (278): requireValidPenalties, acknowledgedAt, actionable, moot, mutation, open, props, RefusedMutation (+270 more)
 
-### Community 1 - "package:soar_score_api/soar_score_api.dart"
+### Community 1 - "Community 1"
 Cohesion: 0.01
-Nodes (280): SessionChangedError, DirectoryRateLimited, main, _pump, pumpAndSettle, pumpWidget, main, _pump (+272 more)
+Nodes (285): _FailingRepository, _NoResultsRepository, _RivalFirstSave, InvitationRepository, DemoDataSeeder, account, inst, main (+277 more)
 
-### Community 2 - "static const"
+### Community 2 - "Community 2"
 Cohesion: 0.01
-Nodes (270): requireValidPenalties, acknowledgedAt, actionable, moot, mutation, open, props, RefusedMutation (+262 more)
+Nodes (261): dir, file, writeAsString, writeGliderScoreFixtureFile, client, contestFromAnotherInstallation, dir, server (+253 more)
 
-### Community 3 - "package:soar_score_core/soar_score_core.dart"
-Cohesion: 0.00
-Nodes (381): ConfigurationProblem, of, defaultOf, DisciplineLabel, of, taskOf, createdByAnEarlierTry, storedReFlight (+373 more)
-
-### Community 4 - "recorded_score.dart"
-Cohesion: 0.03
-Nodes (59): append, currentForPlaceholder, currentForPlaceholders, findById, latestSetAtForContests, listForPlaceholder, OfficialScoreRepository, recordEntries (+51 more)
-
-### Community 5 - "api_client.dart"
+### Community 3 - "Community 3"
 Cohesion: 0.01
-Nodes (151): accountHistory, accountId, accountLinks, accountParticipations, accountTokenProvider, acknowledgeSubmissionConflict, activateInstallation, addModelLink (+143 more)
+Nodes (264): clientOf, id, main, serverWithReFlight, main, main, ann, json (+256 more)
 
-### Community 6 - "pages/participants_page.dart"
-Cohesion: 0.05
-Nodes (37): _applyUpdate, build, _checkedFor, _checking, _content, createState, _delete, didChangeDependencies (+29 more)
-
-### Community 7 - "configuration_page.dart"
-Cohesion: 0.04
-Nodes (44): _banners, build, _changed, _changedSections, _confirmLeave, _confirmSave, _content, ContestConfigurationPage (+36 more)
-
-### Community 8 - "report_viewer_page_test.dart"
+### Community 4 - "Community 4"
 Cohesion: 0.01
-Nodes (198): cancelled, _choose, core, drawn, lanes, main, matrix, params (+190 more)
+Nodes (218): main, main, main, request, catalog, entity, _Expected, files (+210 more)
 
-### Community 9 - "pilot_import_service.dart"
-Cohesion: 0.04
-Nodes (39): delete, findById, findByIds, listByEmail, listForOwner, ParticipantProfileRepository, save, saveAll (+31 more)
-
-### Community 10 - "String? get"
+### Community 5 - "Community 5"
 Cohesion: 0.01
-Nodes (178): GroupStatus, entityType, accountId, claimedAt, fromJson, id, props, toJson (+170 more)
+Nodes (240): enterText, _field, main, _pickRole, pumpAndSettle, _save, _saveEnabled, _status (+232 more)
 
-### Community 11 - "../support/acceptor_harness.dart"
+### Community 6 - "Community 6"
+Cohesion: 0.02
+Nodes (209): AccountHistoryEntryDto, AccountLinkDto, AccountParticipationDto, LinkCandidateContestDto, LinkCandidateDto, ActivateInstallationRequest, AddModelLinkRequest, AddParticipationRequest (+201 more)
+
+### Community 7 - "Community 7"
 Cohesion: 0.01
-Nodes (232): code, ForbiddenError, message, toString, code, message, statusCode, SyncRefusal (+224 more)
+Nodes (200): landingUnitLabel, main, _contest, fails, handle, _id, loader, main (+192 more)
 
-### Community 12 - "dart:async"
+### Community 8 - "Community 8"
 Cohesion: 0.01
-Nodes (173): closeWindowOrFallback, onClosed, _add, _blockedBy, _context, _drawnName, _drawnNames, ensureVisible (+165 more)
+Nodes (189): PlatformReportPrinter, installCloseWarning, main, cancelled, _choose, core, drawn, lanes (+181 more)
 
-### Community 13 - "package:soar_score_contest/l10n/app_localizations_en.dart"
+### Community 9 - "Community 9"
 Cohesion: 0.01
-Nodes (170): DrawSettings, main, _row, banner, l10n, main, server, store (+162 more)
+Nodes (175): ContestOpenAction, contestOpenPath, id, label, of, build, contest, RecentActivitySection (+167 more)
 
-### Community 14 - "publication_dialogs.dart"
-Cohesion: 0.11
-Nodes (19): build, confirmed, confirmMakePublic, confirmPublish, confirmRequestDelisting, contest, createState, _DelistDialog (+11 more)
+### Community 10 - "Community 10"
+Cohesion: 0.01
+Nodes (226): DirectoryLookupKeyDto, algorithmVersion, createdAt, createdBy, fairnessScore, firstRound, fromJson, id (+218 more)
 
-### Community 15 - "package:shelf/shelf.dart"
+### Community 11 - "Community 11"
+Cohesion: 0.01
+Nodes (189): _actionBlock, _blocker, build, _busy, _cancel, _cancelAttempts, _cancelFailed, _cancelFailures (+181 more)
+
+### Community 12 - "Community 12"
+Cohesion: 0.01
+Nodes (190): name, placedEverywhere, PlacementReport, result, zeroedRounds, code, normalizeCountry, participantCountries (+182 more)
+
+### Community 13 - "Community 13"
+Cohesion: 0.01
+Nodes (159): draftStoreOf, storedDraft, storeDraftFromEarlierRun, CompetitionImportController, MappedGliderScoreFile, l10n, main, workspace (+151 more)
+
+### Community 14 - "Community 14"
+Cohesion: 0.01
+Nodes (177): actionLabel, body, build, ConfigBanner, icon, info, onAction, title (+169 more)
+
+### Community 15 - "Community 15"
+Cohesion: 0.01
+Nodes (179): AcceptorHarness, assignmentId, MatrixSlot, participationId, contestId, harness, main, _meta (+171 more)
+
+### Community 16 - "Community 16"
+Cohesion: 0.01
+Nodes (160): build, _content, contestId, ContestPublicationPage, _ContestPublicationPageState, createState, data, didChangeDependencies (+152 more)
+
+### Community 17 - "Community 17"
+Cohesion: 0.01
+Nodes (150): _banners, build, _clearTasks, _confirmLeave, _create, _createAndDraw, _created, _createError (+142 more)
+
+### Community 18 - "Community 18"
 Cohesion: 0.02
 Nodes (150): addAccountClaimRoutes, service, addAccountRoutes, addAccountPreferencesRoutes, service, addConfigurationRoutes, _logger, recalculationService (+142 more)
 
-### Community 16 - "contest_workspace_invitations_test.dart"
+### Community 19 - "Community 19"
 Cohesion: 0.01
-Nodes (191): _contest, fails, handle, _id, loader, main, _pump, pumpAndSettle (+183 more)
+Nodes (155): claim, DriftRepository, findById, listForAccount, resolve, _store, DriftRepository, findById (+147 more)
 
-### Community 17 - "package:soar_score_contest/router.dart"
+### Community 20 - "Community 20"
 Cohesion: 0.01
-Nodes (166): _autumn, comp, false, finish, goToMainPage, import, importCompetitionsFromGliderScore, _key (+158 more)
+Nodes (156): AccountAliasRepository, claim, findById, listForAccount, resolve, assignmentId, toString, ContestConfigurationPresetRepository (+148 more)
 
-### Community 18 - "scoring_res_test.dart"
-Cohesion: 0.10
-Nodes (19): ensureVisible, enterText, _field, _first, _id, _key, _l10n, _land (+11 more)
-
-### Community 19 - "services.dart"
+### Community 21 - "Community 21"
 Cohesion: 0.01
-Nodes (70): CountingResults, FailingThenWorkingResults, ContestDetails, ContestScores, applyAction, auditEvents, _blankToNull, createContest (+62 more)
+Nodes (110): accountAliases, accountAliasRepository, accountRepository, accounts, auditEventRepository, configurations, contestConfigurationRevisionRepository, contestImportRepository (+102 more)
 
-### Community 20 - "workspace_facts_loader_test.dart"
+### Community 22 - "Community 22"
+Cohesion: 0.01
+Nodes (137): DrawSettings, main, _row, _choose, ensureVisible, main, pumpAndSettle, _source (+129 more)
+
+### Community 23 - "Community 23"
+Cohesion: 0.01
+Nodes (151): MatrixDraw, contest, draw, FinalizedDraw, numberedParticipations, placeholders, draw, FinalizedRedraw (+143 more)
+
+### Community 24 - "Community 24"
+Cohesion: 0.01
+Nodes (151): accountHistory, accountId, accountLinks, accountParticipations, accountTokenProvider, acknowledgeSubmissionConflict, activateInstallation, addModelLink (+143 more)
+
+### Community 25 - "Community 25"
+Cohesion: 0.01
+Nodes (142): contestParticipationId, fromJson, id, teamId, toJson, CancelReFlightRequest, fromJson, reason (+134 more)
+
+### Community 26 - "Community 26"
+Cohesion: 0.01
+Nodes (117): _draft, main, _f5j, main, main, derive, _facts, main (+109 more)
+
+### Community 27 - "Community 27"
+Cohesion: 0.01
+Nodes (151): assignments, FinalizedReFlight, group, participants, placeholders, reFlight, delete, findById (+143 more)
+
+### Community 28 - "Community 28"
+Cohesion: 0.01
+Nodes (156): scoredRounds, taskDisciplineName, taskRequest, tasks, tasksEditable, usesTasks, className, club (+148 more)
+
+### Community 29 - "Community 29"
+Cohesion: 0.01
+Nodes (142): appLocalizationDelegates, description, icon, label, SettingKind, build, DetailItem, DetailSectionCard (+134 more)
+
+### Community 30 - "Community 30"
+Cohesion: 0.01
+Nodes (122): areaChoicesKey, _decode, _encode, _AnyLocale, _AppLocalizationsXx, isSupported, load, main (+114 more)
+
+### Community 31 - "Community 31"
 Cohesion: 0.02
-Nodes (95): _event, main, _me, _other, t1, t2, main, _published (+87 more)
+Nodes (147): CompetitionImportPage, _CompetitionImportPageState, MatrixPage, _MatrixPageState, ReportViewerPage, _ReportViewerPageState, NewContestWizardPage, _NewContestWizardPageState (+139 more)
 
-### Community 21 - "draw_action_row.dart"
-Cohesion: 0.04
-Nodes (43): ReadinessSummary, ScoreCheckResult, RowStatus, build, inline, _line, MatrixReadinessPanel, onGoToMatrix (+35 more)
-
-### Community 22 - "score_preview.dart"
-Cohesion: 0.33
-Nodes (5): null, previewHeightPenalty, previewRawScore, profile, type
-
-### Community 23 - "List"
+### Community 32 - "Community 32"
 Cohesion: 0.01
-Nodes (171): code, normalizeCountry, participantCountries, trimmed, differences, fromProfile, fullName, optional (+163 more)
+Nodes (151): ScoreCheckResult, RowStatus, build, ContestStatusChip, field, _icon, label, state (+143 more)
 
-### Community 24 - "Widget"
+### Community 33 - "Community 33"
+Cohesion: 0.01
+Nodes (145): build, focusNode, onChanged, options, selected, SettingSegmented, build, _controller (+137 more)
+
+### Community 34 - "Community 34"
 Cohesion: 0.02
-Nodes (77): id, WorkspaceSection, AppWindowTitle, _AppWindowTitleState, build, child, createState, didUpdateWidget (+69 more)
+Nodes (134): createCurrentSchema, DatabaseProfile, groups, tableGroupByName, tablesFor, accountAliasesJsonColumns, accountId, claimedAt (+126 more)
 
-### Community 25 - "collapsible_areas_controller.dart"
-Cohesion: 0.05
-Nodes (36): _account, _accountChanged, _choices, dispose, _disposed, _generation, isOpen, load (+28 more)
-
-### Community 26 - "phase_4_setup.dart"
+### Community 35 - "Community 35"
 Cohesion: 0.01
-Nodes (318): binding, _contestName, end, _enterAlesFlight, id, inContest, _key, main (+310 more)
+Nodes (130): accountId, claimedAt, fromJson, id, props, toJson, accountId, createdAt (+122 more)
 
-### Community 27 - "Equatable"
+### Community 36 - "Community 36"
+Cohesion: 0.01
+Nodes (114): ConfigurationProblem, of, defaultOf, DisciplineLabel, of, taskOf, ConfigDrift, differences (+106 more)
+
+### Community 37 - "Community 37"
 Cohesion: 0.02
-Nodes (220): main, main, AccountHistoryEntryDto, AccountLinkDto, AccountParticipationDto, LinkCandidateContestDto, LinkCandidateDto, ActivateInstallationRequest (+212 more)
+Nodes (150): _accepted, adopted, after, _alreadyOpen, _approve, assignmentId, _audit, _authorityOf (+142 more)
 
-### Community 28 - "StatelessWidget"
-Cohesion: 0.02
-Nodes (138): build, ContestStatusChip, field, _icon, label, state, action, body (+130 more)
-
-### Community 29 - "new_contest_test_support.dart"
-Cohesion: 0.03
-Nodes (65): _authenticationArea, build, _check, createState, didChangeDependencies, dispose, _disposeCheck, identityCheck (+57 more)
-
-### Community 30 - "repositories/repository.dart"
+### Community 38 - "Community 38"
 Cohesion: 0.01
-Nodes (219): all, helper, helperId, pilot, pilotId, SystemRoles, teamManager, teamManagerId (+211 more)
+Nodes (132): GliderScoreFileFacts, PilotImportController, build, _chip, columns, CompetitionColumns, CompetitionImportRow, _completed (+124 more)
 
-### Community 31 - "models/id.dart"
+### Community 39 - "Community 39"
 Cohesion: 0.01
-Nodes (115): entityId, entityType, toString, entityId, entityType, toString, assignmentId, toString (+107 more)
+Nodes (117): copiesPilots, CopyMode, description, label, selectedPilots, usesSource, description, effect (+109 more)
 
-### Community 32 - "soar_score_core.dart"
-Cohesion: 0.02
-Nodes (29): buffer, format0, formatJsonRecord, formatTextRecord, subscription, toString, write, AccountAliasRepository (+21 more)
-
-### Community 33 - "review_supersession_applier_test.dart"
-Cohesion: 0.06
-Nodes (26): change, contestId, director, inst, main, placeholderId, requester, review (+18 more)
-
-### Community 34 - "ValueChanged"
-Cohesion: 0.01
-Nodes (125): build, focusNode, onChanged, options, selected, SettingSegmented, build, focusNode (+117 more)
-
-### Community 35 - "scoring_controller.dart"
+### Community 40 - "Community 40"
 Cohesion: 0.01
 Nodes (139): activate, activeId, adopted, _applyPublicWarning, _applyQueued, _applySaved, batchLimit, _beginWrite (+131 more)
 
-### Community 36 - "glider_score_restore_builder.dart"
+### Community 41 - "Community 41"
 Cohesion: 0.02
-Nodes (97): assignments, FinalizedReFlight, group, participants, placeholders, reFlight, assignments, group (+89 more)
+Nodes (116): DrawFormCheck, GridSlot, MatrixGridModel, MoveTarget, TeamMarker, ReFlightDetail, build, FindFilterBar (+108 more)
 
-### Community 37 - "participant_directory_entry.dart"
-Cohesion: 0.11
-Nodes (17): accountId, city, club, country, createdAt, emailVisibleToDirectors, faiNumber, firstName (+9 more)
+### Community 42 - "Community 42"
+Cohesion: 0.01
+Nodes (79): apiBase, armed, armFailNextWrite, main, main, appKey, main, pump (+71 more)
 
-### Community 38 - "workspace_page.dart"
+### Community 43 - "Community 43"
 Cohesion: 0.03
-Nodes (46): _announce, _announcement, _body, build, _content, _contest, contestId, ContestWorkspacePage (+38 more)
+Nodes (98): Getting Started, soar_score_self_score, soar_score_web, disciplines, errors, Group score modes (Raw, Normalized, Time), Recalculation change classifier and calculation version, ResProfile shared F3L and F5L scoring (+90 more)
 
-### Community 39 - "contest_archive_service_test.dart"
+### Community 44 - "Community 44"
+Cohesion: 0.02
+Nodes (36): _capture, GliderScoreImportService, importFile, _isMdb, rowCap, _validateRequested, _country, droppedColumns (+28 more)
+
+### Community 45 - "Community 45"
+Cohesion: 0.01
+Nodes (125): acceptedPayload, competingPayload, createdAt, entityId, entityType, id, OpenConflict, props (+117 more)
+
+### Community 46 - "Community 46"
+Cohesion: 0.02
+Nodes (115): BootstrapFailurePage, _BootstrapFailurePageState, build, createState, error, onQuit, _openExternal, _openSupport (+107 more)
+
+### Community 47 - "Community 47"
+Cohesion: 0.01
+Nodes (132): acknowledgedConflicts, acknowledgeRequests, acknowledgeStatus, app, _authority, _authorityText, _automatic, _automaticAttempt (+124 more)
+
+### Community 48 - "Community 48"
+Cohesion: 0.02
+Nodes (89): ADR 0002: Score entry layout for the contest administration app, Consequences, Context, Decision, Existing Scores, Moving to a Different Round, RC Soar Score - Flight Group Management - Move Pilot, Signed-in pilot access and directory lookup (#545, #652) (+81 more)
+
+### Community 49 - "Community 49"
+Cohesion: 0.02
+Nodes (101): all, helper, helperId, pilot, pilotId, SystemRoles, teamManager, teamManagerId (+93 more)
+
+### Community 50 - "Community 50"
+Cohesion: 0.02
+Nodes (113): club, copiesIn, directory, email, emailVisible, local, name, ParticipantCandidate (+105 more)
+
+### Community 51 - "Community 51"
+Cohesion: 0.02
+Nodes (127): achievableMaxSize, added, awaitingResponse, canFinalize, choice, chose, claimBlock, counted (+119 more)
+
+### Community 52 - "Community 52"
+Cohesion: 0.02
+Nodes (105): base64Url, constantTimeEquals, diff, embeddedGuard, generateEmbeddedSecret, left, random, _refuse (+97 more)
+
+### Community 53 - "Community 53"
+Cohesion: 0.02
+Nodes (104): Auth0UserProfileSource, main, sourceFor, AccountPrincipalResolver, accounts, identities, _logger, profiles (+96 more)
+
+### Community 54 - "Community 54"
+Cohesion: 0.02
+Nodes (103): closeWindowOrFallback, onClosed, accountA, accountB, acting, auth, contestOfA, dir (+95 more)
+
+### Community 55 - "Community 55"
+Cohesion: 0.02
+Nodes (117): generation, lease, owner, SyncPin, contestId, contests, endDate, location (+109 more)
+
+### Community 56 - "Community 56"
+Cohesion: 0.02
+Nodes (113): isPartial, late, message, outcome, removed, RemoveResult, RowOutcome, RowState (+105 more)
+
+### Community 57 - "Community 57"
+Cohesion: 0.02
+Nodes (115): accountsJsonColumns, archivedAt, createdAt, customConstraints, email, emailVerified, firstName, id (+107 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.02
+Nodes (108): classification, contest, CopySource, discipline, email, name, options, pilots (+100 more)
+
+### Community 59 - "Community 59"
+Cohesion: 0.02
+Nodes (98): channel, setTitle, WindowTitleChannel, _check, main, _openMenu, openRow, original (+90 more)
+
+### Community 60 - "Community 60"
+Cohesion: 0.02
+Nodes (91): _bar, build, _c, _cancel, _confirmDiscard, _content, _controller, createState (+83 more)
+
+### Community 61 - "Community 61"
+Cohesion: 0.02
+Nodes (42): CountingResults, FailingThenWorkingResults, ContestDetails, applyAction, auditEvents, _blankToNull, createContest, getContest (+34 more)
+
+### Community 62 - "Community 62"
+Cohesion: 0.02
+Nodes (112): addPilots, api, _contestId, createContest, main, _pad, _participationId, _pilots (+104 more)
+
+### Community 63 - "Community 63"
+Cohesion: 0.02
+Nodes (105): _, dirty, DrawFormTasks, drawn, firstRound, isEmpty, lastRound, missing (+97 more)
+
+### Community 64 - "Community 64"
+Cohesion: 0.02
+Nodes (107): DirectoryUpdates, FakeUpdates, client, enterField, _fillSam, _l10n, main, _open (+99 more)
+
+### Community 65 - "Community 65"
+Cohesion: 0.02
+Nodes (102): attempts, flightPenalty, flightPoints, from, fromJson, heightPenalty, landingBonus, lateLanding (+94 more)
+
+### Community 66 - "Community 66"
+Cohesion: 0.02
+Nodes (86): id, control, fragment, fromFragment, WorkspaceControlTarget, WorkspaceControl, ArchiveControlCard, build (+78 more)
+
+### Community 67 - "Community 67"
+Cohesion: 0.02
+Nodes (93): _FailsToStoreResults, delete, findByDedupeKey, findById, findByIds, installSystemRole, links, listByEmail (+85 more)
+
+### Community 68 - "Community 68"
 Cohesion: 0.03
-Nodes (66): StubContestRepository, ContestConfigurationService, apply, f5jId, main, now, rejects, revision (+58 more)
+Nodes (79): main, main, main, main, _tests, main, _tests, main (+71 more)
 
-### Community 40 - "auth_callback_pages.dart"
-Cohesion: 0.09
-Nodes (19): CollapsibleAreasInherited, collapsibleAreasOf, authCallbackDonePage, authCallbackErrorPage, authCallbackRejectedPage, charset, class, _escape (+11 more)
-
-### Community 41 - "stub_repository.dart"
+### Community 69 - "Community 69"
 Cohesion: 0.02
-Nodes (61): accountAliases, accountAliasRepository, accountRepository, accounts, auditEventRepository, configurations, contestConfigurationRevisionRepository, contestImportRepository (+53 more)
+Nodes (96): EngineAppSync, accountScope, AppSync, available, dismissRefusals, openConflicts, refresh, refreshable (+88 more)
 
-### Community 42 - "scores_service.dart"
+### Community 70 - "Community 70"
 Cohesion: 0.02
-Nodes (149): _accepted, adopted, after, _alreadyOpen, _approve, assignmentId, _audit, _authorityOf (+141 more)
+Nodes (78): emptyRounds, _random, replaceableRounds, suggest, TaskSuggester, issues, ScoringValidationError, toString (+70 more)
 
-### Community 43 - "scoring_sheet_support.dart"
-Cohesion: 0.08
-Nodes (22): derive, discipline, enteredScore, _facts, filters, groupSizes, lanes, letterLandscapeBody (+14 more)
-
-### Community 44 - "wizard_step_list.dart"
-Cohesion: 0.04
-Nodes (45): build, caption, _Dot, onSelect, step, steps, total, WizardDotStepper (+37 more)
-
-### Community 45 - "publication_projection_builder.dart"
-Cohesion: 0.01
-Nodes (129): findById, findForPlaceholder, FlightResultRepository, listForContest, listForParticipation, listForRound, replaceForContest, replaceResultsForContest (+121 more)
-
-### Community 46 - "scoring_test_support.dart"
-Cohesion: 0.02
-Nodes (131): acknowledgedConflicts, acknowledgeRequests, acknowledgeStatus, app, _authority, _authorityText, _automatic, _automaticAttempt (+123 more)
-
-### Community 47 - "draw_form_panel.dart"
-Cohesion: 0.01
-Nodes (126): MatrixPageData, _, allows, blockKind, blockRound, firstRound, firstUnscored, fromQuery (+118 more)
-
-### Community 48 - "results_control_card.dart"
-Cohesion: 0.02
-Nodes (72): ActivityFacts, id, WorkspaceControl, ActivityEntryTile, _actor, build, contest, entry (+64 more)
-
-### Community 49 - "soar_score_data/lib/repositories/official_score_repository.dart"
-Cohesion: 0.05
-Nodes (31): _GatedOfficialScores, _GatedSlots, append, _audits, _check, currentForPlaceholder, currentForPlaceholders, DriftRepository (+23 more)
-
-### Community 50 - "participant_link_service.dart"
-Cohesion: 0.02
-Nodes (93): AccountRepository, applyProfile, claimProfileRefresh, findByEmail, findById, findDeletedUser, releaseUnverifiedEmail, save (+85 more)
-
-### Community 51 - "../../l10n/app_localizations.dart"
-Cohesion: 0.02
-Nodes (99): description, effect, icon, models, note, ParticipantOption, title, continuation (+91 more)
-
-### Community 52 - "participants_controller.dart"
-Cohesion: 0.02
-Nodes (100): add, addFailure, _addIds, addNeedsRoom, adminLocked, andList, _andList, apiErrorTextOf (+92 more)
-
-### Community 53 - "DateTime"
-Cohesion: 0.02
-Nodes (104): contests, endDate, id, LinkCandidate, LinkCandidateContest, name, pilotName, startDate (+96 more)
-
-### Community 54 - "stand_in_report.dart"
-Cohesion: 0.05
-Nodes (36): PlatformReportPrinter, canPrint, canSavePdf, capabilities, lastSavedName, NotWiredReportPrinter, orientationLabel, pageCount (+28 more)
-
-### Community 55 - "late_placement_service.dart"
-Cohesion: 0.01
-Nodes (137): ContestParticipationRepository, delete, findById, listForContest, listForProfile, listForProfiles, listForRole, save (+129 more)
-
-### Community 56 - "score_row_tile.dart"
+### Community 71 - "Community 71"
 Cohesion: 0.02
 Nodes (102): MarkOfficialSkip, actions, active, _bandFor, block, _border, build, _caption (+94 more)
 
-### Community 57 - "soar_score_core/lib/repositories/repository.dart"
+### Community 72 - "Community 72"
 Cohesion: 0.02
-Nodes (49): accountAliasRepository, accountIdentityRepository, accountPublicProfileRepository, accountRepository, auditEventRepository, contestConfigurationPresetRepository, contestConfigurationRevisionRepository, contestImportRepository (+41 more)
+Nodes (98): ContestArchiveBuild, ContestArchiveImport, ContestArchiveTables, contestId, ContestImportReceipt, ownerAccountId, restoredAt, rowCount (+90 more)
 
-### Community 58 - "director_review_decision_slice_test.dart"
-Cohesion: 0.05
-Nodes (39): api, assignmentOf, assignments, auditCount, code, contestAction, _contestId, decide (+31 more)
-
-### Community 59 - "Map"
+### Community 73 - "Community 73"
 Cohesion: 0.02
-Nodes (115): checked, CheckInput, components, count, entered, field, findings, isClean (+107 more)
+Nodes (73): allowedOrigins, answer, buildParticipantHandler, context, false, _flightOf, _isReviewRequest, json (+65 more)
 
-### Community 60 - "workspace_layout_plan_test.dart"
-Cohesion: 0.17
-Nodes (10): _ac, _at, _ck, _ct, _fc, _iv, main, _ns (+2 more)
+### Community 74 - "Community 74"
+Cohesion: 0.02
+Nodes (96): build, child, ClientUpdateGate, _ClientUpdateGateState, ClientUpdatePage, createState, _dismissed, onContinue (+88 more)
 
-### Community 61 - "reports_page.dart"
+### Community 75 - "Community 75"
+Cohesion: 0.02
+Nodes (93): AccountRepository, applyProfile, claimProfileRefresh, findByEmail, findById, findDeletedUser, releaseUnverifiedEmail, save (+85 more)
+
+### Community 76 - "Community 76"
 Cohesion: 0.03
-Nodes (54): build, compact, _content, contestId, ContestReportsPage, _ContestReportsPageState, createState, didChangeDependencies (+46 more)
+Nodes (71): _key, main, _advanced, _backToContestList, _details, _detailsToggle, _fairness, main (+63 more)
 
-### Community 62 - "participant_editor_page.dart"
-Cohesion: 0.04
-Nodes (39): _bar, build, _c, _cancel, _confirmDiscard, _content, _controller, createState (+31 more)
+### Community 77 - "Community 77"
+Cohesion: 0.02
+Nodes (85): main, client, contestId, expected, _exportAllPages, _ids, main, merged (+77 more)
 
-### Community 63 - "standings_report.dart"
-Cohesion: 0.05
-Nodes (28): StandingsReportData, check, fact, facts, full, l10n, partial, partly (+20 more)
+### Community 78 - "Community 78"
+Cohesion: 0.02
+Nodes (98): ADR 0008: Shared scoring for F3L and F5L, Alternatives considered, Consequences, Context, Decision, Compared with the rules documents (2026-12-22), Discipline final check (ALES, F3J, F5J, Thermal Duration, F3L, F5L), Hosted checks (needs a person with network access) (+90 more)
 
-### Community 64 - "pilot_cards_page_body.dart"
+### Community 79 - "Community 79"
+Cohesion: 0.02
+Nodes (75): ales, codes, main, main, main, rules, main, attempts (+67 more)
+
+### Community 80 - "Community 80"
+Cohesion: 0.02
+Nodes (97): api, assignments, _contestId, handler, main, _pad, _participationId, _pilots (+89 more)
+
+### Community 81 - "Community 81"
+Cohesion: 0.02
+Nodes (100): add, addFailure, _addIds, addNeedsRoom, adminLocked, andList, _andList, apiErrorTextOf (+92 more)
+
+### Community 82 - "Community 82"
 Cohesion: 0.03
-Nodes (55): CardGeometry, _DashedCirclePainter, _box, build, _cell, columns, contestLine, _fallbackL10n (+47 more)
+Nodes (78): SubmittedScore, accepted, enterText, entryContext, main, overviewLoads, pilotOverview, pumpAndSettle (+70 more)
 
-### Community 65 - "bool get"
+### Community 83 - "Community 83"
 Cohesion: 0.02
-Nodes (109): scoredRounds, taskDisciplineName, taskRequest, tasks, tasksEditable, usesTasks, fields, label (+101 more)
+Nodes (87): binding, _contestName, end, _enterAlesFlight, id, inContest, _key, main (+79 more)
 
-### Community 66 - "README.md (root repository overview)"
+### Community 84 - "Community 84"
+Cohesion: 0.02
+Nodes (80): profileMismatchGuard, fault, handler, main, reached, send, account, main (+72 more)
+
+### Community 85 - "Community 85"
+Cohesion: 0.02
+Nodes (78): _read, reportOptionsKeyFor, values, null, previewHeightPenalty, previewRawScore, profile, type (+70 more)
+
+### Community 86 - "Community 86"
+Cohesion: 0.02
+Nodes (78): ADR 0001: Use Auth0 as the identity provider, Consequences, Context, Decision, ADR 0003: Managed hosting for release 1, Consequences, Context, Decision (+70 more)
+
+### Community 87 - "Community 87"
+Cohesion: 0.02
+Nodes (88): findActiveForParticipation, findByClientMutationId, findById, findByProtectedCredential, findIdByDeliveryMessageId, latestIssuedAtForContests, listForContest, listForParticipation (+80 more)
+
+### Community 88 - "Community 88"
+Cohesion: 0.02
+Nodes (75): ApiClientInherited, PublicationClientInherited, AppModeInherited, AppModeNotifier, appModeOf, enterOfflineMode, exitOfflineMode, _isOfflineMode (+67 more)
+
+### Community 89 - "Community 89"
 Cohesion: 0.03
-Nodes (59): soar_score_contest README (contest director app), soar_score_self_score README (Flutter boilerplate, no product detail), Auth0 as identity provider processor, Post Draw Scenarios, RC Soar Score Business Requirements, Completed, Configuration, Initialization (+51 more)
+Nodes (83): groupNumber, pending, ProgressLag, props, roundOrdinal, scored, total, SoarScoreDatabase (+75 more)
 
-### Community 67 - "new_contest_wizard_page.dart"
+### Community 91 - "Community 91"
 Cohesion: 0.02
-Nodes (75): _banners, build, _clearTasks, _confirmLeave, _create, _createAndDraw, _created, _createError (+67 more)
+Nodes (78): contestName, flight, group, hasIndicators, hasNoLandingBonus, hasReviewHold, isReFlightGroup, latestRound (+70 more)
 
-### Community 68 - "int?"
+### Community 92 - "Community 92"
 Cohesion: 0.02
-Nodes (110): generation, lease, owner, ActivityEntry, ActivityKind, actorId, at, byYou (+102 more)
+Nodes (59): appMode, _areas, bootstrap, build, collapsibleAreas, connectivity, createState, didChangeAppLifecycleState (+51 more)
 
-### Community 69 - "landing_detail_pane.dart"
-Cohesion: 0.12
-Nodes (13): build, LandingDetailPane, lockedReason, onBack, onCopy, onDelete, view, build (+5 more)
+### Community 93 - "Community 93"
+Cohesion: 0.03
+Nodes (66): exportContestForSupport, exportContestToFile, absent, _Discipline, _disciplines, _limiter, name, offset (+58 more)
 
-### Community 70 - "v7_postgres.sql"
-Cohesion: 0.05
-Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
+### Community 94 - "Community 94"
+Cohesion: 0.02
+Nodes (73): build, logoAsset, message, mode, StartupSplashApp, StartupSplashPage, AttentionItem, NeedsAttention (+65 more)
 
-### Community 71 - "report_viewer_controller.dart"
+### Community 95 - "Community 95"
 Cohesion: 0.02
 Nodes (83): actionLabel, _busy, _changed, clearNotice, client, contestId, _currentFilters, _currentFiltersFor (+75 more)
 
-### Community 72 - "_"
+### Community 96 - "Community 96"
+Cohesion: 0.07
+Nodes (56): AdvancedConfigurationPage(), generateMetadata(), ContestWorkspacePage(), generateMetadata(), ContestsAndScoresPage(), metadata, generateMetadata(), GettingStartedContestsPage() (+48 more)
+
+### Community 97 - "Community 97"
 Cohesion: 0.02
-Nodes (126): achievableMaxSize, added, awaitingResponse, canFinalize, choice, chose, claimBlock, counted (+118 more)
+Nodes (61): _announce, _announcement, _body, build, _content, _contest, contestId, ContestWorkspacePage (+53 more)
 
-### Community 73 - "SliceClient"
+### Community 98 - "Community 98"
 Cohesion: 0.02
-Nodes (85): addPilots, api, _contestId, createContest, main, _pad, _participationId, _pilots (+77 more)
+Nodes (93): task(), Core options, Dependencies the service enforces, Not options, Public Update Mode, Public update mode and synced changes, Round Tasks, Scores Become Official (+85 more)
 
-### Community 74 - "acceptor_move_test.dart"
-Cohesion: 0.06
-Nodes (29): DriftSyncAcceptorStore, _GatedStore, assignments, buildContestArchive, contestId, decidedMutationsFor, findInstallationForUpdate, findMutation (+21 more)
-
-### Community 75 - "public_update_service.dart"
-Cohesion: 0.01
-Nodes (146): AccountPublicProfileRepository, findById, findForAccount, save, append, AuditEventRepository, findById, listForContest (+138 more)
-
-### Community 76 - "contest-search.tsx"
-Cohesion: 0.04
-Nodes (53): accent, body, display, metadata, RootLayout(), viewport, generateMetadata(), HomePage() (+45 more)
-
-### Community 77 - "draw_import_draft.dart"
-Cohesion: 0.02
-Nodes (92): alreadyDrawn, assignmentCount, AssignmentDraft, assignments, classNotSupported, code, competitionMissing, contestId (+84 more)
-
-### Community 78 - "package:soar_score_api_handlers/soar_score_api_handlers.dart"
-Cohesion: 0.03
-Nodes (69): FailNextWrite, fault, handler, main, reached, send, _GuestOpensBetweenAttempts, account (+61 more)
-
-### Community 79 - "handlers.dart"
+### Community 99 - "Community 99"
 Cohesion: 0.02
 Nodes (44): api, app, AuthMiddleware, buildApiHandler, corsAllowedOrigins, handlers, _logger, publicSiteBaseUrl (+36 more)
 
-### Community 80 - "restore_plan.dart"
+### Community 100 - "Community 100"
 Cohesion: 0.02
-Nodes (93): ReFlightParticipantRole, allZeroFlight, classNotSupported, code, compId, completedByDefault, compNo, components (+85 more)
+Nodes (86): BufferedAcceptorTransaction, DriftSyncAcceptorStore, _DriftSyncAcceptorTransaction, acceptedAfter, acceptedMutationsFor, appendAudit, assignment, buildContestArchive (+78 more)
 
-### Community 81 - "standing-cells.tsx"
-Cohesion: 0.27
-Nodes (16): OverallResultsTable(), ResultsLegend(), GroupLink(), markSymbol, PilotCells(), PilotHeaderCells(), PlaceCell(), retiredSymbol (+8 more)
-
-### Community 82 - "pilot_link_review_test.dart"
-Cohesion: 0.04
-Nodes (41): AccountClaimError, code, message, toString, BackendOnlyError, entityType, toString, kind (+33 more)
-
-### Community 83 - "contest_import_plan.dart"
+### Community 101 - "Community 101"
 Cohesion: 0.02
-Nodes (87): ContestImportDraft, accountId, actual, any, changes, code, comparisonFailed, CompetitionAlreadyImported (+79 more)
+Nodes (80): SelectionOrigin, components, contestId, entityType, fromJson, id, props, reason (+72 more)
 
-### Community 84 - "v3_postgres.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 85 - "v3_sqlite.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 86 - "v4_postgres.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 87 - "v4_sqlite.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 88 - "v5_postgres.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 89 - "v5_sqlite.sql"
-Cohesion: 0.05
-Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
-
-### Community 90 - "contest_configuration_page_test.dart"
-Cohesion: 0.04
-Nodes (35): _confirmSave, ensureVisible, _l10n, main, _pump, pumpAndSettle, pumpWidget, row (+27 more)
-
-### Community 91 - "account_page_test.dart"
+### Community 102 - "Community 102"
 Cohesion: 0.02
-Nodes (91): accountLinks, auth, contests, deleteOwnDirectory, endAccountLink, ended, endError, endGate (+83 more)
+Nodes (71): AppLog, _acting, apiClient, appActiveChanged, _appLog, appSync, _auth, authSession (+63 more)
 
-### Community 92 - "recording_http_client.dart"
-Cohesion: 0.25
-Nodes (6): _AbortAwareClient, close, recorder, RecordingHttpClient, send, _TimedClient
-
-### Community 93 - "scrub_gliderscore_pilots.dart"
+### Community 103 - "Community 103"
 Cohesion: 0.02
-Nodes (88): _abort, collect, comma, comp, compact, _competitionEdgeCases, _competitionFixtures, _competitionIntegrityCases (+80 more)
+Nodes (84): calculationVersion, computedAt, configRevisionId, contestId, contestParticipationId, creditedRoundId, cumulativePenalty, customConstraints (+76 more)
 
-### Community 94 - "package:soar_score_sync/soar_score_sync.dart"
-Cohesion: 0.03
-Nodes (62): contestPushes, countsAsSynced, laptop, main, rename, server, serverName, spoil (+54 more)
-
-### Community 95 - "generate_licences.dart"
+### Community 104 - "Community 104"
 Cohesion: 0.02
-Nodes (87): _addText, applies, _asset, b, _build, byName, bytes, c (+79 more)
+Nodes (81): contestId, contestModelLinksJsonColumns, contestParticipationId, contestSpecificIdentifier, id, manufacturer, modelCatalogId, modelId (+73 more)
 
-### Community 96 - "dart:io"
-Cohesion: 0.01
-Nodes (291): dir, file, writeAsString, writeGliderScoreFixtureFile, LocalAccountClaimer, NativePreferences, NativeSync, EmbeddedServer (+283 more)
-
-### Community 97 - "contest_import_draft.dart"
+### Community 105 - "Community 105"
 Cohesion: 0.02
-Nodes (85): classesDisabledDropped, classification, classNotSupportedYet, classOutOfScope, classUnknown, code, competitionDirector, CompetitionImportDraft (+77 more)
+Nodes (92): alreadyDrawn, assignmentCount, AssignmentDraft, assignments, classNotSupported, code, competitionMissing, contestId (+84 more)
 
-### Community 98 - "page_banner.dart"
+### Community 106 - "Community 106"
 Cohesion: 0.02
-Nodes (101): actionIcon, actionLabel, build, ConfigNote, ConfigNoteTone, icon, noteId, onAction (+93 more)
+Nodes (85): Sync payload contract pins, Database schema snapshots, Version 4 upgrade and release compatibility, Version 5 upgrade and release compatibility, Version 6 upgrade and release compatibility, Version 7 upgrade and release compatibility, Schema version 8 upgrade (F5L discipline type), Version 8 upgrade and release compatibility (+77 more)
 
-### Community 99 - "flight_result.dart"
-Cohesion: 0.03
-Nodes (62): calculationVersion, computedAt, configRevisionId, contestId, contestParticipationId, creditedRoundId, cumulativePenalty, flightPenaltyPoints (+54 more)
-
-### Community 100 - "contest_exchange.dart"
-Cohesion: 0.06
-Nodes (31): available, basename, bytes, canImport, contestId, contestName, counts, current (+23 more)
-
-### Community 101 - "linked_participation.dart"
-Cohesion: 0.08
-Nodes (25): CandidateContest, city, contest, contests, country, endDateTime, firstName, host (+17 more)
-
-### Community 102 - "native_bootstrap.dart"
-Cohesion: 0.03
-Nodes (61): AppLog, _acting, apiClient, appActiveChanged, _appLog, appSync, _auth, authSession (+53 more)
-
-### Community 103 - "support/matrix_test_support.dart"
-Cohesion: 0.03
-Nodes (76): _actor, assignment, assignmentId, base, brightness, _cancelled, cancelRequests, cancelStatus (+68 more)
-
-### Community 104 - "flight_results_table.dart"
-Cohesion: 0.02
-Nodes (140): contestId, ContestModelLinks, contestModelLinksJsonColumns, contestParticipationId, contestSpecificIdentifier, id, manufacturer, modelCatalogId (+132 more)
-
-### Community 105 - "invitation_email_service.dart"
-Cohesion: 0.03
-Nodes (62): findActiveForParticipation, findByClientMutationId, findById, findByProtectedCredential, findIdByDeliveryMessageId, InvitationRepository, latestIssuedAtForContests, listForContest (+54 more)
-
-### Community 106 - "scoring_steps.dart"
-Cohesion: 0.02
-Nodes (78): anyRow, before, BeforeSave, built, _built, builtRowNames, closeHistory, counts (+70 more)
-
-### Community 107 - "submission_review_slice_test.dart"
-Cohesion: 0.09
-Nodes (22): api, assignments, contestAction, _contestId, _goodScore, handler, invitationId, main (+14 more)
-
-### Community 108 - "demo_contest_plan.dart"
-Cohesion: 0.07
-Nodes (27): all, city, classes, configured, decidedReviews, DemoContestPlan, disciplineProfileId, drawn (+19 more)
-
-### Community 109 - "profile_bound_sync_engine_test.dart"
-Cohesion: 0.06
-Nodes (29): accountA, acting, applied, applier, apply, applyAggregate, _conflictGate, conflictRequests (+21 more)
-
-### Community 110 - "v7_sqlite.sql"
+### Community 107 - "Community 107"
 Cohesion: 0.05
 Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 111 - "Link"
-Cohesion: 0.09
-Nodes (52): AdvancedConfigurationPage(), generateMetadata(), ContestWorkspacePage(), generateMetadata(), ContestsAndScoresPage(), metadata, generateMetadata(), GettingStartedContestsPage() (+44 more)
-
-### Community 112 - "v2_postgres.sql"
-Cohesion: 0.06
-Nodes (79): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+71 more)
-
-### Community 113 - "v2_sqlite.sql"
-Cohesion: 0.06
-Nodes (79): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+71 more)
-
-### Community 114 - "public_publication.dart"
-Cohesion: 0.09
-Nodes (21): calculation, calculationVersion, contest, disciplineType, matrix, participants, projectionRevision, props (+13 more)
-
-### Community 115 - "account_profile_refresher_test.dart"
+### Community 108 - "Community 108"
 Cohesion: 0.05
-Nodes (41): Auth0UserProfileSource, AccountPrincipalResolver, UserProfileSource, accounts, fetch, fetches, identities, main (+33 more)
+Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 116 - "contest-search.tsx"
-Cohesion: 0.09
-Nodes (37): DocsLayout(), ContestsPage(), DocsNav(), current(), item(), guidesTopics, helpTopics, Topic (+29 more)
-
-### Community 117 - "ScoringValidationError"
-Cohesion: 0.03
-Nodes (53): ScoringValidationError, ales, codes, main, main, main, rules, attempts (+45 more)
-
-### Community 118 - "v1_postgres.sql"
-Cohesion: 0.06
-Nodes (77): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+69 more)
-
-### Community 119 - "v1_sqlite.sql"
-Cohesion: 0.06
-Nodes (77): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+69 more)
-
-### Community 120 - "Object?"
-Cohesion: 0.04
-Nodes (42): _PopWhileIdle, ensure, find, findGate, id, linkedAccount, linkedSubject, preferences (+34 more)
-
-### Community 121 - "landing_connectivity_test.dart"
-Cohesion: 0.03
-Nodes (56): apiClient, _client, close, _closed, _exposedClient, found, main, remoteApiClient (+48 more)
-
-### Community 122 - "contests_page_test.dart"
-Cohesion: 0.03
-Nodes (61): accessToken, gate, switchTo, user, E2eAuthSession, calls, _contest, contests (+53 more)
-
-### Community 123 - "setting_keys.dart"
+### Community 109 - "Community 109"
 Cohesion: 0.05
-Nodes (39): allowBackToBack, city, classes, country, decimalPlaces, disciplinePrefix, drawMode, drop1 (+31 more)
+Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 124 - "score_submit_test.dart"
-Cohesion: 0.02
-Nodes (101): SubmittedScore, accepted, enterText, entryContext, main, overviewLoads, pilotOverview, pumpAndSettle (+93 more)
-
-### Community 125 - "participant_views.dart"
-Cohesion: 0.03
-Nodes (77): access, _accessOf, all, allowsRestart, assignment, assignmentId, attemptKeys, attempts (+69 more)
-
-### Community 126 - "IconData"
-Cohesion: 0.02
-Nodes (76): description, icon, label, SettingKind, build, error, icon, MoveBanner (+68 more)
-
-### Community 127 - "contest_list.dart"
-Cohesion: 0.02
-Nodes (105): dateRangeText, day, format, full, monthDay, _adjustment, adjustments, cannot (+97 more)
-
-### Community 128 - "scoring_sheet_table_view.dart"
+### Community 110 - "Community 110"
 Cohesion: 0.05
-Nodes (32): ScoringSheetLayout, ScoringSheetPage, build, _fallbackL10n, _l10nOf, layout, number, page (+24 more)
+Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 129 - "VoidCallback?"
-Cohesion: 0.01
-Nodes (122): ParticipantReview, AttentionItem, NeedsAttention, actionLabel, body, build, ConfigBanner, icon (+114 more)
-
-### Community 130 - "data-model/README.md"
-Cohesion: 0.06
-Nodes (20): Entity documents, Implementation & Tests, RC Soar Score Architecture - Data Model, Invitation, Review request, Reviews and Invitations, Calculation results, Cumulative penalty (+12 more)
-
-### Community 131 - "scoring_page.dart"
-Cohesion: 0.02
-Nodes (60): _body, build, _cancelling, _cancelReFlight, _changed, _changeLock, _checkDiscardRefusals, _checkingDiscardRefusals (+52 more)
-
-### Community 132 - "participant_links_slice_test.dart"
+### Community 111 - "Community 111"
 Cohesion: 0.05
-Nodes (39): account, api, attemptActors, auditActors, clock, column, contestAction, _contestId (+31 more)
+Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 133 - "participant_submission.dart"
-Cohesion: 0.03
-Nodes (70): accountId, alsoVisibleOwners, authority, mutationMetadata, Principal, principalContextKey, principalOf, props (+62 more)
-
-### Community 134 - "revision_app_sync.dart"
+### Community 112 - "Community 112"
 Cohesion: 0.05
-Nodes (38): _accountScope, activeChanged, available, _check, _checkedAt, _checkOne, close, _closed (+30 more)
+Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
 
-### Community 135 - "matrix_page.dart"
+### Community 113 - "Community 113"
 Cohesion: 0.02
-Nodes (85): _actionBlock, _blocker, build, _busy, _cancel, _cancelAttempts, _cancelFailed, _cancelFailures (+77 more)
+Nodes (73): ProgressSummary, build, detail, list, listWidth, MasterDetail, MasterDetailPaneBuilder, showDetail (+65 more)
 
-### Community 136 - "participant_editor_controller.dart"
-Cohesion: 0.03
-Nodes (64): _adopt, _afterSave, _appliedEntry, _applyEntryFields, applyReview, attention, attentionNow, backFromReview (+56 more)
-
-### Community 137 - "sync_engine.dart"
-Cohesion: 0.03
-Nodes (66): acknowledgeRefusals, _applier, _applyOrdered, _bumpRevision, _capabilitiesReadAt, _controller, _config, _dataRevision (+58 more)
-
-### Community 138 - "soar_score_contest/lib/app.dart"
-Cohesion: 0.03
-Nodes (46): appMode, _areas, bootstrap, build, collapsibleAreas, connectivity, createState, didChangeAppLifecycleState (+38 more)
-
-### Community 139 - "contest_draft.dart"
-Cohesion: 0.04
-Nodes (49): city, copyMode, copyWith, country, discipline, draw, drawSettings, endDate (+41 more)
-
-### Community 140 - "participant_handlers.dart"
-Cohesion: 0.04
-Nodes (27): allowedOrigins, answer, buildParticipantHandler, context, false, _flightOf, _isReviewRequest, json (+19 more)
-
-### Community 141 - "sns_verifier.dart"
-Cohesion: 0.04
-Nodes (38): allowsUrl, arn, _certificateKey, _certificates, client, host, _logger, _maxCachedCertificates (+30 more)
-
-### Community 142 - "report_sheet_area.dart"
+### Community 114 - "Community 114"
 Cohesion: 0.05
-Nodes (40): _breakHeight, build, color, createState, _Dashes, dimmed, dispose, _gap (+32 more)
+Nodes (91): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+83 more)
 
-### Community 143 - "discipline_profiles_table.dart"
-Cohesion: 0.04
-Nodes (41): config, ContestConfigurationPresets, contestConfigurationPresetsJsonColumns, createdAt, description, disciplineProfileId, id, landingTableId (+33 more)
+### Community 115 - "Community 115"
+Cohesion: 0.05
+Nodes (91): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+83 more)
 
-### Community 144 - "package:soar_score_ui_storage/soar_score_ui_storage.dart"
-Cohesion: 0.01
-Nodes (125): button, descendant, flipToggle, radioValue, segmentedValue, settingField, tapRadio, tapSegment (+117 more)
-
-### Community 145 - "report_viewer_page.dart"
-Cohesion: 0.03
-Nodes (47): _banners, _body, build, _buildPage, child, _closeOrGoBack, _confirmPrint, _content (+39 more)
-
-### Community 146 - "pilot_invitations.dart"
-Cohesion: 0.04
-Nodes (52): canHaveInvitation, canHaveListInvitation, cannotSend, client, contestId, count, current, dismissSent (+44 more)
-
-### Community 147 - "contest/participants_page.dart"
-Cohesion: 0.03
-Nodes (48): _addFromDirectory, _addNew, _addProfile, _body, build, _changed, _confirmLeave, contestId (+40 more)
-
-### Community 148 - "support_handler.dart"
+### Community 116 - "Community 116"
 Cohesion: 0.02
-Nodes (78): allowedHostnames, client, deadline, secret, siteverifyDeadline, siteverifyUri, supportTurnstileAction, _tokenCodes (+70 more)
+Nodes (73): main, open, requests, save, type, l10n, main, open (+65 more)
 
-### Community 149 - "re_flight.dart"
-Cohesion: 0.03
-Nodes (59): ReFlightType, achievableMaxSize, algorithmVersion, cancelledAt, cancelledBy, cancelReason, _checkOutcome, configRevisionId (+51 more)
-
-### Community 150 - "re_flight_draw_page.dart"
-Cohesion: 0.03
-Nodes (61): _addBySearch, _blocked, _blockText, _body, build, _changed, _client, _confirmation (+53 more)
-
-### Community 151 - "soar_score_contest/lib/router.dart"
-Cohesion: 0.03
-Nodes (49): accountSyncPath, base, buildAppRouter, competitionImportPath, configurationGuard, contestActivityPath, contestConfigurationPath, contestIdFor (+41 more)
-
-### Community 152 - "competition_import.dart"
+### Community 117 - "Community 117"
 Cohesion: 0.02
 Nodes (85): anyImported, apply, _applyContests, backToCompetitions, backToFile, backToPilots, cancelReading, canConfirm (+77 more)
 
-### Community 153 - "shell_status_panel.dart"
-Cohesion: 0.03
-Nodes (47): ChecklistItem, SetupChecklist, build, child, ContestShell, _ContestShellState, createState, _focusLink (+39 more)
-
-### Community 154 - "PublishedContest"
-Cohesion: 0.04
-Nodes (57): DetailValue(), FlightGroupTable(), flightRowId(), headings(), render(), row(), text(), ReFlightDetail() (+49 more)
-
-### Community 155 - "pilot_models_dialog_test.dart"
+### Community 118 - "Community 118"
 Cohesion: 0.02
-Nodes (81): _check, enterText, main, pumpAndSettle, _remove, _search, _searchAndPick, tap (+73 more)
+Nodes (73): dateRangeText, day, format, full, monthDay, build, _capitalized, contest (+65 more)
 
-### Community 156 - "draw_matrix_layout.dart"
+### Community 119 - "Community 119"
+Cohesion: 0.02
+Nodes (84): action, api, _contestId, contestMarkers, main, _participationId, postgresMissing, _profileId (+76 more)
+
+### Community 120 - "Community 120"
+Cohesion: 0.02
+Nodes (86): classesDisabledDropped, classification, classNotSupportedYet, classOutOfScope, classUnknown, code, competitionDirector, CompetitionImportDraft (+78 more)
+
+### Community 121 - "Community 121"
 Cohesion: 0.03
-Nodes (53): alignRight, DrawMatrixColumn, DrawMatrixColumnId, DrawMatrixTextMeter, id, minNameWidth, minWrapWidth, plan (+45 more)
+Nodes (72): append, AuditEventRepository, findById, listForContest, listForPublication, systemPublishRevisions, PublicationPublisher, publish (+64 more)
 
-### Community 157 - "configuration_sections.dart"
+### Community 122 - "Community 122"
 Cohesion: 0.05
-Nodes (35): ConfigurationDraft, build, ConfigSaveBar, draft, _errorSummary, onDiscard, onSave, onShowError (+27 more)
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
 
-### Community 158 - "score_row_draft.dart"
+### Community 123 - "Community 123"
+Cohesion: 0.05
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
+
+### Community 124 - "Community 124"
+Cohesion: 0.05
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
+
+### Community 125 - "Community 125"
+Cohesion: 0.05
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
+
+### Community 126 - "Community 126"
+Cohesion: 0.05
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
+
+### Community 127 - "Community 127"
+Cohesion: 0.05
+Nodes (89): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+81 more)
+
+### Community 128 - "Community 128"
+Cohesion: 0.05
+Nodes (57): Body(), DetailValue(), FlightGroupTable(), flightRowId(), headings(), render(), row(), text() (+49 more)
+
+### Community 129 - "Community 129"
 Cohesion: 0.02
-Nodes (83): describe, _english, ScoreComponentsText, _asEntered, _baseline, canRevert, _changed, confirmZero (+75 more)
+Nodes (85): allZeroFlight, classNotSupported, code, compId, completedByDefault, compNo, components, contentHash (+77 more)
 
-### Community 159 - "contest_importer.dart"
-Cohesion: 0.03
-Nodes (72): appVersion, _collectDirectorRows, ContestExporter, _db, diagnostics, export, ExportSource, installationId (+64 more)
-
-### Community 160 - "score_entry_form.dart"
-Cohesion: 0.03
-Nodes (59): _accept, _acceptedLine, _alreadyThere, _bannerKey, build, _clearOverflightRefusal, _components, contestId (+51 more)
-
-### Community 161 - "pilot_import.dart"
-Cohesion: 0.03
-Nodes (70): _answered, answersChanged, _applied, apply, bytes, cancelReading, canChooseAgain, changedDuringReview (+62 more)
-
-### Community 162 - "int get"
+### Community 130 - "Community 130"
 Cohesion: 0.02
-Nodes (95): director, E2eDatabase, _includeLocalTables, profileTables, repository, seedE2eDatabase, entityType, id (+87 more)
+Nodes (88): _abort, collect, comma, comp, compact, _competitionEdgeCases, _competitionFixtures, _competitionIntegrityCases (+80 more)
 
-### Community 163 - "web_bootstrap.dart"
-Cohesion: 0.03
-Nodes (50): AppSyncInherited, appSyncOf, sync, updateShouldNotify, apiClient, appActiveChanged, AppBootstrap, appSync (+42 more)
+### Community 131 - "Community 131"
+Cohesion: 0.02
+Nodes (87): _addText, applies, _asset, b, _build, byName, bytes, c (+79 more)
 
-### Community 164 - "participants_page_support.dart"
-Cohesion: 0.03
-Nodes (59): _actor, _add, addFailure, addFailureCode, addFailureMessage, additions, _addModel, app (+51 more)
+### Community 132 - "Community 132"
+Cohesion: 0.02
+Nodes (57): apiAudience, auth0Domain, corsAllowedOrigins, describe, environmentKeys, invitationSecret, latestClientVersion, logFormat (+49 more)
 
-### Community 165 - "api_self_score_repository.dart"
-Cohesion: 0.01
-Nodes (167): acceptInvitation, _accessReason, accountLinks, _alreadyLinked, _answerCandidate, ApiSelfScoreRepository, _attempts, claimInvitation (+159 more)
-
-### Community 166 - "api.ts"
-Cohesion: 0.18
-Nodes (14): ContestLayout(), generateMetadata(), ContestContext, ContestContextValue, ContestProvider(), ApiHttpError, fetchPublication(), getJson() (+6 more)
-
-### Community 167 - "soar_score_data/lib/repositories/account_repository.dart"
-Cohesion: 0.07
-Nodes (24): applyProfile, byId, claim, claimProfileRefresh, findByEmail, findById, findDeletedUser, listForAccount (+16 more)
-
-### Community 168 - "double get"
-Cohesion: 0.03
-Nodes (75): FlightOutcome, AlesFlightResult, flightPenalty, flightPoints, heightPenalty, landingBonus, lateLanding, latePenalty (+67 more)
-
-### Community 169 - "import_provenance.dart"
-Cohesion: 0.06
-Nodes (35): canonicalSourceKeys, contestDedupeKey, contestEntityType, contestId, contestScoresEntityType, dedupeKey, entityType, entityTypes (+27 more)
-
-### Community 170 - "soar_score_data/lib/repositories/repository.dart"
-Cohesion: 0.03
-Nodes (64): _FailsToStoreResults, flightResults, listAsOfRound, listForContest, listForRound, noSuchMethod, participationStandings, replaceForContest (+56 more)
-
-### Community 172 - "participants_page_directory_test.dart"
-Cohesion: 0.04
-Nodes (42): main, applied, AppliedCall, apply, applyResults, check, checkedIds, checkResults (+34 more)
-
-### Community 173 - "participants_step.dart"
-Cohesion: 0.04
-Nodes (47): _add, _addAll, _addFromDirectory, _addNew, _applyDirectoryUpdate, _autoCheck, _banners, build (+39 more)
-
-### Community 174 - "official_results_test.dart"
-Cohesion: 0.04
-Nodes (39): groupResults, main, _NoBonusRepository, _pump, pumpAndSettle, pumpWidget, repository, group (+31 more)
-
-### Community 175 - "State"
-Cohesion: 0.01
-Nodes (248): _HomePageState, LandingPage, _LandingPageState, ContestOpenAction, contestOpenPath, id, label, of (+240 more)
-
-### Community 176 - "recalculation_view.dart"
+### Community 133 - "Community 133"
 Cohesion: 0.03
 Nodes (75): attempts, F3kFlightResult, flightPenalty, landingBonus, nonDroppable, outcome, props, rawScore (+67 more)
 
-### Community 177 - "participant_entry_dto.dart"
-Cohesion: 0.05
-Nodes (42): allowsMotorRestart, assignmentId, dependsOn, description, fields, flight, fromJson, group (+34 more)
-
-### Community 178 - "next_step_widget_support.dart"
-Cohesion: 0.03
-Nodes (59): MatrixServer, _action, actionGate, actionPublicUpdateWarning, actions, cardTitle, _coded, configurationStatus (+51 more)
-
-### Community 179 - "embedded_server.dart"
+### Community 134 - "Community 134"
 Cohesion: 0.02
-Nodes (72): _answer, appScheme, _appUrl, _callback, _clip, _handle, _logger, _maxValueLength (+64 more)
+Nodes (80): _a, main, _plan, _task, _actor, assignment, assignmentId, base (+72 more)
 
-### Community 180 - "participant_cells.dart"
-Cohesion: 0.04
-Nodes (37): ParticipantRowNote, avatar, checkbox, classification, columnsFor, editing, emailCell, height (+29 more)
+### Community 135 - "Community 135"
+Cohesion: 0.03
+Nodes (78): access, contestId, guestAccountId, invitationId, mutationMetadata, ParticipantPrincipal, participantPrincipalContextKey, participantPrincipalOf (+70 more)
 
-### Community 181 - "startup_splash_test.dart"
-Cohesion: 0.06
-Nodes (16): main, main, enabled, fail, host, main, pending, setEnabled (+8 more)
-
-### Community 182 - "api_self_score_repository_test.dart"
-Cohesion: 0.04
-Nodes (40): _client, main, _signedIn, _CountingRepository, invitationLink, linkFails, loads, main (+32 more)
-
-### Community 183 - "support_config.dart"
-Cohesion: 0.07
-Nodes (23): environmentKeys, MailConfig, mode, parse, productionFlyApp, sesCredentials, allowedHostnames, _dummyTurnstileSecret (+15 more)
-
-### Community 184 - "sync_acceptor_store.dart"
+### Community 136 - "Community 136"
 Cohesion: 0.02
-Nodes (88): findById, findOpen, InstallationActivationRepository, listForContest, listForInstallation, remove, save, findById (+80 more)
+Nodes (72): AccountPublicProfileRepository, findById, findForAccount, save, append, findByClientMutationId, findById, findByIds (+64 more)
 
-### Community 185 - "v8_postgres.sql"
-Cohesion: 0.05
-Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
-
-### Community 186 - "re_flight_participant.dart"
-Cohesion: 0.04
-Nodes (39): claimBlock, exclusion, fromJson, group, maximumSize, of, participationId, pilots (+31 more)
-
-### Community 187 - "soar_score_contest/integration_test/journey/journey.dart"
-Cohesion: 0.06
-Nodes (31): _apiBase, binding, _clock, contestName, demoPilots, directoryPilot, directoryPilotFai, finish (+23 more)
-
-### Community 188 - "drift_unit_of_work.dart"
-Cohesion: 0.05
-Nodes (31): apply, applyAggregate, _db, derivedEntityTypes, _isUnwindableLocalMove, _mutations, _predecessorMoveFailed, _reconcileCurrentAttempt (+23 more)
-
-### Community 189 - "account_bound_sync_gateway.dart"
-Cohesion: 0.06
-Nodes (33): AccountBoundSyncGateway, acting, _check, exchange, firstUpload, _inner, InspectionDataError, InspectionGuardedSyncGateway (+25 more)
-
-### Community 190 - "v8_sqlite.sql"
-Cohesion: 0.05
-Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
-
-### Community 191 - "static const double"
-Cohesion: 0.03
-Nodes (57): ProgressSummary, build, detail, list, listWidth, MasterDetail, MasterDetailPaneBuilder, showDetail (+49 more)
-
-### Community 192 - "errors/scoring_validation_error.dart"
-Cohesion: 0.03
-Nodes (74): _, AlesOptions, fromMap, groupScore, props, targetTime, DurationRules, flightPoints (+66 more)
-
-### Community 193 - "submission_review.dart"
-Cohesion: 0.04
-Nodes (52): accepted, actorId, actorName, actorParticipationId, assignmentId, at, attempt, attemptId (+44 more)
-
-### Community 194 - "static const int"
-Cohesion: 0.06
-Nodes (26): assignmentId, fromJson, items, maxItems, PromoteGroupItem, PromoteGroupRequest, rawExpectedScoreRevision, rawSourceAttemptId (+18 more)
-
-### Community 195 - "account_principal_resolver.dart"
-Cohesion: 0.08
-Nodes (18): accounts, identities, _logger, profiles, _refresher, _register, resolve, AccountProfileRefresher (+10 more)
-
-### Community 196 - "activity_log_reader.dart"
-Cohesion: 0.05
-Nodes (36): entries, entryOf, failed, _kindOf, none, of, props, shown (+28 more)
-
-### Community 197 - "pilot_cards_data.dart"
-Cohesion: 0.07
-Nodes (24): CardRow, CountedFlight, CountedFlights, group, hasLanes, invitations, lane, loadCounted (+16 more)
-
-### Community 198 - "report_spec.dart"
-Cohesion: 0.05
-Nodes (41): actionLabel, barePageMargins, body, changesOf, check, client, contestId, data (+33 more)
-
-### Community 199 - "setting_field.dart"
-Cohesion: 0.06
-Nodes (26): SettingDef, dispose, FieldRegistry, _focus, focusNode, reveal, rowKey, _rows (+18 more)
-
-### Community 200 - "phase_10_disciplines.dart"
-Cohesion: 0.03
-Nodes (63): exportContestForSupport, exportContestToFile, absent, _Discipline, _disciplines, _limiter, name, offset (+55 more)
-
-### Community 201 - "app_connectivity.dart"
-Cohesion: 0.05
-Nodes (40): _apiLastError, _apiLastSuccessfulAt, _apiPollTimer, _apiProbeInFlight, _apiStatus, _assumeOnline, _client, _defaultInitialPollInterval (+32 more)
-
-### Community 202 - "viewer_panel.dart"
-Cohesion: 0.03
-Nodes (59): defaultNote, forLocale, hashCode, _height, label, _letterCountries, operator, orientation (+51 more)
-
-### Community 203 - "v9_postgres.sql"
-Cohesion: 0.05
-Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
-
-### Community 204 - "participant_overview_dto.dart"
-Cohesion: 0.03
-Nodes (64): copyWith, decimalPlaces, defaultsFor, DropPolicy, firstDrop, fromOptions, groupScoreMode, label (+56 more)
-
-### Community 205 - "matrix_assignments_table.dart"
-Cohesion: 0.05
-Nodes (36): acknowledgedAt, assignmentId, contestId, contestParticipationId, customConstraints, drawPosition, excludedReason, id (+28 more)
-
-### Community 206 - "soar_score_self_score/lib/main.dart"
-Cohesion: 0.04
-Nodes (49): Auth0WebSession, Auth0WindowsSession, _auth, AuthEpoch, boundToken, _changed, close, _closed (+41 more)
-
-### Community 207 - "server.dart"
-Cohesion: 0.06
-Nodes (25): buildApiHandler, corsAllowedOrigins, createServerHandler, invitations, linkBase, serverDisplayName, serverName, serverVersion (+17 more)
-
-### Community 208 - "enum_values.dart"
-Cohesion: 0.04
-Nodes (51): accountKindValues, accountStatusValues, activationKindValues, adminLockValues, assignmentTypeValues, auditActionValues, auditOutcomeValues, authorityValues (+43 more)
-
-### Community 209 - "v9_sqlite.sql"
-Cohesion: 0.05
-Nodes (92): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+84 more)
-
-### Community 210 - "_"
-Cohesion: 0.05
-Nodes (37): _, classesEnabled, configDrift, configurationRevision, contest, decimalPlaces, defaultStandingsRound, derive (+29 more)
-
-### Community 211 - "re_flight_draw_draft.dart"
-Cohesion: 0.04
-Nodes (49): achievableSize, addRandom, canChoose, candidates, canGrow, cannotBeFilled, canRemove, canShrink (+41 more)
-
-### Community 212 - "_"
-Cohesion: 0.04
-Nodes (43): _, activity, completedAt, configDrift, configuration, configurationProblem, contest, currentGroup (+35 more)
-
-### Community 213 - "v6_postgres.sql"
-Cohesion: 0.05
-Nodes (91): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+83 more)
-
-### Community 214 - "participant_access.dart"
-Cohesion: 0.06
-Nodes (27): access, actingParticipation, actor, contest, contestId, created, credential, guestAccountId (+19 more)
-
-### Community 215 - "native_sync.dart"
-Cohesion: 0.04
-Nodes (41): _accountChanged, accountClaimed, _accountId, _acting, appActiveChanged, appSync, _changes, close (+33 more)
-
-### Community 216 - "review_request.dart"
-Cohesion: 0.05
-Nodes (38): ReviewRequestState, ReviewRequesterKind, baseScoreRevision, _checkDecision, clientMutationId, contestId, decisionActorId, decisionMessage (+30 more)
-
-### Community 217 - "pilot_account_finder.dart"
-Cohesion: 0.04
-Nodes (44): _adopts, _ambiguous, answered, busy, choose, _chosen, chosenCount, contested (+36 more)
-
-### Community 218 - "pilot_import_dialog.dart"
+### Community 137 - "Community 137"
 Cohesion: 0.02
-Nodes (90): BootstrapFailurePage, _BootstrapFailurePageState, build, createState, error, onQuit, _openExternal, _openSupport (+82 more)
+Nodes (77): action, actorId, authority, baseRevision, entityId, entityType, fromEvent, fromJson (+69 more)
 
-### Community 219 - "discipline_profile.dart"
-Cohesion: 0.08
-Nodes (20): DisciplineCategory, ProfileStatus, category, createdAt, createdBy, defaultLandingTableId, defaultOptions, description (+12 more)
-
-### Community 220 - "account_sessions_slice_test.dart"
-Cohesion: 0.06
-Nodes (34): account, api, attemptActors, bearer, claim, clock, column, confirmByEmail (+26 more)
-
-### Community 221 - "director_api.dart"
-Cohesion: 0.04
-Nodes (56): action, advanceClock, alesProfileId, api, _apiBase, assignments, awardReFlight, _base (+48 more)
-
-### Community 222 - "pilot_round_card.dart"
-Cohesion: 0.04
-Nodes (45): PilotReFlight, build, changed, ChangedLabel, label, style, all, build (+37 more)
-
-### Community 223 - "app_log.dart"
-Cohesion: 0.09
-Nodes (20): _appender, attach, checkInterval, close, defaultKeptFiles, defaultMaxBytes, directory, _file (+12 more)
-
-### Community 224 - "url_scheme_registrar_test.dart"
-Cohesion: 0.05
-Nodes (33): AuthCallbackListener, start, stop, AuthCallbackServer, _BusyListener, _key, main, _now (+25 more)
-
-### Community 225 - "publication_identity.dart"
-Cohesion: 0.04
-Nodes (42): contestRevision, delistPending, fromJson, isKnown, isPublished, needsSignIn, notPublished, pendingDelist (+34 more)
-
-### Community 226 - "score_history_dialog.dart"
-Cohesion: 0.08
-Nodes (19): build, byPilot, entry, _EntryTile, landings, latePenaltyPoints, ScoreHistoryDialog, title (+11 more)
-
-### Community 227 - "score_history.dart"
+### Community 138 - "Community 138"
 Cohesion: 0.02
-Nodes (79): SelectionOrigin, components, contestId, entityType, fromJson, id, props, reason (+71 more)
+Nodes (72): PilotReFlight, ScoreReviewRequest, build, busy, ContestCard, dates, location, name (+64 more)
 
-### Community 228 - "contest-administration/README.md"
+### Community 139 - "Community 139"
 Cohesion: 0.03
-Nodes (57): Deliverables, Design brief: Landings page (landing tables) — Soar Score (Contest Administration app), New landing table form, Page layout, Rules the design must respect, States, Table detail (detail pane), Table list (master pane) (+49 more)
+Nodes (69): DelistRequestRepository, findById, findLatestForPublication, findPendingForPublication, listByState, listForPublication, save, saveWithAudit (+61 more)
 
-### Community 229 - "refly_move_dialog.dart"
+### Community 140 - "Community 140"
 Cohesion: 0.05
-Nodes (36): ScoringPageData, _attempted, build, _choose, client, _close, _content, createState (+28 more)
+Nodes (46): accent, body, display, metadata, RootLayout(), viewport, HomePage(), BrandLockup() (+38 more)
 
-### Community 230 - "pilot_cards_options.dart"
-Cohesion: 0.07
-Nodes (25): _byName, check, chosen, defaults, eligible, forced, hasScores, help (+17 more)
-
-### Community 231 - "standings_table_view.dart"
-Cohesion: 0.05
-Nodes (36): StandingsLayout, StandingsPageSpec, StandingsFormat, build, _fallbackL10n, format, _l10nOf, layout (+28 more)
-
-### Community 232 - "support-form.tsx"
-Cohesion: 0.04
-Nodes (45): SupportPage(), errorCode(), normalizeSupportEmail(), postSupport(), retryAfterSeconds(), RetryReason, SubmitOutcome, supportEndpoint (+37 more)
-
-### Community 233 - "buildApiHandler routing table factory"
-Cohesion: 0.05
-Nodes (42): Contest participants page and late placements, Discard score from the scoring row menu, Draw Matrix report printed as Flight Matrix, Pilot invitations via PilotInvitationSession, Directory-aware participant editor, System-scope participants manager, Pilot Scoring Cards report with invitation QR codes, Re-flight group selection and drawn group flow (+34 more)
-
-### Community 234 - "acceptor_promotion_race_test.dart"
-Cohesion: 0.03
-Nodes (59): RecalculationService, _RecordingRecalculation, _ThrowingRecalculation, activate, contestId, _CountingRecalculation, findForAssignmentForUpdate, harness (+51 more)
-
-### Community 235 - "discipline_forms_test.dart"
-Cohesion: 0.05
-Nodes (37): _ales, answers, _canSubmit, _chooseGood, decimals, _entry, entryContext, _f3j (+29 more)
-
-### Community 236 - "v6_sqlite.sql"
-Cohesion: 0.05
-Nodes (91): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", audit_events_actor, "conflict_records" (+83 more)
-
-### Community 237 - "ses_v2_sender_test.dart"
-Cohesion: 0.06
-Nodes (33): SesV2Sender, bcc, cc, html, MailAccepted, MailMessage, MailOutcome, MailRejected (+25 more)
-
-### Community 238 - "e2e_server.dart"
-Cohesion: 0.04
-Nodes (41): advance, _AdvanceableClock, _advanceClock, clock, _cors, _corsHeaders, database, _directorAdopt (+33 more)
-
-### Community 239 - "test/review_request_test.dart"
-Cohesion: 0.05
-Nodes (36): answers, dragUntilVisible, enterText, entryContext, _FlakyRepository, heldPilot, _HeldRepository, initialLocation (+28 more)
-
-### Community 240 - "drift_sync_acceptor_store.dart"
-Cohesion: 0.04
-Nodes (46): BufferedAcceptorTransaction, acceptedAfter, acceptedMutationsFor, appendAudit, asConstraintError, buildContestArchive, _conflicts, conflictsNeedingAction (+38 more)
-
-### Community 241 - "acceptor_publish_test.dart"
-Cohesion: 0.05
-Nodes (36): PublicationService, afterRead, calls, _FailingPublication, first, _firstRound, main, matrix (+28 more)
-
-### Community 242 - "participant_results_dto.dart"
-Cohesion: 0.04
-Nodes (47): asOfRound, attempts, counts, flight, flightScore, fromJson, group, heldAtRound (+39 more)
-
-### Community 243 - "phase_2_participants.dart"
+### Community 141 - "Community 141"
 Cohesion: 0.02
-Nodes (88): _addDirectoryPilot, _addNewParticipants, addParticipant, _apiBase, city, club, _deleteAsksFirst, _directoryPilot (+80 more)
+Nodes (81): accountId, actual, any, changes, code, comparisonFailed, CompetitionAlreadyImported, CompetitionImported (+73 more)
 
-### Community 244 - "scoring_page_data.dart"
-Cohesion: 0.04
-Nodes (40): _assignments, base, block, cancelBlock, _cancelled, canClaimReFlight, chip, claimants (+32 more)
-
-### Community 245 - "pilot_cards_report.dart"
+### Community 142 - "Community 142"
 Cohesion: 0.02
-Nodes (66): check, drawMatrixControls, l10n, problem, rounds, toggle, undrawn, buildWith (+58 more)
+Nodes (74): semantics, newEntryMutationId, _baseline, build, _canSend, contestId, createState, data (+66 more)
 
-### Community 246 - "pilot_import_page.dart"
-Cohesion: 0.05
-Nodes (38): _anyChosen, _at, _banners, _before, build, _c, _choose, controller (+30 more)
-
-### Community 247 - "directory_entry_slice_test.dart"
-Cohesion: 0.05
-Nodes (36): account, accountId, api, body, _email, _entries, entryOf, findById (+28 more)
-
-### Community 248 - "mutation_record.dart"
-Cohesion: 0.05
-Nodes (37): clientMutationId, currentRevision, dependsOn, fromJson, outcome, reason, reasonCode, replayed (+29 more)
-
-### Community 249 - "soar_score_self_score/integration_test/support/launch_app.dart"
-Cohesion: 0.10
-Nodes (17): column, descendant, end, ensureVisible, fieldFor, finder, found, labelFinder (+9 more)
-
-### Community 250 - "standings/standings_table.dart"
-Cohesion: 0.06
-Nodes (32): build, cells, decimals, detail, detailLabels, detailLines, dropped, hasHeight (+24 more)
-
-### Community 251 - "participants_toolbar.dart"
-Cohesion: 0.13
-Nodes (12): ParticipantsController, ParticipantsRowStyles, build, controller, lookup, narrow, offline, onAddDirectory (+4 more)
-
-### Community 252 - "report_definition.dart"
-Cohesion: 0.04
-Nodes (50): PilotCardsData, ReportSpec, PilotCardsReport, actions, banners, beforePrint, bodySize, build (+42 more)
-
-### Community 253 - "contest.dart"
-Cohesion: 0.05
-Nodes (38): access, contestName, nextRound, pilotName, pilotNumber, PilotOverview, rounds, ScoringAccess (+30 more)
-
-### Community 254 - "review_form.dart"
-Cohesion: 0.03
-Nodes (70): _baseline, build, _canSend, contestId, createState, data, _decimals, _decimalsFor (+62 more)
-
-### Community 255 - "DriftRepository"
-Cohesion: 0.04
-Nodes (28): _GatedLinks, _GatedResults, _BackendOnlyLinks, _NoIntents, AccountIdentityRepository, AccountPublicProfileRepository, ContestConfigurationPresetRepository, ContestImportRepository (+20 more)
-
-### Community 256 - "glider_score_restore_mapper.dart"
-Cohesion: 0.05
-Nodes (39): GliderScoreContestMapper, algorithmVersion, _assign, _byDraw, _flight, GliderScoreDrawMapper, map, mapCompetition (+31 more)
-
-### Community 257 - "exchange_file.dart"
-Cohesion: 0.05
-Nodes (40): ImportRefusedException, account, appVersion, code, contestId, contestName, decode, _depth (+32 more)
-
-### Community 258 - "team_cell.dart"
-Cohesion: 0.05
-Nodes (39): TeamSummary, actions, build, BulkEditBar, classes, count, onClass, onClear (+31 more)
-
-### Community 259 - "soar_score_data/lib/repositories/contest_participation_repository.dart"
-Cohesion: 0.03
-Nodes (52): _audits, ContestParticipationRepository, delete, DriftRepository, findById, listForContest, listForProfile, listForProfiles (+44 more)
-
-### Community 260 - "l10n_check.dart"
-Cohesion: 0.05
-Nodes (40): arg, args, _balanced, checkTranslation, _choiceKinds, choices, _closing, declared (+32 more)
-
-### Community 261 - "glider_score_duration_mapping.dart"
-Cohesion: 0.11
-Nodes (21): AlesClassMapper, AlesScoreMapper, disciplineType, DurationClassMapper, DurationScoreMapper, F3jClassMapper, F3jScoreMapper, hasMotorRestart (+13 more)
-
-### Community 262 - "participant_disciplines_slice_test.dart"
-Cohesion: 0.07
-Nodes (27): api, assignments, components, config, _contestId, directorScores, _Discipline, _disciplines (+19 more)
-
-### Community 263 - "stub_matrix_repositories.dart"
-Cohesion: 0.05
-Nodes (34): addLate, appendFinalizedDraw, appendRedraw, _assignments, _contests, drawnContests, failListing, findById (+26 more)
-
-### Community 264 - "glider_score_import_service_test.dart"
-Cohesion: 0.22
-Nodes (13): code, GliderScoreImportError, ImportCorruptDatabaseError, ImportDatabaseNotFoundError, ImportMalformedTableError, ImportTableMissingError, ImportUnavailableError, ImportUnsupportedFileError (+5 more)
-
-### Community 265 - "re_flight_page.dart"
-Cohesion: 0.06
-Nodes (31): _body, build, _changed, _client, _confirmLeave, contestId, ContestReFlightPage, _ContestReFlightPageState (+23 more)
-
-### Community 266 - "pilot_import_match.dart"
-Cohesion: 0.05
-Nodes (37): PilotDraft, candidateIds, candidateRevisions, changes, conflict, draft, duplicateOfSourcePilotNo, duplicateOfSourceRow (+29 more)
-
-### Community 267 - "scoring_sheet_report.dart"
-Cohesion: 0.06
-Nodes (28): ScoringSheetData, across, check, l10n, problem, range, _readout, rounds (+20 more)
-
-### Community 268 - "configuration_validation.dart"
-Cohesion: 0.07
-Nodes (27): ConfigurationValidation, _dates, draft, _drops, _errors, _landingTable, _maximumFlightTime, _number (+19 more)
-
-### Community 269 - "gated_repository.dart"
-Cohesion: 0.03
-Nodes (64): append, claimGuests, currentForPlaceholder, currentForPlaceholders, currentOfficial, delete, failOnce, find (+56 more)
-
-### Community 270 - "GliderScore to Soar Score mapping"
-Cohesion: 0.22
-Nodes (9): 2. Overall shape, 3. Id scheme, 4. Class to discipline mapping, 6. Not mapped, with reasons, 7. Open Questions and Decisions, 8. What this is not, 9. Follow-up checkpoints, GliderScore to Soar Score mapping (+1 more)
-
-### Community 271 - "report_sheet_page.dart"
-Cohesion: 0.03
-Nodes (67): build, logoAsset, message, mode, StartupSplashApp, StartupSplashPage, label, ResultStatus (+59 more)
-
-### Community 272 - "soar_score_sync/test/support/fixtures.dart"
-Cohesion: 0.05
-Nodes (34): apply, applyAggregate, ReplicatedChangeApplier, SyncStore, aggregates, applied, apply, applyAggregate (+26 more)
-
-### Community 273 - "soar_score_contest/lib/pages/home_page.dart"
-Cohesion: 0.05
-Nodes (35): build, _content, createState, _delete, didChangeDependencies, LandingsPage, _LandingsPageState, _load (+27 more)
-
-### Community 274 - "server_config.dart"
-Cohesion: 0.08
-Nodes (20): apiAudience, auth0Domain, corsAllowedOrigins, describe, environmentKeys, invitationSecret, latestClientVersion, logFormat (+12 more)
-
-### Community 275 - "participant_submit_dto.dart"
-Cohesion: 0.04
-Nodes (45): acceptedScore, assignmentId, attempts, clientMutationId, code, components, cumulativePenalty, currentTask (+37 more)
-
-### Community 276 - "activity_log_reader.dart"
-Cohesion: 0.03
-Nodes (62): action, busyLabel, completedMessage, ContestTransition, done, label, lockedMessage, scoringClosedMessage (+54 more)
-
-### Community 277 - "core_options.dart"
-Cohesion: 0.06
-Nodes (29): DrawMode, json, json, LaneMode, allowBackToBack, classesEnabled, decimalPlaces, drawMode (+21 more)
-
-### Community 278 - "fake_app_connectivity.dart"
-Cohesion: 0.13
-Nodes (13): apiLastError, apiLastSuccessfulAt, apiStatus, apiTarget, internetLastObservedAt, internetStatus, pause, reportReachable (+5 more)
-
-### Community 279 - "matrix_grid_model.dart"
-Cohesion: 0.05
-Nodes (36): absent, assignmentId, _byPilot, _bySlot, distinctPilots, drawn, groupCount, groups (+28 more)
-
-### Community 280 - "directory_updates.dart"
-Cohesion: 0.06
-Nodes (38): accountId, _Adopted, apply, _blank, check, checkTyped, detailsDiffer, _differs (+30 more)
-
-### Community 281 - "workspace_invitations.dart"
-Cohesion: 0.05
-Nodes (30): InvitationNames, build, _card, contest, invitations, InvitationsSection, _busy, _client (+22 more)
-
-### Community 282 - "contest_configuration_preset.dart"
-Cohesion: 0.03
-Nodes (56): baseRevisionNumber, config, _configFromJson, _configToJson, disciplineProfileId, fromJson, landingTableId, notes (+48 more)
-
-### Community 283 - "account_participation_dto.dart"
-Cohesion: 0.05
-Nodes (41): AccountHistoryDto, AccountLinksDto, AccountParticipationPhase, AccountParticipationsDto, candidates, city, completed, confirmedAt (+33 more)
-
-### Community 284 - "participant_team_overview_dto.dart"
-Cohesion: 0.07
-Nodes (27): fromJson, heldAtRound, indicator, isRetired, justFlown, nextGroup, nextLane, nextRound (+19 more)
-
-### Community 285 - "preferences_controller.dart"
-Cohesion: 0.08
-Nodes (24): _assign, _changes, dispose, _disposed, _enqueueSave, load, _loading, locale (+16 more)
-
-### Community 286 - "discipline_score_field.dart"
-Cohesion: 0.05
-Nodes (34): ScoreFieldType, acceptedInSubmission, createdAt, defaultValue, description, disciplineProfileId, displayOrder, fieldKey (+26 more)
-
-### Community 287 - "dependencies"
-Cohesion: 0.05
-Nodes (38): dependencies, auth0_flutter, cupertino_icons, flutter, flutter_localizations, flutter_web_plugins, go_router, http (+30 more)
-
-### Community 288 - "helper_access_slice_test.dart"
+### Community 143 - "Community 143"
 Cohesion: 0.02
-Nodes (84): api, attemptsOf, _contestId, _goodScore, handler, _helper, helperGuest, helperToken (+76 more)
+Nodes (80): anyRow, band, before, BeforeSave, built, _built, builtRowNames, closeHistory (+72 more)
 
-### Community 289 - "conflict_record.dart"
-Cohesion: 0.07
-Nodes (27): ConflictResolution, acceptedMutationId, acceptedPayload, acknowledged, acknowledgedAt, acknowledgedBy, competingMutationId, competingPayload (+19 more)
-
-### Community 290 - "invitation.dart"
-Cohesion: 0.05
-Nodes (32): InvitationAudience, InvitationState, InvitationType, audience, clientMutationId, contestId, contestParticipationId, deliveryOutcomes (+24 more)
-
-### Community 291 - "contest_participation.dart"
-Cohesion: 0.08
-Nodes (23): RoleType, classification, contestId, entityType, fromJson, hasRetiredBy, id, isHelper (+15 more)
-
-### Community 292 - "pilot_import_draft.dart"
-Cohesion: 0.05
-Nodes (38): city, club, code, country, countryMissing, countryUnknown, csvEmpty, csvMissingColumn (+30 more)
-
-### Community 293 - "rank_teams.dart"
-Cohesion: 0.05
-Nodes (29): isPreliminary, PilotRanking, placeOf, places, props, 0, _compare, ids (+21 more)
-
-### Community 294 - "contest_draft_store.dart"
-Cohesion: 0.08
-Nodes (21): CreationIds, _account, continueWith, _creationIds, creationIdsFor, discard, dismissFailure, _draft (+13 more)
-
-### Community 295 - "scoring_sheet_layout.dart"
-Cohesion: 0.06
-Nodes (35): band, bands, columnHeadHeight, columns, continued, fitsAcross, gapAbove, groupHeight (+27 more)
-
-### Community 296 - "memory_repositories.dart"
-Cohesion: 0.04
-Nodes (49): append, appendWithContest, contests, create, delete, findById, findHeadById, installSystemProfile (+41 more)
-
-### Community 297 - "score_locks_slice_test.dart"
-Cohesion: 0.04
-Nodes (45): action, api, _contestId, contestMarkers, main, _participationId, postgresMissing, _profileId (+37 more)
-
-### Community 298 - "team_overview_calculator.dart"
-Cohesion: 0.05
-Nodes (37): byId, calculateTeamOverview, excused, firstAfter, flying, foundIndex, group, groupKeys (+29 more)
-
-### Community 299 - "matrix_assignments_table.dart"
-Cohesion: 0.05
-Nodes (35): actorId, assignmentType, contestId, contestParticipationId, createdAt, creditedRoundId, customConstraints, existingScoreHandling (+27 more)
-
-### Community 300 - "pubspec.yaml"
-Cohesion: 0.06
-Nodes (37): fatalInfos, noPub, description, exec, packageFilters, description, exec, packageFilters (+29 more)
-
-### Community 301 - "res_slice_test.dart"
-Cohesion: 0.07
-Nodes (29): api, assignments, _classes, _contestId, directorEnters, _Example, examples, groupRows (+21 more)
-
-### Community 302 - "interact.dart"
-Cohesion: 0.05
-Nodes (35): box, centre, columns, configurationCount, continueFromLanding, _coveredBy, covering, crumb (+27 more)
-
-### Community 303 - "pilot_import_dialog.dart"
-Cohesion: 0.06
-Nodes (27): PilotAccountFinder, accountFinder, accounts, _actions, build, _busy, _c, changed (+19 more)
-
-### Community 304 - "stored_list_rules.dart"
-Cohesion: 0.13
-Nodes (14): classes, drawn, has, isScoring, issuesOf, normalizeTeam, numberHeader, numberLabel (+6 more)
-
-### Community 305 - "promote_submission_slice_test.dart"
-Cohesion: 0.05
-Nodes (37): after, api, assignments, attemptId, before, _calls, contestAction, _contestId (+29 more)
-
-### Community 306 - "score_draft_store.dart"
-Cohesion: 0.08
-Nodes (24): clear, fromJson, height, _key, landingId, lateLanding, limiterInvalid, matrixRevision (+16 more)
-
-### Community 307 - "acting_account.dart"
-Cohesion: 0.09
-Nodes (18): actAs, actAsLocal, _boundEpoch, claimFinished, claimRecorded, claimStarting, _epoch, id (+10 more)
-
-### Community 308 - "account_links_slice_test.dart"
-Cohesion: 0.05
-Nodes (36): account, api, assignments, attemptActors, callers, candidates, cid, clock (+28 more)
-
-### Community 309 - "directory_pilot_source.dart"
-Cohesion: 0.06
-Nodes (32): accountId, answerLife, _cacheKey, _candidates, copiesKey, copy, DirectoryPilotSource, _email (+24 more)
-
-### Community 310 - "sync_slice_support.dart"
+### Community 144 - "Community 144"
 Cohesion: 0.03
-Nodes (67): applier, backend, bridge, BridgedExchange, clientFor, clientMutationIds, close, _connect (+59 more)
+Nodes (70): TeamSummary, actions, build, BulkEditBar, classes, count, onClass, onClear (+62 more)
 
-### Community 311 - "package:flutter_test/flutter_test.dart"
-Cohesion: 0.01
-Nodes (94): apiBase, armed, armFailNextWrite, main, main, appKey, main, pump (+86 more)
-
-### Community 312 - "review_requests_table.dart"
-Cohesion: 0.05
-Nodes (36): components, contestId, customConstraints, id, OfficialScores, officialScoresJsonColumns, primaryKey, reason (+28 more)
-
-### Community 313 - "auth0_web_session.dart"
-Cohesion: 0.06
-Nodes (27): accessToken, _auth0, _config, displayName, isSignedIn, _logger, _origin, pictureUrl (+19 more)
-
-### Community 314 - "auth0_windows_session.dart"
-Cohesion: 0.06
-Nodes (31): accessToken, _auth0, _config, _credentials, _deleteStored, displayName, _endedReason, _endSession (+23 more)
-
-### Community 315 - "package:soar_score_core/services/services.dart"
-Cohesion: 0.02
-Nodes (101): main, client, contestId, expected, _exportAllPages, _ids, main, merged (+93 more)
-
-### Community 316 - "f3k_participant_slice_test.dart"
-Cohesion: 0.07
-Nodes (28): api, assignmentOf, assignments, configRevision, configure, contest, _contestId, core_ (+20 more)
-
-### Community 317 - "scoring_sheet_columns.dart"
-Cohesion: 0.06
-Nodes (33): centered, _class, _club, column, columns, _fill, fits, forContest (+25 more)
-
-### Community 318 - "matrix_grid.dart"
-Cohesion: 0.05
-Nodes (33): _addWidth, _body, _bodyV, build, _columnWidth, controller, createState, dispose (+25 more)
-
-### Community 319 - "pilot_models_dialog.dart"
-Cohesion: 0.06
-Nodes (33): backend, build, _busy, _catalogLabel, _closeForm, _contestId, createState, _details (+25 more)
-
-### Community 320 - "standings_fixtures.dart"
-Cohesion: 0.06
-Nodes (33): WorkspaceServer, assignment, base, _computed, core, data, derive, factsOf (+25 more)
-
-### Community 321 - "auth0_session.dart"
-Cohesion: 0.09
-Nodes (21): accessToken, _client, displayName, _initializing, isInitializing, isSignedIn, _lateSdkWindow, _logger (+13 more)
-
-### Community 322 - "public_publication_handlers_test.dart"
-Cohesion: 0.04
-Nodes (40): build, codeOf, countPublicActive, _EmptyIdentities, _EmptyListing, findById, findByIds, findForContests (+32 more)
-
-### Community 323 - "submission_review_dto.dart"
-Cohesion: 0.06
-Nodes (34): accepted, acknowledgedAt, acknowledgedBy, actorId, actorName, actorParticipationId, assignmentId, at (+26 more)
-
-### Community 324 - "account.dart"
-Cohesion: 0.06
-Nodes (22): AccountKind, AccountStatus, archivedAt, canSignIn, createdAt, preferences, email, emailVerified (+14 more)
-
-### Community 325 - "participant_reflights_slice_test.dart"
-Cohesion: 0.07
-Nodes (28): api, assignments, _contestId, groupOf, handler, invitations, _letter, main (+20 more)
-
-### Community 326 - "viewer_app_bar.dart"
-Cohesion: 0.06
-Nodes (30): build, compact, contestName, expanded, lead, onLead, onPageSetup, onPdf (+22 more)
-
-### Community 327 - "engine_app_sync.dart"
-Cohesion: 0.08
-Nodes (21): _accountScope, accountScopeChanged, available, _claimProblem, claimProblemChanged, close, _controller, dismissRefusals (+13 more)
-
-### Community 328 - "move_plan.dart"
-Cohesion: 0.06
-Nodes (34): allowed, block, blockFor, _Context, group, groupsOf, isScored, lane (+26 more)
-
-### Community 329 - "score_export_source.dart"
-Cohesion: 0.05
-Nodes (43): attemptColumns, attempts, cells, contestName, _core, counted, cumulativePenalty, decimalPlaces (+35 more)
-
-### Community 330 - "workspace_facts.dart"
-Cohesion: 0.06
-Nodes (29): SyncScopeSummary, AttentionResult, AttentionSource, available, items, props, read, unavailable (+21 more)
-
-### Community 331 - "duration_scoring_profile.dart"
-Cohesion: 0.04
-Nodes (40): F3kProfile, calculate, calculateFlight, calculationVersion, entryFormHints, flightPoints, formHints, groupScoreOptions (+32 more)
-
-### Community 332 - "_"
-Cohesion: 0.05
-Nodes (37): idLabel, ScoreGridOptions, showId, showsLanes, showTeams, _, build, compact (+29 more)
-
-### Community 333 - "auth0_session_test.dart"
-Cohesion: 0.06
-Nodes (30): accessToken, AuthException, AuthSession, AuthTokenUnavailableException, detailsChecked, displayName, isAvailable, isInitializing (+22 more)
-
-### Community 334 - "draw_job.dart"
-Cohesion: 0.06
-Nodes (32): allowBackToBack, attemptsPerRound, cancel, cancellation, _cancelled, contestId, DrawCancellation, DrawJobStatus (+24 more)
-
-### Community 335 - "contest-view.tsx"
-Cohesion: 0.09
-Nodes (36): ContestPage(), generateMetadata(), FlightGroupsPage(), generateMetadata(), ContestRoundPage(), generateMetadata(), generateMetadata(), TeamResultsPage() (+28 more)
-
-### Community 336 - "profile_bound_sync.dart"
-Cohesion: 0.06
-Nodes (31): abandonFirstUpload, acknowledgeRefusals, _acting, apply, applyAggregate, beginFirstUpload, _binding, completeFirstUpload (+23 more)
-
-### Community 337 - "Design brief: Public site (shell, homepage, contest search and results) — Soar Score"
-Cohesion: 0.06
-Nodes (29): Contest results, Contest search, Deliverables, Design brief: Public site (shell, homepage, contest search and results) — Soar Score, Docs and support (layout only), Flight group scores, Homepage, Loading and failure (+21 more)
-
-### Community 338 - "workspace_loading_skeleton.dart"
-Cohesion: 0.06
-Nodes (27): control, fragment, fromFragment, WorkspaceControlTarget, _, controls, main, of (+19 more)
-
-### Community 339 - "workspace_focus_controller.dart"
-Cohesion: 0.13
-Nodes (12): anchorFor, _anchors, dispose, focus, _highlight, _highlighted, nodeFor, _nodes (+4 more)
-
-### Community 340 - "directory_lookup_dto.dart"
-Cohesion: 0.06
-Nodes (30): CollapsibleArea, collapsibleAreas, defaultOpen, drawAdvancedArea, drawDetailsArea, id, landingEntriesArea, matrixSummaryArea (+22 more)
-
-### Community 341 - "_"
-Cohesion: 0.06
-Nodes (34): _, _areaHeight, bottom, captionWidth, cardHeight, CardInsets, CardSpec, cardWidth (+26 more)
-
-### Community 342 - "progress_summary.dart"
-Cohesion: 0.06
-Nodes (26): derive, headline, lag, missingRounds, missingTotal, of, props, _tile (+18 more)
-
-### Community 343 - "re_flight_row_view.dart"
-Cohesion: 0.03
-Nodes (62): ScoringController, reFlight, scoringGroupName, build, cancelNote, cancelNoteLocked, cancelReFlightNote, claimWhere (+54 more)
-
-### Community 344 - "participants_dialogs.dart"
-Cohesion: 0.06
-Nodes (27): AddChoice, _AddDialog, _AddDialogState, askAddParticipant, askRedrawWith, build, clears, confirmNonFlying (+19 more)
-
-### Community 345 - "past_contests_section_test.dart"
-Cohesion: 0.09
-Nodes (15): _app, _fail, main, _throws, answer, _contest, main, offsets (+7 more)
-
-### Community 346 - "PRODUCT.md (product context and positioning)"
-Cohesion: 0.10
-Nodes (12): Embedded localhost API server in Windows build (SQLite), Manual offline proof-of-concept checklist, soar_score_web README (public Next.js site), Privacy Policy draft (public site legal content), Guest identity removed 90 days after contest completion, Invitation links give one participation, last until 24 hours after completion, Archivo font SIL Open Font License 1.1 notice, Archivo (body and label font) (+4 more)
-
-### Community 347 - "participant_search_field.dart"
-Cohesion: 0.06
-Nodes (33): _arrange, build, _controller, createState, dispose, _edits, _focus, _forgetLookup (+25 more)
-
-### Community 348 - "app_theme.dart"
-Cohesion: 0.06
-Nodes (30): amberContainerDark, amberContainerLight, AppColors, AppStatusColors, BrandTheme, buttonRadius, ContestAppTheme, dark (+22 more)
-
-### Community 349 - "reflights.md"
-Cohesion: 0.06
-Nodes (27): Administrative scoring, RC Soar Score Business Requirements, Re-flights, Existing Scores, Moving to a Different Round, RC Soar Score - Flight Group Management - Move Pilot, Cancelling a re-flight, Data Tracking (+19 more)
-
-### Community 350 - "participant_results_views.dart"
-Cohesion: 0.06
-Nodes (34): calculation, claims, engineFlights, granted, held, indicators, inGroup, landing (+26 more)
-
-### Community 351 - "Reports & Documents - Pilot Scoring Cards"
-Cohesion: 0.07
-Nodes (23): Displaying, Basic Layout, Filtering, Heading, Options, Reports & Documents - Draw Matrix, List, Card Header (+15 more)
-
-### Community 352 - "participant_retirement_slice_test.dart"
-Cohesion: 0.06
-Nodes (33): api, assignments, calls, contestAction, _contestId, _CountingResults, countRecalculations, directorEnters (+25 more)
-
-### Community 353 - "draft_validation.dart"
-Cohesion: 0.11
-Nodes (16): dateFormat, details, DetailsField, discipline, DraftValidation, draw, drawOptions, drops (+8 more)
-
-### Community 354 - "flight_details_format.dart"
-Cohesion: 0.07
-Nodes (28): _attempt, build, fileExtension, FlightDetailsFormat, name, _num, _number, options (+20 more)
-
-### Community 355 - "scoring_row.dart"
-Cohesion: 0.06
-Nodes (28): assignment, baseRevision, countsAsScored, formComponents, hasOpenReview, hasPendingSubmission, id, isAdoptionPending (+20 more)
-
-### Community 356 - "fake_app_sync.dart"
-Cohesion: 0.09
-Nodes (21): accountScope, answer, available, conflicts, _controller, dismissed, dismissError, dismissGate (+13 more)
-
-### Community 357 - "send_invitations_flow.dart"
-Cohesion: 0.04
-Nodes (38): build, contest, ContestStatusBar, _singleLineWidth, status, announce, confirmed, confirmSendInvitations (+30 more)
-
-### Community 358 - "competition_import_fakes.dart"
-Cohesion: 0.06
-Nodes (29): answers, changes, comp, competitionsSnapshot, completed, compNo, confirmedReplace, earlierImport (+21 more)
-
-### Community 359 - "Future"
-Cohesion: 0.07
-Nodes (26): build, _contest, contestId, ContestNameLoader, _ContestNameLoaderState, createState, didChangeDependencies, didUpdateWidget (+18 more)
-
-### Community 360 - "auth0_token_verifier_test.dart"
-Cohesion: 0.06
-Nodes (27): _algorithm, audience, Auth0TokenVerifier, issuer, _keys, _requireAlgorithm, verify, audience (+19 more)
-
-### Community 361 - "package.json"
-Cohesion: 0.07
-Nodes (32): eslintConfig, dependencies, next@^16.4.3, next-intl@^4.16.3, react@^19.3.0, react-dom@^19.3.0, @vercel/analytics@^2.0.1, yet-another-react-lightbox@^3.33.1 (+24 more)
-
-### Community 362 - "config_change_classifier.dart"
-Cohesion: 0.08
-Nodes (13): a, b, _changedRounds, changes, classifyConfigChange, _deepEquals, _differingKeys, keys (+5 more)
-
-### Community 363 - "stub_participant_repositories.dart"
-Cohesion: 0.06
-Nodes (27): delete, findByDedupeKey, findById, findByIds, installSystemRole, links, listByEmail, listForContest (+19 more)
-
-### Community 364 - "environment"
-Cohesion: 0.07
-Nodes (32): context, dockerfile, condition, environment, healthcheck, image, volumes, db (+24 more)
-
-### Community 365 - "id.dart"
-Cohesion: 0.10
-Nodes (17): compareTo, create, _generate, hashCode, _lastTimestamp, operator, parse, _pattern (+9 more)
-
-### Community 366 - "no_app_sync.dart"
-Cohesion: 0.07
-Nodes (27): EngineAppSync, accountScope, AppSync, available, state, dismissRefusals, openConflicts, refresh (+19 more)
-
-### Community 367 - "re_flights_table.dart"
-Cohesion: 0.06
-Nodes (32): achievableMaxSize, algorithmVersion, cancelledAt, cancelledBy, cancelReason, configRevisionId, contestId, createdAt (+24 more)
-
-### Community 368 - "theme_controller.dart"
-Cohesion: 0.08
-Nodes (18): _account, _accountChanged, dispose, _disposed, _generation, load, _mode, persists (+10 more)
-
-### Community 369 - "indexed_db_local_ui_backend.dart"
-Cohesion: 0.07
-Nodes (22): closeWouldBeBlocked, event, anchor, blob, bytes, extension, fileName, parts (+14 more)
-
-### Community 370 - "draw_settings.dart"
-Cohesion: 0.05
-Nodes (35): allowBackToBack, bigEnough, copyWith, defaultRounds, drawMode, groups, groupsBeforeProtection, groupsValid (+27 more)
-
-### Community 371 - "drift_unit_of_work.dart"
-Cohesion: 0.04
-Nodes (42): chosen, minimum, started, wait, clearSupersededMarkers, _busyCodes, contestGateLockTimeout, lockTimeout (+34 more)
-
-### Community 372 - "invitation_email_slice_test.dart"
-Cohesion: 0.06
-Nodes (30): _address, api, build, _contestId, credentialOfAlex, deliveryAudits, failure, handler (+22 more)
-
-### Community 373 - "draw_bench.dart"
-Cohesion: 0.06
-Nodes (31): _Baseline, _baselineSeeds, check, chosen, failures, groups, _id, _Layout (+23 more)
-
-### Community 374 - "matrix_summary.dart"
-Cohesion: 0.17
-Nodes (11): FairnessTier, FairnessView, feasiblePairs, histogram, label, laneUniformity, maxRepeats, meanAbsoluteDeviation (+3 more)
-
-### Community 375 - "f3j_profile.dart"
-Cohesion: 0.05
-Nodes (32): appliesLatePenalty, calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, groupScoreOptions (+24 more)
-
-### Community 376 - "url_scheme_registrar.dart"
-Cohesion: 0.09
-Nodes (19): getString, RegistryStore, setString, command, _commandKey, ensureRegistered, executablePath, isRegistered (+11 more)
-
-### Community 377 - "landing_editor_page.dart"
-Cohesion: 0.07
-Nodes (27): _addRow, build, _cancel, _confirmDiscard, createState, _dirty, dispose, _formKey (+19 more)
-
-### Community 378 - "draw_matrix_table_view.dart"
-Cohesion: 0.07
-Nodes (25): DrawMatrixLayout, DrawMatrixPage, DrawMatrixStyle, build, DrawMatrixPageBody, _fallbackL10n, _l10nOf, layout (+17 more)
-
-### Community 379 - "dependencies"
-Cohesion: 0.06
-Nodes (34): dependencies, aws_common, aws_signature_v4, crypto_keys, dotenv, http, intl, jose (+26 more)
-
-### Community 380 - "Table"
-Cohesion: 0.02
-Nodes (91): FlightResults, createdAt, id, Installations, installationsJsonColumns, label, lastSeenAt, lastSyncAt (+83 more)
-
-### Community 381 - "RC Soar Score Architecture - Sync Protocol"
-Cohesion: 0.06
-Nodes (32): Atomic aggregate, Authority and Resolution, Capability, Client behavior, Conflict records as changes, Conflict Resolution, Conventions, Current implementation notes (+24 more)
-
-### Community 382 - "activity_page.dart"
-Cohesion: 0.06
-Nodes (28): _body, build, _choose, _content, _contest, ContestActivityPage, _ContestActivityPageState, _contestError (+20 more)
-
-### Community 383 - "wizard_steps.dart"
-Cohesion: 0.06
-Nodes (28): addWizardPilot, button, byWidgetPredicate, chooseCopySource, createContestEntryLabel, demoPilots, dot, enterIn (+20 more)
-
-### Community 384 - "slice_client.dart"
-Cohesion: 0.11
-Nodes (18): actAs, body, _call, close, database, director, expectForeignDenied, expectOk (+10 more)
-
-### Community 385 - "move_pilot_dialog.dart"
-Cohesion: 0.07
-Nodes (26): MovePlan, build, _busy, _changed, _changedCodes, createState, dispose, _failure (+18 more)
-
-### Community 386 - "draw_matrix_style.dart"
-Cohesion: 0.07
-Nodes (28): classWidth, clubMax, compact, fontSize, groupFont, groupHeight, groupLine, groupPadY (+20 more)
-
-### Community 387 - "report_thumbnail.dart"
-Cohesion: 0.05
-Nodes (28): brief, group, key, needsScores, of, ReportGroup, ReportKind, subtitle (+20 more)
-
-### Community 388 - "score_entry_panel.dart"
-Cohesion: 0.07
-Nodes (23): EntryBlock, ScoringRow, actions, block, build, cumulativePenaltyController, cumulativePenaltyNode, draft (+15 more)
-
-### Community 389 - "dependencies"
-Cohesion: 0.07
-Nodes (30): dependencies, archive, auth0_flutter, connectivity_plus, crypto, cupertino_icons, equatable, ffi (+22 more)
-
-### Community 390 - "ses_feedback_slice_test.dart"
-Cohesion: 0.06
-Nodes (30): _FakeMailer, _CountingMailer, _address, api, body, build, call, certificateDown (+22 more)
-
-### Community 391 - "acceptor_container_locks_test.dart"
-Cohesion: 0.04
-Nodes (53): acceptedAfter, acceptedMutationsFor, appendAudit, assignment, buildContestArchive, changeTo, conflictsNeedingAction, contestId (+45 more)
-
-### Community 392 - "exchange_support.dart"
-Cohesion: 0.07
-Nodes (23): _autumn, importInspection, main, _mountain, source, target, close, contestNamed (+15 more)
-
-### Community 393 - "landing_table_view.dart"
-Cohesion: 0.07
-Nodes (21): create, delete, findById, installSystemTable, isInUse, LandingTableRepository, listVisibleTo, appendLandingTable (+13 more)
-
-### Community 394 - "draw_matrix_support.dart"
-Cohesion: 0.18
-Nodes (9): derive, drawnPage, factsOfPage, groupSizes, lanes, next, rounds, scores (+1 more)
-
-### Community 395 - "system_landing_tables.dart"
-Cohesion: 0.07
-Nodes (25): LandingTableWithResults, props, results, table, alesStandard, alesStandardId, all, f3jDistance (+17 more)
-
-### Community 396 - "matrix_assignment.dart"
-Cohesion: 0.07
-Nodes (27): AssignmentType, ExistingScoreHandling, actorId, assignmentType, _checkType, contestId, contestParticipationId, createdAt (+19 more)
-
-### Community 397 - "recalculate_contest.dart"
-Cohesion: 0.08
-Nodes (15): dropAfterRounds, entry, flights, fromRound, group, _GroupedFlight, groupOptions, pilots (+7 more)
-
-### Community 398 - "preferred_text_scaler.dart"
-Cohesion: 0.18
-Nodes (9): factor, hashCode, maxCombinedTextScale, of, operator, platform, PreferredTextScaler, scale (+1 more)
-
-### Community 399 - "configuration_draft.dart"
-Cohesion: 0.06
-Nodes (30): completed, ConfigPhase, isDrawn, isRunning, of, catalog, changeOf, _changes (+22 more)
-
-### Community 400 - "contest_creator.dart"
-Cohesion: 0.05
-Nodes (28): ContestDraft, toParticipant, DraftCopy, optionsOf, withCopiedPilots, withoutSource, withSource, DraftDates (+20 more)
-
-### Community 401 - "buffered_acceptor_transaction.dart"
-Cohesion: 0.04
-Nodes (49): acceptedAfter, acceptedMutationsFor, _activations, appendAudit, _audits, conflictsNeedingAction, decidedMutationsFor, _deleted (+41 more)
-
-### Community 402 - "publication_actions.dart"
-Cohesion: 0.10
-Nodes (19): _classify, client, done, failed, failure, _logger, mutationId, publication (+11 more)
-
-### Community 403 - "_"
-Cohesion: 0.06
-Nodes (31): _, action, available, destination, isAvailable, label, lead, _noMatrix (+23 more)
-
-### Community 404 - "f3k_profile.dart"
-Cohesion: 0.06
-Nodes (28): _attemptKey, calculateFlight, calculationVersion, _checkAgainstTask, defaultOptions, discipline, f3kAllUpLongestTimeSeconds, fields (+20 more)
-
-### Community 405 - "connectivity_indicator_test.dart"
-Cohesion: 0.10
-Nodes (18): apiLastError, apiLastSuccessfulAt, apiRetryCalls, apiStatus, apiTarget, _host, internetLastObservedAt, internetRetryCalls (+10 more)
-
-### Community 406 - "soar_score_self_score/lib/router.dart"
-Cohesion: 0.06
-Nodes (18): accountPath, appInfoPath, contestPath, contestsPath, detailsFromAccountPath, detailsPath, _flightOf, _flightQuery (+10 more)
-
-### Community 407 - "sync_poller.dart"
-Cohesion: 0.04
-Nodes (50): main, max, nextBool, nextDouble, nextInt, _RecordingRandom, contestId, contestInterval (+42 more)
-
-### Community 408 - "soar_score_data/test/support/fixtures.dart"
-Cohesion: 0.10
-Nodes (19): DriftUnitOfWork, applier, backend, close, contest, count, _databaseName, db (+11 more)
-
-### Community 409 - "participants_table.dart"
-Cohesion: 0.07
-Nodes (24): actions, build, editing, _minFieldWidth, participant, ParticipantCard, remoteIds, selectable (+16 more)
-
-### Community 410 - "standings_layout.dart"
-Cohesion: 0.07
-Nodes (28): classWidth, continuationOf, detailRowF3j, detailRowF5j, footerReserve, headRow, headRowTall, isFirstSet (+20 more)
-
-### Community 411 - "invitation_throttle.dart"
-Cohesion: 0.07
-Nodes (26): blockedFor, FailureRateLimiter, maxFailures, maxKeys, recordFailure, window, admit, _admitInMemory (+18 more)
-
-### Community 412 - "setting_def.dart"
-Cohesion: 0.07
-Nodes (26): heading, headingHelp, help, isNumber, key, kind, label, max (+18 more)
-
-### Community 413 - "glider_score_score_mapping.dart"
-Cohesion: 0.07
-Nodes (27): LandingSelection, RestoredFlightKind, ResScoreMapper, ClassScoreMapper, components, F5jScoreMapper, FlightValues, isRefused (+19 more)
-
-### Community 414 - "director_review_dto.dart"
-Cohesion: 0.04
-Nodes (52): assignmentId, baseScoreRevision, contestId, currentComponents, decidedAt, DecideReviewRequest, decision, decisionMessage (+44 more)
-
-### Community 415 - "guest_session_store.dart"
-Cohesion: 0.08
-Nodes (26): contestId, contestName, expiresAt, fromJson, GuestSession, isExpired, pilotId, pilotName (+18 more)
-
-### Community 416 - "self_score_repository.dart"
-Cohesion: 0.03
-Nodes (73): PilotImportFailure, PilotImportLinksManagedElsewhere, _NotAnId, acceptInvitation, AccountCannotLinkException, accountLinks, AccountSignInExpiredException, claimInvitation (+65 more)
-
-### Community 417 - "sns_message.dart"
-Cohesion: 0.12
-Nodes (16): fromWire, message, messageId, parse, signature, signatureVersion, signingCertUrl, SnsMessage (+8 more)
-
-### Community 418 - "current_matrix.dart"
-Cohesion: 0.09
-Nodes (15): assignments, fromJson, groups, isEmpty, progress, props, revision, rounds (+7 more)
-
-### Community 419 - "brand_logos.dart"
-Cohesion: 0.07
-Nodes (27): appIcon, appIconPng, assetFor, BrandLogo, BrandLogos, BrandLogoVariant, build, _dir (+19 more)
-
-### Community 420 - "submission_review_controller.dart"
-Cohesion: 0.06
-Nodes (32): acknowledge, _acknowledged, acknowledgeFailure, _acknowledging, available, client, conflictLoadFailure, contestId (+24 more)
-
-### Community 421 - "landing_section_body.dart"
-Cohesion: 0.07
-Nodes (22): ConfigurationData, build, _choose, createState, _currentCard, data, draft, editable (+14 more)
-
-### Community 422 - "pilot_submission.dart"
-Cohesion: 0.07
-Nodes (25): adoptPendingAsDirector, _apiBase, base, client, contest, contestId, contests, createUnfinishedScoreWrite (+17 more)
-
-### Community 423 - "configuration_fixtures.dart"
-Cohesion: 0.10
-Nodes (20): clubLandingTableId, configContest, configContestId, configDrawnMatrix, configParticipation, configRevision, ConfigServer, conflictOnSave (+12 more)
-
-### Community 424 - "matrix_page_data.dart"
-Cohesion: 0.07
-Nodes (25): configuration, contest, forContest, fromReportData, largestTeam, latestConfiguration, load, markers (+17 more)
-
-### Community 425 - "participant_row.dart"
-Cohesion: 0.07
-Nodes (24): classes, classification, count, emailStatus, fix, has, initials, isPilot (+16 more)
-
-### Community 426 - "HandlerHarness"
-Cohesion: 0.07
-Nodes (22): _account, api, _id, main, _account, api, main, _path (+14 more)
-
-### Community 427 - "draw_matrix_options.dart"
-Cohesion: 0.07
-Nodes (26): additional, additionalAvailable, additionalChosen, check, classChosen, club, compact, defaults (+18 more)
-
-### Community 428 - "setting_text_input.dart"
-Cohesion: 0.02
-Nodes (114): ParticipantEditorController, build, _controller, createState, didUpdateWidget, dispose, enabled, focusNode (+106 more)
-
-### Community 429 - "profile_bound_sync_test.dart"
-Cohesion: 0.07
-Nodes (26): ProfileBoundSyncStore, SyncProfileBinding, _Store, accountA, acting, apply, applyAggregate, auth (+18 more)
-
-### Community 430 - "draw_optimizer.dart"
-Cohesion: 0.06
-Nodes (28): _anneal, _clashes, _closesBeforeItsFirst, defaultIterationsPerPlacement, defaultUnmetWeight, DrawOptimizer, improve, _laneTable (+20 more)
-
-### Community 431 - "next_step_copy.dart"
-Cohesion: 0.07
-Nodes (27): addPilotsBody, afterDismissalBody, allScoresReason, blockedByLock, _chooseOptions, completeBody, continueScoringBody, drawMatrixBody (+19 more)
-
-### Community 432 - "matrix_revision.dart"
-Cohesion: 0.08
-Nodes (23): algorithmVersion, contestId, createdAt, createdBy, drawConfig, drawMode, entityType, fairnessSummary (+15 more)
-
-### Community 433 - "app_connectivity_test.dart"
-Cohesion: 0.10
-Nodes (19): _baseUrl, check, checkCalls, checkError, _controller, createMonitor, dispose, disposed (+11 more)
-
-### Community 434 - "review_decision_dialog.dart"
-Cohesion: 0.05
-Nodes (34): build, _busy, canPop, canPopNotifier, controller, createState, _decide, didChangeDependencies (+26 more)
-
-### Community 435 - "scores_bulk_handlers_test.dart"
-Cohesion: 0.05
-Nodes (32): f5jWorkspaceData, landingTableView, _contestId, main, _owner, recalculations, retire, revisionOf (+24 more)
-
-### Community 436 - "conflict_records_table.dart"
-Cohesion: 0.08
-Nodes (24): acceptedMutationId, acceptedPayload, acknowledgedAt, acknowledgedBy, competingMutationId, competingPayload, ConflictRecords, conflictRecordsJsonColumns (+16 more)
-
-### Community 437 - "statement_count_test.dart"
-Cohesion: 0.07
-Nodes (25): api, at, _budgetContestParticipants, _budgetPilotResults, _budgetReportFacts, _budgetReportStandings, _budgetScores, _budgetStored (+17 more)
-
-### Community 438 - "soar_score_data/lib/repositories/contest_repository.dart"
-Cohesion: 0.08
-Nodes (21): StubAuditEventRepository, UnitOfWork, _audits, close, ContestRepository, _db, delete, findById (+13 more)
-
-### Community 439 - "glider_score_landing.dart"
-Cohesion: 0.07
-Nodes (28): awarded, awarding, best, bestKeys, bestResolved, byPoints, _Candidate, candidates (+20 more)
-
-### Community 440 - "import_pilots_request.dart"
-Cohesion: 0.07
-Nodes (26): added, choice, city, club, country, email, expectedRevision, faiNumber (+18 more)
-
-### Community 441 - "automatic_officialization_slice_test.dart"
-Cohesion: 0.04
-Nodes (49): _intents, NativePromotionIntents, queuesPromotions, _inner, queuesPromotions, SwitchablePromotionPolicy, use, _Always (+41 more)
-
-### Community 442 - "RC Soar Score Architecture - Flight Matrix Draw Algorithm"
-Cohesion: 0.07
-Nodes (26): 1. Purpose and Scope, 2.1. Hard Constraints (Must Never Be Violated), 2.2. Soft Optimization Goals (Cost Function Targets), 2. Invariants and Constraints, 3.1. Definitions, 3.2. Target Baselines, 3.3. Composite Cost Function, 3. Mathematical Optimization Model (+18 more)
-
-### Community 443 - "import_summary_step.dart"
-Cohesion: 0.02
-Nodes (90): PilotImportController, CompetitionGroup, build, CompetitionsBar, CompetitionsStep, _CompetitionsStepState, controller, createState (+82 more)
-
-### Community 444 - "participant_candidate.dart"
-Cohesion: 0.08
-Nodes (22): DraftCandidate, club, copiesIn, directory, email, emailVisible, local, name (+14 more)
-
-### Community 445 - "pilot_panel.dart"
-Cohesion: 0.08
-Nodes (21): MatrixGridModel, TeamMarker, bottom, build, count, marker, markers, model (+13 more)
-
-### Community 446 - "score_submission.dart"
-Cohesion: 0.08
-Nodes (28): attempts, clientMutationId, code, components, contestId, cumulativePenalty, currentTask, details (+20 more)
-
-### Community 447 - "participant_profiles_table.dart"
-Cohesion: 0.11
-Nodes (17): city, club, country, createdAt, email, faiNumber, firstName, id (+9 more)
-
-### Community 448 - "stub_score_repositories.dart"
-Cohesion: 0.05
-Nodes (30): _FailsOnSecondPromotion, _HookedPlaceholders, _UngatedScores, _contests, listForContest, noSuchMethod, StubScorePlaceholderRepository, _attempts (+22 more)
-
-### Community 449 - "score_csv_exporter_test.dart"
-Cohesion: 0.06
-Nodes (26): message, ScoreExportError, toString, main, _bo, build, fileExtension, main (+18 more)
-
-### Community 450 - "static const"
-Cohesion: 0.02
-Nodes (86): arm, _armed, middleware, _reads, _, FileName, _illegal, _maxBaseLength (+78 more)
-
-### Community 451 - "confirm_automatic_score_slice_test.dart"
-Cohesion: 0.08
-Nodes (23): api, assignmentOf, assignments, _contestId, expectAutomatic, handler, main, matrixRevision (+15 more)
-
-### Community 452 - "pilot_import_service_test.dart"
-Cohesion: 0.08
-Nodes (24): StubParticipantProfileRepository, PilotImportService, _clock, delete, _draft, _earlier, failOn, _FakeProfiles (+16 more)
-
-### Community 453 - "competition_import_page.dart"
-Cohesion: 0.04
-Nodes (36): _banners, build, _c, _choose, _chosenNote, CompetitionImportPage, _CompetitionImportPageState, _content (+28 more)
-
-### Community 454 - "mutation_records_table.dart"
-Cohesion: 0.07
-Nodes (26): acknowledgedAt, actorId, aggregateId, authority, baseRevision, clientMutationId, clientTime, contestId (+18 more)
-
-### Community 455 - "soar_score_ui/pubspec.yaml"
-Cohesion: 0.08
-Nodes (25): dependencies, flutter, material_ui, soar_score_core, description, dev_dependencies, flutter_lints, flutter_test (+17 more)
-
-### Community 456 - "error_mapping.dart"
-Cohesion: 0.09
-Nodes (14): code, errorMappingMiddleware, errorResponse, flat, handledError, _logger, max, message (+6 more)
-
-### Community 457 - "e2e_signed_in_session.dart"
-Cohesion: 0.22
-Nodes (8): accessToken, displayName, E2eSignedInSession, isSignedIn, restore, signIn, signOut, subject
-
-### Community 458 - "auth_session_factory_native.dart"
-Cohesion: 0.08
-Nodes (10): config, createAuthSession, createAuthSession, e2eMode, createAuthSession, createAuthSession, e2eMode, l10n (+2 more)
-
-### Community 459 - "setting_effect.dart"
-Cohesion: 0.05
-Nodes (35): DisciplineSettings, _isDuration, of, _optionWording, _setting, kinds, mixed, purpose (+27 more)
-
-### Community 460 - "required_checklist_rows.dart"
-Cohesion: 0.12
-Nodes (13): OptionalChecklistRows, participantNumbers, publication, scoringAccess, configuration, _count, discipline, _drawNote (+5 more)
-
-### Community 461 - "card_sizing.dart"
-Cohesion: 0.08
-Nodes (24): _allFit, CardFit, CardIdentity, CardSizing, _contestLineMm, _contestLineSizePt, _detailLineMm, details (+16 more)
-
-### Community 462 - "sync_scope_summary.dart"
-Cohesion: 0.08
-Nodes (22): ConflictAnswer, failed, notAccepted, problem, props, refreshProblem, refusal, resolved (+14 more)
-
-### Community 463 - "team_overview_slice_test.dart"
-Cohesion: 0.08
-Nodes (23): api, _contestId, _goodScore, handler, _helper, helperToken, issue, main (+15 more)
-
-### Community 464 - "participants_page_directory_test.dart"
-Cohesion: 0.02
-Nodes (113): main, open, requests, save, type, l10n, main, open (+105 more)
-
-### Community 465 - "discipline_profile_with_rules.dart"
-Cohesion: 0.07
-Nodes (31): configFields, DisciplineProfileWithRules, formulas, profile, props, rules, scoreFields, validations (+23 more)
-
-### Community 466 - "native_competition_import_store.dart"
-Cohesion: 0.07
-Nodes (21): fingerprint, importRestore, _metadata, NativePilotImportStore, noteFor, _owner, restoreTarget, _server (+13 more)
-
-### Community 467 - "open-source-view.tsx"
-Cohesion: 0.19
-Nodes (15): metadata, OpenSourcePage(), Entry(), OpenSourceView(), Product(), sharedId(), render(), ViewProps (+7 more)
-
-### Community 468 - "exchange_files.dart"
-Cohesion: 0.09
-Nodes (19): before, chosenName, _contestCount, _countLine, _countPattern, fakeExchangeFiles, importForInspection, line (+11 more)
-
-### Community 469 - "handlers/matrix_test_support.dart"
-Cohesion: 0.08
-Nodes (24): assignmentOfPilot, configured, _contestId, core, currentAssignments, drawnContest, groups, hold (+16 more)
-
-### Community 470 - "widgets/retire_pilot_dialog.dart"
-Cohesion: 0.08
-Nodes (24): PilotRetirement, retired, RetirementUnavailable, round, roundCount, startsAtFirstRound, unavailable, build (+16 more)
-
-### Community 471 - "accounts_table.dart"
-Cohesion: 0.10
-Nodes (19): Accounts, accountsJsonColumns, archivedAt, createdAt, customConstraints, email, emailVerified, firstName (+11 more)
-
-### Community 472 - "sync_scope_state.dart"
-Cohesion: 0.05
-Nodes (34): SyncTimerFactory, accepted, failure, reason, ResolveConflictOutcome, result, SyncFailureKind, connectivityRestored (+26 more)
-
-### Community 473 - "copy_source_section.dart"
-Cohesion: 0.06
-Nodes (29): _attempt, build, _choosePilots, _chosenSource, _contestLine, _contests, CopySourceSection, _CopySourceSectionState (+21 more)
-
-### Community 474 - "wizard_banner.dart"
-Cohesion: 0.03
-Nodes (53): background, build, color, ConfigChip, dashed, _DashedBorder, dense, dimensions (+45 more)
-
-### Community 475 - "Plan: #1268 Import F3L and F5L contests from GliderScore"
-Cohesion: 0.04
-Nodes (45): About #575, Acceptance criteria, Before you start, Create `packages/soar_score_core/lib/services/glider_score_landing.dart`, Create `packages/soar_score_core/lib/services/glider_score_res_mapping.dart`, Create `packages/soar_score_core/test/fixtures/gliderscore/res_synthetic.json`, Create `packages/soar_score_core/test/services/glider_score_res_mapping_test.dart`, Decisions already made (+37 more)
-
-### Community 476 - "draw_matrix_data.dart"
-Cohesion: 0.07
-Nodes (25): className, club, DrawMatrixData, DrawMatrixGroup, DrawMatrixPilot, DrawMatrixRound, faiId, groupLabel (+17 more)
-
-### Community 477 - "retire_impact.dart"
-Cohesion: 0.08
-Nodes (21): after, alternative, before, changeLines, changes, _flights, fromRound, group (+13 more)
-
-### Community 478 - "package:material_ui/material_ui.dart"
-Cohesion: 0.01
-Nodes (218): appLocalizationDelegates, detail, showNotWiredUpDialog, build, message, WorkspaceLiveRegion, _bar, _cancel (+210 more)
-
-### Community 479 - "models/pilot_round.dart"
-Cohesion: 0.08
-Nodes (25): enteredAt, enteredBy, flight, group, hasFlight, hasGroupOfItsOwn, hasScore, kind (+17 more)
-
-### Community 480 - "pilot_card_quiet_zone_test.dart"
-Cohesion: 0.07
-Nodes (19): components, inReview, main, _pending, placeholder, _footer, _id, _l10n (+11 more)
-
-### Community 481 - "soar_score_contest/lib/pages/home_page.dart"
-Cohesion: 0.07
-Nodes (22): _account, build, _content, _contests, createState, didChangeDependencies, HomePage, _import (+14 more)
-
-### Community 482 - "ses_feedback_handler.dart"
-Cohesion: 0.09
-Nodes (20): bounceType, bytes, _confirm, _confirmDeadline, declared, kind, _logger, mail (+12 more)
-
-### Community 483 - "text_size_setting.dart"
-Cohesion: 0.08
-Nodes (19): areaChoicesKey, _decode, _encode, TextSizeController, factor, TextSize, textSizeKey, welcomeNoticeAcknowledgedKey (+11 more)
-
-### Community 484 - "backend_failure_test.dart"
-Cohesion: 0.12
-Nodes (15): IndexedDbLocalUiBackend, close, delete, LocalUiBackend, read, write, close, delete (+7 more)
-
-### Community 485 - "participant_team_standings_slice_test.dart"
-Cohesion: 0.10
-Nodes (20): api, _contestId, _goodScore, handler, hideThrough, main, matrixRevision, metadata (+12 more)
-
-### Community 486 - "invitations_table.dart"
-Cohesion: 0.08
-Nodes (23): audience, clientMutationId, contestId, contestParticipationId, customConstraints, deliveryOutcomes, expiresAt, firstUsedAt (+15 more)
-
-### Community 487 - "publication_projections_table.dart"
-Cohesion: 0.05
-Nodes (36): decidedAt, decidedBy, decisionNote, DelistRequests, delistRequestsJsonColumns, id, primaryKey, publicationId (+28 more)
-
-### Community 488 - "soar_score_data/lib/repositories/pilot_import_link_repository.dart"
-Cohesion: 0.09
-Nodes (17): delete, DriftRepository, _links, listForOwner, managedElsewhere, pilotsUnderReview, _profiles, save (+9 more)
-
-### Community 489 - "Id"
-Cohesion: 0.02
-Nodes (97): ApiId, contestSpecificIdentifier, fromJson, id, manufacturer, modelCatalogId, modelId, modelName (+89 more)
-
-### Community 490 - "sync_payload_contract_test.dart"
-Cohesion: 0.09
-Nodes (18): main, refusal, versions, api, contractFiles, core, coreDir, current (+10 more)
-
-### Community 491 - "scoring_sheet_options.dart"
-Cohesion: 0.07
-Nodes (25): check, classChosen, classesEnabled, clubChosen, defaults, hasScores, includeRetired, numberChosen (+17 more)
-
-### Community 492 - "matrix_moves_handlers_test.dart"
-Cohesion: 0.15
-Nodes (12): api, assignmentOf, assignments, _contestId, drawn, main, move, moveCount (+4 more)
-
-### Community 493 - "soar_score_data/lib/repositories/invitation_repository.dart"
-Cohesion: 0.08
-Nodes (23): _GatedInvitations, _NoInvitations, _audits, DriftRepository, findActiveForParticipation, findByClientMutationId, findById, findByProtectedCredential (+15 more)
-
-### Community 494 - "local_ui_draft_persistence_test.dart"
-Cohesion: 0.11
-Nodes (20): accountId, clear, draft, DraftPersistence, FoundStoredDraft, load, NoStoredDraft, save (+12 more)
-
-### Community 496 - "matrix_grid_model_test.dart"
-Cohesion: 0.14
-Nodes (11): _actor, assignment, _contest, groups, _id, main, _matrix, _pilot (+3 more)
-
-### Community 497 - "fake_pilot_invitation_source.dart"
-Cohesion: 0.09
-Nodes (22): conflictLeavesLink, conflictNextRegenerate, emailStatus, failReadAfterSend, failReads, failRegenerate, failSend, links (+14 more)
-
-### Community 498 - "entry_context.dart"
-Cohesion: 0.05
-Nodes (39): allowsMotorRestart, alreadySubmitted, _asked, components, details, _f5jFieldKeys, fieldKeys, flight (+31 more)
-
-### Community 499 - "publication_page_data.dart"
-Cohesion: 0.14
-Nodes (11): contest, history, _historyPage, historyReadFailed, load, _logger, policy, policyReadFailed (+3 more)
-
-### Community 500 - "contest_total_calculator.dart"
-Cohesion: 0.09
-Nodes (16): byRound, calculateContestTotal, dropped, droppedSum, drops, nonDroppable, penalty, preliminary (+8 more)
-
-### Community 501 - "pilot_cards_data_test.dart"
-Cohesion: 0.05
-Nodes (32): _actor, again, _assemble, base, _cards, main, matrix, of (+24 more)
-
-### Community 502 - "sqlite_local_ui_backend.dart"
-Cohesion: 0.17
-Nodes (9): db, readLocalSchemaVersion, close, _db, delete, inMemory, open, read (+1 more)
-
-### Community 503 - "sync_exchange.dart"
-Cohesion: 0.09
-Nodes (21): changes, conflicts, firstUpload, id, installationId, lastAcknowledgedSequence, mutations, nextPageToken (+13 more)
-
-### Community 504 - "package:json_annotation/json_annotation.dart"
-Cohesion: 0.01
-Nodes (118): fromJson, installationId, kind, toJson, CancelReFlightRequest, fromJson, reason, toJson (+110 more)
-
-### Community 505 - "table_mapper.dart"
-Cohesion: 0.07
-Nodes (26): all, columns, count, _db, find, fraction, _fromRow, insert (+18 more)
-
-### Community 506 - "Plan: #1266 Demo contests and end-to-end journeys for F3L and F5L"
-Cohesion: 0.05
-Nodes (40): Acceptance criteria, Before you start, Contract for later tickets, Create `apps/soar_score_contest/integration_test/res_contest_journey_test.dart`, Create `apps/soar_score_server/test/api_slice/demo_res_slice_test.dart`, Create `packages/soar_score_data/test/seeding/demo_res_scores_test.dart`, Difficulty and model, Edit `apps/soar_score_contest/AGENTS.md` (+32 more)
-
-### Community 507 - "scope_table_test.dart"
-Cohesion: 0.09
-Nodes (18): catalog, files, firstRow, main, _participantFields, _privateFieldNames, _projectionFields, catalog (+10 more)
-
-### Community 508 - "contests_table.dart"
-Cohesion: 0.09
-Nodes (21): adminLock, city, Contests, country, createdAt, endDateTime, host, id (+13 more)
-
-### Community 509 - "matrix_revisions_table.dart"
-Cohesion: 0.09
-Nodes (22): algorithmVersion, contestId, createdAt, createdBy, customConstraints, drawConfig, drawMode, fairnessSummary (+14 more)
-
-### Community 510 - "workspace_round_fact.dart"
-Cohesion: 0.09
-Nodes (19): label, of, RoundProgressState, RoundProgressView, scored, state, total, CompletionBlockers (+11 more)
-
-### Community 511 - "refly_cancel_dialog.dart"
-Cohesion: 0.06
-Nodes (24): ApiFailure, ApiFailureKind, kind, message, of, retryable, apiErrorText, failure (+16 more)
-
-### Community 512 - "participant_row_style.dart"
-Cohesion: 0.09
-Nodes (22): actionIcon, actionLabel, busy, changed, hasChanges, hasFlights, highlighted, icon (+14 more)
-
-### Community 513 - "score_export_options.dart"
-Cohesion: 0.12
-Nodes (15): check, defaultProvisional, defaults, from, lastShown, number, of, percentage (+7 more)
-
-### Community 514 - "task_test_profile.dart"
-Cohesion: 0.09
-Nodes (22): attempts, calculateFlight, calculationVersion, defaultOptions, discipline, fastest, fields, flightPenalty (+14 more)
-
-### Community 515 - "contest_exchange_dialogs.dart"
-Cohesion: 0.09
-Nodes (24): ChosenExchangeFile, ExchangeExport, ExchangeImportMode, build, choice, chosen, contest, createState (+16 more)
-
-### Community 516 - "report_launcher.dart"
-Cohesion: 0.10
-Nodes (17): current, _e2eBuild, forBuild, inPlacePath, InPlaceReportLauncher, LaunchOutcome, open, openHere (+9 more)
-
-### Community 517 - "next_step_buttons.dart"
-Cohesion: 0.09
-Nodes (17): build, busy, _disabledHint, group, nextStepActionLabel, NextStepButtons, optional, _primary (+9 more)
-
-### Community 518 - "next_step_section.dart"
-Cohesion: 0.09
-Nodes (15): _announceChange, build, contest, createState, dismissals, invitations, _lastKind, _lastTitle (+7 more)
-
-### Community 519 - "Plan: #1259 F5L discipline type and schema version 8"
-Cohesion: 0.05
-Nodes (38): Acceptance criteria, Before you start, Create `packages/soar_score_data/lib/schema/schema_v8_upgrade.dart`, Create `packages/soar_score_data/test/schema/schema_v8_migration_test.dart`, Difficulty and model, Edit `apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart`, Edit `apps/soar_score_server/test/sync_slice/old_schema_update_test.dart`, Edit `docs/releasing.md` (+30 more)
-
-### Community 520 - "Plan: #1261 create F3L and F5L contests in the contest app"
-Cohesion: 0.05
-Nodes (38): Acceptance criteria, Before you start, Contract for the later tickets, Difficulty and model, Edit `apps/soar_score_contest/lib/services/configuration/configuration_validation.dart`, Edit `apps/soar_score_contest/lib/services/new_contest/scoring_settings.dart`, Edit `apps/soar_score_contest/lib/services/new_contest/wizard_discipline.dart`, Edit `apps/soar_score_contest/test/pages/contest_configuration_page_test.dart` (+30 more)
-
-### Community 521 - "l10n_project_check.dart"
-Cohesion: 0.09
-Nodes (20): ArbProblem, cachedSections, checkProject, enFile, english, error, file, _intlFile (+12 more)
-
-### Community 522 - "contest_configuration_service.dart"
-Cohesion: 0.05
-Nodes (27): emptyRounds, _random, replaceableRounds, suggest, TaskSuggester, DisciplineProfileRepository, findById, findHeadById (+19 more)
-
-### Community 523 - "discipline_rule.dart"
-Cohesion: 0.09
-Nodes (19): RuleType, affectsOtherFields, appliesTo, autoScoreZero, condition, createdAt, dependsOn, description (+11 more)
-
-### Community 524 - "dependencies"
-Cohesion: 0.09
-Nodes (21): dependencies, crypto, equatable, json_annotation, logging, shelf, shelf_router, soar_score_api (+13 more)
-
-### Community 525 - "draw_engine.dart"
-Cohesion: 0.08
-Nodes (19): algorithmVersion, _cost, defaultSeedCount, DrawEngine, fairness, generate, generateSeeded, _isBetter (+11 more)
-
-### Community 526 - "summary_step.dart"
-Cohesion: 0.02
-Nodes (81): build, _changeStart, _city, ContestDetailsSection, _ContestDetailsSectionState, _country, createState, dispose (+73 more)
-
-### Community 527 - "isolate_draw_runner.dart"
-Cohesion: 0.08
-Nodes (21): delay, DelayedDrawRunner, inner, run, _step, _draw, error, _Failed (+13 more)
-
-### Community 528 - "discipline_score_fields_table.dart"
-Cohesion: 0.04
-Nodes (48): config, ContestConfigurationRevisions, contestConfigurationRevisionsJsonColumns, contestId, createdAt, createdBy, disciplineProfileId, id (+40 more)
-
-### Community 529 - "contests_view.dart"
-Cohesion: 0.11
-Nodes (15): contestId, contests, ContestSummary, ContestsView, endDate, inPhase, location, name (+7 more)
-
-### Community 530 - "participant_field_rules.dart"
-Cohesion: 0.14
-Nodes (11): at, _emailShape, errors, maskEmail, participantErrors, participantFieldError, skip, text (+3 more)
-
-### Community 531 - "director_review_controller.dart"
-Cohesion: 0.08
-Nodes (23): _byAssignment, client, contestId, decide, _decided, _deciding, decisionFailure, DirectorReviewController (+15 more)
-
-### Community 532 - "scoring_sheet_data.dart"
-Cohesion: 0.08
-Nodes (20): CardScore, discipline, groups, hasLanes, label, lane, motorRestart, name (+12 more)
-
-### Community 533 - "participant_review_handlers.dart"
-Cohesion: 0.06
-Nodes (29): addParticipantRetirementRoutes, agent, _dto, _json, recalculationService, retirements, _sourceDevice, addParticipantReviewRoutes (+21 more)
-
-### Community 534 - "completeness_menu.dart"
-Cohesion: 0.08
-Nodes (24): _, Completeness, CompletenessState, entered, label, of, official, state (+16 more)
-
-### Community 535 - "installation.dart"
-Cohesion: 0.06
-Nodes (30): fromJson, id, label, platform, toJson, Platform, createdAt, fromJson (+22 more)
-
-### Community 536 - "scoring_sheet_table_view_test.dart"
-Cohesion: 0.09
-Nodes (15): _columns, _ids, main, _narrow, _headings, _labels, main, _plan (+7 more)
-
-### Community 537 - "drift_repository.dart"
-Cohesion: 0.01
-Nodes (132): claim, DriftRepository, findById, listForAccount, resolve, _store, DriftRepository, findById (+124 more)
-
-### Community 538 - "participant_review_dto.dart"
-Cohesion: 0.06
-Nodes (35): available, baseScoreRevision, clientMutationId, components, contestLocked, decidedAt, decisionMessage, flight (+27 more)
-
-### Community 539 - "complete_dialog.dart"
-Cohesion: 0.06
-Nodes (24): WorkspaceFacts, confirmed, false, icon, items, showWizardConfirmDialog, text, WizardConfirmItem (+16 more)
-
-### Community 540 - "backend_local_ui_store.dart"
-Cohesion: 0.08
-Nodes (18): _FailingStore, _FailingStore, _SlowStore, _RefusingStore, fromMap, _backend, BackendLocalUiStore, _Change (+10 more)
-
-### Community 541 - "score_values.dart"
-Cohesion: 0.11
-Nodes (17): components, fromComponents, hashCode, height, landingId, lateLanding, limiterInvalid, motorRestart (+9 more)
-
-### Community 542 - "package:soar_score_api_handlers/soar_score_api_handlers.dart"
-Cohesion: 0.03
-Nodes (49): profileMismatchGuard, account, api, callers, copyBody, dana, _email, entry (+41 more)
-
-### Community 543 - "draw_form_tasks_test.dart"
-Cohesion: 0.25
-Nodes (4): _a, main, _plan, _task
-
-### Community 544 - "soar_score_self_score/integration_test/journey/journey.dart"
-Cohesion: 0.10
-Nodes (18): _apiBase, binding, _clock, finish, Journey, _log, _note, _phase (+10 more)
-
-### Community 545 - "soar_score_core/pubspec.yaml"
-Cohesion: 0.10
-Nodes (20): dependencies, crypto, csv, equatable, intl, json_annotation, logging, timezone (+12 more)
-
-### Community 546 - "audit_events_table.dart"
-Cohesion: 0.10
-Nodes (20): action, actorId, AuditEvents, authority, baseRevision, clientTimestamp, contestId, customConstraints (+12 more)
-
-### Community 547 - "entity_store.dart"
-Cohesion: 0.07
-Nodes (26): all, columns, countWhere, decode, encode, entityType, find, findJson (+18 more)
-
-### Community 548 - "soar_score_data/pubspec.yaml"
-Cohesion: 0.10
-Nodes (20): dependencies, drift, drift_postgres, logging, postgres, soar_score_core, sqlite3, description (+12 more)
-
-### Community 549 - "Repository scripts README"
-Cohesion: 0.11
-Nodes (10): draw-bench script (matrix draw benchmark), e2e-contest script (Contest app integration tests), Contest E2E hosted test list, Contest E2E publishing test list, e2e-score script (self-scoring web integration tests), e2e-setup script (Chrome for Testing and ChromeDriver), hosted-smoke script (deployed API health check), Repository scripts README (+2 more)
-
-### Community 550 - "soar_score_self_score/lib/main.dart"
-Cohesion: 0.08
-Nodes (11): auth, baseUrl, client, configuredUrl, defaultUrl, main, repository, sampleF3k (+3 more)
-
-### Community 551 - "sync_exchange_response.dart"
-Cohesion: 0.08
-Nodes (19): changes, conflicts, fromJson, nextPageToken, protocolVersion, results, serverSequence, toJson (+11 more)
-
-### Community 552 - "import_wizard_state.dart"
-Cohesion: 0.06
-Nodes (29): caption, _changed, _checkReader, chooseFile, confirmLeave, dispose, finish, finishedAt (+21 more)
-
-### Community 553 - "reload_on_sync.dart"
-Cohesion: 0.11
-Nodes (19): account, anyContest, build, _check, child, contest, contests, createState (+11 more)
-
-### Community 554 - "smart_arb_translator"
-Cohesion: 0.10
-Nodes (20): smart_arb_translator, cache_directory, dart_class_name, dart_main_locale, dart_output_dir, generate_dart, l10n_directory, l10n_method (+12 more)
-
-### Community 555 - "participant_routes_slice_test.dart"
-Cohesion: 0.10
-Nodes (20): api, assignmentOf, assignments, _contestId, directorScores, handler, lateAddInRound2CreditedToRound1, main (+12 more)
-
-### Community 556 - "Plan: #1264 Self-scoring forms for F3L and F5L"
-Cohesion: 0.06
-Nodes (34): Acceptance criteria, Before you start, Contract for later tickets, Difficulty and model, Edit `apps/soar_score_self_score/AGENTS.md`, Edit `apps/soar_score_self_score/lib/data/api_self_score_repository.dart`, Edit `apps/soar_score_self_score/lib/l10n/app_en.arb`, Edit `apps/soar_score_self_score/lib/l10n/zero_reason_label.dart` (+26 more)
-
-### Community 557 - "invitation_mailer.dart"
-Cohesion: 0.10
-Nodes (17): dates, end, first, invitationDateLine, invitationLogoUrl, invitationMailHtml, invitationMailText, invitationSubject (+9 more)
-
-### Community 558 - "Plan: #1265 Public results for F3L and F5L"
-Cohesion: 0.06
-Nodes (34): Acceptance criteria, Before you start, Contract for later tickets, Create `apps/soar_score_web/src/app/[locale]/docs/participant-scoring/disciplines/f3l/page.tsx`, Create `apps/soar_score_web/src/app/[locale]/docs/participant-scoring/disciplines/f5l/page.tsx`, Create `apps/soar_score_web/src/components/results/flight-group-table.test.ts`, Create `apps/soar_score_web/src/lib/results/__fixtures__/fake-res-publication.ts`, Difficulty and model (+26 more)
-
-### Community 559 - "drawn_contest.dart"
-Cohesion: 0.15
-Nodes (11): contestId, coreOptions, disciplineOptions, drawnContest, groupsPerRound, meta, mutationPrefix, n (+3 more)
-
-### Community 560 - "soar_score_contest/lib/main.dart"
-Cohesion: 0.08
-Nodes (11): appBootstrap, connectivity, _logger, main, _prepareContestApp, _retryStartup, _startApp, _startWithSplash (+3 more)
-
-### Community 561 - "discipline_formula.dart"
-Cohesion: 0.10
-Nodes (17): FormulaType, createdAt, dependsOn, description, disciplineProfileId, displayOrder, formulaKey, formulaText (+9 more)
-
-### Community 562 - "task_list_editor.dart"
+### Community 145 - "Community 145"
 Cohesion: 0.03
 Nodes (66): build, fixed, height, onPressed, round, RoundTaskButton, task, change (+58 more)
 
-### Community 563 - "tombstone.dart"
-Cohesion: 0.10
-Nodes (17): TombstoneStatus, acknowledge, acknowledgedAt, contestId, deletedAt, deletionReason, entityId, entityType (+9 more)
-
-### Community 564 - "_"
-Cohesion: 0.07
-Nodes (26): _, added, CompetitionImportReport, CompetitionOutcome, CompetitionReport, competitions, completed, count (+18 more)
-
-### Community 565 - "discipline_config_field.dart"
-Cohesion: 0.10
-Nodes (18): ConfigFieldType, createdAt, defaultValue, description, disciplineProfileId, displayOrder, fieldKey, fieldType (+10 more)
-
-### Community 566 - "contest_input.dart"
+### Community 146 - "Community 146"
 Cohesion: 0.04
-Nodes (44): attemptCount, attemptKey, attemptMaxSeconds, AttemptResult, code, countedSeconds, enteredSeconds, letter (+36 more)
+Nodes (69): _, AlesOptions, fromMap, groupScore, props, targetTime, DurationRules, flightPoints (+61 more)
 
-### Community 567 - "glider_score_draw_mapper_test.dart"
-Cohesion: 0.10
-Nodes (19): compClass, _file, _fixtureDraw, groups, json, lanes, main, mapCompetition (+11 more)
-
-### Community 568 - "publication_page.dart"
-Cohesion: 0.09
-Nodes (19): build, _content, contestId, ContestPublicationPage, _ContestPublicationPageState, createState, data, didChangeDependencies (+11 more)
-
-### Community 569 - "import_provenance_table.dart"
-Cohesion: 0.10
-Nodes (19): contestId, dedupeKey, fileFingerprint, id, importedAt, importOperationId, ImportProvenances, importProvenancesJsonColumns (+11 more)
-
-### Community 570 - "publication_identities_table.dart"
-Cohesion: 0.06
-Nodes (33): claimStatus, contestEndsAt, contestId, contestName, contestStartsAt, currentProjectionId, customConstraints, id (+25 more)
-
-### Community 571 - "Publishing And Online Configuration"
-Cohesion: 0.10
-Nodes (20): Competitors and Pilots, Discipline or Class, Draw Options, Hiding Overall Results, Locking Scoring, Main Contest Configuration, Private Contests, Publishing (+12 more)
-
-### Community 572 - "RC Soar Score Contest Scoring Rules - F3K"
-Cohesion: 0.07
-Nodes (27): An attempt scores zero, Choosing and changing tasks, Computational rules, Contest format, Examples, Not flown and zero, Not handled by the application, Penalties (+19 more)
-
-### Community 573 - "matrix_move_support.dart"
-Cohesion: 0.09
-Nodes (20): ensureVisible, enterReason, enterText, evaluate, groupEnabled, keyOf, lanes, markOf (+12 more)
-
-### Community 574 - "participant_extras.dart"
-Cohesion: 0.11
-Nodes (17): addParticipant, email, enterIn, fillNewParticipant, first, last, name, openParticipantsManager (+9 more)
-
-### Community 575 - "ales_profile.dart"
-Cohesion: 0.11
-Nodes (14): calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, _flag, groupScoreOptions (+6 more)
-
-### Community 576 - "participants/participant_review.dart"
-Cohesion: 0.17
-Nodes (11): build, choice, choose, differences, field, FieldDifference, mine, props (+3 more)
-
-### Community 577 - "platform_report_printer.dart"
-Cohesion: 0.05
-Nodes (27): csvFileName, basename, builder, capabilities, fileNameFor, _guard, _lastSavedName, _layoutPdf (+19 more)
-
-### Community 578 - "postgres_config.dart"
-Cohesion: 0.10
-Nodes (16): database, fromEnvironment, fromUrl, host, named, password, port, PostgresConfig (+8 more)
-
-### Community 579 - "ChangeNotifier"
-Cohesion: 0.05
-Nodes (43): AppConnectivityInherited, appConnectivityOf, monitor, updateShouldNotify, AppConnectivity, PilotAccountStep, PilotInvitationSession, ReportViewerController (+35 more)
-
-### Community 580 - "workspace_facts_loader.dart"
-Cohesion: 0.07
-Nodes (21): completedAt, lockedAt, lockedBy, of, props, TransitionFacts, unknown, activity (+13 more)
-
-### Community 581 - "compilerOptions"
-Cohesion: 0.11
-Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
-
-### Community 582 - "sync_entity_catalog.dart"
-Cohesion: 0.11
-Nodes (15): SyncScope, all, conflictRecordType, _contest, _director, entityType, fixedAfterConfiguration, _kinds (+7 more)
-
-### Community 583 - "pilot_row_tile.dart"
-Cohesion: 0.08
-Nodes (19): GridRow, GridSlot, GridRowName, heading, name, build, group, marker (+11 more)
-
-### Community 584 - "landing_autocomplete.dart"
-Cohesion: 0.07
-Nodes (24): landingSheetMaxResults, landingUsesSheet, q, searchLandingTable, build, _controller, createState, didUpdateWidget (+16 more)
-
-### Community 585 - "contest_creator.dart"
-Cohesion: 0.08
-Nodes (22): _addModels, _addParticipants, _addTeams, client, contest, ContestCreator, _contestRequest, coreOptionsOf (+14 more)
-
-### Community 586 - "draw_form_controller.dart"
-Cohesion: 0.08
-Nodes (23): attempts, configuredGroups, configuredRounds, defaultAttempts, defaultSeedCount, dispose, groups, groupsEdited (+15 more)
-
-### Community 587 - "participant_invitation_dto.dart"
-Cohesion: 0.08
-Nodes (23): contest, contestId, credential, deviceId, disciplineType, fromJson, lifecycle, name (+15 more)
-
-### Community 588 - "group_size_preview.dart"
-Cohesion: 0.09
-Nodes (18): DrawFormCheck, MoveTarget, build, check, GroupSizePreview, largestTeam, minimumGroups, pilots (+10 more)
-
-### Community 589 - "Plan: #1263 Participant scoring API and preliminary results for F3L and F5L"
-Cohesion: 0.06
-Nodes (32): Acceptance criteria, Before you start, Contract for later tickets, Create `apps/soar_score_server/test/api_slice/res_slice_test.dart`, Difficulty and model, Edit `apps/soar_score_server/test/api_slice/participant_disciplines_slice_test.dart`, Edit `packages/soar_score_api/fixtures/self_scoring/entry_context.json`, Edit `packages/soar_score_api/fixtures/self_scoring/entry_context_reflight.json` (+24 more)
-
-### Community 590 - "soar_score_contest/lib/auth/auth_config.dart"
-Cohesion: 0.07
-Nodes (26): audience, Auth0Config, clientId, defaultAudience, defaultDomain, defaultWebClientId, defaultWindowsClientId, defaultWindowsScheme (+18 more)
-
-### Community 591 - "readiness_summary.dart"
-Cohesion: 0.11
-Nodes (15): _drawModeText, _fairnessText, fix, icon, lines, linkLabel, lowerList, of (+7 more)
-
-### Community 592 - "row_save.dart"
-Cohesion: 0.11
-Nodes (17): attemptId, changed, confirm, idle, isBusy, kind, message, needsRefresh (+9 more)
-
-### Community 593 - "../../api_client_provider.dart"
-Cohesion: 0.09
-Nodes (15): accountId, directorySourceOf, directoryUpdatesOf, hosted, local, offline, signedIn, store (+7 more)
-
-### Community 594 - "section_nav.dart"
-Cohesion: 0.09
-Nodes (19): SectionId, build, contest, ContestStateSectionBody, id, onOpenWorkspace, build, _chips (+11 more)
-
-### Community 595 - "fake_auth_session.dart"
-Cohesion: 0.11
-Nodes (17): accessToken, displayName, endedReason, isSignedIn, name, picture, pictureUrl, reason (+9 more)
-
-### Community 596 - "report_pilot.dart"
-Cohesion: 0.13
-Nodes (14): className, club, faiId, firstName, givenSurname, isRetired, lastName, nationalId (+6 more)
-
-### Community 597 - "f5j_profile.dart"
-Cohesion: 0.11
-Nodes (13): calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, _flag, groupScoreOptions (+5 more)
-
-### Community 598 - "find_filter_bar.dart"
-Cohesion: 0.09
-Nodes (20): _byTeam, code, name, of, outlined, paletteIndex, paletteSize, TeamMarkers (+12 more)
-
-### Community 599 - "thermal_profile.dart"
-Cohesion: 0.12
-Nodes (13): calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, _flag, groupScoreOptions (+5 more)
-
-### Community 600 - "participant_review_slice_test.dart"
-Cohesion: 0.06
-Nodes (30): api, assignmentOf, assignments, code, contestAction, _contestId, director, handler (+22 more)
-
-### Community 601 - "create_random_draw_request.dart"
-Cohesion: 0.11
-Nodes (17): ReFlightDrawActionKind, ReFlightDrawChoice, action, choice, deviationAcknowledged, fromJson, history, id (+9 more)
-
-### Community 602 - "Documentation index (docs/README)"
-Cohesion: 0.05
-Nodes (35): SIL OFL license text for League Spartan font, SIL OFL license text for Saira Stencil One font, ADR 0001: Use Auth0 as the identity provider, Windows alpha plain-text readme template, Auth0 Setup guide, Auth0 tenant and dev client IDs, Director role (contest owner), Pilot role (linked participant) (+27 more)
-
-### Community 603 - "invitation_codec.dart"
-Cohesion: 0.10
-Nodes (19): _b64, candidateIdFor, _constantTimeEquals, credentialFor, _credentialKey, _derive, _derivedId, fromText (+11 more)
-
-### Community 604 - "client_address.dart"
-Cohesion: 0.11
-Nodes (17): all, clientAddressOf, diff, forwardedClientHeader, groups, halves, head, hex (+9 more)
-
-### Community 605 - "soar_score_api/pubspec.yaml"
-Cohesion: 0.11
-Nodes (17): dependencies, http, json_annotation, soar_score_core, description, dev_dependencies, build_runner, json_serializable (+9 more)
-
-### Community 606 - "Score States"
-Cohesion: 0.11
-Nodes (18): Approved, Automatic acceptance, Draft, Draft Score Review, How a score became official, Implementation & Tests, Locked, Official (+10 more)
-
-### Community 607 - "client_version_source.dart"
-Cohesion: 0.10
-Nodes (16): _actAsVersionDefine, actAsVersionVariable, clientVersionHeaders, define, isLocalApi, load, _logger, _platformVersion (+8 more)
-
-### Community 608 - "sync_exchange_request.dart"
-Cohesion: 0.10
-Nodes (17): firstUpload, fromJson, installationId, lastAcknowledgedSequence, mutations, pageToken, protocolVersion, schemaVersion (+9 more)
-
-### Community 609 - "standings_report_data.dart"
-Cohesion: 0.09
-Nodes (21): _detail, details, FlightDetail, flights, height, _int, landing, load (+13 more)
-
-### Community 610 - "editor_header.dart"
-Cohesion: 0.12
-Nodes (12): label, of, ParticipantStorage, build, EditorHeader, initials, storage, subtitle (+4 more)
-
-### Community 611 - "group_result_row.dart"
-Cohesion: 0.10
-Nodes (19): attempts, counts, GroupResultRow, GroupRowKind, height, indicator, isYou, kind (+11 more)
-
-### Community 612 - "String?"
+### Community 147 - "Community 147"
 Cohesion: 0.02
-Nodes (103): acceptedPayload, competingPayload, createdAt, entityId, entityType, id, OpenConflict, props (+95 more)
+Nodes (73): delete, findById, findByIds, listByEmail, listForOwner, ParticipantProfileRepository, save, saveAll (+65 more)
 
-### Community 613 - "fake_store.dart"
-Cohesion: 0.07
-Nodes (27): abandonFirstUpload, acknowledged, acknowledgeGate, acknowledgeRefusals, beginFirstUpload, completeFirstUpload, conflicts, conflictsNeedingAction (+19 more)
-
-### Community 614 - "RC Soar Score Architecture - Offline Synchronization"
-Cohesion: 0.15
-Nodes (13): Administration Installation, Authority and Conflict Resolution, Automatic Acceptance on a Syncing Installation, Contest Export Files, Deletion and Publication, Implementation & Tests, Marking a Score Official Offline, Pull and Push Protocol (+5 more)
-
-### Community 615 - "UI documents"
-Cohesion: 0.11
-Nodes (18): `contest-administration/contest-workspace.md`, `contest-administration/main-page.md`, `contest-administration/matrix.md`, `contest-administration/new-contest-wizard.md`, `contest-administration/official-scoring.md`, `contest-administration/offline-ui.md`, `contest-administration/participant-data.md`, `contest-administration/README.md` (+10 more)
-
-### Community 616 - "Design brief: Reports page and report viewer — Soar Score (Contest Administration app)"
-Cohesion: 0.11
-Nodes (18): Accessibility, Availability, Contest context strip, Deliverables, Design brief: Reports page and report viewer — Soar Score (Contest Administration app), Displayed versus printable, Layout, Open points (+10 more)
-
-### Community 617 - "publication_projection.dart"
-Cohesion: 0.09
-Nodes (22): calculationMetadata, calculationVersion, clientMutationId, configRevision, contestIdentity, contestRevision, disciplineRulesVersion, disciplineType (+14 more)
-
-### Community 618 - "configuration_data.dart"
-Cohesion: 0.07
-Nodes (23): configuration, contest, landingTable, landingTables, _latestConfiguration, load, matrix, participations (+15 more)
-
-### Community 619 - "../../enums/discipline_type.dart"
-Cohesion: 0.09
-Nodes (6): profiles, register, resolve, ScoringProfileRegistry, standard, taskDefinitionsFor
-
-### Community 620 - "re_flight_row.dart"
-Cohesion: 0.08
-Nodes (21): claimed, claimedBy, counts, flights, flightSequence, granted, group, groupLetter (+13 more)
-
-### Community 621 - "participant_team_views.dart"
-Cohesion: 0.10
-Nodes (17): byId, claims, finalized, groups, lines, memberIds, participantTeamOverview, pilots (+9 more)
-
-### Community 622 - "next_step_resolver.dart"
-Cohesion: 0.12
-Nodes (11): _afterDismissal, _allRoundsComplete, _build, completionSuggestionDismissed, intended, kind, _kindOf, lifecycle (+3 more)
-
-### Community 623 - "contest_invitations_dto.dart"
-Cohesion: 0.09
-Nodes (21): canIssue, cannotIssueCode, cannotIssueReason, contestId, EmailInvitationsResponse, emailStatus, fromJson, invitations (+13 more)
-
-### Community 624 - "engine_app_sync_conflict_test.dart"
-Cohesion: 0.10
-Nodes (18): ProfileBoundChangeApplier, answer, _Applier, apply, applyAggregate, _conflict, firstUploadOwner, main (+10 more)
-
-### Community 625 - "sync_page.dart"
+### Community 148 - "Community 148"
 Cohesion: 0.02
-Nodes (110): AccountSyncPage, build, _changes, _Conflicts, _ConflictsState, contestId, ContestSyncPage, createState (+102 more)
+Nodes (58): build, ImportStatusLabel, build, DraftStatusLabel, store, false, l10n, readable (+50 more)
 
-### Community 626 - "legal-page.tsx"
-Cohesion: 0.18
-Nodes (11): metadata, PrivacyPage(), metadata, TermsPage(), LegalPage(), cells(), escapeHtml(), inline() (+3 more)
+### Community 149 - "Community 149"
+Cohesion: 0.02
+Nodes (60): _body, build, _cancelling, _cancelReFlight, _changed, _changeLock, _checkDiscardRefusals, _checkingDiscardRefusals (+52 more)
 
-### Community 627 - "guest_session_auth.dart"
-Cohesion: 0.17
-Nodes (9): allowedOrigins, _bearerToken, errorResponse, hasHeader, header, _isSafe, origin, originOk (+1 more)
+### Community 150 - "Community 150"
+Cohesion: 0.02
+Nodes (80): _asEntered, _baseline, canRevert, _changed, confirmZero, cumulativePenalty, cumulativePenaltyMalformed, cumulativePenaltyText (+72 more)
 
-### Community 628 - "standings_options.dart"
-Cohesion: 0.10
-Nodes (19): check, defaultProvisional, defaults, details, from, isRange, lastShown, number (+11 more)
-
-### Community 629 - "score_review.dart"
-Cohesion: 0.07
-Nodes (28): available, baseScoreRevision, clientMutationId, code, components, contestId, decisionMessage, fields (+20 more)
-
-### Community 630 - "soar_score_sync/pubspec.yaml"
-Cohesion: 0.12
-Nodes (16): dependencies, logging, soar_score_api, soar_score_core, description, dev_dependencies, lints, test (+8 more)
-
-### Community 631 - "Sections"
-Cohesion: 0.12
-Nodes (17): 1. Contest details, 2. Discipline and rules, 3. Landing table, 4. Scoring, 5. Participant options, 6. Participants (summary only), 7. Draw options, 8. Public updates and reviews (+9 more)
-
-### Community 632 - "participant_retirement_dto.dart"
-Cohesion: 0.11
-Nodes (16): changed, clientMutationId, fromJson, lastEntryRound, noRoundsLeft, ParticipantRetirementCodes, ParticipantRetirementDto, recalculationWarning (+8 more)
-
-### Community 633 - "competition_import_row.dart"
-Cohesion: 0.10
-Nodes (20): build, _chip, columns, CompetitionColumns, CompetitionImportRow, _completed, controller, _detail (+12 more)
-
-### Community 634 - "2. Investigation findings"
-Cohesion: 0.07
-Nodes (28): 1. Scope and goal, 2.10 Graphify note, 2.1 Current pipeline, 2.2 Duplicated orchestration inventory, 2.3 Discipline-specific behavior that must be preserved, 2.4 Implicit F5J assumptions in shared code, 2.5 Centralized dispatch today: five hard-coded dispatch points, 2.6 Where the resolved rules version is discarded (+20 more)
-
-### Community 635 - "page_state_view.dart"
+### Community 151 - "Community 151"
 Cohesion: 0.03
-Nodes (55): ReportViewerPage, _ReportViewerPageState, PilotCardsOptions, action, authorization, body, build, conflict (+47 more)
+Nodes (52): buildWith, buildWithout, check, controls, _crowdedNotice, dataKey, defaultFilters, defaultOrientation (+44 more)
 
-### Community 636 - "open_demo_contest.dart"
-Cohesion: 0.12
-Nodes (12): open, openConfiguration, openContest, pumpUntilFound, row, scrollListTo, tapRail, tapVisible (+4 more)
+### Community 152 - "Community 152"
+Cohesion: 0.03
+Nodes (60): main, _bo, build, fileExtension, main, name, _options, source (+52 more)
 
-### Community 637 - "welcome_notice_gate.dart"
-Cohesion: 0.12
-Nodes (17): _acknowledge, _acknowledged, build, child, _clockSkew, createState, enabled, initState (+9 more)
+### Community 153 - "Community 153"
+Cohesion: 0.03
+Nodes (64): _api, auth, contests, hasEntry, initial, _json, linkCandidates, loadError (+56 more)
 
-### Community 638 - "conflict_resolver_lock_test.dart"
-Cohesion: 0.10
-Nodes (16): main, _Entity, entityType, id, main, revision, syncScope, buildContestArchive (+8 more)
+### Community 154 - "Community 154"
+Cohesion: 0.02
+Nodes (70): _answered, answersChanged, _applied, apply, bytes, cancelReading, canChooseAgain, changedDuringReview (+62 more)
 
-### Community 639 - "score_entry_settings.dart"
-Cohesion: 0.07
-Nodes (26): capsWorkingTime, disciplineType, fromDiscipline, _hasField, hasLaunchHeight, isRes, lateLandingAvailable, latePenaltyPoints (+18 more)
+### Community 155 - "Community 155"
+Cohesion: 0.02
+Nodes (77): access, _accessOf, all, allowsRestart, assignment, assignmentId, attemptKeys, attempts (+69 more)
 
-### Community 640 - "draft_participant.dart"
-Cohesion: 0.10
-Nodes (19): StoredParticipant, classification, copyWith, DraftParticipant, email, emailVisible, fromProfile, isPilot (+11 more)
+### Community 156 - "Community 156"
+Cohesion: 0.03
+Nodes (81): Computational Rules, Landing Bonus Table, Out of Bounds Landing, Over-Flight of Greater Than One Minute, RC Soar Score - Discipline Scoring Rules - Thermal Duration, Scoring Components, Scoring Formula, Scoring Options (+73 more)
 
-### Community 641 - "generate_release_notes.py"
-Cohesion: 0.26
-Nodes (9): ask_claude(), gh(), github_notes(), main(), merge_body(), previous_tag(), pull_details(), ask() (+1 more)
+### Community 157 - "Community 157"
+Cohesion: 0.03
+Nodes (57): ales, bonus, _Case, cases, components, expected, f3j, main (+49 more)
 
-### Community 642 - "contest_time_zones.dart"
-Cohesion: 0.08
-Nodes (18): ContestTime, format, formatClock, formatWallClock, inZone, ContestTimeZones, ensureInitialized, _ids (+10 more)
+### Community 158 - "Community 158"
+Cohesion: 0.03
+Nodes (72): appVersion, _collectDirectorRows, ContestExporter, _db, diagnostics, export, ExportSource, installationId (+64 more)
 
-### Community 643 - "scoring_confirm_automatic_test.dart"
-Cohesion: 0.11
-Nodes (16): _flight, _key, main, _openHistory, pumpAndSettle, tap, _words, boxes (+8 more)
-
-### Community 644 - "outbox_batches.dart"
-Cohesion: 0.12
-Nodes (14): batches, byAggregate, current, exchangeEnvelopeMargin, flush, maxBytes, maxMutations, OutboxBatches (+6 more)
-
-### Community 645 - "glider_score_restore_comparison.dart"
-Cohesion: 0.11
-Nodes (13): ContestImportRepository, importCompetition, importRestore, restoreTarget, stampProfiles, check, checked, GliderScoreRestoreComparison (+5 more)
-
-### Community 646 - "brand_typography.dart"
-Cohesion: 0.12
-Nodes (15): accent, body, _bodyLarge, BrandFonts, BrandTypography, display, _displayLarge, eyebrow (+7 more)
-
-### Community 647 - "soar_score_ui_storage/pubspec.yaml"
-Cohesion: 0.12
-Nodes (15): dependencies, logging, path, sqlite3, web, description, dev_dependencies, lints (+7 more)
-
-### Community 648 - "RC Soar Score Architecture - Discipline Scoring"
-Cohesion: 0.12
-Nodes (17): ALES, Calculation pipeline, Discipline profile contract, F3J, F3K (planned), F3L and F5L (planned), F5J, Implementation & Tests (+9 more)
-
-### Community 649 - "RC Soar Score Business Requirements - Self Scoring"
-Cohesion: 0.12
-Nodes (16): Getting in, Navigation, Overview, Pilot and helper entering the same score, Preliminary and official scores, RC Soar Score Business Requirements - Self Scoring, Results, Retired and missed rounds (+8 more)
-
-### Community 650 - "RC Soar Score Contest Scoring Rules - F5J"
-Cohesion: 0.12
-Nodes (15): Computational Rules, Examples, Late Landing Behavior, Late Landing Examples, Motor Restart, Out of Bounds Landing, RC Soar Score Contest Scoring Rules - F5J, Re-Flights (+7 more)
-
-### Community 651 - "PublicationIdentity"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, PublicationIdentity, Relationships
-
-### Community 652 - "Mode 2: Matrix drawn"
-Cohesion: 0.12
-Nodes (16): Configuration-changed banner, Deliverables, Design brief: Matrix screen (first draw and matrix grid) — Soar Score (Contest Administration app), Disabled form, Draw details, Empty state, Fairness summary, Find and filter (+8 more)
-
-### Community 653 - "Design brief: Overall Standings report — Soar Score (Contest Administration app)"
-Cohesion: 0.12
-Nodes (16): Cumulative penalty column, Decisions made, Deliverables, Design brief: Overall Standings report — Soar Score (Contest Administration app), Dropped rounds, Filtering, Heading, Options (+8 more)
-
-### Community 654 - "Design brief: Pilot Scoring Cards report — Soar Score (Contest Administration app)"
-Cohesion: 0.12
-Nodes (16): Card header, Cards on the page, Decisions made, Deliverables, Design brief: Pilot Scoring Cards report — Soar Score (Contest Administration app), Filtering, No invitations yet, Options (+8 more)
-
-### Community 655 - "Contest Controls — Implementation Analysis"
-Cohesion: 0.12
-Nodes (16): 1. Hide-results has no backend, 2. Archive has no `ApiClient` method, 3. Publish/visibility depend on `publishingEnabled`, Architecture: no new service/repository layer, Conclusion, Contest Controls — Implementation Analysis, Data required, and where it comes from, Interaction model (per the brief) (+8 more)
-
-### Community 656 - "soar_score_contest/lib/auth/auth_session.dart"
-Cohesion: 0.13
-Nodes (13): accessToken, AuthException, AuthSession, displayName, endedReason, isSignedIn, message, pictureUrl (+5 more)
-
-### Community 657 - "bulk_score_entry.dart"
-Cohesion: 0.11
-Nodes (17): assignmentId, baseScoreRevision, BulkScoreEntry, BulkScoreOutcome, clientMutationId, code, components, fromJson (+9 more)
-
-### Community 658 - "late_placement_result.dart"
-Cohesion: 0.08
-Nodes (19): name, placedEverywhere, PlacementReport, result, zeroedRounds, fromJson, LatePlacementResult, placed (+11 more)
-
-### Community 659 - "ses_v2_sender.dart"
-Cohesion: 0.11
-Nodes (16): applyDeliveryMode, client, credentials, deadline, endpoint, _exchange, _logger, mode (+8 more)
-
-### Community 660 - "statement_counter.dart"
-Cohesion: 0.05
-Nodes (34): missing, ordinal, ProgressTile, ProgressTileState, props, scored, state, total (+26 more)
-
-### Community 661 - "next_step_action.dart"
-Cohesion: 0.13
-Nodes (12): MatrixIntent, busyLabel, disabledNote, enabled, group, label, matrixIntent, NextStepAction (+4 more)
-
-### Community 662 - "fake_gateway.dart"
-Cohesion: 0.10
-Nodes (19): exchange, exchanges, firstUpload, firstUploads, httpError, info, infoCalls, infoError (+11 more)
-
-### Community 663 - "next_step.dart"
-Cohesion: 0.13
-Nodes (11): body, kind, reason, eyebrow, isSuggestion, NextStepKind, note, primary (+3 more)
-
-### Community 664 - "next_step_reason.dart"
-Cohesion: 0.13
-Nodes (9): lead, NextStepReason, props, text, tone, NextStepTone, build, NextStepReasonLine (+1 more)
-
-### Community 665 - "../recalculation/recalculation_view.dart"
-Cohesion: 0.15
-Nodes (11): AlesZeroReason, code, code, F3jZeroReason, code, F5jZeroReason, RecalcZeroReason, code (+3 more)
-
-### Community 666 - "contest_participations_table.dart"
-Cohesion: 0.11
-Nodes (15): classification, contestId, ContestParticipations, contestParticipationsJsonColumns, id, participantNumber, participantProfileId, primaryKey (+7 more)
-
-### Community 667 - "invitation_page_test.dart"
-Cohesion: 0.04
-Nodes (41): F3kSampleSelfScoreRepository, SampleSelfScoreRepository, _Repository, main, _Repository, _SignedOutRepository, _Repository, _Repository (+33 more)
-
-### Community 668 - "gs_measure.dart"
-Cohesion: 0.12
-Nodes (15): back, big, copies, encodeMs, json, lines, main, payload (+7 more)
-
-### Community 669 - "brand_colors.dart"
-Cohesion: 0.12
-Nodes (15): bezelCharcoal, BrandColors, brandOrange, card, deepOrange, deepOrangeHover, dialBlack, hairline (+7 more)
-
-### Community 670 - "discipline_config_fields_table.dart"
-Cohesion: 0.11
-Nodes (17): createdAt, defaultValue, description, DisciplineConfigFields, disciplineConfigFieldsJsonColumns, disciplineProfileId, displayOrder, fieldKey (+9 more)
-
-### Community 671 - "section_status.dart"
-Cohesion: 0.13
-Nodes (14): allFixed, count, errors, fixed, isEmpty, kind, marks, of (+6 more)
-
-### Community 672 - "matrix_test_support.dart"
-Cohesion: 0.12
-Nodes (15): at, base, _configuration, moveAssignment, moved, ordinal, pilot, placeholder (+7 more)
-
-### Community 673 - "group_score_calculator.dart"
-Cohesion: 0.15
-Nodes (9): best, bestRaw, bestTime, calculateGroupScores, eligible, ids, normalize, normalizedTopScore (+1 more)
-
-### Community 674 - "teams_handlers_test.dart"
-Cohesion: 0.12
-Nodes (14): main, main, addMember, api, _contestId, createTeam, drawMatrix, _helperParticipation (+6 more)
-
-### Community 675 - "RC Soar Score Architecture - Contest State and Transitions"
-Cohesion: 0.13
-Nodes (15): Administration lock, Completed status shown to the public and participants, Contest deletion, Execution lifecycle, Implementation & Tests, Lifecycle transition rules, Local archive, Mutability by lifecycle state (+7 more)
-
-### Community 676 - "fake_account_repositories.dart"
-Cohesion: 0.12
-Nodes (14): applyProfile, byId, claimProfileRefresh, FakeAccountIdentityRepository, findByEmail, findById, findBySubject, findDeletedUser (+6 more)
-
-### Community 677 - "soar_score_contest/integration_test/support/launch_app.dart"
-Cohesion: 0.07
-Nodes (21): _capWindow, end, initialPump, launchApp, logical, main, _maxWindow, pump (+13 more)
-
-### Community 678 - "stub_invitations.dart"
-Cohesion: 0.14
-Nodes (13): addresses, defaultAddress, emailsSent, issuingSends, linkFor, _links, mailAnswer, read (+5 more)
-
-### Community 679 - "fake-f3k-publication.ts"
-Cohesion: 0.08
-Nodes (35): attemptsOf(), fakeF3kContestId, fakeF3kPublication(), Flight, flights, groupScoreOf(), matrixRound(), none5 (+27 more)
-
-### Community 680 - "pilot_models_backend.dart"
-Cohesion: 0.16
-Nodes (12): add, ApiPilotModelsBackend, client, contestId, DraftPilotModelsBackend, participationId, PilotModelsBackend, profileId (+4 more)
-
-### Community 681 - "locale_setting.dart"
-Cohesion: 0.12
-Nodes (13): PreferencesControllerInherited, preferencesOf, PreferencesController, build, _choose, controller, deviceChoice, LocaleSetting (+5 more)
-
-### Community 682 - "_"
-Cohesion: 0.11
-Nodes (14): CardsPerPage, _, CardSheetDecision, choice, fitsFour, fitsTwo, maxFour, maxTwo (+6 more)
-
-### Community 683 - "team_pilot.dart"
-Cohesion: 0.12
-Nodes (14): flight, group, id, justFlown, lane, name, number, round (+6 more)
-
-### Community 684 - "backend_failure_test.dart"
-Cohesion: 0.15
-Nodes (9): close, closed, delete, main, read, write, counter, main (+1 more)
-
-### Community 685 - "results_view.dart"
-Cohesion: 0.12
-Nodes (12): fromWire, manual, OfficializationPolicy, ResultsSnapshot, contestName, heldRound, isLatest, latestRound (+4 more)
-
-### Community 686 - "add-results-indexes.sql"
-Cohesion: 0.15
-Nodes (7): flight_results_contest_round, matrix_assignments_scheduled_round, participation_standings_contest_round, rounds_contest, score_attempts_placeholder, score_placeholders_contest, score_placeholders_participation
-
-### Community 687 - "discipline_rules_table.dart"
-Cohesion: 0.11
-Nodes (18): affectsOtherFields, appliesTo, autoScoreZero, condition, createdAt, dependsOn, description, disciplineProfileId (+10 more)
-
-### Community 688 - "glider_score_import_process_runner.dart"
-Cohesion: 0.15
-Nodes (12): availability, _decode, _ensureDatabase, exportTable, _helperDirectory, _helperDirectoryOverride, _isDatabaseFile, listTables (+4 more)
-
-### Community 689 - "Design brief: F3K self-scoring (score entry by pilots and helpers) — Soar Score self-scoring app"
-Cohesion: 0.08
-Nodes (25): After submitting, Before submitting, Deliverables, Design brief: F3K self-scoring (score entry by pilots and helpers) — Soar Score self-scoring app, Entering a score, Group results, How scores are calculated, No task, or a changed task (+17 more)
-
-### Community 690 - "inspection_owners.dart"
-Cohesion: 0.14
-Nodes (13): contains, _db, empty, _identities, identitiesOf, inspectionOwnerEntityType, InspectionOwnerSet, isEmpty (+5 more)
-
-### Community 691 - "Design brief: Scoring Sheet report — Soar Score (Contest Administration app)"
-Cohesion: 0.14
-Nodes (14): Decisions made, Deliverables, Design brief: Scoring Sheet report — Soar Score (Contest Administration app), Filtering, Heading, Options, Order and header rows, Pagination (+6 more)
-
-### Community 692 - "Page behaviour"
-Cohesion: 0.14
-Nodes (13): Deliverables, Design brief: Scoring screen (official score entry for one group) — Soar Score (Contest Administration app), Discipline columns, Group grid, Official status and locks, Page behaviour, Penalties, Per-pilot entry (F5J) (+5 more)
-
-### Community 693 - "Page behaviour"
-Cohesion: 0.14
-Nodes (14): Contests, Deliverables, Design brief: Participant self-scoring app — Soar Score, Discipline fields, Invitation handler, Landing page, Page behaviour, Pilot overview (+6 more)
-
-### Community 694 - "browser_storage_web.dart"
-Cohesion: 0.13
-Nodes (12): openBrowserStorage, _LocalStorage, openBrowserStorage, read, remove, write, KeyValueStore, MemoryKeyValueStore (+4 more)
-
-### Community 695 - "matrix_revision_summary.dart"
-Cohesion: 0.13
-Nodes (13): algorithmVersion, createdAt, createdBy, fairnessScore, firstRound, fromJson, id, lastRound (+5 more)
-
-### Community 696 - "participant_task_dto.dart"
-Cohesion: 0.13
-Nodes (14): attemptCount, attemptMaxSeconds, code, countedSeconds, enteredSeconds, fromJson, name, number (+6 more)
-
-### Community 697 - "sync_info_dto.dart"
-Cohesion: 0.13
-Nodes (14): accepts, capabilities, fromJson, latestClientVersion, maxSchemaVersion, minClientVersion, minProtocolVersion, minSchemaVersion (+6 more)
-
-### Community 698 - "soar_score_core/lib/repositories/publication_identity_repository.dart"
-Cohesion: 0.07
-Nodes (23): ensure, find, linkedAccount, linkedSubject, LocalAccountRepository, preferences, reassignTo, savePreferences (+15 more)
-
-### Community 699 - "next_step_support.dart"
-Cohesion: 0.11
-Nodes (15): access, base, contest, core, data, derive, lock, offline (+7 more)
-
-### Community 700 - "_"
-Cohesion: 0.13
-Nodes (15): _, evaluate, groupLetter, groups, groupsError, groupsWarning, maxRounds, rounds (+7 more)
-
-### Community 701 - "glider_score_contest_mapper.dart"
-Cohesion: 0.05
-Nodes (39): ParticipationDraft, ClassMapper, classMappers, defaulted, DisciplineMapping, disciplineType, draft, _drops (+31 more)
-
-### Community 702 - "refly_existing_dialog.dart"
-Cohesion: 0.09
-Nodes (19): askReFlyExistingGroup, assignmentId, build, _canMove, client, contestId, createState, _failed (+11 more)
-
-### Community 703 - "proxy-config.test.ts"
-Cohesion: 0.15
-Nodes (7): cspReportOnly, nextConfig, withNextIntl, forbiddenBody, notFoundBody, upstreamPaths, visibleBody
-
-### Community 704 - "_"
+### Community 159 - "Community 159"
 Cohesion: 0.06
-Nodes (30): _, ContestDraftCodec, decode, _decodeDraw, _decodeModel, _decodeParticipant, _decodeScoring, _decodeSource (+22 more)
+Nodes (79): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+71 more)
 
-### Community 705 - "ADR 0007 transactional email via Amazon SES"
-Cohesion: 0.17
-Nodes (10): Cloudflare DNS and proxy for rcsoarscore.com, Fake sender for automated tests, notifications sender address on rcsoarscore.com, Pilot invitation email issue 790, SES production access request, Local SES credentials scoped to the single test address, SES sandbox verification on 2026-11-19, Amazon SES in us-east-2 (Ohio) (+2 more)
+### Community 160 - "Community 160"
+Cohesion: 0.06
+Nodes (79): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+71 more)
 
-### Community 706 - "ADR 0006 persistence of imported GliderScore contests"
-Cohesion: 0.15
-Nodes (5): GliderScore as the import source system, import_no_account refusal before any write, One restore ScoreAttempt per scored flight, Account sync page and pilot link reviews, AppSync service through which screens reach sync
+### Community 161 - "Community 161"
+Cohesion: 0.03
+Nodes (68): AppBootstrap, NativeBootstrap, WebBootstrap, apiClient, _client, close, _closed, _ClosingTestBootstrap (+60 more)
 
-### Community 707 - "soar_score_data/lib/repositories/participant_account_link_repository.dart"
+### Community 162 - "Community 162"
+Cohesion: 0.03
+Nodes (56): components, inReview, main, _pending, placeholder, _footer, _id, _l10n (+48 more)
+
+### Community 163 - "Community 163"
+Cohesion: 0.03
+Nodes (68): flightPenalty, flightPoints, heightPenalty, landingBonus, lateLanding, latePenalty, nonDroppable, outcome (+60 more)
+
+### Community 164 - "Community 164"
+Cohesion: 0.06
+Nodes (77): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+69 more)
+
+### Community 165 - "Community 165"
+Cohesion: 0.06
+Nodes (77): "account_aliases", "account_identities", "account_public_profiles", "accounts", accounts_one_deleted, "audit_events", "conflict_records", "contest_configuration_presets" (+69 more)
+
+### Community 166 - "Community 166"
+Cohesion: 0.03
+Nodes (62): _banners, build, _changed, _changedSections, _confirmLeave, _confirmSave, _content, ContestConfigurationPage (+54 more)
+
+### Community 167 - "Community 167"
+Cohesion: 0.03
+Nodes (61): PreferencesControllerInherited, PreferencesController, build, _changeStart, _city, ContestDetailsSection, _ContestDetailsSectionState, _country (+53 more)
+
+### Community 168 - "Community 168"
+Cohesion: 0.03
+Nodes (53): chosen, minimum, started, wait, clearSupersededMarkers, _busyCodes, contestGateLockTimeout, lockTimeout (+45 more)
+
+### Community 169 - "Community 169"
+Cohesion: 0.03
+Nodes (70): dispose, label, LandingEntryFields, points, _border, build, controller, DrawNumberField (+62 more)
+
+### Community 170 - "Community 170"
+Cohesion: 0.03
+Nodes (74): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, MutationRecord, Privacy and Scope, Relationships (+66 more)
+
+### Community 171 - "Community 171"
+Cohesion: 0.03
+Nodes (71): acceptInvitation, _accessReason, accountLinks, _alreadyLinked, _answerCandidate, _attempts, claimInvitation, _client (+63 more)
+
+### Community 172 - "Community 172"
+Cohesion: 0.03
+Nodes (70): _FailsOnSecondPromotion, append, claimGuests, currentForPlaceholder, currentForPlaceholders, currentOfficial, delete, failOnce (+62 more)
+
+### Community 173 - "Community 173"
+Cohesion: 0.03
+Nodes (59): contestPushes, countsAsSynced, laptop, main, rename, server, serverName, spoil (+51 more)
+
+### Community 174 - "Community 174"
+Cohesion: 0.03
+Nodes (68): assignmentId, baseScoreRevision, contestId, currentComponents, decidedAt, DecideReviewRequest, decision, decisionMessage (+60 more)
+
+### Community 175 - "Community 175"
+Cohesion: 0.08
+Nodes (5): Entity documents, Storage-neutral data model, Implementation & Tests, RC Soar Score Architecture - Data Model, RC Soar Score Entity Relationship Diagram
+
+### Community 176 - "Community 176"
+Cohesion: 0.03
+Nodes (59): bounceType, bytes, _confirm, _confirmDeadline, declared, kind, _logger, mail (+51 more)
+
+### Community 177 - "Community 177"
+Cohesion: 0.03
+Nodes (63): ParticipantsController, ParticipantsRowStyles, RemoteParticipantSearch, banners, c, failedAdd, l10n, missing (+55 more)
+
+### Community 178 - "Community 178"
+Cohesion: 0.03
+Nodes (63): FlightOutcome, calculationVersion, computedAt, configRevisionId, contestId, contestParticipationId, creditedRoundId, cumulativePenalty (+55 more)
+
+### Community 179 - "Community 179"
+Cohesion: 0.03
+Nodes (47): ChecklistItem, SetupChecklist, build, child, ContestShell, _ContestShellState, createState, _focusLink (+39 more)
+
+### Community 180 - "Community 180"
+Cohesion: 0.03
+Nodes (58): _, controls, main, of, side, single, WorkspaceLayoutPlan, id (+50 more)
+
+### Community 181 - "Community 181"
+Cohesion: 0.03
+Nodes (64): _adopt, _afterSave, _appliedEntry, _applyEntryFields, applyReview, attention, attentionNow, backFromReview (+56 more)
+
+### Community 182 - "Community 182"
+Cohesion: 0.03
+Nodes (52): check, drawMatrixControls, l10n, problem, rounds, toggle, undrawn, cards (+44 more)
+
+### Community 183 - "Community 183"
+Cohesion: 0.03
+Nodes (55): main, throughJson, backend, close, main, persistence, putRaw, _RefusingStore (+47 more)
+
+### Community 184 - "Community 184"
+Cohesion: 0.03
+Nodes (67): applier, backend, bridge, BridgedExchange, clientFor, clientMutationIds, close, _connect (+59 more)
+
+### Community 185 - "Community 185"
+Cohesion: 0.03
+Nodes (49): discipline, rulesVersion, toString, UnknownScoringProfileError, _attemptKey, calculateFlight, calculationVersion, _checkAgainstTask (+41 more)
+
+### Community 186 - "Community 186"
+Cohesion: 0.03
+Nodes (54): AccountSyncPage, build, _changes, _Conflicts, _ConflictsState, contestId, ContestSyncPage, createState (+46 more)
+
+### Community 187 - "Community 187"
+Cohesion: 0.03
+Nodes (49): accountSyncPath, base, buildAppRouter, competitionImportPath, configurationGuard, contestActivityPath, contestConfigurationPath, contestIdFor (+41 more)
+
+### Community 188 - "Community 188"
+Cohesion: 0.03
+Nodes (60): allowsMotorRestart, alreadySubmitted, _asked, components, details, _f5jFieldKeys, fieldKeys, flight (+52 more)
+
+### Community 189 - "Community 189"
+Cohesion: 0.03
+Nodes (60): acknowledgeRefusals, _applier, _applyOrdered, _bumpRevision, _capabilitiesReadAt, _config, _controller, _dataRevision (+52 more)
+
+### Community 190 - "Community 190"
+Cohesion: 0.03
+Nodes (59): _accept, _acceptedLine, _alreadyThere, _bannerKey, build, _clearOverflightRefusal, _components, contestId (+51 more)
+
+### Community 191 - "Community 191"
+Cohesion: 0.04
+Nodes (67): Contest Options, Future: fixing a mistake after scoring starts, How the settings are stored, The three kinds of setting, Account, Account Claiming, Account Deletion Flow, AccountAlias (+59 more)
+
+### Community 192 - "Community 192"
+Cohesion: 0.03
+Nodes (58): main, main, assignmentId, changedScore, current, directorApprovedReviewReason, directorRejectedReviewReason, DirectorReview (+50 more)
+
+### Community 193 - "Community 193"
+Cohesion: 0.03
+Nodes (40): _RivalEntries, _GatedResults, applyProfile, byId, claim, claimProfileRefresh, findByEmail, findById (+32 more)
+
+### Community 194 - "Community 194"
+Cohesion: 0.03
+Nodes (61): MatrixServer, _action, actionGate, actionPublicUpdateWarning, actions, cardTitle, _coded, configurationStatus (+53 more)
+
+### Community 195 - "Community 195"
+Cohesion: 0.03
+Nodes (48): _addFromDirectory, _addNew, _addProfile, _body, build, _changed, _confirmLeave, contestId (+40 more)
+
+### Community 196 - "Community 196"
+Cohesion: 0.04
+Nodes (42): _app, _availableCheck, check, connectivity, _l10n, main, app, main (+34 more)
+
+### Community 197 - "Community 197"
+Cohesion: 0.03
+Nodes (59): ReFlightType, achievableMaxSize, algorithmVersion, cancelledAt, cancelledBy, cancelReason, _checkOutcome, configRevisionId (+51 more)
+
+### Community 198 - "Community 198"
+Cohesion: 0.03
+Nodes (61): _addBySearch, _blocked, _blockText, _body, build, _changed, _client, _confirmation (+53 more)
+
+### Community 199 - "Community 199"
+Cohesion: 0.03
+Nodes (54): actAs, actAsLocal, _boundEpoch, claimFinished, claimRecorded, claimStarting, _epoch, id (+46 more)
+
+### Community 200 - "Community 200"
+Cohesion: 0.03
+Nodes (40): build, busy, _disabledHint, group, nextStepActionLabel, NextStepButtons, optional, _primary (+32 more)
+
+### Community 201 - "Community 201"
+Cohesion: 0.03
+Nodes (53): pendingForAssignment, pendingForContest, PromotionIntentRepository, queue, queueDiscard, delete, findById, listForContest (+45 more)
+
+### Community 202 - "Community 202"
+Cohesion: 0.03
+Nodes (63): Account, AccountAlias, AccountIdentity, AccountPublicProfile, AuditEvent, ConflictRecord, Contest, Contest and Configuration (+55 more)
+
+### Community 203 - "Community 203"
+Cohesion: 0.03
+Nodes (47): _banners, _body, build, _buildPage, child, _closeOrGoBack, _confirmPrint, _content (+39 more)
+
+### Community 204 - "Community 204"
+Cohesion: 0.03
+Nodes (53): ReportsFacts, label, ResultStatus, build, _Fact, facts, icon, label (+45 more)
+
+### Community 205 - "Community 205"
+Cohesion: 0.03
+Nodes (53): main, _flown, _item, _key, _l10n, main, _openMenu, _openPage (+45 more)
+
+### Community 206 - "Community 206"
+Cohesion: 0.03
+Nodes (59): _actor, _add, addFailure, addFailureCode, addFailureMessage, additions, _addModel, app (+51 more)
+
+### Community 207 - "Community 207"
+Cohesion: 0.03
+Nodes (53): findById, findOpen, InstallationActivationRepository, listForContest, listForInstallation, remove, save, findById (+45 more)
+
+### Community 208 - "Community 208"
+Cohesion: 0.04
+Nodes (50): open, openConfiguration, openContest, pumpUntilFound, row, scrollListTo, tapRail, tapVisible (+42 more)
+
+### Community 209 - "Community 209"
+Cohesion: 0.03
+Nodes (50): _accessForSignedIn, actAs, actAsLocal, _actingAccountId, assertProfileUsable, baseUrl, beginClaim, _claimsInFlight (+42 more)
+
+### Community 210 - "Community 210"
+Cohesion: 0.04
+Nodes (49): StandingsLayout, StandingsPageSpec, StandingsFormat, check, fact, facts, full, l10n (+41 more)
+
+### Community 211 - "Community 211"
+Cohesion: 0.03
+Nodes (48): SyncAcceptorService, main, hiddenAt, main, main, main, makePreset, makeRevision (+40 more)
+
+### Community 212 - "Community 212"
+Cohesion: 0.03
+Nodes (54): AccountHistoryDto, AccountLinksDto, AccountParticipationPhase, AccountParticipationsDto, candidates, city, completed, confirmedAt (+46 more)
+
+### Community 213 - "Community 213"
+Cohesion: 0.03
+Nodes (49): main, refusal, versions, contestOutbox, expectSameAsExchange, harness, held, main (+41 more)
+
+### Community 215 - "Community 215"
+Cohesion: 0.03
+Nodes (53): forProfile, landing, name, profileId, rules, supported, task, time (+45 more)
+
+### Community 216 - "Community 216"
+Cohesion: 0.04
+Nodes (47): _add, _addAll, _addFromDirectory, _addNew, _applyDirectoryUpdate, _autoCheck, _banners, build (+39 more)
+
+### Community 217 - "Community 217"
+Cohesion: 0.03
+Nodes (47): _client, close, fetch, timeout, _url, allowedHostnames, client, deadline (+39 more)
+
+### Community 218 - "Community 218"
+Cohesion: 0.04
+Nodes (50): 10. Cookies and similar technologies, 11. Changes, 12. Contact, 1. The short version, 2. Who is who, 3. What we collect, 4. What is public, 5. How we use data (+42 more)
+
+### Community 219 - "Community 219"
+Cohesion: 0.07
+Nodes (55): Contests, AccountAliases, AccountIdentities, AccountPublicProfiles, Accounts, AuditEvents, ConflictRecords, ContestConfigurationPresets (+47 more)
+
+### Community 220 - "Community 220"
+Cohesion: 0.04
+Nodes (52): canHaveInvitation, canHaveListInvitation, cannotSend, client, contestId, count, current, dismissSent (+44 more)
+
+### Community 221 - "Community 221"
+Cohesion: 0.04
+Nodes (56): action, advanceClock, alesProfileId, api, _apiBase, assignments, awardReFlight, _base (+48 more)
+
+### Community 222 - "Community 222"
+Cohesion: 0.04
+Nodes (51): config, contestConfigurationPresetsJsonColumns, createdAt, description, disciplineProfileId, id, landingTableId, name (+43 more)
+
+### Community 223 - "Community 223"
+Cohesion: 0.04
+Nodes (49): append, appendWithContest, contests, create, delete, findById, findHeadById, installSystemProfile (+41 more)
+
+### Community 224 - "Community 224"
+Cohesion: 0.04
+Nodes (47): _contests, listForContest, noSuchMethod, audits, close, _contests, delete, findById (+39 more)
+
+### Community 225 - "Community 225"
+Cohesion: 0.04
+Nodes (27): appBootstrap, connectivity, _logger, main, _prepareContestApp, _retryStartup, _startApp, _startWithSplash (+19 more)
+
+### Community 226 - "Community 226"
+Cohesion: 0.04
+Nodes (55): _addFromSearch, _confirmRoleName, context, copy, created, currentRoute, decimals, drag (+47 more)
+
+### Community 227 - "Community 227"
+Cohesion: 0.04
+Nodes (42): preferencesOf, authCallbackDonePage, authCallbackErrorPage, authCallbackRejectedPage, charset, class, _escape, forward (+34 more)
+
+### Community 228 - "Community 228"
+Cohesion: 0.04
+Nodes (41): ScoringController, reFlight, scoringGroupName, build, cancelNote, cancelNoteLocked, cancelReFlightNote, claimWhere (+33 more)
+
+### Community 229 - "Community 229"
+Cohesion: 0.04
+Nodes (43): _, activity, completedAt, configDrift, configuration, configurationProblem, contest, currentGroup (+35 more)
+
+### Community 230 - "Community 230"
+Cohesion: 0.04
+Nodes (43): AppSyncInherited, appSyncOf, sync, updateShouldNotify, apiClient, appActiveChanged, appSync, authSession (+35 more)
+
+### Community 231 - "Community 231"
+Cohesion: 0.04
+Nodes (45): CardRow, CardScore, CountedFlight, CountedFlights, group, hasLanes, invitations, lane (+37 more)
+
+### Community 232 - "Community 232"
+Cohesion: 0.04
+Nodes (43): InvitationNames, affected, answer, invitationBanners, invitations, l10nOuter, reason, remindAboutMissingQr (+35 more)
+
+### Community 233 - "Community 233"
+Cohesion: 0.04
+Nodes (44): _PopWhileIdle, ensure, find, findGate, id, linkedAccount, linkedSubject, preferences (+36 more)
+
+### Community 234 - "Community 234"
 Cohesion: 0.05
-Nodes (35): latestTimestampByContest, rows, wanted, _claim, claimGuests, DriftRepository, find, findById (+27 more)
+Nodes (51): acceptInvitation, AccountCannotLinkException, accountLinks, AccountSignInExpiredException, claimInvitation, confirmLinkCandidate, ContestNotOnListException, contests (+43 more)
 
-### Community 708 - "contest_archiver.dart"
+### Community 235 - "Community 235"
+Cohesion: 0.04
+Nodes (51): TurnstileVerifier, bytes, declared, decoded, done, fail, maxBytes, _readText (+43 more)
+
+### Community 236 - "Community 236"
+Cohesion: 0.04
+Nodes (50): _address, api, build, _contestId, credentialOfAlex, deliveryAudits, failure, _FakeMailer (+42 more)
+
+### Community 237 - "Community 237"
+Cohesion: 0.04
+Nodes (45): alignRight, DrawMatrixColumn, DrawMatrixColumnId, DrawMatrixTextMeter, id, minNameWidth, minWrapWidth, plan (+37 more)
+
+### Community 238 - "Community 238"
+Cohesion: 0.04
+Nodes (52): accepted, actorId, actorName, actorParticipationId, assignmentId, at, attempt, attemptId (+44 more)
+
+### Community 239 - "Community 239"
+Cohesion: 0.04
+Nodes (49): _apiBase, binding, _clock, contestName, demoPilots, directoryPilot, directoryPilotFai, finish (+41 more)
+
+### Community 240 - "Community 240"
+Cohesion: 0.04
+Nodes (40): _client, main, _signedIn, asked, call, _card, _contest, context (+32 more)
+
+### Community 241 - "Community 241"
+Cohesion: 0.04
+Nodes (43): UnsupportedEntityTypeError, main, main, _backToBack, _draw, _id, _ids, main (+35 more)
+
+### Community 242 - "Community 242"
+Cohesion: 0.05
+Nodes (32): _blocked, expectUnlock, _locked, main, main, _seeded, main, _director (+24 more)
+
+### Community 243 - "Community 243"
+Cohesion: 0.04
+Nodes (40): _audit, _audits, _base, _changesSince, _competitionDirectorRole, _count, DriftRepository, _earlier (+32 more)
+
+### Community 244 - "Community 244"
+Cohesion: 0.04
+Nodes (45): commitTransaction, runBatched, runCustom, runDelete, runInsert, runUpdate, WriteGuardInterceptor, _audits (+37 more)
+
+### Community 245 - "Community 245"
+Cohesion: 0.04
+Nodes (46): _draw, error, _Failed, invalid, IsolateDrawRunner, message, port, run (+38 more)
+
+### Community 246 - "Community 246"
+Cohesion: 0.04
+Nodes (51): accountKindValues, accountStatusValues, activationKindValues, adminLockValues, assignmentTypeValues, auditActionValues, auditOutcomeValues, authorityValues (+43 more)
+
+### Community 247 - "Community 247"
+Cohesion: 0.04
+Nodes (35): algorithmVersion, _cost, defaultSeedCount, DrawEngine, fairness, generate, generateSeeded, _isBetter (+27 more)
+
+### Community 248 - "Community 248"
+Cohesion: 0.04
+Nodes (47): _byAssignment, client, contestId, decide, _decided, _deciding, decisionFailure, dispose (+39 more)
+
+### Community 249 - "Community 249"
+Cohesion: 0.04
+Nodes (36): automatic, _either, firstScoredPilot, inContest, _inTile, _key, leaveGroupDiscardingPending, _longStep (+28 more)
+
+### Community 250 - "Community 250"
+Cohesion: 0.04
+Nodes (50): achievableSize, addRandom, canChoose, candidates, canGrow, cannotBeFilled, canRemove, canShrink (+42 more)
+
+### Community 251 - "Community 251"
+Cohesion: 0.04
+Nodes (39): environmentKeys, MailConfig, mode, parse, productionFlyApp, sesCredentials, allowedHostnames, _dummyTurnstileSecret (+31 more)
+
+### Community 252 - "Community 252"
+Cohesion: 0.04
+Nodes (39): append, appendWithContest, _audits, ContestConfigurationRevisionRepository, DriftRepository, findById, latestForContest, listForContest (+31 more)
+
+### Community 253 - "Community 253"
+Cohesion: 0.04
+Nodes (41): _accountChanged, accountClaimed, _accountId, _acting, appActiveChanged, appSync, _changes, close (+33 more)
+
+### Community 254 - "Community 254"
+Cohesion: 0.04
+Nodes (46): _apiLastError, _apiLastSuccessfulAt, _apiPollTimer, _apiProbeInFlight, _apiStatus, _assumeOnline, _client, _defaultInitialPollInterval (+38 more)
+
+### Community 255 - "Community 255"
+Cohesion: 0.04
+Nodes (46): ExchangeFailure, DirectoryRateLimited, PilotImportFailure, PilotImportLinksManagedElsewhere, SignInRequiredError, message, ScoreExportError, toString (+38 more)
+
+### Community 256 - "Community 256"
+Cohesion: 0.04
+Nodes (42): copyWith, decimalPlaces, defaultsFor, DropPolicy, firstDrop, fromOptions, groupScoreMode, label (+34 more)
+
+### Community 257 - "Community 257"
+Cohesion: 0.04
+Nodes (37): build, _cell, CsvBuilder, _attempt, build, fileExtension, FlightDetailsFormat, name (+29 more)
+
+### Community 258 - "Community 258"
+Cohesion: 0.04
+Nodes (45): accountId, alsoVisibleOwners, authority, mutationMetadata, Principal, principalContextKey, principalOf, props (+37 more)
+
+### Community 259 - "Community 259"
+Cohesion: 0.04
+Nodes (49): acceptedAfter, acceptedMutationsFor, _activations, appendAudit, _audits, conflictsNeedingAction, decidedMutationsFor, _deleted (+41 more)
+
+### Community 260 - "Community 260"
+Cohesion: 0.05
+Nodes (37): DisciplineSettings, _isDuration, of, _optionWording, _setting, kinds, mixed, purpose (+29 more)
+
+### Community 261 - "Community 261"
+Cohesion: 0.04
+Nodes (44): add, ApiPilotModelsBackend, client, contestId, DraftPilotModelsBackend, participationId, PilotModelsBackend, profileId (+36 more)
+
+### Community 262 - "Community 262"
+Cohesion: 0.04
+Nodes (45): _adopts, _ambiguous, answered, busy, choose, _chosen, chosenCount, contested (+37 more)
+
+### Community 263 - "Community 263"
+Cohesion: 0.04
+Nodes (43): _admin, _at, _backend, create, customStatement, delete, _directory, _expectRefused (+35 more)
+
+### Community 264 - "Community 264"
+Cohesion: 0.05
+Nodes (30): AlesZeroReason, code, code, F3jZeroReason, code, F5jZeroReason, calculate, calculateFlight (+22 more)
+
+### Community 265 - "Community 265"
+Cohesion: 0.04
+Nodes (43): DisciplineCategory, DisciplineType, ProfileStatus, category, createdAt, createdBy, defaultLandingTableId, defaultOptions (+35 more)
+
+### Community 266 - "Community 266"
+Cohesion: 0.05
+Nodes (40): score_already_submitted response, Participant draft state, Helper role, Implementation & Tests, Participant score access, Purpose and boundaries, RC Soar Score Architecture - Participant Score Entry, Score submission (+32 more)
+
+### Community 267 - "Community 267"
+Cohesion: 0.04
+Nodes (34): city, copyMode, copyWith, country, discipline, draw, drawSettings, endDate (+26 more)
+
+### Community 268 - "Community 268"
+Cohesion: 0.04
+Nodes (47): ScoringSheetData, ReportSpec, ScoringSheetReport, actions, banners, beforePrint, bodySize, build (+39 more)
+
+### Community 269 - "Community 269"
+Cohesion: 0.05
+Nodes (45): F3L quick reference page, F5L quick reference page, docs participant-scoring page.tsx, docs scoring page.tsx, paths, sitemap(), paths.ts (results disciplines with landing), apps/soar_score_web messages de.json (+37 more)
+
+### Community 270 - "Community 270"
+Cohesion: 0.04
+Nodes (35): db, readLocalSchemaVersion, close, _commit, _db, delete, IndexedDbLocalUiBackend, _objectStore (+27 more)
+
+### Community 271 - "Community 271"
+Cohesion: 0.04
+Nodes (43): RoleType, classification, contestId, entityType, fromJson, hasRetiredBy, id, isHelper (+35 more)
+
+### Community 272 - "Community 272"
+Cohesion: 0.05
+Nodes (38): ActingAccount, _acting, _actingChanged, ActingUiAccount, dispose, _id, PilotAccountStep, PilotInvitationSession (+30 more)
+
+### Community 273 - "Community 273"
+Cohesion: 0.04
+Nodes (37): ParticipantRowNote, avatar, checkbox, classification, columnsFor, editing, emailCell, height (+29 more)
+
+### Community 274 - "Community 274"
+Cohesion: 0.05
+Nodes (32): label, of, ParticipantStorage, SyncScopeSummary, AttentionResult, AttentionSource, available, items (+24 more)
+
+### Community 275 - "Community 275"
+Cohesion: 0.04
+Nodes (42): contestRevision, delistPending, fromJson, isKnown, isPublished, needsSignIn, notPublished, pendingDelist (+34 more)
+
+### Community 276 - "Community 276"
+Cohesion: 0.04
+Nodes (42): core, _draw, _drawn, _enabled, ensureVisible, enterText, _inside, _key (+34 more)
+
+### Community 277 - "Community 277"
+Cohesion: 0.04
+Nodes (38): main, db, insertLocalAccount, localAccounts, log, main, refuseCommit, refuseWrite (+30 more)
+
+### Community 278 - "Community 278"
+Cohesion: 0.04
+Nodes (24): at, l10n, main, time, allowed, main, last, _link (+16 more)
+
+### Community 279 - "Community 279"
+Cohesion: 0.11
+Nodes (30): ContestsPage(), ContestHeader(), ContestRow(), ContestSearch(), FilterBar(), Skeleton(), StatusPill(), useWide() (+22 more)
+
+### Community 280 - "Community 280"
+Cohesion: 0.04
+Nodes (41): attemptCount, attemptMaxSeconds, code, definition, launches, letter, props, selection (+33 more)
+
+### Community 281 - "Community 281"
+Cohesion: 0.04
+Nodes (44): achievableMaxSize, algorithmVersion, cancelledAt, cancelledBy, cancelReason, configRevisionId, contestId, createdAt (+36 more)
+
+### Community 282 - "Community 282"
+Cohesion: 0.05
+Nodes (35): PublicationFacts, build, _busy, contest, createState, disabledReason, isOffline, onChanged (+27 more)
+
+### Community 283 - "Community 283"
+Cohesion: 0.04
+Nodes (39): CardGeometry, _DashedCirclePainter, build, cardHeight, cards, cardWidth, _CutLines, _dashed (+31 more)
+
+### Community 284 - "Community 284"
+Cohesion: 0.05
+Nodes (39): CardsPerPage, _, CardSheetDecision, choice, fitsFour, fitsTwo, maxFour, maxTwo (+31 more)
+
+### Community 285 - "Community 285"
+Cohesion: 0.05
+Nodes (40): band, bands, columnHeadHeight, columns, continued, fitsAcross, gapAbove, groupHeight (+32 more)
+
+### Community 286 - "Community 286"
+Cohesion: 0.05
+Nodes (32): completeContest, goToMatrix, NextStepActions, notYet, openConfiguration, openParticipants, redrawUnscored, scoring (+24 more)
+
+### Community 287 - "Community 287"
+Cohesion: 0.05
+Nodes (34): groupResults, main, _NoBonusRepository, _pump, pumpAndSettle, pumpWidget, repository, group (+26 more)
+
+### Community 288 - "Community 288"
+Cohesion: 0.06
+Nodes (30): SupportPage(), errorCode(), normalizeSupportEmail(), postSupport(), retryAfterSeconds(), RetryReason, SubmitOutcome, supportEndpoint (+22 more)
+
+### Community 289 - "Community 289"
+Cohesion: 0.04
+Nodes (42): acceptedAfter, acceptedMutationsFor, appendAudit, asConstraintError, buildContestArchive, _conflicts, conflictsNeedingAction, _cursors (+34 more)
+
+### Community 290 - "Community 290"
+Cohesion: 0.05
+Nodes (33): isPreliminary, PilotRanking, placeOf, places, props, 0, _compare, ids (+25 more)
+
+### Community 291 - "Community 291"
+Cohesion: 0.04
+Nodes (46): Acceptance criteria, Before you start, Contest file import versions 1 to 8, Create `packages/soar_score_data/lib/schema/schema_v8_upgrade.dart`, Create `packages/soar_score_data/test/schema/schema_v8_migration_test.dart`, Difficulty and model, Edit `apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart`, Edit `apps/soar_score_server/test/sync_slice/old_schema_update_test.dart` (+38 more)
+
+### Community 292 - "Community 292"
+Cohesion: 0.04
+Nodes (40): _assignments, base, block, cancelBlock, _cancelled, canClaimReFlight, chip, claimants (+32 more)
+
+### Community 293 - "Community 293"
+Cohesion: 0.04
+Nodes (40): access, contestName, nextRound, pilotName, pilotNumber, PilotOverview, rounds, ScoringAccess (+32 more)
+
+### Community 294 - "Community 294"
+Cohesion: 0.04
+Nodes (43): api, assignmentOf, assignments, _contestId, expectAutomatic, handler, main, matrixRevision (+35 more)
+
+### Community 295 - "Community 295"
+Cohesion: 0.04
+Nodes (41): advance, _AdvanceableClock, _advanceClock, clock, _cors, _corsHeaders, database, _directorAdopt (+33 more)
+
+### Community 296 - "Community 296"
+Cohesion: 0.04
+Nodes (45): About #575, Acceptance criteria, Before you start, Create `packages/soar_score_core/lib/services/glider_score_landing.dart`, Create `packages/soar_score_core/lib/services/glider_score_res_mapping.dart`, Create `packages/soar_score_core/test/fixtures/gliderscore/res_synthetic.json`, Create `packages/soar_score_core/test/services/glider_score_res_mapping_test.dart`, Decisions already made (+37 more)
+
+### Community 297 - "Community 297"
+Cohesion: 0.05
+Nodes (39): aggregateId, entityId, entityType, isDelete, payload, props, ReplicatedChange, revision (+31 more)
+
+### Community 298 - "Community 298"
+Cohesion: 0.05
+Nodes (41): _addDirectoryPilot, _addNewParticipants, addParticipant, _apiBase, city, club, _deleteAsksFirst, _directoryPilot (+33 more)
+
+### Community 299 - "Community 299"
+Cohesion: 0.05
+Nodes (33): _banners, build, _c, _choose, _chosenNote, _content, controller, createState (+25 more)
+
+### Community 300 - "Community 300"
+Cohesion: 0.05
+Nodes (43): attemptColumns, attempts, cells, contestName, _core, counted, cumulativePenalty, decimalPlaces (+35 more)
+
+### Community 301 - "Community 301"
+Cohesion: 0.05
+Nodes (29): _BusyListener, _key, main, _now, _session, start, stop, stops (+21 more)
+
+### Community 302 - "Community 302"
 Cohesion: 0.05
 Nodes (38): _addDirectorRows, build, _canonical, _checkDirectorReferences, _checkForeignKeys, ContestArchiver, _db, _directorTables (+30 more)
 
-### Community 709 - "File"
-Cohesion: 0.11
-Nodes (13): besides, file, InstallationIdFile, readOrCreate, _allowedImports, main, exempt, main (+5 more)
-
-### Community 710 - "auth0_client.dart"
-Cohesion: 0.14
-Nodes (13): accessToken, Auth0Client, AuthIdentity, AuthSessionEndedException, email, loginWithRedirect, logout, name (+5 more)
-
-### Community 711 - "inspection_owner_guard.dart"
-Cohesion: 0.18
-Nodes (10): _accounts, changed, _inspection, InspectionOwnerGuard, isInspection, _markers, owners, _BrokenGuard (+2 more)
-
-### Community 712 - "local_ui_draft_persistence.dart"
-Cohesion: 0.13
-Nodes (11): accountId, clear, data, _Envelope, _key, load, read, save (+3 more)
-
-### Community 713 - "demo_ids.dart"
-Cohesion: 0.14
-Nodes (13): contest, DemoIds, guest, _id, matrix, membership, model, modelLink (+5 more)
-
-### Community 714 - "Design brief: F3K tasks and matrix — Soar Score (Contest Administration app)"
-Cohesion: 0.09
-Nodes (22): 1. Wizard: the Tasks step, 2. The Matrix page, 3. Workspace: the Choose tasks card, 4. Configuration: the summary, Adding rounds, Before the first draw, Deliverables, Descriptions (+14 more)
-
-### Community 715 - "double?"
-Cohesion: 0.11
-Nodes (16): _, defaultDecimals, error, FlightTimeInput, format, isValid, parse, _pow10 (+8 more)
-
-### Community 716 - "matrix_handlers_test.dart"
-Cohesion: 0.14
-Nodes (13): addPilots, api, configure, _contestId, createContest, draw, getMatrix, main (+5 more)
-
-### Community 717 - "Design brief: Draw Matrix report — Soar Score (Contest Administration app)"
-Cohesion: 0.15
-Nodes (13): Decisions made, Deliverables, Design brief: Draw Matrix report — Soar Score (Contest Administration app), Filtering, Heading, Options, Pagination, Questions to carry into the design (+5 more)
-
-### Community 718 - "Design brief: Contest Workspace — Soar Score (Contest Administration app)"
-Cohesion: 0.15
-Nodes (13): 1. Next step (the primary action), 2. Readiness checklist (before the contest runs), 3. Progress (contest day), 4. Contest controls (state actions), 5. Contest facts, 6. Recent activity, Contest state model (must be respected exactly), Deliverables (+5 more)
-
-### Community 719 - "Progress and Needs Attention — Implementation Analysis"
-Cohesion: 0.15
-Nodes (12): 1. Round strip, 2. Needs-attention list, Needs attention, Progress and Needs Attention — Implementation Analysis, Progress card, Recommended sequencing, Resolved design decisions for the progress widget, Status of the code (13 Oct 2026) (+4 more)
-
-### Community 720 - "RC Soar Score User Interface - Participant Scoring"
-Cohesion: 0.14
-Nodes (14): Branding and theme, Contests page, Entry and review, General information, Invitation handler page, Landing page, Pilot overview, RC Soar Score User Interface - Participant Scoring (+6 more)
-
-### Community 721 - "sns_verifier_test.dart"
-Cohesion: 0.11
-Nodes (12): _client, close, fetch, timeout, _url, SnsVerifier, certificateStatus, client (+4 more)
-
-### Community 722 - "scoring_field_definition.dart"
-Cohesion: 0.11
-Nodes (15): ScoreFieldKind, acceptedInSubmission, allowedValues, dependsOn, id, kind, label, max (+7 more)
-
-### Community 723 - "task_list_editor_test.dart"
-Cohesion: 0.02
-Nodes (71): channel, setTitle, WindowTitleChannel, _check, main, _openMenu, openRow, original (+63 more)
-
-### Community 724 - "Design brief: F3K scoring screen (official score entry for one group) — Soar Score (Contest Administration app)"
-Cohesion: 0.10
-Nodes (21): Choosing what the page shows, Deliverables, Design brief: F3K scoring screen (official score entry for one group) — Soar Score (Contest Administration app), Entering a pilot's score, How scores are calculated, Keyboard path, Open questions, Out of scope (+13 more)
-
-### Community 725 - "schema_v9_migration_test.dart"
-Cohesion: 0.10
-Nodes (14): _at, main, _query, _read, _rows, _shape, _version, close (+6 more)
-
-### Community 726 - "next_step_actions.dart"
-Cohesion: 0.17
-Nodes (9): completeContest, goToMatrix, NextStepActions, notYet, openConfiguration, openParticipants, redrawUnscored, scoring (+1 more)
-
-### Community 727 - "soar_score_contest/pubspec.yaml"
-Cohesion: 0.17
-Nodes (11): description, environment, sdk, flutter, assets, generate, uses-material-design, name (+3 more)
-
-### Community 728 - "dev_dependencies"
-Cohesion: 0.17
-Nodes (12): dev_dependencies, cupertino_ui, drift, fake_async, flutter_lints, flutter_test, integration_test, msix (+4 more)
-
-### Community 729 - "participant_form.dart"
-Cohesion: 0.15
-Nodes (10): editorField, enterIn, participantRow, participantSearch, pumpUntilFound, saveParticipant, searchParticipants, tapVisible (+2 more)
-
-### Community 730 - "model_entry.dart"
-Cohesion: 0.13
-Nodes (14): _blankToNull, catalogId, contestIdentifier, edited, fromCatalog, fromLink, id, manufacturer (+6 more)
-
-### Community 731 - "package:flutter/widgets.dart"
-Cohesion: 0.03
-Nodes (48): ApiClientInherited, apiClientOf, client, PublicationClientInherited, publicationClientOf, updateShouldNotify, LocalUiStoreInherited, localUiStoreOf (+40 more)
-
-### Community 732 - "basic_draw.dart"
-Cohesion: 0.11
-Nodes (17): backToBackMessage, BasicDraw, _build, _cost, defaultAttemptsPerRound, DrawPilot, DrawSlot, generate (+9 more)
-
-### Community 733 - "publication_actions_row.dart"
-Cohesion: 0.14
-Nodes (13): PublicationFacts, build, _busy, contest, createState, disabledReason, isOffline, onChanged (+5 more)
-
-### Community 734 - "ADR 0009: F3K round tasks and attempts"
-Cohesion: 0.10
-Nodes (20): FlightAttempt, ADR 0009: F3K round tasks and attempts, Alternatives considered, Consequences, Context, Decision, Looking ahead to F3B, Apps (+12 more)
-
-### Community 735 - "_"
-Cohesion: 0.14
-Nodes (14): _, byLetter, differentTasks, f3kFlyOffLetter, f3kMaximumRounds, f3kMinimumDifferentTasks, f3kMinimumRounds, f3kTasksByLetter (+6 more)
-
-### Community 736 - "status_summary.dart"
-Cohesion: 0.15
-Nodes (10): id, label, of, StatusSummary, StatusValue, _title, value, load (+2 more)
-
-### Community 737 - "soar_score_data/lib/repositories/publication_identity_repository.dart"
-Cohesion: 0.15
-Nodes (11): countPublicActive, DriftRepository, findById, findForContest, findForContests, _likeEscape, listForOwner, listPublic (+3 more)
-
-### Community 738 - "import_provenance table of source-neutral stamp rows"
-Cohesion: 0.18
-Nodes (8): Canonical source_keys serialization helper, Content hash that skips no-op re-imports, Derived contest note from stamps (superseded), ContestScores provenance stamp, Unique index on owner and dedupe key, import_provenance table of source-neutral stamp rows, MatrixRevision provenance stamp, Phase B contest created in Configuring (superseded)
-
-### Community 739 - "standings_status.dart"
-Cohesion: 0.12
-Nodes (8): ReportAction, load, ReportsFactsLoader, action, of, reason, StandingsStatus, status
-
-### Community 740 - "soar_score_server/lib/main.dart"
-Cohesion: 0.07
-Nodes (17): ConfigException, problems, toString, ServerConfig, config, env, _logger, main (+9 more)
-
-### Community 741 - "matrix_late_adds_handlers_test.dart"
-Cohesion: 0.15
-Nodes (12): api, _contestId, count, drawn, groupsOf, joins, lateAdd, main (+4 more)
-
-### Community 742 - "participant_review_test.dart"
-Cohesion: 0.18
-Nodes (5): main, main, opened, theirs, _v
-
-### Community 743 - "entry_form.dart"
-Cohesion: 0.17
-Nodes (11): chooseLanding, enterText, fillEntry, height, pump, scrollTo, search, sheet (+3 more)
-
-### Community 744 - "sync_failed_page_revision_test.dart"
-Cohesion: 0.12
-Nodes (15): _changes, database, director, engine, exchange, firstUpload, main, registerInstallation (+7 more)
-
-### Community 745 - "matrix_redraws_handlers_test.dart"
-Cohesion: 0.15
-Nodes (12): api, _contestId, count, drawn, _firstRevisionId, main, matrix, ordinals (+4 more)
-
-### Community 746 - "local_account_reassign_test.dart"
-Cohesion: 0.12
-Nodes (14): account, inst, local, localId, main, _notAccounts, occurrences, skip (+6 more)
-
-### Community 748 - "soar_score_data/lib/repositories/delist_request_repository.dart"
-Cohesion: 0.12
-Nodes (14): _audits, contains, DelistRequestRepository, DriftRepository, findById, findLatestForPublication, findPendingForPublication, isPendingRequestViolation (+6 more)
-
-### Community 749 - "Step-by-step requirements"
-Cohesion: 0.17
-Nodes (12): 1. Contest details & copy source, 2. Discipline, 3. Participant options, 4. Participants (the most complex step; needs the most attention), 5. Scoring & publication defaults, 6. Draw options, 7. Summary & create, Deliverables (+4 more)
-
-### Community 750 - "Setup Checklist — Implementation Analysis"
-Cohesion: 0.17
-Nodes (11): Conclusion, Data per row, Gaps the design must settle before implementation, Optional items (3), Outstanding tickets, Required items (4), Setup Checklist — Implementation Analysis, The three variants (+3 more)
-
-### Community 752 - "setting_values.dart"
-Cohesion: 0.18
-Nodes (10): canon, display, fieldText, formatDuration, isBlank, _minutesOnly, _minutesSeconds, parseDuration (+2 more)
-
-### Community 753 - "models_handlers_test.dart"
-Cohesion: 0.15
-Nodes (12): addLink, addModel, addParticipation, api, _contestId, _linkId, linksPath, _modelId (+4 more)
-
-### Community 754 - "thermal_scores_handlers_test.dart"
-Cohesion: 0.15
-Nodes (12): api, assignmentOf, configured, contest, _contestId, drawnThermalContest, enter, main (+4 more)
-
-### Community 755 - "msix_config"
-Cohesion: 0.18
-Nodes (11): msix_config, capabilities, display_name, identity_name, languages, logo_path, protocol_activation, publisher (+3 more)
-
-### Community 756 - "saved_configuration.dart"
-Cohesion: 0.14
-Nodes (7): contest, fromJson, props, recalculationWarning, revision, SavedConfiguration, toJson
-
-### Community 757 - "demo_data_seeder.dart"
-Cohesion: 0.11
-Nodes (13): _addModels, _addParticipants, _addTeams, _build, _finish, _localAccountId, _metadata, _mutations (+5 more)
-
-### Community 758 - "soar_score_data/lib/repositories/re_flight_repository.dart"
-Cohesion: 0.12
-Nodes (14): appendFinalized, _audits, delete, DriftRepository, findById, _grouped, listForContest, listForScheduledRound (+6 more)
-
-### Community 759 - "Plan: #1260 F3L and F5L scoring profiles and system data"
-Cohesion: 0.11
-Nodes (19): Acceptance criteria, Before you start, Contract for the later tickets, Difficulty and model, Edit `apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart`, Edit `packages/soar_score_core/lib/models/landing/system_landing_tables.dart`, Goal, How to work through this plan (+11 more)
-
-### Community 760 - "glider_score_contest_mapper_test.dart"
-Cohesion: 0.13
-Nodes (14): _codes, _comp, disciplineType, _golden, json, main, _map, mapDiscipline (+6 more)
-
-### Community 761 - "identity_provider_check.dart"
-Cohesion: 0.07
-Nodes (25): _abortInFlight, check, _client, dispose, _disposed, _fail, IdentityProviderCheck, IdentityProviderStatus (+17 more)
-
-### Community 762 - "stored_participant.dart"
+### Community 303 - "Community 303"
 Cohesion: 0.05
-Nodes (30): base, contest, drawn, hasFlights, hasMatrixRows, hasScores, load, modelLinks (+22 more)
+Nodes (38): ScoreFieldKind, ScoreFieldType, acceptedInSubmission, createdAt, defaultValue, description, disciplineProfileId, displayOrder (+30 more)
 
-### Community 763 - "contest_import_restore_repository_test.dart"
+### Community 304 - "Community 304"
+Cohesion: 0.05
+Nodes (41): apps/soar_score_contest/AGENTS.md, absent, _avery, binding, _blake, _casey, _contests, corrected (+33 more)
+
+### Community 305 - "Community 305"
+Cohesion: 0.05
+Nodes (37): _anyChosen, _at, _banners, _before, build, _c, _choose, controller (+29 more)
+
+### Community 306 - "Community 306"
+Cohesion: 0.05
+Nodes (39): _intents, NativePromotionIntents, queuesPromotions, _Always, api, assignmentOf, assignments, _calls (+31 more)
+
+### Community 307 - "Community 307"
+Cohesion: 0.05
+Nodes (31): styleOf, classes, drawn, has, isScoring, issuesOf, normalizeTeam, numberHeader (+23 more)
+
+### Community 308 - "Community 308"
+Cohesion: 0.05
+Nodes (39): absent, assignmentId, _byPilot, _bySlot, distinctPilots, drawn, GridRound, GridRow (+31 more)
+
+### Community 309 - "Community 309"
+Cohesion: 0.05
+Nodes (40): _breakHeight, build, color, createState, _Dashes, dimmed, dispose, _gap (+32 more)
+
+### Community 310 - "Community 310"
+Cohesion: 0.05
+Nodes (39): F3kSampleSelfScoreRepository, SampleSelfScoreRepository, _Repository, _Repository, _SignedOutRepository, _Repository, _Repository, acceptInvitation (+31 more)
+
+### Community 311 - "Community 311"
+Cohesion: 0.05
+Nodes (36): contestId, contestName, expiresAt, fromJson, GuestSession, isExpired, pilotId, pilotName (+28 more)
+
+### Community 312 - "Community 312"
 Cohesion: 0.07
-Nodes (26): calls, draft, _fingerprint, importer, inst, main, owner, plan (+18 more)
+Nodes (28): ContestLayout(), generateMetadata(), ContestContext, ContestContextValue, ContestProvider(), retiredRow(), ApiHttpError, fetchPublication() (+20 more)
 
-### Community 764 - "public_publication_dto.dart"
+### Community 313 - "Community 313"
+Cohesion: 0.05
+Nodes (40): arg, args, _balanced, checkTranslation, _choiceKinds, choices, _closing, declared (+32 more)
+
+### Community 314 - "Community 314"
+Cohesion: 0.05
+Nodes (37): PilotDraft, candidateIds, candidateRevisions, changes, conflict, draft, duplicateOfSourcePilotNo, duplicateOfSourceRow (+29 more)
+
+### Community 315 - "Community 315"
+Cohesion: 0.05
+Nodes (40): action, actorId, authority, baseRevision, clientTimestamp, contestId, customConstraints, device (+32 more)
+
+### Community 316 - "Community 316"
+Cohesion: 0.05
+Nodes (42): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipantAccountLink, Privacy and Scope, Relationships (+34 more)
+
+### Community 317 - "Community 317"
+Cohesion: 0.06
+Nodes (38): accountId, _Adopted, apply, _blank, check, checkTyped, detailsDiffer, _differs (+30 more)
+
+### Community 318 - "Community 318"
+Cohesion: 0.05
+Nodes (34): ScoringSheetLayout, ScoringSheetPage, build, _fallbackL10n, _l10nOf, layout, number, page (+26 more)
+
+### Community 319 - "Community 319"
+Cohesion: 0.05
+Nodes (37): idLabel, ScoreGridOptions, showId, showsLanes, showTeams, _, build, compact (+29 more)
+
+### Community 320 - "Community 320"
+Cohesion: 0.05
+Nodes (39): _, byLetter, differentTasks, f3kFlyOffLetter, f3kMaximumRounds, f3kMinimumDifferentTasks, f3kMinimumRounds, f3kTasksByLetter (+31 more)
+
+### Community 321 - "Community 321"
+Cohesion: 0.05
+Nodes (32): _actor, again, _assemble, base, _cards, main, matrix, of (+24 more)
+
+### Community 322 - "Community 322"
+Cohesion: 0.05
+Nodes (37): _ales, answers, _canSubmit, _chooseGood, decimals, _entry, entryContext, _f3j (+29 more)
+
+### Community 323 - "Community 323"
+Cohesion: 0.05
+Nodes (37): account, api, attemptActors, auditActors, clock, column, contestAction, _contestId (+29 more)
+
+### Community 324 - "Community 324"
+Cohesion: 0.05
+Nodes (36): ParticipationDraft, classMappers, defaulted, DisciplineMapping, disciplineType, draft, _drops, flag (+28 more)
+
+### Community 325 - "Community 325"
+Cohesion: 0.05
+Nodes (38): account, appVersion, code, contestId, contestName, decode, _depth, diagnostics (+30 more)
+
+### Community 326 - "Community 326"
+Cohesion: 0.05
+Nodes (40): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipationStanding, Privacy and Scope, Relationships (+32 more)
+
+### Community 327 - "Community 327"
+Cohesion: 0.05
+Nodes (39): allowBackToBack, city, classes, country, decimalPlaces, disciplinePrefix, drawMode, drop1 (+31 more)
+
+### Community 328 - "Community 328"
+Cohesion: 0.05
+Nodes (32): _expectNoRepeats, main, _task, _, generateRequestId, _random, requestIdContextKey, requestIdHeader (+24 more)
+
+### Community 329 - "Community 329"
+Cohesion: 0.05
+Nodes (33): main, max, nextBool, nextDouble, nextInt, _RecordingRandom, contestId, contestInterval (+25 more)
+
+### Community 330 - "Community 330"
+Cohesion: 0.05
+Nodes (37): after, api, assignments, attemptId, before, _calls, contestAction, _contestId (+29 more)
+
+### Community 331 - "Community 331"
+Cohesion: 0.05
+Nodes (36): PublicationService, afterRead, calls, _FailingPublication, first, _firstRound, main, matrix (+28 more)
+
+### Community 332 - "Community 332"
+Cohesion: 0.05
+Nodes (40): Acceptance criteria, Before you start, Contract for later tickets, Create `apps/soar_score_contest/integration_test/res_contest_journey_test.dart`, Create `apps/soar_score_server/test/api_slice/demo_res_slice_test.dart`, Create `packages/soar_score_data/test/seeding/demo_res_scores_test.dart`, Difficulty and model, Edit `apps/soar_score_contest/AGENTS.md` (+32 more)
+
+### Community 333 - "Community 333"
+Cohesion: 0.06
+Nodes (26): ConfigurationData, ConfigurationDraft, build, ConfigurationSections, data, _disciplineChip, draft, editable (+18 more)
+
+### Community 334 - "Community 334"
+Cohesion: 0.05
+Nodes (37): _, classesEnabled, configDrift, configurationRevision, contest, decimalPlaces, defaultStandingsRound, derive (+29 more)
+
+### Community 335 - "Community 335"
+Cohesion: 0.05
+Nodes (32): main, round2Status, _server, main, of, _plan, protection, retired (+24 more)
+
+### Community 336 - "Community 336"
+Cohesion: 0.05
+Nodes (31): fromWire, manual, OfficializationPolicy, isYou, name, ordinal, pilots, place (+23 more)
+
+### Community 337 - "Community 337"
+Cohesion: 0.05
+Nodes (38): dependencies, auth0_flutter, cupertino_icons, flutter, flutter_localizations, flutter_web_plugins, go_router, http (+30 more)
+
+### Community 338 - "Community 338"
+Cohesion: 0.06
+Nodes (31): build, codeOf, countPublicActive, _EmptyIdentities, _EmptyListing, findById, findByIds, findForContests (+23 more)
+
+### Community 339 - "Community 339"
+Cohesion: 0.05
+Nodes (38): city, club, code, country, countryMissing, countryUnknown, csvEmpty, csvMissingColumn (+30 more)
+
+### Community 340 - "Community 340"
+Cohesion: 0.05
+Nodes (35): allowBackToBack, bigEnough, copyWith, defaultRounds, drawMode, groups, groupsBeforeProtection, groupsValid (+27 more)
+
+### Community 341 - "Community 341"
+Cohesion: 0.06
+Nodes (27): DrawMatrixLayout, DrawMatrixPage, describe, _english, ScoreComponentsText, build, DrawMatrixPageBody, _fallbackL10n (+19 more)
+
+### Community 342 - "Community 342"
+Cohesion: 0.05
+Nodes (36): ScoringPageData, _attempted, build, _choose, client, _close, _content, createState (+28 more)
+
+### Community 343 - "Community 343"
+Cohesion: 0.05
+Nodes (34): build, _busy, canPop, canPopNotifier, controller, createState, _decide, didChangeDependencies (+26 more)
+
+### Community 344 - "Community 344"
+Cohesion: 0.05
+Nodes (36): answers, dragUntilVisible, enterText, entryContext, _FlakyRepository, heldPilot, _HeldRepository, initialLocation (+28 more)
+
+### Community 345 - "Community 345"
+Cohesion: 0.05
+Nodes (36): account, api, assignments, attemptActors, callers, candidates, cid, clock (+28 more)
+
+### Community 346 - "Community 346"
 Cohesion: 0.12
-Nodes (16): calculation, calculationVersion, contest, disciplineType, fromJson, matrix, participants, projectionRevision (+8 more)
+Nodes (26): ContestPage(), generateMetadata(), FlightGroupsPage(), generateMetadata(), ContestRoundPage(), generateMetadata(), generateMetadata(), TeamResultsPage() (+18 more)
 
-### Community 765 - "score_preview_parity_test.dart"
+### Community 347 - "Community 347"
+Cohesion: 0.05
+Nodes (25): a, b, _changedRounds, changes, classifyConfigChange, _deepEquals, _differingKeys, keys (+17 more)
+
+### Community 348 - "Community 348"
+Cohesion: 0.05
+Nodes (30): _check, failing, hit, MemoryThrottleStore, purgeBefore, purgeFails, purges, read (+22 more)
+
+### Community 349 - "Community 349"
+Cohesion: 0.06
+Nodes (30): clientMutationId, currentRevision, dependsOn, fromJson, outcome, reason, reasonCode, replayed (+22 more)
+
+### Community 350 - "Community 350"
+Cohesion: 0.05
+Nodes (34): components, contestId, customConstraints, id, officialScoresJsonColumns, primaryKey, reason, scoreAttemptId (+26 more)
+
+### Community 351 - "Community 351"
+Cohesion: 0.06
+Nodes (37): fatalInfos, noPub, description, exec, packageFilters, description, exec, packageFilters (+29 more)
+
+### Community 352 - "Community 352"
+Cohesion: 0.05
+Nodes (35): box, centre, columns, configurationCount, continueFromLanding, _coveredBy, covering, crumb (+27 more)
+
+### Community 353 - "Community 353"
+Cohesion: 0.06
+Nodes (31): _body, build, _changed, _client, _confirmLeave, contestId, ContestReFlightPage, _ContestReFlightPageState (+23 more)
+
+### Community 354 - "Community 354"
+Cohesion: 0.05
+Nodes (30): fingerprint, importRestore, _metadata, NativePilotImportStore, noteFor, _owner, restoreTarget, _server (+22 more)
+
+### Community 355 - "Community 355"
+Cohesion: 0.05
+Nodes (34): NativeContestExchange, available, basename, bytes, canImport, ContestExchange, contestId, contestName (+26 more)
+
+### Community 356 - "Community 356"
+Cohesion: 0.05
+Nodes (32): build, cells, decimals, detail, detailLabels, detailLines, dropped, hasHeight (+24 more)
+
+### Community 357 - "Community 357"
+Cohesion: 0.06
+Nodes (34): actionLabel, barePageMargins, body, changesOf, check, client, contestId, data (+26 more)
+
+### Community 358 - "Community 358"
+Cohesion: 0.05
+Nodes (28): assignment, baseRevision, countsAsScored, formComponents, hasOpenReview, hasPendingSubmission, id, isAdoptionPending (+20 more)
+
+### Community 359 - "Community 359"
+Cohesion: 0.06
+Nodes (29): ApiSelfScoreRepository, _attempts, _briefGroup, changesTaskOnSubmit, _codes, _components, _details, entryContext (+21 more)
+
+### Community 360 - "Community 360"
+Cohesion: 0.06
+Nodes (33): main, calls, _contest, contests, _FailsOnceAuth, _FakeSignIn, gate, _GatedAuth (+25 more)
+
+### Community 361 - "Community 361"
+Cohesion: 0.06
+Nodes (27): DemoConfiguration, _disciplineDefaults, of, _profile, add, DemoPendingSeeder, _repository, _actorId (+19 more)
+
+### Community 362 - "Community 362"
+Cohesion: 0.06
+Nodes (31): SyncStore, aggregates, applied, apply, applyAggregate, failAggregateOnSequence, failOnSequence, FakeApplier (+23 more)
+
+### Community 363 - "Community 363"
+Cohesion: 0.05
+Nodes (34): decidedAt, decidedBy, decisionNote, delistRequestsJsonColumns, id, primaryKey, publicationId, reason (+26 more)
+
+### Community 364 - "Community 364"
+Cohesion: 0.06
+Nodes (8): draw-bench.sh script, e2e-setup.sh script, unzip_to(), generate-licences.sh script, hosted-smoke.sh script, reset-server-db.sh script, test-postgres.sh script, usage()
+
+### Community 365 - "Community 365"
+Cohesion: 0.06
+Nodes (29): create, harness, main, now, scope, _tests, deleteProfile, f (+21 more)
+
+### Community 366 - "Community 366"
+Cohesion: 0.06
+Nodes (27): accessToken, _auth0, _config, displayName, isSignedIn, _logger, _origin, pictureUrl (+19 more)
+
+### Community 367 - "Community 367"
+Cohesion: 0.06
+Nodes (31): accessToken, _auth0, _config, _credentials, _deleteStored, displayName, _endedReason, _endSession (+23 more)
+
+### Community 368 - "Community 368"
+Cohesion: 0.06
+Nodes (31): _accountScope, accountScopeChanged, available, _claimProblem, claimProblemChanged, close, _controller, dismissRefusals (+23 more)
+
+### Community 369 - "Community 369"
+Cohesion: 0.06
+Nodes (33): centered, _class, _club, column, columns, _fill, fits, forContest (+25 more)
+
+### Community 370 - "Community 370"
+Cohesion: 0.06
+Nodes (26): derive, headline, lag, missingRounds, missingTotal, of, props, _tile (+18 more)
+
+### Community 371 - "Community 371"
+Cohesion: 0.05
+Nodes (24): contestName, source, e2eDirectoryPilotA, e2eDirectoryPilotB, e2eDirectoryPilotC, now, pilot, seedE2eDirectoryPilots (+16 more)
+
+### Community 372 - "Community 372"
+Cohesion: 0.06
+Nodes (34): accessToken, Auth0Client, AuthIdentity, AuthSessionEndedException, email, loginWithRedirect, logout, name (+26 more)
+
+### Community 373 - "Community 373"
+Cohesion: 0.06
+Nodes (33): api, assignments, calls, contestAction, _contestId, _CountingResults, countRecalculations, directorEnters (+25 more)
+
+### Community 374 - "Community 374"
+Cohesion: 0.08
+Nodes (19): cspReportOnly, nextConfig, withNextIntl, metadata, PrivacyPage(), metadata, TermsPage(), LegalPage() (+11 more)
+
+### Community 375 - "Community 375"
+Cohesion: 0.06
+Nodes (34): calculation, claims, engineFlights, granted, held, indicators, inGroup, landing (+26 more)
+
+### Community 376 - "Community 376"
+Cohesion: 0.06
+Nodes (35): available, baseScoreRevision, clientMutationId, components, contestLocked, decidedAt, decisionMessage, flight (+27 more)
+
+### Community 377 - "Community 377"
+Cohesion: 0.06
+Nodes (34): accepted, acknowledgedAt, acknowledgedBy, actorId, actorName, actorParticipationId, assignmentId, at (+26 more)
+
+### Community 378 - "Community 378"
+Cohesion: 0.06
+Nodes (34): F3kProfile, ScoringEngineProfile, ScoringProfile, defaultOptions, discipline, FakeProfile, fields, rulesVersion (+26 more)
+
+### Community 379 - "Community 379"
+Cohesion: 0.06
+Nodes (30): build, compact, contestName, expanded, lead, onLead, onPageSetup, onPdf (+22 more)
+
+### Community 380 - "Community 380"
+Cohesion: 0.06
+Nodes (26): _authenticationArea, build, _check, createState, didChangeDependencies, dispose, _disposeCheck, identityCheck (+18 more)
+
+### Community 381 - "Community 381"
+Cohesion: 0.06
+Nodes (24): ApiFailure, ApiFailureKind, kind, message, of, retryable, apiErrorText, failure (+16 more)
+
+### Community 382 - "Community 382"
+Cohesion: 0.06
+Nodes (34): allowed, block, blockFor, _Context, group, groupsOf, isScored, lane (+26 more)
+
+### Community 383 - "Community 383"
+Cohesion: 0.06
+Nodes (31): CardColumn, CardColumnKind, CardColumns, CardField, field, fitted, forContest, kind (+23 more)
+
+### Community 384 - "Community 384"
+Cohesion: 0.06
+Nodes (31): claimed, claimedBy, counts, flights, flightSequence, granted, group, groupLetter (+23 more)
+
+### Community 385 - "Community 385"
+Cohesion: 0.06
+Nodes (33): assignmentId, group, isLocked, LockBlock, locks, pilot, request, round (+25 more)
+
+### Community 386 - "Community 386"
+Cohesion: 0.06
+Nodes (29): caption, _changed, _checkReader, chooseFile, confirmLeave, dispose, finish, finishedAt (+21 more)
+
+### Community 387 - "Community 387"
+Cohesion: 0.06
+Nodes (31): attempts, clientMutationId, code, components, contestId, cumulativePenalty, currentTask, details (+23 more)
+
+### Community 388 - "Community 388"
+Cohesion: 0.06
+Nodes (34): dependencies, aws_common, aws_signature_v4, crypto_keys, dotenv, http, intl, jose (+26 more)
+
+### Community 389 - "Community 389"
+Cohesion: 0.06
+Nodes (34): account, api, attemptActors, bearer, claim, clock, column, confirmByEmail (+26 more)
+
+### Community 390 - "Community 390"
+Cohesion: 0.06
+Nodes (28): _GatedSlots, append, _audits, _check, currentForPlaceholder, currentForPlaceholders, DriftRepository, findById (+20 more)
+
+### Community 391 - "Community 391"
+Cohesion: 0.06
+Nodes (34): api, assignments, _classes, _contestId, directorEnters, _Example, examples, groupRows (+26 more)
+
+### Community 392 - "Community 392"
 Cohesion: 0.07
-Nodes (25): ales, bonus, _Case, cases, components, expected, f3j, main (+17 more)
+Nodes (33): eslintConfig, dependencies, next@^16.4.3, next-intl@^4.16.3, react@^19.3.0, react-dom@^19.3.0, @vercel/analytics@^2.0.1, yet-another-react-lightbox@^3.33.1 (+25 more)
 
-### Community 766 - "discipline_formulas_table.dart"
-Cohesion: 0.12
-Nodes (16): createdAt, dependsOn, description, DisciplineFormulas, disciplineFormulasJsonColumns, disciplineProfileId, displayOrder, formulaKey (+8 more)
+### Community 393 - "Community 393"
+Cohesion: 0.06
+Nodes (35): ADR 0006: Persistence of imported GliderScore contests, Amendment 2: the end-to-end restore (2026-11-04, #767, phase D), Amendment 3: F3L and F5L (#1268), Amendment 4: F3J, Thermal Duration and ALES (#575), Amendment: restore semantics and the draw import (2026-11-04, #767), Atomicity and repeats, Audit events, Comparison gate (+27 more)
 
-### Community 768 - "import_handlers_test.dart"
-Cohesion: 0.14
-Nodes (13): allTables, availability, available, _dbPath, expectError, exportError, exportTable, listError (+5 more)
+### Community 394 - "Community 394"
+Cohesion: 0.06
+Nodes (31): claimStatus, contestEndsAt, contestId, contestName, contestStartsAt, currentProjectionId, customConstraints, id (+23 more)
 
-### Community 769 - "landing_picker_dialog.dart"
-Cohesion: 0.13
-Nodes (13): build, createState, current, defaultLabel, defaultTableId, _item, LandingPickerDialog, _LandingPickerDialogState (+5 more)
+### Community 395 - "Community 395"
+Cohesion: 0.06
+Nodes (28): _body, build, _choose, _content, _contest, ContestActivityPage, _ContestActivityPageState, _contestError (+20 more)
 
-### Community 770 - "team_overview_calculator_test.dart"
+### Community 396 - "Community 396"
+Cohesion: 0.06
+Nodes (32): accountId, answerLife, _cacheKey, _candidates, copiesKey, copy, DirectoryPilotSource, _email (+24 more)
+
+### Community 397 - "Community 397"
+Cohesion: 0.06
+Nodes (34): _, _areaHeight, bottom, captionWidth, cardHeight, CardInsets, CardSpec, cardWidth (+26 more)
+
+### Community 398 - "Community 398"
+Cohesion: 0.06
+Nodes (27): AddChoice, _AddDialog, _AddDialogState, askAddParticipant, askRedrawWith, build, clears, confirmNonFlying (+19 more)
+
+### Community 399 - "Community 399"
+Cohesion: 0.06
+Nodes (33): announce, confirmed, confirmSendInvitations, count, emailed, emailedBefore, false, groups (+25 more)
+
+### Community 400 - "Community 400"
+Cohesion: 0.06
+Nodes (31): build, children, columns, _controller, createState, defaultOrientation, dispose, _Group (+23 more)
+
+### Community 401 - "Community 401"
+Cohesion: 0.06
+Nodes (31): assignment, base, _computed, core, data, derive, factsOf, fixture (+23 more)
+
+### Community 402 - "Community 402"
+Cohesion: 0.06
+Nodes (30): amberContainerDark, amberContainerLight, AppColors, AppStatusColors, BrandTheme, buttonRadius, ContestAppTheme, dark (+22 more)
+
+### Community 403 - "Community 403"
+Cohesion: 0.06
+Nodes (34): Approved, Draft, Draft Score Review, How a score became official, Implementation & Tests, Locked, Official, RC Soar Score Architecture - Scoring States (+26 more)
+
+### Community 404 - "Community 404"
+Cohesion: 0.06
+Nodes (34): Acceptance criteria, Before you start, Contract for later tickets, Difficulty and model, Edit `apps/soar_score_self_score/AGENTS.md`, Edit `apps/soar_score_self_score/lib/data/api_self_score_repository.dart`, Edit `apps/soar_score_self_score/lib/l10n/app_en.arb`, Edit `apps/soar_score_self_score/lib/l10n/zero_reason_label.dart` (+26 more)
+
+### Community 405 - "Community 405"
+Cohesion: 0.09
+Nodes (33): Choose tasks card for F3K rounds without a task, Contest workspace requirements, Workspace state actions, WorkspaceLayoutPlan (lifecycle layout rule), Matrix and draw page requirements, Add rounds and redraw unscored rounds (first release, issue 264), Round tasks on the matrix page (F3K), New contest wizard requirements (+25 more)
+
+### Community 406 - "Community 406"
+Cohesion: 0.06
+Nodes (25): catalog, changeOf, _changes, cleared, clearedBy, _computeChanges, configurationChanged, def (+17 more)
+
+### Community 407 - "Community 407"
+Cohesion: 0.06
+Nodes (27): ConfigurationValidation, _dates, draft, _drops, _errors, _landingTable, _maximumFlightTime, _number (+19 more)
+
+### Community 408 - "Community 408"
+Cohesion: 0.06
+Nodes (28): _byTeam, code, name, of, outlined, paletteIndex, paletteSize, TeamMarkers (+20 more)
+
+### Community 409 - "Community 409"
+Cohesion: 0.08
+Nodes (19): matrix, MoveNeedsReload, MoveOutcome, PilotMoved, assignments, CurrentMatrix, fromJson, groups (+11 more)
+
+### Community 410 - "Community 410"
 Cohesion: 0.07
-Nodes (24): contest, _contestId, _contestStamp, _highId, _lowId, main, preferredTests, _stamp (+16 more)
+Nodes (32): ensureVisible, enterText, _field, _first, _id, _key, _l10n, _land (+24 more)
 
-### Community 771 - "RC Soar Score System Management Business Requirements"
-Cohesion: 0.18
-Nodes (10): Common Participant Data, Contest Specific Participant Data, Creating New Contests, Deleting Contests, Landing Bonuses, Managing Participants, Opening Contests, Privacy and Data Syncing (+2 more)
+### Community 411 - "Community 411"
+Cohesion: 0.06
+Nodes (29): answers, changes, comp, competitionsSnapshot, completed, compNo, confirmedReplace, earlierImport (+21 more)
 
-### Community 772 - "Backend plan: call the GliderScore tooling from the Dart application"
-Cohesion: 0.18
-Nodes (11): `apps/soar_score_contest`, Architecture, Backend plan: call the GliderScore tooling from the Dart application, Docs, File-by-file changes, Grounding, `packages/soar_score_api_handlers`, `packages/soar_score_core` (+3 more)
+### Community 412 - "Community 412"
+Cohesion: 0.06
+Nodes (27): _algorithm, audience, Auth0TokenVerifier, issuer, _keys, _requireAlgorithm, verify, audience (+19 more)
 
-### Community 773 - "1. Findings that change the design"
-Cohesion: 0.18
-Nodes (11): 1.10 Roles, teams, models, countries, 1.1 Times are packed `M:SS`, not minutes and seconds (plan is wrong), 1.2 `FlightScoreDeduction` is the F5J launch height in metres, and it is the penalty input (Q16 is wrong), 1.3 `Updated = False` rows are the draw, so GliderScore does keep the matrix (plan is wrong), 1.4 Zero outcomes: there is a usable rule, 1.5 `SeqNo` is the pilot's slot in the group, not an attempt counter (plan is wrong), 1.6 `TaskNo` is not global; task overlap does not occur for mappable classes, 1.7 Re-flights: present in F5J, all whole-group (+3 more)
-
-### Community 774 - "round_task_text.dart"
+### Community 413 - "Community 413"
 Cohesion: 0.07
-Nodes (24): _clock, _joined, max, name, or, roundNumbers, taskDescription, taskTime (+16 more)
+Nodes (32): context, dockerfile, condition, environment, healthcheck, image, volumes, db (+24 more)
 
-### Community 775 - "group_results.dart"
-Cohesion: 0.11
-Nodes (16): contestName, flight, group, GroupResults, hasIndicators, hasNoLandingBonus, hasReviewHold, isReFlightGroup (+8 more)
+### Community 414 - "Community 414"
+Cohesion: 0.06
+Nodes (27): InvitationAudience, InvitationState, InvitationType, audience, clientMutationId, contestId, contestParticipationId, deliveryOutcomes (+19 more)
 
-### Community 776 - "soar_score_data/lib/repositories/local_account_repository.dart"
+### Community 415 - "Community 415"
+Cohesion: 0.06
+Nodes (27): GliderScoreContestMapper, algorithmVersion, _assign, _byDraw, _flight, GliderScoreDrawMapper, map, mapCompetition (+19 more)
+
+### Community 416 - "Community 416"
+Cohesion: 0.06
+Nodes (29): _autumn, comp, false, finish, goToMainPage, import, importCompetitionsFromGliderScore, _key (+21 more)
+
+### Community 417 - "Community 417"
+Cohesion: 0.06
+Nodes (29): chosen, csvEmail, goToMainPage, gsEmail, import, importPilotsAndFindAccounts, importPilotsFromCsv, importPilotsFromGliderScore (+21 more)
+
+### Community 418 - "Community 418"
+Cohesion: 0.06
+Nodes (24): end, pumpUntilGone, timeout, minimumSplashDuration, mode, noSplashRequested, noSplashVariable, splashSuppressedByBuild (+16 more)
+
+### Community 419 - "Community 419"
+Cohesion: 0.06
+Nodes (28): Auth0WebSession, Auth0WindowsSession, accessToken, displayName, E2eSignedInSession, isSignedIn, restore, signIn (+20 more)
+
+### Community 420 - "Community 420"
+Cohesion: 0.06
+Nodes (30): abandonFirstUpload, acknowledgeRefusals, _acting, apply, applyAggregate, beginFirstUpload, _binding, completeFirstUpload (+22 more)
+
+### Community 421 - "Community 421"
+Cohesion: 0.06
+Nodes (29): contestOwner, contests, inner, listsAcrossOwners, _logger, ownerOfRow, principalFor, scopeOwner (+21 more)
+
+### Community 422 - "Community 422"
+Cohesion: 0.06
+Nodes (31): _, added, CompetitionImportReport, CompetitionOutcome, CompetitionReport, competitions, completed, count (+23 more)
+
+### Community 423 - "Community 423"
+Cohesion: 0.06
+Nodes (24): fittedToDiscipline, tasksInEffect, usesTasks, withDiscipline, withoutTasks, withTasks, dateFormat, details (+16 more)
+
+### Community 424 - "Community 424"
+Cohesion: 0.06
+Nodes (28): className, club, DrawMatrixData, DrawMatrixGroup, DrawMatrixPilot, DrawMatrixRound, faiId, groupLabel (+20 more)
+
+### Community 425 - "Community 425"
 Cohesion: 0.07
-Nodes (26): _accountKeys, _contactKeys, ExchangeTables, _freeTextColumns, idsOf, _isOwnerColumn, isReference, jsonColumns (+18 more)
+Nodes (24): landingSheetMaxResults, landingUsesSheet, q, searchLandingTable, build, _controller, createState, didUpdateWidget (+16 more)
 
-### Community 777 - "participant_account_link.dart"
-Cohesion: 0.12
-Nodes (13): accountId, confirmedAt, createdAt, endedAt, fromJson, id, isConfirmed, origin (+5 more)
+### Community 426 - "Community 426"
+Cohesion: 0.06
+Nodes (29): _BeforePendingScan, StatementCounter, StatementTimingInterceptor, attemptAt, attempts, counter, inst, main (+21 more)
 
-### Community 778 - "participant_tasks.dart"
+### Community 427 - "Community 427"
+Cohesion: 0.06
+Nodes (24): ImportRefusedException, _autumn, importInspection, main, _mountain, source, target, close (+16 more)
+
+### Community 428 - "Community 428"
+Cohesion: 0.06
+Nodes (31): _Baseline, _baselineSeeds, check, chosen, failures, groups, _id, _Layout (+23 more)
+
+### Community 429 - "Community 429"
+Cohesion: 0.06
+Nodes (27): _addWizardPilotNew, _directorySearchAddsPilot, _directorySearchFindsNobody, enterIn, fai, _modelsButton, name, pump (+19 more)
+
+### Community 430 - "Community 430"
+Cohesion: 0.06
+Nodes (28): addWizardPilot, button, byWidgetPredicate, chooseCopySource, createContestEntryLabel, demoPilots, dot, enterIn (+20 more)
+
+### Community 431 - "Community 431"
 Cohesion: 0.07
-Nodes (23): forRound, _hasTasks, load, notSet, of, participantAttempts, ParticipantRoundTasks, participantTask (+15 more)
+Nodes (19): LocalUiStoreInherited, localUiStoreOf, store, updateShouldNotify, CoreOptions, fromMap, _backend, BackendLocalUiStore (+11 more)
 
-### Community 779 - "ADR 0003 managed hosting decision for release 1"
-Cohesion: 0.20
-Nodes (4): Cloudflare Workers hosting for Flutter web apps, Fly.io hosting for the API container, Neon PostgreSQL free tier, Vercel hosting for the public site
+### Community 432 - "Community 432"
+Cohesion: 0.07
+Nodes (27): _addRow, build, _cancel, _confirmDiscard, createState, _dirty, dispose, _formKey (+19 more)
 
-### Community 780 - "ADR 0004 localization approach for the contest administration app"
-Cohesion: 0.20
-Nodes (6): ContestTime optional locale argument in soar_score_core, Flutter gen-l10n built-in localization mechanism, Target locale list for contest app translations, DirectorTime for director-facing times, Contest app ARB sections compiled by gen-l10n, Settings page with theme, text size and preferences
+### Community 433 - "Community 433"
+Cohesion: 0.06
+Nodes (29): classWidth, clubMax, compact, DrawMatrixStyle, fontSize, groupFont, groupHeight, groupLine (+21 more)
 
-### Community 781 - "RC Soar Score Architecture Requirements - Venues and Historical Weather"
-Cohesion: 0.12
-Nodes (16): 1. Architectural Goals & Constraints, 2.1 `venues` Table (Local `drift` SQLite & Server PostgreSQL), 2.2 Contest Linkage (`contests` table), 2.3 Historical Weather Storage (`contest_weather` table, Server PostgreSQL), 2. Data Model, 3. Venue Ownership, Permissions & Publish-Time Reconciliation, 4. Offline-First Sync & Client Autocomplete, 5. Geocoding & Map Picker (+8 more)
+### Community 434 - "Community 434"
+Cohesion: 0.07
+Nodes (22): _account, _accountChanged, dispose, _disposed, _generation, load, _mode, persists (+14 more)
 
-### Community 782 - "exchange_tables.dart"
-Cohesion: 0.20
-Nodes (9): contestColumn, contestExchangeTables, derivedExchangeTables, directorExchangeTables, entityType, ExchangeClass, exchangeClassByTable, ExchangeTable (+1 more)
+### Community 435 - "Community 435"
+Cohesion: 0.06
+Nodes (29): accountA, acting, applied, applier, apply, applyAggregate, _conflictGate, conflictRequests (+21 more)
 
-### Community 783 - "matrix_late_placements_handlers_test.dart"
-Cohesion: 0.17
-Nodes (11): api, _contestId, groupWithRoom, joins, joinsWithoutRoom, main, _owner, _participationId (+3 more)
+### Community 436 - "Community 436"
+Cohesion: 0.06
+Nodes (18): accountPath, appInfoPath, contestPath, contestsPath, detailsFromAccountPath, detailsPath, _flightOf, _flightQuery (+10 more)
 
-### Community 784 - "Goals"
-Cohesion: 0.15
-Nodes (13): 1. Take work off the contest director, 2. Make the pilot experience seamless, 3. Support series, with a planning phase and an execution phase, 4. Add disciplines in order of effort, 5. Reach more devices, 6. Grow the contest atmosphere, 7. Keep the project sustainable, Goals (+5 more)
+### Community 437 - "Community 437"
+Cohesion: 0.06
+Nodes (20): groupScore, GroupScoreEntry, pilotId, props, rawScore, dropAfterRounds, entry, flights (+12 more)
 
-### Community 785 - "Accounts and Ownership"
-Cohesion: 0.20
-Nodes (10): Account kinds, Accounts and Ownership, Anonymous publishers, Claiming, Deleting an account, Linking and self-scoring access, Participants, the directory, and the public profile, Preferences (+2 more)
+### Community 438 - "Community 438"
+Cohesion: 0.06
+Nodes (26): change, contestId, director, inst, main, placeholderId, requester, review (+18 more)
 
-### Community 786 - "score_csv_exporter.dart"
-Cohesion: 0.13
-Nodes (9): build, _cell, CsvBuilder, builder, exportCsv, saveCsv, SaveCsvFile, saveFile (+1 more)
+### Community 439 - "Community 439"
+Cohesion: 0.07
+Nodes (31): Venues and historical weather architecture, 1. Architectural Goals & Constraints, 2.1 `venues` Table (Local `drift` SQLite & Server PostgreSQL), 2.2 Contest Linkage (`contests` table), 2.3 Historical Weather Storage (`contest_weather` table, Server PostgreSQL), 2. Data Model, 3. Venue Ownership, Permissions & Publish-Time Reconciliation, 4. Offline-First Sync & Client Autocomplete (+23 more)
 
-### Community 787 - "Contest Options"
-Cohesion: 0.18
-Nodes (11): Contest Options, Core options, Dependencies the service enforces, Future: fixing a mistake after scoring starts, How the settings are stored, Not options, Public update mode and synced changes, Round tasks (+3 more)
+### Community 440 - "Community 440"
+Cohesion: 0.07
+Nodes (27): AccountBoundSyncGateway, acting, _check, exchange, firstUpload, _inner, InspectionDataError, InspectionGuardedSyncGateway (+19 more)
 
-### Community 788 - "OfficialScore"
-Cohesion: 0.20
-Nodes (10): Audit and Synchronization, Bulk entry, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Native promotion, OfficialScore (+2 more)
+### Community 441 - "Community 441"
+Cohesion: 0.07
+Nodes (9): binding, main, binding, main, openPath, pumpUntilFound, signInAs, tapVisible (+1 more)
 
-### Community 789 - "ALES (Altitude Limited Electronic Soaring) Discipline Example"
-Cohesion: 0.20
-Nodes (9): ALES (Altitude Limited Electronic Soaring) Discipline Example, DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, LandingResult (+1 more)
+### Community 442 - "Community 442"
+Cohesion: 0.07
+Nodes (19): SettingDef, _blockedOptions, build, _control, def, detail, draft, editable (+11 more)
 
-### Community 790 - "F3J (FAI Thermal Duration) Discipline Example"
-Cohesion: 0.20
-Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, F3J (FAI Thermal Duration) Discipline Example, LandingResult (+1 more)
+### Community 443 - "Community 443"
+Cohesion: 0.07
+Nodes (26): MovePlan, build, _busy, _changed, _changedCodes, createState, dispose, _failure (+18 more)
 
-### Community 791 - "F5J (Electric Thermal Duration) Discipline Example"
-Cohesion: 0.20
-Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, F5J (Electric Thermal Duration) Discipline Example, LandingResult (+1 more)
+### Community 444 - "Community 444"
+Cohesion: 0.07
+Nodes (27): _, ContestDraftCodec, decode, _decodeDraw, _decodeModel, _decodeParticipant, _decodeScoring, _decodeSource (+19 more)
 
-### Community 792 - "Thermal Duration Discipline Example"
-Cohesion: 0.20
-Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, LandingResult, LandingTable (+1 more)
+### Community 445 - "Community 445"
+Cohesion: 0.07
+Nodes (27): brief, group, key, needsScores, of, ReportGroup, ReportKind, subtitle (+19 more)
 
-### Community 793 - "Identity, Participants and Access"
-Cohesion: 0.20
-Nodes (10): Account, AccountAlias, AccountIdentity, AccountPublicProfile, ContestParticipation, Identity, Participants and Access, Invitation, ParticipantAccountLink (+2 more)
+### Community 446 - "Community 446"
+Cohesion: 0.07
+Nodes (28): defaultNote, forLocale, hashCode, _height, label, _letterCountries, operator, orientation (+20 more)
 
-### Community 794 - "Synchronization and Audit"
-Cohesion: 0.20
-Nodes (10): AuditEvent, ConflictRecord, ImportProvenance, Installation, InstallationActivation, MutationRecord, PilotImportLink, SyncCursor (+2 more)
+### Community 447 - "Community 447"
+Cohesion: 0.07
+Nodes (23): EntryBlock, ScoringRow, actions, block, build, cumulativePenaltyController, cumulativePenaltyNode, draft (+15 more)
 
-### Community 795 - "Plan Index"
-Cohesion: 0.20
-Nodes (10): Application Plans, Architecture Requirements, Business Specifications and Requirements, Contest Disciplines, Data Model, Plan Index, Research, Roadmaps (+2 more)
+### Community 448 - "Community 448"
+Cohesion: 0.07
+Nodes (30): dependencies, archive, auth0_flutter, connectivity_plus, crypto, cupertino_icons, equatable, ffi (+22 more)
 
-### Community 796 - "profile_delayed_operations_test.dart"
-Cohesion: 0.02
-Nodes (117): client, contestFromAnotherInstallation, dir, server, contestFromAnotherInstallation, NativeContestExchange, access, changed (+109 more)
+### Community 449 - "Community 449"
+Cohesion: 0.07
+Nodes (26): flight, group, id, justFlown, lane, name, number, round (+18 more)
 
-### Community 797 - "matrix_revisions_handlers_test.dart"
-Cohesion: 0.17
-Nodes (11): api, _contestId, drawn, _firstRevisionId, main, _owner, placement, readRevision (+3 more)
+### Community 450 - "Community 450"
+Cohesion: 0.07
+Nodes (28): api, assignments, _contestId, groupOf, handler, invitations, _letter, main (+20 more)
 
-### Community 798 - "participations_handlers_test.dart"
-Cohesion: 0.17
-Nodes (11): add, addBody, api, _contestId, _other, _owner, _participationId, path (+3 more)
+### Community 451 - "Community 451"
+Cohesion: 0.07
+Nodes (27): ContestImportRepository, calls, draft, _fingerprint, importer, inst, main, owner (+19 more)
 
-### Community 799 - "generate-licences script (site licences.json generator)"
-Cohesion: 0.29
-Nodes (10): generate-licences script (site licences.json generator), Apache License 2.0 text, cpp-httplib MIT licence text (yhirose), Dart SDK BSD-style licence text, Flutter BSD-style licence text, GNU GPL version 3 text, GNU LGPL version 3 text, MIT License standard text (+2 more)
+### Community 452 - "Community 452"
+Cohesion: 0.07
+Nodes (27): ConflictResolution, acceptedMutationId, acceptedPayload, acknowledged, acknowledgedAt, acknowledgedBy, competingMutationId, competingPayload (+19 more)
 
-### Community 800 - "Plan: #1262 F3L and F5L director score entry, standings and printed reports"
-Cohesion: 0.12
-Nodes (17): Acceptance criteria, Before you start, Contract for the later tickets, Difficulty and model, Edit `apps/soar_score_contest/lib/l10n/arb/arb_en_scoring_2.arb`, Goal, How to work through this plan, Mistakes to avoid (+9 more)
+### Community 453 - "Community 453"
+Cohesion: 0.07
+Nodes (21): create, delete, findById, installSystemTable, isInUse, LandingTableRepository, listVisibleTo, appendLandingTable (+13 more)
 
-### Community 801 - "_"
-Cohesion: 0.17
-Nodes (12): _, clock, _clock, display, error, isEmpty, isValid, outOfRange (+4 more)
+### Community 454 - "Community 454"
+Cohesion: 0.07
+Nodes (27): AssignmentType, ExistingScoreHandling, actorId, assignmentType, _checkType, contestId, contestParticipationId, createdAt (+19 more)
 
-### Community 802 - "completion_dismissals.dart"
-Cohesion: 0.22
-Nodes (7): _byContest, CompletionDismissals, dismiss, _Dismissal, dismissedAt, isDismissed, latestScoreAt
+### Community 455 - "Community 455"
+Cohesion: 0.07
+Nodes (28): awarded, awarding, best, bestKeys, bestResolved, byPoints, _Candidate, candidates (+20 more)
 
-### Community 803 - "e2e_auth_session.dart"
-Cohesion: 0.22
-Nodes (8): accessToken, displayName, e2ePilotToken, isSignedIn, restore, _signedIn, signIn, signOut
+### Community 456 - "Community 456"
+Cohesion: 0.07
+Nodes (26): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, F3J (FAI Thermal Duration) Discipline Example, LandingResult (+18 more)
 
-### Community 805 - "F3L and F5L: Rules, GliderScore and Gaps"
-Cohesion: 0.12
-Nodes (17): Apps, Around them, Changes since 2024, Decisions needed, F3L and F5L: Rules, GliderScore and Gaps, Gaps in Soar Score, GliderScore defaults, How GliderScore scores them (+9 more)
+### Community 457 - "Community 457"
+Cohesion: 0.10
+Nodes (29): Acceptance criterion: one anonymised scored file per class (not met), Assumed FAI working time 540 s, ClassScoreMapper, deductionNotSupported refusal, Plan 1268: import F3L and F5L from GliderScore, dropsDifferFromRules warning, F5jScoreMapper, landingValue (+21 more)
 
-### Community 806 - "unsaved_changes_guard.dart"
-Cohesion: 0.13
-Nodes (11): anyUnsavedChanges, _askAllPages, attach, _attached, _closeInFlight, closeTitle, _closingApp, confirmCloseAll (+3 more)
+### Community 458 - "Community 458"
+Cohesion: 0.07
+Nodes (26): audience, Auth0Config, clientId, defaultAudience, defaultDomain, defaultWebClientId, defaultWindowsClientId, defaultWindowsScheme (+18 more)
 
-### Community 807 - "glider_score_import_runner.dart"
-Cohesion: 0.17
-Nodes (10): availability, available, executablePath, exportTable, ImportAvailability, ImportTableStream, listTables, reason (+2 more)
+### Community 459 - "Community 459"
+Cohesion: 0.07
+Nodes (26): ProfileBoundSyncStore, SyncProfileBinding, _Store, accountA, acting, apply, applyAggregate, auth (+18 more)
 
-### Community 808 - "Account"
-Cohesion: 0.22
-Nodes (9): Account, Audit and Synchronization, Deletion, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope (+1 more)
+### Community 460 - "Community 460"
+Cohesion: 0.07
+Nodes (25): configuration, contest, forContest, fromReportData, largestTeam, latestConfiguration, load, markers (+17 more)
 
-### Community 809 - "InstallationActivation"
-Cohesion: 0.22
-Nodes (9): Audit and Synchronization, Fields/Properties, Future: more than one administrator, Implementation & Tests, InstallationActivation, Invariants and Constraints, Lifecycle, Privacy and Scope (+1 more)
+### Community 461 - "Community 461"
+Cohesion: 0.07
+Nodes (24): _addModels, _addParticipants, _addTeams, client, contest, ContestCreator, _contestRequest, coreOptionsOf (+16 more)
 
-### Community 810 - "re_flights_slice_test.dart"
-Cohesion: 0.13
-Nodes (14): api, assignments, _contestId, fly, groupOne, main, _participationId, _pilots (+6 more)
+### Community 462 - "Community 462"
+Cohesion: 0.07
+Nodes (26): classes, classification, count, emailStatus, fix, has, initials, isPilot (+18 more)
 
-### Community 811 - "Disciplines and Landing Tables"
-Cohesion: 0.22
-Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, Disciplines and Landing Tables, DisciplineScoreField, DisciplineValidation, LandingResult (+1 more)
+### Community 463 - "Community 463"
+Cohesion: 0.07
+Nodes (28): classWidth, continuationOf, detailRowF3j, detailRowF5j, footerReserve, headRow, headRowTall, isFirstSet (+20 more)
 
-### Community 812 - "user_profile.dart"
-Cohesion: 0.13
-Nodes (12): main, sourceFor, email, emailVerified, familyName, fetch, givenName, name (+4 more)
+### Community 464 - "Community 464"
+Cohesion: 0.07
+Nodes (28): capsWorkingTime, disciplineType, fromDiscipline, _hasField, hasLaunchHeight, hasTargetTime, isRes, lateLandingAvailable (+20 more)
 
-### Community 813 - "drift_dev"
-Cohesion: 0.25
-Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
-
-### Community 814 - "shell_round_loader.dart"
+### Community 465 - "Community 465"
 Cohesion: 0.07
 Nodes (24): build, contest, createState, didChangeDependencies, didUpdateWidget, _ensure, _generation, _item (+16 more)
 
-### Community 815 - "results_hiding.dart"
-Cohesion: 0.32
-Nodes (7): endsAt, of, remainingAt, ResultsHidden, ResultsHiding, ResultsVisible, throughRound
+### Community 466 - "Community 466"
+Cohesion: 0.07
+Nodes (27): acceptInvitation, accountLinks, claimInvitation, confirmLinkCandidate, contests, declineLinkCandidate, deleteOwnDirectory, endAccountLink (+19 more)
 
-### Community 816 - "roles_handlers_test.dart"
-Cohesion: 0.18
-Nodes (10): api, _contestId, create, errorCode, main, _other, _owner, _profileId (+2 more)
+### Community 467 - "Community 467"
+Cohesion: 0.07
+Nodes (28): available, baseScoreRevision, clientMutationId, code, components, contestId, decisionMessage, fields (+20 more)
 
-### Community 817 - "drift_dev"
+### Community 468 - "Community 468"
+Cohesion: 0.07
+Nodes (28): api, assignmentOf, assignments, configRevision, configure, contest, _contestId, core_ (+20 more)
+
+### Community 469 - "Community 469"
+Cohesion: 0.07
+Nodes (24): _HookedPlaceholders, StubScorePlaceholderRepository, _attempts, conflictOnNextBulk, _contests, currentForPlaceholder, currentForPlaceholders, findByClientMutationId (+16 more)
+
+### Community 470 - "Community 470"
+Cohesion: 0.07
+Nodes (20): _NoIntents, delete, DriftRepository, _links, listForOwner, managedElsewhere, PilotImportLinkRepository, pilotsUnderReview (+12 more)
+
+### Community 471 - "Community 471"
+Cohesion: 0.07
+Nodes (28): 1. Scope and goal, 2.10 Graphify note, 2.1 Current pipeline, 2.2 Duplicated orchestration inventory, 2.3 Discipline-specific behavior that must be preserved, 2.4 Implicit F5J assumptions in shared code, 2.5 Centralized dispatch today: five hard-coded dispatch points, 2.6 Where the resolved rules version is discarded (+20 more)
+
+### Community 472 - "Community 472"
+Cohesion: 0.07
+Nodes (26): blockedFor, FailureRateLimiter, maxFailures, maxKeys, recordFailure, window, admit, _admitInMemory (+18 more)
+
+### Community 473 - "Community 473"
+Cohesion: 0.07
+Nodes (26): all, columns, count, _db, find, fraction, _fromRow, insert (+18 more)
+
+### Community 474 - "Community 474"
+Cohesion: 0.08
+Nodes (26): main, make, acknowledgedAt, contestId, customConstraints, deletedAt, deletionReason, entityId (+18 more)
+
+### Community 475 - "Community 475"
+Cohesion: 0.07
+Nodes (27): all, city, classes, configured, decidedReviews, DemoContestPlan, disciplineProfileId, drawn (+19 more)
+
+### Community 476 - "Community 476"
+Cohesion: 0.07
+Nodes (26): actingAccountId, action, ActivityFilter, ActivityLogPage, ActivityLogReader, buffer, client, contestId (+18 more)
+
+### Community 477 - "Community 477"
+Cohesion: 0.07
+Nodes (26): NativeCompetitionImportStore, NativePilotImportStore, CompetitionImportStore, ApiPilotImportStore, GliderScoreFileAccess, PilotImportLinkStore, PilotImportStore, _NoReaderStore (+18 more)
+
+### Community 478 - "Community 478"
+Cohesion: 0.07
+Nodes (23): configuration, contest, landingTable, landingTables, _latestConfiguration, load, matrix, participations (+15 more)
+
+### Community 479 - "Community 479"
+Cohesion: 0.07
+Nodes (26): heading, headingHelp, help, isNumber, key, kind, label, max (+18 more)
+
+### Community 480 - "Community 480"
+Cohesion: 0.08
+Nodes (23): accountId, clear, draft, DraftPersistence, FoundStoredDraft, load, NoStoredDraft, save (+15 more)
+
+### Community 481 - "Community 481"
+Cohesion: 0.07
+Nodes (27): addPilotsBody, afterDismissalBody, allScoresReason, blockedByLock, _chooseOptions, completeBody, continueScoringBody, drawMatrixBody (+19 more)
+
+### Community 482 - "Community 482"
+Cohesion: 0.07
+Nodes (24): _box, build, _cell, columns, contestLine, _fallbackL10n, fit, footer (+16 more)
+
+### Community 483 - "Community 483"
+Cohesion: 0.08
+Nodes (24): PilotRetirement, retired, RetirementUnavailable, round, roundCount, startsAtFirstRound, unavailable, build (+16 more)
+
+### Community 484 - "Community 484"
+Cohesion: 0.07
+Nodes (27): accountLinks, auth, contests, deleteOwnDirectory, endAccountLink, ended, endError, endGate (+19 more)
+
+### Community 485 - "Community 485"
+Cohesion: 0.07
+Nodes (16): _app, _fail, main, _throws, answer, _contest, main, offsets (+8 more)
+
+### Community 486 - "Community 486"
+Cohesion: 0.07
+Nodes (24): accessToken, _app, _calls, candidateLoads, candidates, confirmed, confirmLinkCandidate, contestLoads (+16 more)
+
+### Community 487 - "Community 487"
+Cohesion: 0.07
+Nodes (27): api, assignments, components, config, _contestId, directorScores, _Discipline, _disciplines (+19 more)
+
+### Community 488 - "Community 488"
+Cohesion: 0.07
+Nodes (26): MutationOutcome, actorId, aggregateId, authority, baseRevision, clientMutationId, clientTime, contestId (+18 more)
+
+### Community 489 - "Community 489"
+Cohesion: 0.07
+Nodes (27): LandingSelection, RestoredFlightKind, ResScoreMapper, ClassScoreMapper, components, F5jScoreMapper, FlightValues, isRefused (+19 more)
+
+### Community 490 - "Community 490"
+Cohesion: 0.07
+Nodes (27): abandonFirstUpload, acknowledged, acknowledgeGate, acknowledgeRefusals, beginFirstUpload, completeFirstUpload, conflicts, conflictsNeedingAction (+19 more)
+
+### Community 491 - "Community 491"
+Cohesion: 0.07
+Nodes (27): appIcon, appIconPng, assetFor, BrandLogo, BrandLogos, BrandLogoVariant, build, _dir (+19 more)
+
+### Community 492 - "Community 492"
+Cohesion: 0.07
+Nodes (25): adoptPendingAsDirector, _apiBase, base, client, contest, contestId, contests, createUnfinishedScoreWrite (+17 more)
+
+### Community 493 - "Community 493"
+Cohesion: 0.07
+Nodes (26): additional, additionalAvailable, additionalChosen, check, classChosen, club, compact, defaults (+18 more)
+
+### Community 494 - "Community 494"
+Cohesion: 0.07
+Nodes (25): check, classChosen, classesEnabled, clubChosen, defaults, hasScores, includeRetired, numberChosen (+17 more)
+
+### Community 495 - "Community 495"
+Cohesion: 0.07
+Nodes (24): account, accountId, api, body, _email, _entries, entryOf, findById (+16 more)
+
+### Community 496 - "Community 496"
+Cohesion: 0.07
+Nodes (25): api, at, _budgetContestParticipants, _budgetPilotResults, _budgetReportFacts, _budgetReportStandings, _budgetScores, _budgetStored (+17 more)
+
+### Community 497 - "Community 497"
+Cohesion: 0.11
+Nodes (24): ContestStatus, attemptsOf(), fakeF3kContestId, fakeF3kPublication(), Flight, flights, groupScoreOf(), matrixRound() (+16 more)
+
+### Community 498 - "Community 498"
+Cohesion: 0.08
+Nodes (19): StubAuditEventRepository, _audits, close, ContestRepository, _db, delete, findById, findByIds (+11 more)
+
+### Community 499 - "Community 499"
+Cohesion: 0.08
+Nodes (18): ContestTime, format, formatClock, formatWallClock, inZone, ContestTimeZones, ensureInitialized, _ids (+10 more)
+
+### Community 500 - "Community 500"
+Cohesion: 0.07
+Nodes (25): DrawMode, json, algorithmVersion, contestId, createdAt, createdBy, drawConfig, drawMode (+17 more)
+
+### Community 501 - "Community 501"
+Cohesion: 0.07
+Nodes (26): all, columns, countWhere, decode, encode, entityType, find, findJson (+18 more)
+
+### Community 502 - "Community 502"
+Cohesion: 0.07
+Nodes (27): An attempt scores zero, Choosing and changing tasks, Computational rules, Contest format, Examples, Not flown and zero, Not handled by the application, Penalties (+19 more)
+
+### Community 503 - "Community 503"
+Cohesion: 0.08
+Nodes (25): ChosenExchangeFile, ExchangeExport, ExchangeImportMode, ExchangePreview, build, choice, chosen, contest (+17 more)
+
+### Community 504 - "Community 504"
+Cohesion: 0.08
+Nodes (22): ConflictAnswer, failed, notAccepted, problem, props, refreshProblem, refusal, resolved (+14 more)
+
+### Community 505 - "Community 505"
+Cohesion: 0.08
+Nodes (20): OptionalChecklistRows, participantNumbers, publication, scoringAccess, configuration, _count, discipline, _drawNote (+12 more)
+
+### Community 506 - "Community 506"
+Cohesion: 0.08
+Nodes (25): enteredAt, enteredBy, flight, group, hasFlight, hasGroupOfItsOwn, hasScore, kind (+17 more)
+
+### Community 507 - "Community 507"
+Cohesion: 0.08
+Nodes (24): clear, fromJson, height, _key, landingId, lateLanding, limiterInvalid, matrixRevision (+16 more)
+
+### Community 508 - "Community 508"
+Cohesion: 0.08
+Nodes (23): _GatedInvitations, _NoInvitations, _audits, DriftRepository, findActiveForParticipation, findByClientMutationId, findById, findByProtectedCredential (+15 more)
+
+### Community 509 - "Community 509"
+Cohesion: 0.08
+Nodes (25): api, attemptsOf, _contestId, _goodScore, handler, _helper, helperGuest, helperToken (+17 more)
+
+### Community 510 - "Community 510"
+Cohesion: 0.08
+Nodes (25): Buttons, Cards / Containers, Chips, Colors, Components, Design System: RC Soar Score, Do:, Do's and Don'ts (+17 more)
+
+### Community 511 - "Community 511"
+Cohesion: 0.08
+Nodes (22): _account, api, main, _path, _account, api, main, HandlerHarness (+14 more)
+
+### Community 512 - "Community 512"
+Cohesion: 0.08
+Nodes (25): acknowledgedAt, actorId, aggregateId, authority, baseRevision, clientMutationId, clientTime, contestId (+17 more)
+
+### Community 513 - "Community 513"
+Cohesion: 0.08
+Nodes (25): dependencies, flutter, material_ui, soar_score_core, description, dev_dependencies, flutter_lints, flutter_test (+17 more)
+
+### Community 514 - "Community 514"
+Cohesion: 0.08
+Nodes (26): 1. Purpose and Scope, 2.1. Hard Constraints (Must Never Be Violated), 2.2. Soft Optimization Goals (Cost Function Targets), 2. Invariants and Constraints, 3.1. Definitions, 3.2. Target Baselines, 3.3. Composite Cost Function, 3. Mathematical Optimization Model (+18 more)
+
+### Community 515 - "Community 515"
+Cohesion: 0.08
+Nodes (26): API Server, Applications (`apps/`), Building, Contest Management App (Web / Desktop), Conventions & Architecture Rules, Demo data (development only), Documentation & Planning, End-to-End Tests (Contest App) (+18 more)
+
+### Community 516 - "Community 516"
+Cohesion: 0.08
+Nodes (20): RetireImpact, build, _busy, _confirm, confirmRetirement, createState, _effects, _error (+12 more)
+
+### Community 517 - "Community 517"
+Cohesion: 0.09
+Nodes (7): config, createAuthSession, createAuthSession, e2eMode, createAuthSession, createAuthSession, e2eMode
+
+### Community 518 - "Community 518"
+Cohesion: 0.08
+Nodes (21): _, _at, baseUrl, openSourceLicences, privacyPolicy, PublicSite, support, termsOfService (+13 more)
+
+### Community 519 - "Community 519"
+Cohesion: 0.08
+Nodes (21): CreationIds, _account, continueWith, _creationIds, creationIdsFor, discard, dismissFailure, _draft (+13 more)
+
+### Community 520 - "Community 520"
+Cohesion: 0.08
+Nodes (23): _assign, _changes, dispose, _disposed, _enqueueSave, load, _loading, locale (+15 more)
+
+### Community 521 - "Community 521"
+Cohesion: 0.08
+Nodes (24): _allFit, CardFit, CardIdentity, CardSizing, _contestLineMm, _contestLineSizePt, _detailLineMm, details (+16 more)
+
+### Community 522 - "Community 522"
+Cohesion: 0.08
+Nodes (24): _, Completeness, CompletenessState, entered, label, of, official, state (+16 more)
+
+### Community 523 - "Community 523"
+Cohesion: 0.08
+Nodes (22): abandonFirstUpload, acknowledgeRefusals, beginFirstUpload, completeFirstUpload, _conflicts, conflictsNeedingAction, _db, firstUploadOwner (+14 more)
+
+### Community 524 - "Community 524"
+Cohesion: 0.08
+Nodes (24): assignmentOfPilot, configured, _contestId, core, currentAssignments, drawnContest, groups, hold (+16 more)
+
+### Community 525 - "Community 525"
+Cohesion: 0.08
+Nodes (21): _contestId, main, _owner, recalculations, retire, revisionOf, scoredContest, _contestId (+13 more)
+
+### Community 526 - "Community 526"
+Cohesion: 0.08
+Nodes (25): Audit and Synchronization, Fields/Properties, Future: more than one administrator, Implementation & Tests, InstallationActivation, Invariants and Constraints, Lifecycle, Privacy and Scope (+17 more)
+
+### Community 527 - "Community 527"
+Cohesion: 0.09
+Nodes (18): main, _sent, main, _sent, archive, exportContestForSupport, exportContestToFile, goToMainPage (+10 more)
+
+### Community 528 - "Community 528"
+Cohesion: 0.08
+Nodes (16): armFailNextWrite, fault, db, removeDiscardSyncFixture, setFirstUploadInDoubt, bare, basename, extension (+8 more)
+
+### Community 529 - "Community 529"
+Cohesion: 0.08
+Nodes (23): attempts, configuredGroups, configuredRounds, defaultAttempts, defaultSeedCount, dispose, groups, groupsEdited (+15 more)
+
+### Community 530 - "Community 530"
+Cohesion: 0.08
+Nodes (21): after, alternative, before, changeLines, changes, _flights, fromRound, group (+13 more)
+
+### Community 531 - "Community 531"
+Cohesion: 0.08
+Nodes (23): enterText, _first, _fly, _Form, forms, height, _id, _key (+15 more)
+
+### Community 532 - "Community 532"
+Cohesion: 0.20
+Nodes (20): buildSystemPrompt(), buildUserPrompt(), chunk(), fail(), checkItem(), decompose(), flatten(), hash() (+12 more)
+
+### Community 533 - "Community 533"
+Cohesion: 0.08
+Nodes (14): _configFields, DisciplineProfileRepository, DriftRepository, findById, findHeadById, _formulas, installSystemProfile, _landingTables (+6 more)
+
+### Community 534 - "Community 534"
+Cohesion: 0.09
+Nodes (14): code, errorMappingMiddleware, errorResponse, flat, handledError, _logger, max, message (+6 more)
+
+### Community 535 - "Community 535"
+Cohesion: 0.08
+Nodes (21): F3J, Thermal Duration and ALES, F3L and F5L, How to use it, If something goes wrong, Import competitions from GliderScore, Importing the same competition again, The check against GliderScore, The final state (+13 more)
+
+### Community 536 - "Community 536"
+Cohesion: 0.08
+Nodes (18): _account, main, _account, api, _id, main, _account, _contestId (+10 more)
+
+### Community 537 - "Community 537"
+Cohesion: 0.08
+Nodes (23): contest, contestId, credential, deviceId, disciplineType, fromJson, lifecycle, name (+15 more)
+
+### Community 538 - "Community 538"
+Cohesion: 0.08
+Nodes (16): ales, alesId, all, f3j, f3jId, f3k, f3kId, f3l (+8 more)
+
+### Community 539 - "Community 539"
+Cohesion: 0.08
+Nodes (23): acceptedMutationId, acceptedPayload, acknowledgedAt, acknowledgedBy, competingMutationId, competingPayload, conflictRecordsJsonColumns, contestId (+15 more)
+
+### Community 540 - "Community 540"
+Cohesion: 0.08
+Nodes (24): Audit and Synchronization, ContestConfigurationPreset, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships (+16 more)
+
+### Community 541 - "Community 541"
+Cohesion: 0.08
+Nodes (24): A round without a task, Book mode, Decided, Deliverables, Design brief: F3K pilot scoring cards — Soar Score (Contest Administration app), How the card is used, Open questions, Out of scope (+16 more)
+
+### Community 542 - "Community 542"
+Cohesion: 0.09
+Nodes (22): AMA flight safety declaration form with pilot signatures, Find a timer feature for pilots, Goal 6: grow the contest atmosphere, Goal 1: take work off the contest director, Goal 2: seamless pilot experience, Goal 3: series with planning and execution phases, Shared flying field autocomplete, USA F5J tour series (+14 more)
+
+### Community 543 - "Community 543"
+Cohesion: 0.09
+Nodes (19): before, chosenName, _contestCount, _countLine, _countPattern, fakeExchangeFiles, importForInspection, line (+11 more)
+
+### Community 544 - "Community 544"
+Cohesion: 0.09
+Nodes (20): _appender, attach, checkInterval, close, defaultKeptFiles, defaultMaxBytes, directory, _file (+12 more)
+
+### Community 545 - "Community 545"
+Cohesion: 0.09
+Nodes (21): _accounts, changed, _inspection, InspectionOwnerGuard, isInspection, _markers, owners, contains (+13 more)
+
+### Community 546 - "Community 546"
+Cohesion: 0.09
+Nodes (19): label, of, RoundProgressState, RoundProgressView, scored, state, total, CompletionBlockers (+11 more)
+
+### Community 547 - "Community 547"
+Cohesion: 0.09
+Nodes (22): actionIcon, actionLabel, busy, changed, hasChanges, hasFlights, highlighted, icon (+14 more)
+
+### Community 548 - "Community 548"
+Cohesion: 0.09
+Nodes (12): build, _capture, compress, _paint, pdfPageFormat, pixelRatio, _pointsPerPixel, RasterReportPdfBuilder (+4 more)
+
+### Community 549 - "Community 549"
+Cohesion: 0.09
+Nodes (15): build, byPilot, entry, _EntryTile, landings, latePenaltyPoints, ScoreHistoryDialog, title (+7 more)
+
+### Community 550 - "Community 550"
+Cohesion: 0.09
+Nodes (20): _baseUrl, check, checkCalls, checkError, _controller, createMonitor, dispose, disposed (+12 more)
+
+### Community 551 - "Community 551"
+Cohesion: 0.09
+Nodes (22): conflictLeavesLink, conflictNextRegenerate, emailStatus, failReadAfterSend, failReads, failRegenerate, failSend, links (+14 more)
+
+### Community 552 - "Community 552"
+Cohesion: 0.09
+Nodes (19): contestId, contestName, groupBResults, heldRound, landingTable, latestRound, pilotName, pilotNameOf (+11 more)
+
+### Community 553 - "Community 553"
+Cohesion: 0.09
+Nodes (22): api, assignments, contestAction, _contestId, _goodScore, handler, invitationId, main (+14 more)
+
+### Community 554 - "Community 554"
+Cohesion: 0.11
+Nodes (21): AlesClassMapper, AlesScoreMapper, disciplineType, DurationClassMapper, DurationScoreMapper, F3jClassMapper, F3jScoreMapper, hasMotorRestart (+13 more)
+
+### Community 555 - "Community 555"
+Cohesion: 0.09
+Nodes (16): byRound, calculateContestTotal, dropped, droppedSum, drops, nonDroppable, penalty, preliminary (+8 more)
+
+### Community 556 - "Community 556"
 Cohesion: 0.25
-Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
+Nodes (7): systemAlesProfile, systemF3jProfile, systemF3kProfile, systemF3lProfile, systemF5jProfile, systemF5lProfile, systemThermalProfile
 
-### Community 818 - "ADR 0005 the public site is a Next.js app"
-Cohesion: 0.25
-Nodes (6): Retired Flutter apps/soar_score_public site, Separate Node CI job for the public site, Public site owned routes: homepage, docs, support, results, publication.ts mirror of the public projection, apps/soar_score_web Next.js public site, ADR index table
+### Community 557 - "Community 557"
+Cohesion: 0.09
+Nodes (19): CreateLandingTableRequest, entries, fromJson, id, inputUnit, name, toJson, LandingInputUnit (+11 more)
 
-### Community 819 - "soar_score_core/lib/repositories/account_identity_repository.dart"
-Cohesion: 0.25
-Nodes (6): AccountIdentityRepository, findById, findBySubject, listForAccount, remove, save
+### Community 558 - "Community 558"
+Cohesion: 0.09
+Nodes (18): calls, _FakeVerifier, handler, main, now, _post, quotaFor, result (+10 more)
 
-### Community 820 - "Pure-Dart scoring engine with no data layer dependency"
-Cohesion: 0.25
-Nodes (8): Contest totals with dropped rounds and preliminary flag, F3J profile with fixed late landing penalty, Official F5J profile, Profile framework, field definitions and registry, Change classifier and calculation version, Pure-Dart scoring engine with no data layer dependency, Pilot places and team totals with tie-breakers, Scoring engine for ALES, F3J, F5J and Thermal
+### Community 559 - "Community 559"
+Cohesion: 0.09
+Nodes (21): _clock, delete, _draft, _earlier, failOn, findById, findByIds, listByEmail (+13 more)
 
-### Community 821 - "enter_scores_request.dart"
-Cohesion: 0.13
-Nodes (14): assignmentId, baseScoreRevision, clientMutationId, components, EnterScoresRequest, EnterScoresResult, entries, fromJson (+6 more)
+### Community 560 - "Community 560"
+Cohesion: 0.09
+Nodes (22): audience, clientMutationId, contestId, contestParticipationId, customConstraints, deliveryOutcomes, expiresAt, firstUsedAt (+14 more)
 
-### Community 822 - "config_change.dart"
-Cohesion: 0.13
-Nodes (14): ChangedOption, changes, ConfigChange, group, isAllowed, key, offerRedraw, option (+6 more)
+### Community 561 - "Community 561"
+Cohesion: 0.09
+Nodes (23): Acceptance criteria, Before you start, New F3L and F5L contest defaults, Contract for the later tickets, Difficulty and model, Edit `apps/soar_score_contest/lib/services/configuration/configuration_validation.dart`, Edit `apps/soar_score_contest/lib/services/new_contest/scoring_settings.dart`, Edit `apps/soar_score_contest/lib/services/new_contest/wizard_discipline.dart` (+15 more)
 
-### Community 823 - "sync_status_text.dart"
+### Community 562 - "Community 562"
+Cohesion: 0.09
+Nodes (21): binding, _choose, client, configuration, _configurationOf, _contestName, contests, _copyName (+13 more)
+
+### Community 563 - "Community 563"
+Cohesion: 0.09
+Nodes (15): currentPackageIdentityResult, length, command, _commandKey, ensureRegistered, executablePath, isRegistered, _logger (+7 more)
+
+### Community 564 - "Community 564"
+Cohesion: 0.09
+Nodes (17): CollapsibleAreasInherited, collapsibleAreasOf, _account, _accountChanged, _choices, CollapsibleAreasController, dispose, _disposed (+9 more)
+
+### Community 565 - "Community 565"
+Cohesion: 0.09
+Nodes (18): ProfileBoundChangeApplier, answer, _Applier, apply, applyAggregate, _conflict, firstUploadOwner, main (+10 more)
+
+### Community 566 - "Community 566"
+Cohesion: 0.09
+Nodes (17): check, defaultProvisional, defaults, from, lastShown, number, of, percentage (+9 more)
+
+### Community 567 - "Community 567"
+Cohesion: 0.10
+Nodes (19): PilotCardsOptions, _addTeam, build, _chosen, createState, _deselectShown, dispose, _fallbackL10n (+11 more)
+
+### Community 568 - "Community 568"
+Cohesion: 0.09
+Nodes (15): ReportAction, _, derive, hasScores, lastScoredRound, missingByRound, ScoreStanding, status (+7 more)
+
+### Community 569 - "Community 569"
+Cohesion: 0.10
+Nodes (13): continuation, indicator, items, roundsText, StandingsKey, build, contestId, createState (+5 more)
+
+### Community 570 - "Community 570"
+Cohesion: 0.09
+Nodes (20): clubLandingTableId, configContest, configContestId, configDrawnMatrix, configParticipation, configRevision, ConfigServer, conflictOnSave (+12 more)
+
+### Community 571 - "Community 571"
+Cohesion: 0.09
+Nodes (18): add, _Backend, calls, catalog, catalogModel, failWith, main, _open (+10 more)
+
+### Community 572 - "Community 572"
+Cohesion: 0.09
+Nodes (20): ArbProblem, cachedSections, checkProject, enFile, english, error, file, _intlFile (+12 more)
+
+### Community 573 - "Community 573"
+Cohesion: 0.10
+Nodes (15): accessToken, calls, _FakeClient, identity, _inner, lateGate, loginWithRedirect, logout (+7 more)
+
+### Community 574 - "Community 574"
+Cohesion: 0.09
+Nodes (18): _GatedLinks, _BackendOnlyLinks, _claim, claimGuests, DriftRepository, find, findById, findConfirmedForProfile (+10 more)
+
+### Community 575 - "Community 575"
+Cohesion: 0.19
+Nodes (14): metadata, OpenSourcePage(), Entry(), OpenSourceView(), Product(), sharedId(), ViewProps, fingerprint() (+6 more)
+
+### Community 576 - "Community 576"
+Cohesion: 0.26
+Nodes (16): OverallResultsTable(), ResultsLegend(), GroupLink(), markSymbol, PilotCells(), PilotHeaderCells(), PlaceCell(), retiredSymbol (+8 more)
+
+### Community 577 - "Community 577"
+Cohesion: 0.09
+Nodes (16): _busy, _BusyContestRepository, _BusyContests, contestRepository, main, save, _tests, _contestId (+8 more)
+
+### Community 578 - "Community 578"
+Cohesion: 0.09
+Nodes (19): RuleType, affectsOtherFields, appliesTo, autoScoreZero, condition, createdAt, dependsOn, description (+11 more)
+
+### Community 579 - "Community 579"
+Cohesion: 0.09
+Nodes (21): dependencies, crypto, equatable, json_annotation, logging, shelf, shelf_router, soar_score_api (+13 more)
+
+### Community 580 - "Community 580"
+Cohesion: 0.09
+Nodes (18): firstUpload, fromJson, installationId, lastAcknowledgedSequence, mutations, pageToken, protocolVersion, schemaVersion (+10 more)
+
+### Community 581 - "Community 581"
+Cohesion: 0.09
+Nodes (21): calculation, calculationVersion, contest, disciplineType, matrix, participants, projectionRevision, props (+13 more)
+
+### Community 582 - "Community 582"
+Cohesion: 0.09
+Nodes (20): adminLock, city, country, createdAt, endDateTime, host, id, lifecycleState (+12 more)
+
+### Community 583 - "Community 583"
+Cohesion: 0.09
+Nodes (22): 1. Wizard: the Tasks step, 2. The Matrix page, 3. Workspace: the Choose tasks card, 4. Configuration: the summary, Adding rounds, Before the first draw, Deliverables, Descriptions (+14 more)
+
+### Community 584 - "Community 584"
+Cohesion: 0.11
+Nodes (21): Official scoring requirements, Score entry fields by discipline table, Out of bounds, over 30 s late and limiter invalid are mutually exclusive (F3L, F5L), Score check, F3K task catalogue of 14 tasks with variants, Three card layout patterns by task, Poker (Task E) card with called targets, Attempt field states (empty, time, over the most, zero, invalid) (+13 more)
+
+### Community 585 - "Community 585"
+Cohesion: 0.10
+Nodes (13): closeWouldBeBlocked, event, anchor, blob, bytes, extension, fileName, parts (+5 more)
+
+### Community 586 - "Community 586"
+Cohesion: 0.10
+Nodes (16): AuthCallbackListener, start, stop, _answer, appScheme, _appUrl, AuthCallbackServer, _callback (+8 more)
+
+### Community 587 - "Community 587"
+Cohesion: 0.10
+Nodes (19): AppConnectivityInherited, appConnectivityOf, monitor, updateShouldNotify, AppConnectivity, _, api, build (+11 more)
+
+### Community 588 - "Community 588"
+Cohesion: 0.10
+Nodes (14): current, _finishedAt, ImportWizardPhase, ImportWizardStatus, _phase, _checking, dispose, _disposed (+6 more)
+
+### Community 589 - "Community 589"
+Cohesion: 0.10
+Nodes (15): at, _emailShape, errors, maskEmail, participantErrors, participantFieldError, skip, text (+7 more)
+
+### Community 590 - "Community 590"
+Cohesion: 0.10
+Nodes (15): csvFileName, basename, builder, capabilities, fileNameFor, _guard, _lastSavedName, _layoutPdf (+7 more)
+
+### Community 591 - "Community 591"
+Cohesion: 0.10
+Nodes (21): _, action, available, destination, isAvailable, label, lead, _noMatrix (+13 more)
+
+### Community 592 - "Community 592"
+Cohesion: 0.10
+Nodes (19): check, defaultProvisional, defaults, details, from, isRange, lastShown, number (+11 more)
+
+### Community 593 - "Community 593"
+Cohesion: 0.10
+Nodes (16): build, _choose, createState, _currentCard, data, draft, editable, LandingSectionBody (+8 more)
+
+### Community 594 - "Community 594"
+Cohesion: 0.10
+Nodes (12): _ac, _at, _ck, _ct, _fc, _iv, main, _ns (+4 more)
+
+### Community 595 - "Community 595"
+Cohesion: 0.10
+Nodes (21): Backups and restore, Bounce and complaint reports (#790), Deploy, Deploy the API server to Fly.io, Environment variables, Fly secrets, Hosted writes made before the sequence fix, Machines and bursts (+13 more)
+
+### Community 596 - "Community 596"
+Cohesion: 0.10
+Nodes (14): appliesLatePenalty, calculate, calculationVersion, defaultOptions, discipline, entryFormHints, F3jProfile, fields (+6 more)
+
+### Community 597 - "Community 597"
+Cohesion: 0.11
+Nodes (13): calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, _flag, groupScoreOptions (+5 more)
+
+### Community 598 - "Community 598"
+Cohesion: 0.10
+Nodes (17): _drawId, main, _otherId, owner, path, api, _contestId, join (+9 more)
+
+### Community 599 - "Community 599"
+Cohesion: 0.10
+Nodes (19): _b64, candidateIdFor, _constantTimeEquals, credentialFor, _credentialKey, _derive, _derivedId, fromText (+11 more)
+
+### Community 600 - "Community 600"
+Cohesion: 0.10
+Nodes (20): dependencies, crypto, csv, equatable, intl, json_annotation, logging, timezone (+12 more)
+
+### Community 601 - "Community 601"
+Cohesion: 0.10
+Nodes (20): dependencies, drift, drift_postgres, logging, postgres, soar_score_core, sqlite3, description (+12 more)
+
+### Community 602 - "Community 602"
+Cohesion: 0.10
+Nodes (21): Choosing what the page shows, Deliverables, Design brief: F3K scoring screen (official score entry for one group) — Soar Score (Contest Administration app), Entering a pilot's score, How scores are calculated, Keyboard path, Open questions, Out of scope (+13 more)
+
+### Community 603 - "Community 603"
+Cohesion: 0.10
+Nodes (21): [add-results-indexes.sql](./add-results-indexes.sql) — PostgreSQL, [build-server-image.ps1](./build-server-image.ps1) — PowerShell, [draw-bench.ps1](./draw-bench.ps1) / [draw-bench.sh](./draw-bench.sh) — PowerShell + Bash, [e2e-contest.ps1](./e2e-contest.ps1) / [e2e-contest.sh](./e2e-contest.sh) — PowerShell + Bash, [e2e-score.ps1](./e2e-score.ps1) / [e2e-score.sh](./e2e-score.sh) — PowerShell + Bash, [e2e-setup.ps1](./e2e-setup.ps1) / [e2e-setup.sh](./e2e-setup.sh) — PowerShell + Bash, [fix-headers.ps1](./fix-headers.ps1) — PowerShell, [generate-enum-catalog.ps1](./generate-enum-catalog.ps1) — PowerShell (+13 more)
+
+### Community 604 - "Community 604"
+Cohesion: 0.10
+Nodes (14): activity, _audit, _auditEvents, _AuditFacts, _landingTables, load, _logger, _publication (+6 more)
+
+### Community 605 - "Community 605"
+Cohesion: 0.11
+Nodes (14): calculate, calculationVersion, defaultOptions, discipline, entryFormHints, fields, _flag, groupScoreOptions (+6 more)
+
+### Community 606 - "Community 606"
+Cohesion: 0.10
+Nodes (18): _abortInFlight, check, _client, dispose, _disposed, _fail, IdentityProviderCheck, IdentityProviderStatus (+10 more)
+
+### Community 607 - "Community 607"
+Cohesion: 0.10
+Nodes (16): _actAsVersionDefine, actAsVersionVariable, clientVersionHeaders, define, isLocalApi, load, _logger, _platformVersion (+8 more)
+
+### Community 608 - "Community 608"
+Cohesion: 0.10
+Nodes (19): StoredParticipant, classification, copyWith, DraftParticipant, email, emailVisible, fromProfile, isPilot (+11 more)
+
+### Community 609 - "Community 609"
+Cohesion: 0.11
+Nodes (19): account, anyContest, build, _check, child, contest, contests, createState (+11 more)
+
+### Community 610 - "Community 610"
+Cohesion: 0.10
+Nodes (20): smart_arb_translator, cache_directory, dart_class_name, dart_main_locale, dart_output_dir, generate_dart, l10n_directory, l10n_method (+12 more)
+
+### Community 611 - "Community 611"
+Cohesion: 0.10
+Nodes (18): apiLastError, apiLastSuccessfulAt, apiRetryCalls, apiStatus, apiTarget, _host, internetLastObservedAt, internetRetryCalls (+10 more)
+
+### Community 612 - "Community 612"
 Cohesion: 0.14
-Nodes (10): AppSyncState, of, props, scopes, syncing, label, of, ofRefresh (+2 more)
+Nodes (16): apps/soar_score_self_score/AGENTS.md, zeroReasonLabel, EntryContext, EntryContext.usesLandingZone, buildScoreComponents, limiterInvalid, noLandingBonus, out (+8 more)
 
-### Community 824 - "memory_throttle_store.dart"
-Cohesion: 0.17
-Nodes (10): _check, failing, hit, MemoryThrottleStore, purgeBefore, purgeFails, purges, read (+2 more)
+### Community 613 - "Community 613"
+Cohesion: 0.10
+Nodes (17): column, descendant, end, ensureVisible, fieldFor, finder, found, labelFinder (+9 more)
 
-### Community 825 - "drift_dev"
-Cohesion: 0.25
-Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
+### Community 614 - "Community 614"
+Cohesion: 0.10
+Nodes (19): attempts, counts, GroupResultRow, GroupRowKind, height, indicator, isYou, kind (+11 more)
 
-### Community 826 - "pilot_limit_repository_test.dart"
+### Community 615 - "Community 615"
+Cohesion: 0.10
+Nodes (17): dates, end, first, invitationDateLine, invitationLogoUrl, invitationMailHtml, invitationMailText, invitationSubject (+9 more)
+
+### Community 616 - "Community 616"
+Cohesion: 0.10
+Nodes (20): FlightAttempt, ADR 0009: F3K round tasks and attempts, Alternatives considered, Consequences, Context, Decision, Looking ahead to F3B, Apps (+12 more)
+
+### Community 617 - "Community 617"
+Cohesion: 0.10
+Nodes (20): 1. Required tools, 2. Install the toolchain, 3. Clone and bootstrap, 4. Configure the API server, 5. Run the apps, 6. Verify your setup, 7. Troubleshooting, Android Studio (+12 more)
+
+### Community 618 - "Community 618"
+Cohesion: 0.10
+Nodes (17): FormulaType, createdAt, dependsOn, description, disciplineProfileId, displayOrder, formulaKey, formulaText (+9 more)
+
+### Community 619 - "Community 619"
+Cohesion: 0.26
+Nodes (9): ask_claude(), gh(), github_notes(), main(), merge_body(), previous_tag(), pull_details(), ask() (+1 more)
+
+### Community 620 - "Community 620"
+Cohesion: 0.10
+Nodes (13): _BrokenBackend, close, closed, _CountingBackend, delete, main, read, write (+5 more)
+
+### Community 621 - "Community 621"
+Cohesion: 0.10
+Nodes (16): database, fromEnvironment, fromUrl, host, named, password, port, PostgresConfig (+8 more)
+
+### Community 622 - "Community 622"
+Cohesion: 0.10
+Nodes (18): ConfigFieldType, createdAt, defaultValue, description, disciplineProfileId, displayOrder, fieldKey, fieldType (+10 more)
+
+### Community 623 - "Community 623"
+Cohesion: 0.10
+Nodes (16): SyncTimerFactory, connectivityRestored, dispose, _disposed, _engine, _failures, _known, _logger (+8 more)
+
+### Community 624 - "Community 624"
+Cohesion: 0.10
+Nodes (19): compClass, _file, _fixtureDraw, groups, json, lanes, main, mapCompetition (+11 more)
+
+### Community 625 - "Community 625"
+Cohesion: 0.10
+Nodes (19): exchange, exchanges, firstUpload, firstUploads, httpError, info, infoCalls, infoError (+11 more)
+
+### Community 626 - "Community 626"
 Cohesion: 0.13
-Nodes (12): count, maxPilotsPerDirector, PilotLimitError, pilotLimitMessage, fill, inst, main, now (+4 more)
+Nodes (18): .github/workflows/deploy.yml, .github/workflows/release-windows.yml, 1. Before the release, 2. FAI 2027 volumes, 3. Review by a pilot or director, 4. Release-day texts, 5. The release, 6. Check the old app (+10 more)
 
-### Community 827 - "AccountAlias"
-Cohesion: 0.25
-Nodes (8): AccountAlias, Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 627 - "Community 627"
+Cohesion: 0.11
+Nodes (14): access, base, contest, core, data, derive, lock, offline (+6 more)
 
-### Community 828 - "AccountIdentity"
-Cohesion: 0.25
-Nodes (8): AccountIdentity, Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 628 - "Community 628"
+Cohesion: 0.11
+Nodes (17): canon, display, fieldText, formatDuration, isBlank, _minutesOnly, _minutesSeconds, parseDuration (+9 more)
 
-### Community 829 - "AccountPublicProfile"
-Cohesion: 0.25
-Nodes (8): AccountPublicProfile, Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 629 - "Community 629"
+Cohesion: 0.11
+Nodes (17): fields, label, ParticipantField, ParticipantSection, required, title, build, choice (+9 more)
 
-### Community 830 - "Audit Event"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Audit Event, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 630 - "Community 630"
+Cohesion: 0.11
+Nodes (17): canPrint, canSavePdf, capabilities, lastSavedName, NotWiredReportPrinter, orientationLabel, pageCount, pages (+9 more)
 
-### Community 831 - "ConflictRecord"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, ConflictRecord, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 631 - "Community 631"
+Cohesion: 0.11
+Nodes (15): build, ConfigSaveBar, draft, _errorSummary, onDiscard, onSave, onShowError, saveError (+7 more)
 
-### Community 832 - "Contest"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Contest, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 632 - "Community 632"
+Cohesion: 0.11
+Nodes (15): _account, accountScope, calls, _contest, contestScope, failure, fetch, main (+7 more)
 
-### Community 833 - "ContestConfigurationPreset"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, ContestConfigurationPreset, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 633 - "Community 633"
+Cohesion: 0.11
+Nodes (16): contestId, ContestPhase, contests, ContestSummary, ContestsView, endDate, inPhase, location (+8 more)
 
-### Community 834 - "ContestConfigurationRevision"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, ContestConfigurationRevision, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 634 - "Community 634"
+Cohesion: 0.11
+Nodes (18): actAs, body, _call, close, database, director, expectForeignDenied, expectOk (+10 more)
 
-### Community 835 - "ContestModelLink"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, ContestModelLink, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 635 - "Community 635"
+Cohesion: 0.11
+Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 836 - "ContestParticipation"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, ContestParticipation, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 636 - "Community 636"
+Cohesion: 0.11
+Nodes (13): _addModels, _addParticipants, _addTeams, _build, _finish, _localAccountId, _metadata, _mutations (+5 more)
 
-### Community 837 - "ContestRoundModel"
-Cohesion: 0.25
-Nodes (7): Audit and Synchronization, ContestRoundModel, Fields/Properties, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 637 - "Community 637"
+Cohesion: 0.11
+Nodes (17): applier, backend, close, contest, count, _databaseName, db, hasClientTables (+9 more)
 
-### Community 838 - "DelistRequest"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, DelistRequest, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 638 - "Community 638"
+Cohesion: 0.11
+Nodes (13): ContestImportRepository, importCompetition, importRestore, restoreTarget, stampProfiles, check, checked, GliderScoreRestoreComparison (+5 more)
 
-### Community 839 - "FlightResult"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, FlightResult, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 639 - "Community 639"
+Cohesion: 0.11
+Nodes (15): SyncScope, all, conflictRecordType, _contest, _director, entityType, fixedAfterConfiguration, _kinds (+7 more)
 
-### Community 840 - "ImportProvenance"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, ImportProvenance, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 640 - "Community 640"
+Cohesion: 0.11
+Nodes (17): TombstoneStatus, acknowledge, acknowledgedAt, contestId, deletedAt, deletionReason, entityId, entityType (+9 more)
 
-### Community 841 - "Installation"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Installation, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+### Community 641 - "Community 641"
+Cohesion: 0.11
+Nodes (17): active, cancel, cancelled, clock, delay, fire, fired, isActive (+9 more)
 
-### Community 842 - "Invitation"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Invitation, Lifecycle, Privacy and Scope, Relationships
+### Community 642 - "Community 642"
+Cohesion: 0.11
+Nodes (18): contestId, dedupeKey, fileFingerprint, id, importedAt, importOperationId, importProvenancesJsonColumns, ownerAccountId (+10 more)
 
-### Community 843 - "LandingResult"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, LandingResult, Lifecycle, Privacy and Scope, Relationships
+### Community 643 - "Community 643"
+Cohesion: 0.11
+Nodes (19): Acceptance criteria, Before you start, Contract for the later tickets, Difficulty and model, Edit `apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart`, Edit `packages/soar_score_core/lib/models/landing/system_landing_tables.dart`, Goal, How to work through this plan (+11 more)
 
-### Community 844 - "LandingTable"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, LandingTable, Lifecycle, Privacy and Scope, Relationships
+### Community 644 - "Community 644"
+Cohesion: 0.11
+Nodes (17): _, allows, blockKind, blockRound, firstRound, firstUnscored, fromQuery, groupsPerRound (+9 more)
 
-### Community 845 - "MatrixAssignment"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, MatrixAssignment, Privacy and Scope, Relationships
+### Community 645 - "Community 645"
+Cohesion: 0.11
+Nodes (13): besides, file, InstallationIdFile, readOrCreate, _allowedImports, main, exempt, main (+5 more)
 
-### Community 846 - "MatrixRevision"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, MatrixRevision, Privacy and Scope, Relationships
+### Community 646 - "Community 646"
+Cohesion: 0.11
+Nodes (15): _drawModeText, _fairnessText, fix, icon, lines, linkLabel, lowerList, of (+7 more)
 
-### Community 847 - "ModelCatalog"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ModelCatalog, Privacy and Scope, Relationships
+### Community 647 - "Community 647"
+Cohesion: 0.11
+Nodes (17): changedFrom, classification, email, id, isPilot, membershipId, models, name (+9 more)
 
-### Community 848 - "MutationRecord"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, MutationRecord, Privacy and Scope, Relationships
+### Community 648 - "Community 648"
+Cohesion: 0.11
+Nodes (17): attemptId, changed, confirm, idle, isBusy, kind, message, needsRefresh (+9 more)
 
-### Community 849 - "ParticipantAccountLink"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipantAccountLink, Privacy and Scope, Relationships
+### Community 649 - "Community 649"
+Cohesion: 0.11
+Nodes (17): checked, CheckInput, components, count, entered, field, findings, isClean (+9 more)
 
-### Community 850 - "ParticipantDirectoryEntry"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipantDirectoryEntry, Privacy and Scope, Relationships
+### Community 650 - "Community 650"
+Cohesion: 0.11
+Nodes (17): accessToken, displayName, endedReason, isSignedIn, name, picture, pictureUrl, reason (+9 more)
 
-### Community 851 - "ParticipantProfile"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipantProfile, Privacy and Scope, Relationships
+### Community 651 - "Community 651"
+Cohesion: 0.11
+Nodes (17): 1. Short contest, full location, one-day date, 2. Long contest name, multi-day dates, no location, 3. No location and no dates, Adding a new email, Content blocks, Contrast (WCAG 2.x, computed from the hex values), Dark mode and blocked images, Decisions and compromises (+9 more)
 
-### Community 852 - "ParticipationStanding"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, ParticipationStanding, Privacy and Scope, Relationships
+### Community 652 - "Community 652"
+Cohesion: 0.14
+Nodes (17): SesV2Sender, bcc, cc, html, MailAccepted, MailMessage, MailOutcome, MailRejected (+9 more)
 
-### Community 853 - "ReFlight"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, ReFlight, Relationships
+### Community 653 - "Community 653"
+Cohesion: 0.11
+Nodes (17): account, api, callers, copyBody, dana, _email, entry, logs (+9 more)
 
-### Community 854 - "ReFlightParticipant"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, ReFlightParticipant, Relationships
+### Community 654 - "Community 654"
+Cohesion: 0.12
+Nodes (12): assumedWorkingTime, disciplineType, F3lClassMapper, F5lClassMapper, mapDiscipline, mapFlight, officialDropAfterRounds, profile (+4 more)
 
-### Community 855 - "ReviewRequest"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, ReviewRequest
+### Community 655 - "Community 655"
+Cohesion: 0.11
+Nodes (15): ActivationKind, activatedAt, activatedBy, close, contestId, endedAt, fromJson, id (+7 more)
 
-### Community 856 - "Role"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, Role
+### Community 656 - "Community 656"
+Cohesion: 0.11
+Nodes (10): ConstraintViolationKind, isUniqueViolation, _sqliteForeignKey, _sqlitePrimaryKey, _sqliteUnique, buildExceptionFromErrorFields, fields, main (+2 more)
 
-### Community 857 - "Round"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, Round
+### Community 657 - "Community 657"
+Cohesion: 0.11
+Nodes (17): all, clientAddressOf, diff, forwardedClientHeader, groups, halves, head, hex (+9 more)
 
-### Community 858 - "RoundGroup"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, RoundGroup
+### Community 658 - "Community 658"
+Cohesion: 0.11
+Nodes (15): action, choice, deviationAcknowledged, fromJson, history, id, of, participationId (+7 more)
 
-### Community 859 - "ScoreAttempt"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, ScoreAttempt
+### Community 659 - "Community 659"
+Cohesion: 0.11
+Nodes (16): changed, clientMutationId, fromJson, lastEntryRound, noRoundsLeft, ParticipantRetirementCodes, ParticipantRetirementDto, recalculationWarning (+8 more)
 
-### Community 860 - "ScorePlaceholder"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, ScorePlaceholder
+### Community 660 - "Community 660"
+Cohesion: 0.11
+Nodes (17): dependencies, http, json_annotation, soar_score_core, description, dev_dependencies, build_runner, json_serializable (+9 more)
 
-### Community 861 - "SyncCursor"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, SyncCursor
+### Community 661 - "Community 661"
+Cohesion: 0.11
+Nodes (17): ClassMapper, F5jClassMapper, _codes, _comp, disciplineType, _FakeMapper, _golden, json (+9 more)
 
-### Community 862 - "Team"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, Team
+### Community 662 - "Community 662"
+Cohesion: 0.11
+Nodes (17): backToBackMessage, BasicDraw, _build, _cost, defaultAttemptsPerRound, DrawPilot, DrawSlot, generate (+9 more)
 
-### Community 863 - "TeamMembership"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, TeamMembership
+### Community 663 - "Community 663"
+Cohesion: 0.11
+Nodes (16): Deleting an account (three options), Participant directory and lookups, Account Related Functionality, Closing an account, Non-Account Functionality, RC Soar Score Business Requirements, System Administrators, Common Participant Data (+8 more)
 
-### Community 864 - "TeamStanding"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, TeamStanding
+### Community 664 - "Community 664"
+Cohesion: 0.14
+Nodes (14): Contest aggregate, Data Model, Dates and Times, Global invariants, Physical schema and architectural decisions, Reading order, Relationship summary, Sync cursor (contest_mutation_seq) (+6 more)
 
-### Community 865 - "Tombstone"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships, Tombstone
+### Community 665 - "Community 665"
+Cohesion: 0.12
+Nodes (18): F5J discipline example, Director cumulative penalty (tri-state), F5J DisciplineProfile, DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField (+10 more)
 
-### Community 866 - "Entity JSON Examples"
-Cohesion: 0.25
-Nodes (8): Contest, Contest and Configuration, ContestConfigurationPreset, ContestConfigurationRevision, Conventions, Entity JSON Examples, How the files work, The shared scenario
+### Community 666 - "Community 666"
+Cohesion: 0.11
+Nodes (18): `contest-administration/contest-workspace.md`, `contest-administration/main-page.md`, `contest-administration/matrix.md`, `contest-administration/new-contest-wizard.md`, `contest-administration/official-scoring.md`, `contest-administration/offline-ui.md`, `contest-administration/participant-data.md`, `contest-administration/README.md` (+10 more)
 
-### Community 867 - "Scores, Results and Reviews"
-Cohesion: 0.25
-Nodes (8): FlightResult, OfficialScore, ParticipationStanding, ReviewRequest, ScoreAttempt, ScorePlaceholder, Scores, Results and Reviews, TeamStanding
+### Community 667 - "Community 667"
+Cohesion: 0.11
+Nodes (18): Accessibility, Availability, Contest context strip, Deliverables, Design brief: Reports page and report viewer — Soar Score (Contest Administration app), Displayed versus printable, Layout, Open points (+10 more)
 
-### Community 868 - "mdb-json.exe"
-Cohesion: 0.29
-Nodes (8): GNU Lesser General Public License v2.1 text, SHA-256 checksums of vendored binaries, Jet 3/4 Access (.mdb) database format, libmdb-3.dll, mdb-json.exe, mdbtools upstream project, lsgunth mdbtools-win fork, mdb-json table export invocation
+### Community 668 - "Community 668"
+Cohesion: 0.12
+Nodes (13): contest, history, _historyPage, historyReadFailed, load, _logger, policy, policyReadFailed (+5 more)
 
-### Community 869 - "contest_gate_test.dart"
-Cohesion: 0.17
-Nodes (9): _contestId, first, heard, inst, main, second, settle, _tests (+1 more)
+### Community 669 - "Community 669"
+Cohesion: 0.12
+Nodes (15): _changes, database, director, engine, exchange, firstUpload, main, registerInstallation (+7 more)
 
-### Community 870 - "schema_v8_migration_test.dart"
-Cohesion: 0.04
-Nodes (44): _admin, _at, _backend, create, customStatement, delete, _directory, _expectRefused (+36 more)
+### Community 670 - "Community 670"
+Cohesion: 0.12
+Nodes (16): components, fromComponents, hashCode, height, landingId, lateLanding, limiterInvalid, motorRestart (+8 more)
 
-### Community 871 - "One database transaction per competition operation"
-Cohesion: 0.29
-Nodes (6): Exact comparison gate against GliderScore RawScore, Landing table selection rule, One database transaction per competition operation, Whole-group re-flights restored and numbered after regular groups, One Restoration audit event per competition, Retirement inferred as an overlay from the last scored round
+### Community 671 - "Community 671"
+Cohesion: 0.12
+Nodes (12): addLate, append, _audits, DriftRepository, findById, listForParticipation, listForRevision, listLiveForRound (+4 more)
 
-### Community 872 - "Plan: #1267 Release F3L and F5L as a breaking synchronization release"
-Cohesion: 0.18
-Nodes (11): 1. Before the release, 2. FAI 2027 volumes, 3. Review by a pilot or director, 4. Release-day texts, 5. The release, 6. Check the old app, 7. If something goes wrong, Acceptance criteria (+3 more)
+### Community 672 - "Community 672"
+Cohesion: 0.12
+Nodes (14): appendFinalized, _audits, delete, DriftRepository, findById, _grouped, listForContest, listForScheduledRound (+6 more)
 
-### Community 874 - "schema_v8_upgrade.dart"
-Cohesion: 0.17
-Nodes (11): _brokenForeignKeys, columns, customStatement, existing, keysWereOn, _rebuildSqliteTable, _sqliteColumnsV8, _typesV8 (+3 more)
+### Community 673 - "Community 673"
+Cohesion: 0.12
+Nodes (14): _accountKeys, _contactKeys, ExchangeTables, _freeTextColumns, idsOf, _isOwnerColumn, isReference, jsonColumns (+6 more)
 
-### Community 875 - "Entity Catalog"
+### Community 674 - "Community 674"
+Cohesion: 0.12
+Nodes (14): account, inst, local, localId, main, _notAccounts, occurrences, skip (+6 more)
+
+### Community 675 - "Community 675"
+Cohesion: 0.12
+Nodes (14): classification, contestId, contestParticipationsJsonColumns, id, participantNumber, participantProfileId, primaryKey, retiredAtRound (+6 more)
+
+### Community 676 - "Community 676"
+Cohesion: 0.12
+Nodes (16): dependencies, logging, soar_score_api, soar_score_core, description, dev_dependencies, lints, test (+8 more)
+
+### Community 677 - "Community 677"
+Cohesion: 0.12
+Nodes (17): Apps, Around them, Changes since 2024, Decisions needed, F3L and F5L: Rules, GliderScore and Gaps, Gaps in Soar Score, GliderScore defaults, How GliderScore scores them (+9 more)
+
+### Community 678 - "Community 678"
+Cohesion: 0.12
+Nodes (17): 1. Contest details, 2. Discipline and rules, 3. Landing table, 4. Scoring, 5. Participant options, 6. Participants (summary only), 7. Draw options, 8. Public updates and reviews (+9 more)
+
+### Community 679 - "Community 679"
+Cohesion: 0.13
+Nodes (13): build, createState, current, defaultLabel, defaultTableId, _item, LandingPickerDialog, _LandingPickerDialogState (+5 more)
+
+### Community 680 - "Community 680"
+Cohesion: 0.12
+Nodes (15): at, base, _configuration, moveAssignment, moved, ordinal, pilot, placeholder (+7 more)
+
+### Community 681 - "Community 681"
+Cohesion: 0.12
+Nodes (11): _ask, main, pumpAndSettle, pumpWidget, result, tap, EntryFormHints, motorRestartAllowed (+3 more)
+
+### Community 682 - "Community 682"
+Cohesion: 0.12
+Nodes (16): Fly.io API deployment runbook, Neon backup and restore, Windows alpha install, Release cutting process, Store client secret expiry, 1. Install the whole build output, 2. Register the `com.soarscore.contest` URL scheme, 3. Remove the registration on uninstall (+8 more)
+
+### Community 683 - "Community 683"
+Cohesion: 0.15
+Nodes (9): best, bestRaw, bestTime, calculateGroupScores, eligible, ids, normalize, normalizedTopScore (+1 more)
+
+### Community 684 - "Community 684"
+Cohesion: 0.12
+Nodes (14): CsvPilotReader, _delimiter, _emailPattern, _endsInsideQuotes, maxBytes, maxRows, normalizeHeader, optionalColumns (+6 more)
+
+### Community 685 - "Community 685"
+Cohesion: 0.12
+Nodes (14): main, main, addMember, api, _contestId, createTeam, drawMatrix, _helperParticipation (+6 more)
+
+### Community 686 - "Community 686"
+Cohesion: 0.12
+Nodes (15): api, contractFiles, core, coreDir, current, fingerprintFile, hash, main (+7 more)
+
+### Community 687 - "Community 687"
+Cohesion: 0.12
+Nodes (15): back, big, copies, encodeMs, json, lines, main, payload (+7 more)
+
+### Community 688 - "Community 688"
+Cohesion: 0.12
+Nodes (14): inst, link, links, main, now, owner, profile, remote (+6 more)
+
+### Community 689 - "Community 689"
+Cohesion: 0.12
+Nodes (15): bezelCharcoal, BrandColors, brandOrange, card, deepOrange, deepOrangeHover, dialBlack, hairline (+7 more)
+
+### Community 690 - "Community 690"
+Cohesion: 0.12
+Nodes (15): accent, body, _bodyLarge, BrandFonts, BrandTypography, display, _displayLarge, eyebrow (+7 more)
+
+### Community 691 - "Community 691"
+Cohesion: 0.12
+Nodes (15): dependencies, logging, path, sqlite3, web, description, dev_dependencies, lints (+7 more)
+
+### Community 692 - "Community 692"
+Cohesion: 0.12
+Nodes (16): Audit and Synchronization, Fields/Properties, Implementation & Tests, ImportProvenance, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships (+8 more)
+
+### Community 693 - "Community 693"
+Cohesion: 0.12
+Nodes (16): Configuration-changed banner, Deliverables, Design brief: Matrix screen (first draw and matrix grid) — Soar Score (Contest Administration app), Disabled form, Draw details, Empty state, Fairness summary, Find and filter (+8 more)
+
+### Community 694 - "Community 694"
+Cohesion: 0.12
+Nodes (16): Cumulative penalty column, Decisions made, Deliverables, Design brief: Overall Standings report — Soar Score (Contest Administration app), Dropped rounds, Filtering, Heading, Options (+8 more)
+
+### Community 695 - "Community 695"
+Cohesion: 0.12
+Nodes (16): Card header, Cards on the page, Decisions made, Deliverables, Design brief: Pilot Scoring Cards report — Soar Score (Contest Administration app), Filtering, No invitations yet, Options (+8 more)
+
+### Community 696 - "Community 696"
+Cohesion: 0.13
+Nodes (13): accessToken, AuthException, AuthSession, displayName, endedReason, isSignedIn, message, pictureUrl (+5 more)
+
+### Community 697 - "Community 697"
+Cohesion: 0.13
+Nodes (13): access, changed, code, errorCode, linking, message, ProfileAccess, profileAccountMismatchCode (+5 more)
+
+### Community 698 - "Community 698"
+Cohesion: 0.13
+Nodes (14): allFixed, count, errors, fixed, isEmpty, kind, marks, of (+6 more)
+
+### Community 699 - "Community 699"
+Cohesion: 0.13
+Nodes (12): base, contest, drawn, hasFlights, hasMatrixRows, hasScores, load, modelLinks (+4 more)
+
+### Community 700 - "Community 700"
+Cohesion: 0.13
+Nodes (10): accountId, hasStore, load, ReportOptionsStore, reset, store, build, ReportOptionsSetting (+2 more)
+
+### Community 701 - "Community 701"
+Cohesion: 0.13
+Nodes (9): lead, NextStepReason, props, text, tone, NextStepTone, build, NextStepReasonLine (+1 more)
+
+### Community 702 - "Community 702"
+Cohesion: 0.13
+Nodes (11): anyUnsavedChanges, _askAllPages, attach, _attached, _closeInFlight, closeTitle, _closingApp, confirmCloseAll (+3 more)
+
+### Community 703 - "Community 703"
+Cohesion: 0.13
+Nodes (14): attemptCount, attemptKey, attemptMaxSeconds, AttemptResult, code, countedSeconds, enteredSeconds, letter (+6 more)
+
+### Community 704 - "Community 704"
+Cohesion: 0.13
+Nodes (15): 1. API (the audience), 2. Contest app, web, 3. Contest app, Windows, 4. Self-scoring app, web, 5. Connections, 6. Not needed yet, Account linking Action, Auth0 Setup (+7 more)
+
+### Community 705 - "Community 705"
+Cohesion: 0.13
+Nodes (11): FakeGliderScoreImportRunner, availability, available, exportTable, _FakeRunner, listTables, main, _row (+3 more)
+
+### Community 706 - "Community 706"
+Cohesion: 0.13
+Nodes (14): GliderScoreImportRunner, availability, _decode, _ensureDatabase, exportTable, GliderScoreImportProcessRunner, _helperDirectory, _helperDirectoryOverride (+6 more)
+
+### Community 707 - "Community 707"
+Cohesion: 0.13
+Nodes (14): clear, contestId, contestsWithPending, identityPending, identitySnapshot, identityVersion, listForContest, markedAt (+6 more)
+
+### Community 708 - "Community 708"
+Cohesion: 0.13
+Nodes (11): catalog, files, firstRow, main, _participantFields, _privateFieldNames, _projectionFields, catalog (+3 more)
+
+### Community 709 - "Community 709"
+Cohesion: 0.16
+Nodes (15): Participant-account link (account side), Contest participation link, Participant-account link, Participant directory, Participant profile, Participants and Participation, Privacy, Contest model link (+7 more)
+
+### Community 710 - "Community 710"
+Cohesion: 0.14
+Nodes (14): Cross-Round Move, Move Pilot Rules, Cancelling a re-flight, Data Tracking, Display of Re-Flight, Flight group view, Notification of a Re-Flight, Participant self-scoring (+6 more)
+
+### Community 711 - "Community 711"
 Cohesion: 0.13
 Nodes (15): Architecture Reference, Contents, Contest & Contest Configuration, Disciplines & Landing Tables, Entity Catalog, Identity, Participants & Access, Matrix, Assignments & Re-flights, Physical Design Decisions (+7 more)
 
-### Community 876 - "stable_hash.dart"
-Cohesion: 0.29
-Nodes (6): a, b, h, _hex, stableHash, _step
+### Community 712 - "Community 712"
+Cohesion: 0.13
+Nodes (15): 5.1 `Comps` -> `Contest`, 5.2 Config tables -> first `ContestConfigurationRevision`, 5.4 `CompPilots` -> `ContestParticipation` + `Role` + `Team`/`TeamMembership` + `ContestModelLink`, 5.5.1 `TaskNo` -> `MatrixRevision`, 5.5.2 `RoundNo` -> `Round`, 5.5.3 `GroupNo` -> `RoundGroup`, 5.5.4 `Scores` rows -> `MatrixAssignment` + `ScorePlaceholder` + `ScoreAttempt` + `OfficialScore`, 5.5.5 Re-flights (+7 more)
 
-### Community 877 - "draw_readiness.dart"
+### Community 713 - "Community 713"
+Cohesion: 0.13
+Nodes (15): 1. Hide-results has no backend, 2. Archive has no `ApiClient` method, 3. Publish/visibility depend on `publishingEnabled`, Architecture: no new service/repository layer, Conclusion, Contest Controls — Implementation Analysis, Data required, and where it comes from, Open questions (don't silently resolve) (+7 more)
+
+### Community 715 - "Community 715"
+Cohesion: 0.14
+Nodes (12): _capWindow, end, initialPump, launchApp, logical, main, _maxWindow, pump (+4 more)
+
+### Community 716 - "Community 716"
+Cohesion: 0.14
+Nodes (13): addresses, defaultAddress, emailsSent, issuingSends, linkFor, _links, mailAnswer, read (+5 more)
+
+### Community 717 - "Community 717"
 Cohesion: 0.14
 Nodes (12): BlockerFix, blockers, DrawBlocker, DrawReadiness, enabled, evaluate, first, fix (+4 more)
 
-### Community 879 - "General Design"
-Cohesion: 0.29
-Nodes (6): Definitions, General Design, Offline Contest Application, Online Contest Application, Plan: RC Sailplane Contest Soaring Application and Site, Soar Score Site
+### Community 718 - "Community 718"
+Cohesion: 0.14
+Nodes (12): MatrixIntent, busyLabel, disabledNote, enabled, group, label, matrixIntent, NextStepAction (+4 more)
 
-### Community 880 - "time_zones.dart"
+### Community 719 - "Community 719"
 Cohesion: 0.14
 Nodes (10): _byCountry, _byName, device, effective, TimeZones, utc, _byZone, forZone (+2 more)
 
-### Community 881 - "RC Soar Score Business Requirements - Contest Documents"
-Cohesion: 0.29
-Nodes (6): General Information About Documents, Per-Pilot, Per-Round, RC Soar Score Business Requirements - Contest Documents, Score Cards, Scoring Sheet
+### Community 720 - "Community 720"
+Cohesion: 0.16
+Nodes (11): current, _e2eBuild, forBuild, inPlacePath, InPlaceReportLauncher, LaunchOutcome, open, openHere (+3 more)
 
-### Community 882 - "DisciplineConfigField"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineConfigField, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
+### Community 721 - "Community 721"
+Cohesion: 0.14
+Nodes (13): _detail, details, FlightDetail, flights, height, _int, landing, load (+5 more)
 
-### Community 883 - "DisciplineFormula"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineFormula, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
+### Community 722 - "Community 722"
+Cohesion: 0.14
+Nodes (11): _actorId, auditActorId, _auth, _authChanged, ChangeNotifier, dispose, _id, _idFor (+3 more)
 
-### Community 884 - "DisciplineProfile"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineProfile, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
-
-### Community 885 - "DisciplineRule"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineRule, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
-
-### Community 886 - "DisciplineScoreField"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineScoreField, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
-
-### Community 887 - "DisciplineValidation"
-Cohesion: 0.29
-Nodes (7): Audit and Synchronization, DisciplineValidation, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope
-
-### Community 888 - "Matrix, Assignments and Re-flights"
-Cohesion: 0.29
-Nodes (7): Matrix, Assignments and Re-flights, MatrixAssignment, MatrixRevision, ReFlight, ReFlightParticipant, Round, RoundGroup
-
-### Community 889 - "setting_radio_group.dart"
+### Community 723 - "Community 723"
 Cohesion: 0.14
 Nodes (12): blocked, BlockedOption, build, _card, fixLabel, onChanged, onFix, options (+4 more)
 
-### Community 890 - "soar_score_contest/analysis_options.yaml"
-Cohesion: 0.33
-Nodes (5): analyzer, exclude, include, linter, rules
+### Community 724 - "Community 724"
+Cohesion: 0.15
+Nodes (13): askReFlyExistingGroup, assignmentId, build, _canMove, client, contestId, createState, _failed (+5 more)
 
-### Community 891 - "Step 2: the scoring classes"
+### Community 725 - "Community 725"
+Cohesion: 0.14
+Nodes (13): defaultDirectory, EmailTemplate, escapeHtml, fill, html, htmlFile, InvitationTemplates, load (+5 more)
+
+### Community 726 - "Community 726"
+Cohesion: 0.14
+Nodes (8): _GatedPublisher, _audits, DriftRepository, _identities, _participants, _projections, PublicationPublisher, publish
+
+### Community 727 - "Community 727"
+Cohesion: 0.14
+Nodes (7): main, minimal, secret, client, config, main, start
+
+### Community 728 - "Community 728"
+Cohesion: 0.14
+Nodes (11): countPublicActive, DriftRepository, findById, findForContest, findForContests, _likeEscape, listForOwner, listPublic (+3 more)
+
+### Community 729 - "Community 729"
+Cohesion: 0.15
+Nodes (7): flight_results_contest_round, matrix_assignments_scheduled_round, participation_standings_contest_round, rounds_contest, score_attempts_placeholder, score_placeholders_contest, score_placeholders_participation
+
+### Community 730 - "Community 730"
+Cohesion: 0.14
+Nodes (11): _actor, confirmed, _guests, held, inst, links, main, _opener (+3 more)
+
+### Community 731 - "Community 731"
+Cohesion: 0.14
+Nodes (10): main, buildContestArchive, calls, conflict, findConflict, findMutation, importContestArchive, lockParticipantOwner (+2 more)
+
+### Community 732 - "Community 732"
+Cohesion: 0.14
+Nodes (13): allTables, availability, available, _dbPath, expectError, exportError, exportTable, listError (+5 more)
+
+### Community 733 - "Community 733"
+Cohesion: 0.14
+Nodes (13): addPilots, api, configure, _contestId, createContest, draw, getMatrix, main (+5 more)
+
+### Community 734 - "Community 734"
+Cohesion: 0.16
+Nodes (12): Connected Operation, External timer integration (stretch goal), External Timer Integration, Front-End Parity, Goals, Implementation & Tests, Publishing Results, RC Soar Score Architecture - Offline Usage (+4 more)
+
+### Community 735 - "Community 735"
+Cohesion: 0.14
+Nodes (14): Computational Rules, Examples, Late Landing Examples, Motor Restart, Out of Bounds Landing, RC Soar Score Contest Scoring Rules - F5J, Re-Flights, Scoring Components (+6 more)
+
+### Community 736 - "Community 736"
+Cohesion: 0.18
+Nodes (14): f3l-1 and f5l-1 calculation versions, DisciplineConfigValidator, drop_after_rounds option, F3lProfile, F5lProfile, Maximum flight time check (target not above working time), ResFlightResult, ResOptions (+6 more)
+
+### Community 737 - "Community 737"
 Cohesion: 0.14
 Nodes (14): Create `packages/soar_score_core/lib/scoring/res/f3l_profile.dart`, Create `packages/soar_score_core/lib/scoring/res/f5l_profile.dart`, Create `packages/soar_score_core/lib/scoring/res/res.dart`, Create `packages/soar_score_core/lib/scoring/res/res_flight_result.dart`, Create `packages/soar_score_core/lib/scoring/res/res_options.dart`, Create `packages/soar_score_core/lib/scoring/res/res_profile.dart`, Create `packages/soar_score_core/lib/scoring/res/res_zero_reason.dart`, Edit `packages/soar_score_core/lib/scoring/profile/duration_scoring_profile.dart` (+6 more)
 
-### Community 892 - "landing_bonus.dart"
+### Community 738 - "Community 738"
 Cohesion: 0.14
-Nodes (11): issues, toString, bonusOf, entry, LandingBonusResolver, landingPoints, repository, resolveLandingBonus (+3 more)
+Nodes (14): Decisions made, Deliverables, Design brief: Scoring Sheet report — Soar Score (Contest Administration app), Filtering, Heading, Options, Order and header rows, Pagination (+6 more)
 
-### Community 893 - "matrix_pilot.dart"
-Cohesion: 0.18
-Nodes (10): hasRetiredBy, matches, MatrixPilot, name, number, numberText, participationId, retiredAtRound (+2 more)
-
-### Community 894 - "soar_score_self_score/analysis_options.yaml"
-Cohesion: 0.33
-Nodes (5): analyzer, exclude, include, linter, rules
-
-### Community 895 - "Public site route table"
-Cohesion: 0.33
-Nodes (5): Docs and help routes under /docs, Public site locale prefixes es, de, fr, it, Public site route table, Public site redirects from /results and /help, Public site round cells link to the flight group
-
-### Community 896 - "penalty_removal_dialog.dart"
-Cohesion: 0.20
-Nodes (10): askPenaltyRemovalReason, build, createState, dispose, _done, initState, _PenaltyRemovalDialog, _PenaltyRemovalDialogState (+2 more)
-
-### Community 897 - "next_step_card.dart"
-Cohesion: 0.15
-Nodes (9): NextStep, build, busy, factsUnavailable, NextStepCard, onRetryFacts, onSendInvitations, step (+1 more)
-
-### Community 898 - "team_overview.dart"
-Cohesion: 0.18
-Nodes (8): contestName, heldAtRound, noFurtherFlightDrawn, pilots, preliminary, standings, teamName, TeamOverview
-
-### Community 899 - "GliderScore fixtures"
-Cohesion: 0.25
-Nodes (7): Competition snapshots, Draw snapshots (phase C, #768), GliderScore fixtures, How they were made, Score snapshots (phase D, #768), Scoring parity, Synthetic F3L and F5L snapshot (#1268)
-
-### Community 900 - "package:flutter/widgets.dart"
-Cohesion: 0.06
-Nodes (28): AppModeInherited, AppModeNotifier, appModeOf, enterOfflineMode, exitOfflineMode, _isOfflineMode, isOfflineModeOf, setOfflineMode (+20 more)
-
-### Community 901 - "Contest"
-Cohesion: 0.33
-Nodes (6): Configuration and control state, Configuration fields, Contest, Identity and ownership, Invariants, Time zone policy
-
-### Community 902 - "Disciplines and Configuration"
-Cohesion: 0.33
-Nodes (6): Contest configuration, Derived configuration metadata, Discipline profile, Discipline rules, validation, and zero conditions, Disciplines and Configuration, Landing tables
-
-### Community 903 - "Set"
-Cohesion: 0.02
-Nodes (77): commitTransaction, runBatched, runCustom, runDelete, runInsert, runUpdate, WriteGuardInterceptor, createCurrentSchema (+69 more)
-
-### Community 904 - "publication_participant.dart"
+### Community 739 - "Community 739"
 Cohesion: 0.14
-Nodes (13): createdAt, details, fromJson, id, isRedacted, pilotKey, props, publicationId (+5 more)
+Nodes (14): Contests, Deliverables, Design brief: Participant self-scoring app — Soar Score, Discipline fields, Invitation handler, Landing page, Page behaviour, Pilot overview (+6 more)
 
-### Community 905 - "Publication"
-Cohesion: 0.33
-Nodes (6): Delisting, Participants and redaction, Publication, Publication revision, Published contest identity, Results hiding
+### Community 740 - "Community 740"
+Cohesion: 0.14
+Nodes (14): Deliverables, Design brief: F3K self-scoring (score entry by pilots and helpers) — Soar Score self-scoring app, How scores are calculated, Open questions, Out of scope, Refused values, Round cards on the pilot overview, Sample data (+6 more)
 
-### Community 906 - "RC Soar Score User Interface - Contest Selection"
-Cohesion: 0.10
-Nodes (18): Contest list, Creating a New Contest, Deleting or delisting a selected contest, Landing Bonuses, Managing Participant Roles, Opening a contest, Page actions, RC Soar Score User Interface - Contest Selection (+10 more)
+### Community 741 - "Community 741"
+Cohesion: 0.17
+Nodes (13): Book mode card arrangement (one pad per pilot, stapled at top edge), F3K pilot scoring cards design brief (2026-12-29), Marking the attempts that count on the card, Pre-fill prints only the saved counting attempts, QR code on every F3K card, Pilot scoring cards report, F3K section of the pilot scoring cards requirement, QR code requirement on scoring cards (+5 more)
 
-### Community 907 - "sync_refused_error.dart"
+### Community 742 - "Community 742"
 Cohesion: 0.15
-Nodes (8): ParticipantApiHttpError, reason, requiresUpdate, code, isActionable, isActionableCode, SyncReasonCode, tryParse
+Nodes (5): profiles, register, resolve, ScoringProfileRegistry, standard
 
-### Community 908 - "soar_score_data/lib/repositories/matrix_assignment_repository.dart"
-Cohesion: 0.05
-Nodes (29): _GatedPublisher, append, appendWithContest, _audits, ContestConfigurationRevisionRepository, DriftRepository, findById, latestForContest (+21 more)
+### Community 743 - "Community 743"
+Cohesion: 0.17
+Nodes (9): SessionChangedError, ApiException, ApiHttpError, body, statusCode, toString, ApiNetworkError, cause (+1 more)
 
-### Community 909 - "Teams, Roles and Models"
-Cohesion: 0.33
-Nodes (6): ContestModelLink, ModelCatalog, Role, Team, TeamMembership, Teams, Roles and Models
-
-### Community 910 - "e2e-contest.sh"
-Cohesion: 0.60
-Nodes (5): cleanup(), e2e-contest.sh script, start_server(), stop_server(), timeout_for()
-
-### Community 912 - "proxy.ts"
-Cohesion: 0.38
-Nodes (8): apiRequestHeaders(), apiTarget(), forwardedClientHeader, proxySecretHeader, visitorAddress(), config, localeProxy, proxy()
-
-### Community 913 - "Pilot invitation email HTML (ticket 790)"
-Cohesion: 0.60
-Nodes (4): Pilot invitation email HTML (ticket 790), Pilot invitation email plain-text part (must match HTML wording), Email template README (shell, content blocks, placeholders), invitation_mailer Dart mailer that fills the templates at startup
-
-### Community 916 - "devtools_options.yaml"
-Cohesion: 0.40
-Nodes (4): description, documentation, extensions, drift
-
-### Community 917 - "ARB translation files under lib/l10n"
-Cohesion: 0.60
-Nodes (4): ARB translation files under lib/l10n, Community translation workflow via ARB templates, tool/l10n.dart template and validation script, smart_arb_translator machine translation tool
-
-### Community 918 - "SyncEngine pull-first per-scope sync engine"
-Cohesion: 0.40
-Nodes (5): Sync layer package soar_score_sync, Sync protocol specification in plan architecture requirements, SyncEngine pull-first per-scope sync engine, SyncScheduler coalesced push per scope, SyncEngine states stream with failure reasons
-
-### Community 919 - "package:path/path.dart"
+### Community 744 - "Community 744"
 Cohesion: 0.15
-Nodes (8): armFailNextWrite, fault, db, removeDiscardSyncFixture, setFirstUploadInDoubt, localData, main, root
+Nodes (12): _clock, _joined, max, name, or, roundNumbers, taskDescription, taskTime (+4 more)
 
-### Community 920 - "_"
+### Community 745 - "Community 745"
 Cohesion: 0.15
-Nodes (12): _, dirty, DrawFormTasks, drawn, firstRound, isEmpty, lastRound, missing (+4 more)
+Nodes (12): action, busyLabel, completedMessage, ContestTransition, done, label, lockedMessage, scoringClosedMessage (+4 more)
 
-### Community 921 - "Publication"
-Cohesion: 0.40
-Nodes (5): DelistRequest, Publication, PublicationIdentity, PublicationParticipant, PublicationProjection
-
-### Community 922 - "Data Model Reconciliation Status"
-Cohesion: 0.40
-Nodes (5): Data Model Reconciliation Status, Follow-up outside this branch, Open on the data model, Resolved, Summary
-
-### Community 923 - "scoring/retire_pilot_dialog.dart"
-Cohesion: 0.17
-Nodes (11): RetireImpact, build, _busy, _confirm, confirmRetirement, createState, _effects, _error (+3 more)
-
-### Community 924 - "suggest-account-linking.js"
-Cohesion: 0.60
-Nodes (4): managementToken(), onExecutePostLogin(), SUPPORTED_PROVIDERS, supportedUser()
-
-### Community 925 - "e2e-score.sh"
-Cohesion: 0.70
-Nodes (4): cleanup(), e2e-score.sh script, start_server(), stop_server()
-
-### Community 926 - "Separate GPL process isolation rationale"
-Cohesion: 0.50
-Nodes (4): GNU General Public License v3 text, Written GPL source offer, GliderScore MDB import helper, mdb-tables.exe
-
-### Community 927 - "open_review_fact.dart"
-Cohesion: 0.22
-Nodes (7): group, listOf, locked, OpenReviewFact, pilot, props, round
-
-### Community 928 - "account_link.dart"
-Cohesion: 0.50
-Nodes (3): AccountLink, id, pilotName
-
-### Community 929 - "score_format.dart"
-Cohesion: 0.50
-Nodes (3): ordinal, score, ScoreFormat
-
-### Community 930 - "SoarScoreThemeTokens shared theme tokens"
-Cohesion: 0.50
-Nodes (3): UI layer package soar_score_ui, SoarScoreThemeTokens shared theme tokens, Reusable Flutter widgets including ScoreCard
-
-### Community 931 - "time_precision.dart"
-Cohesion: 0.50
-Nodes (3): hasAtMostDecimals, scale, scaled
-
-### Community 932 - "calculation_version.dart"
-Cohesion: 0.25
-Nodes (7): alesCalculationVersion, f3jCalculationVersion, f3kCalculationVersion, f3lCalculationVersion, f5jCalculationVersion, f5lCalculationVersion, thermalCalculationVersion
-
-### Community 933 - "pilot_retirement_rule.dart"
-Cohesion: 0.50
-Nodes (3): lastEntryRound, PilotRetirementRule, roundAfterLastEntry
-
-### Community 934 - "F5J scoring fixtures"
-Cohesion: 0.50
-Nodes (3): F5J scoring fixtures, Files, Rules for the numbers
-
-### Community 935 - "local_account_references.dart"
-Cohesion: 0.50
-Nodes (3): accountColumnsNotReassigned, localAccountJsonReferences, localAccountReferences
-
-### Community 936 - "soar_score_ui/analysis_options.yaml"
-Cohesion: 0.50
-Nodes (3): analyzer, exclude, include
-
-### Community 937 - "discard_changes_dialog.dart"
-Cohesion: 0.22
-Nodes (7): body, confirmDiscard, discard, discardLabel, false, keepLabel, title
-
-### Community 939 - "winpthreads copyright and permission notice"
-Cohesion: 0.50
-Nodes (4): MinGW-w64 / MSYS2 toolchain runtime DLLs, winpthreads copyright and permission notice, Lockless Inc. Posix Threads derived code, winpthreads MIT/BSD-style permissive license
-
-### Community 949 - "configuration_recalculation_test.dart"
-Cohesion: 0.22
-Nodes (8): _contestId, main, _owner, recalculations, results, save, score, scoredContest
-
-### Community 950 - "Archivo fonts and logo assets shared with the public site"
-Cohesion: 0.67
-Nodes (3): Brand kit fonts and logos copied from soar_score_ui, Archivo font under SIL Open Font License 1.1, Archivo fonts and logo assets shared with the public site
-
-### Community 951 - "scores_handlers_test.dart"
-Cohesion: 0.22
-Nodes (8): api, assignmentOf, contest, _contestId, enter, main, mutations, _owner
-
-### Community 953 - "sync_limits.dart"
-Cohesion: 0.50
-Nodes (3): contestImportMaxBodyBytes, syncExchangeMaxBodyBytes, syncExchangeMaxMutations
-
-### Community 954 - "PilotImportStore"
-Cohesion: 0.12
-Nodes (14): NativeCompetitionImportStore, NativePilotImportStore, CompetitionImportStore, ApiPilotImportStore, apply, _client, existing, _selection (+6 more)
-
-### Community 956 - "report_contest_line.dart"
-Cohesion: 0.20
-Nodes (7): contestLine, footer, PilotCardsText, contestPlaceAndDates, end, place, start
-
-### Community 957 - "open_native.dart"
-Cohesion: 0.22
-Nodes (4): open, openPlatformBackend, uiDatabaseName, openPlatformBackend
-
-### Community 1026 - "Step 8: documents"
+### Community 746 - "Community 746"
 Cohesion: 0.15
-Nodes (13): Edit `docs/shared-discipline-scoring-pipeline-plan.md`, Edit `packages/soar_score_core/lib/scoring/README.md`, Edit `plan/architecture-requirements/data/disciplines-and-configuration.md`, Edit `plan/architecture-requirements/discipline-scoring.md`, Edit `plan/business-requirements/contest-configuration.md`, Edit `plan/business-requirements/disciplines/f3l.md`, Edit `plan/business-requirements/disciplines/f5l.md`, Edit `plan/business-requirements/disciplines/README.md` (+5 more)
+Nodes (10): id, label, of, StatusSummary, StatusValue, _title, value, load (+2 more)
 
-### Community 1027 - "ContestStateError"
-Cohesion: 0.02
-Nodes (90): _BeforePendingScan, StatementCounter, _id, main, _spec, code, ContestStateError, message (+82 more)
-
-### Community 1028 - "Goals"
-Cohesion: 0.20
-Nodes (10): Connected Operation, External Timer Integration, Front-End Parity, Goals, Implementation & Tests, Publishing Results, RC Soar Score Architecture - Offline Usage, Stretch Goals (+2 more)
-
-### Community 1029 - "DateTime get"
-Cohesion: 0.22
-Nodes (5): current, _finishedAt, ImportWizardPhase, ImportWizardStatus, _phase
-
-### Community 1030 - "re_flight_link.dart"
-Cohesion: 0.22
-Nodes (7): CancelReFlightBlock, isBetterOfTwo, other, reFlight, ReFlightLink, ReFlightRole, role
-
-### Community 1031 - "results_snapshot.dart"
-Cohesion: 0.17
-Nodes (11): isYou, name, ordinal, pilots, place, reviewPending, round, score (+3 more)
-
-### Community 1032 - "move_plan_test.dart"
+### Community 747 - "Community 747"
 Cohesion: 0.15
-Nodes (10): main, of, _plan, protection, retired, round2, server, _target (+2 more)
+Nodes (12): _, brightness, _dark, _darkPalette, _light, MatrixColors, of, onSuccessContainer (+4 more)
 
-### Community 1033 - "copy_mode.dart"
-Cohesion: 0.25
-Nodes (6): copiesPilots, CopyMode, description, label, selectedPilots, usesSource
+### Community 748 - "Community 748"
+Cohesion: 0.15
+Nodes (10): backdrop, body, dropShade, fontFallback, ink, paper, PaperStyle, rule (+2 more)
 
-### Community 1034 - "0008-res-scoring-profiles.md"
-Cohesion: 0.05
-Nodes (39): ADR 0008: Shared scoring for F3L and F5L, Alternatives considered, Consequences, Context, Decision, Deploying (release-driven deploy workflow), GitHub Production environment secrets, Releasing (release checklist) (+31 more)
+### Community 749 - "Community 749"
+Cohesion: 0.15
+Nodes (11): _actor, assignment, _contest, groups, _id, main, _matrix, _pilot (+3 more)
 
-### Community 1035 - "pilot_session.dart"
-Cohesion: 0.25
-Nodes (5): openPath, pumpUntilFound, signInAs, tapVisible, uri
+### Community 750 - "Community 750"
+Cohesion: 0.15
+Nodes (11): ClientVersion, compareTo, hashCode, headerName, major, minor, operator, patch (+3 more)
 
-### Community 1036 - "group/pilot_round.dart"
-Cohesion: 0.17
-Nodes (11): deductions, flightPoints, _floorAtZero, hasResult, landingBonus, pilotId, PilotRound, props (+3 more)
+### Community 751 - "Community 751"
+Cohesion: 0.15
+Nodes (11): forRound, _hasTasks, load, notSet, of, participantAttempts, ParticipantRoundTasks, participantTask (+3 more)
 
-### Community 1037 - "account_claim_handlers_test.dart"
-Cohesion: 0.25
-Nodes (7): _account, api, claim, _local, main, _other, _path
-
-### Community 1038 - "participants_handlers_test.dart"
-Cohesion: 0.25
-Nodes (7): api, create, _createBody, main, _other, _owner, _profileId
-
-### Community 1039 - "paper_style.dart"
-Cohesion: 0.10
-Nodes (16): backdrop, body, dropShade, fontFallback, ink, paper, PaperStyle, rule (+8 more)
-
-### Community 1040 - "RC Soar Score Contest Scoring Rules - F3L"
-Cohesion: 0.17
-Nodes (12): Computational rules, Contest format, Examples, Landing bonus, Not handled by the application, RC Soar Score Contest Scoring Rules - F3L, Re-flights, Scoring components (+4 more)
-
-### Community 1041 - "Venues"
-Cohesion: 0.17
-Nodes (11): Correcting Venue Locations, Duplicate Prevention And Moderation, Historical Weather, Offline Synchronization Of Venues, Public Site Display, RC Soar Score Business Requirements - Venues and Historical Weather, Retrieval Timing, Selecting A Venue During Contest Configuration (+3 more)
-
-### Community 1043 - "participant_reflight_views.dart"
-Cohesion: 0.22
-Nodes (8): indicators, null, participantReFlightDto, participantReFlightRole, recalculation, roundScoreOf, slots, _typeOf
-
-### Community 1044 - "demo_score_seeder.dart"
-Cohesion: 0.17
-Nodes (8): add, DemoPendingSeeder, _repository, _actorId, DemoScoreSeeder, _enter, _repository, score
-
-### Community 1045 - "example_files.dart"
+### Community 752 - "Community 752"
 Cohesion: 0.15
 Nodes (10): catalog, CatalogEntry, _dataModel, entity, ExampleFiles, _examples, exampleStems, locate (+2 more)
 
-### Community 1046 - "landing_table_handlers_test.dart"
-Cohesion: 0.29
-Nodes (6): api, _body, create, main, _owner, _tableId
+### Community 753 - "Community 753"
+Cohesion: 0.15
+Nodes (10): _id, main, _spec, _contest, _id, _ids, main, release (+2 more)
 
-### Community 1047 - "handler_test_support.dart"
-Cohesion: 0.10
-Nodes (16): _account, main, api, archiveBody, contestId, main, query, _drawId (+8 more)
+### Community 754 - "Community 754"
+Cohesion: 0.15
+Nodes (11): contestId, coreOptions, disciplineOptions, drawnContest, groupsPerRound, meta, mutationPrefix, n (+3 more)
 
-### Community 1048 - "Step 5: the tests"
+### Community 755 - "Community 755"
+Cohesion: 0.15
+Nodes (10): _ales, components, DemoFlight, _f3j, mistaken, mistakenReason, of, _res (+2 more)
+
+### Community 756 - "Community 756"
+Cohesion: 0.15
+Nodes (12): api, _contestId, count, drawn, groupsOf, joins, lateAdd, main (+4 more)
+
+### Community 757 - "Community 757"
+Cohesion: 0.15
+Nodes (12): api, assignmentOf, assignments, _contestId, drawn, main, move, moveCount (+4 more)
+
+### Community 758 - "Community 758"
+Cohesion: 0.15
+Nodes (12): api, _contestId, count, drawn, _firstRevisionId, main, matrix, ordinals (+4 more)
+
+### Community 759 - "Community 759"
+Cohesion: 0.15
+Nodes (12): addLink, addModel, addParticipation, api, _contestId, _linkId, linksPath, _modelId (+4 more)
+
+### Community 760 - "Community 760"
+Cohesion: 0.15
+Nodes (12): api, assignmentOf, configured, contest, _contestId, drawnThermalContest, enter, main (+4 more)
+
+### Community 761 - "Community 761"
+Cohesion: 0.15
+Nodes (12): compareQuality, cost, feasiblePairs, histogram, MatchupStats, maxDuplicates, mean, meetingCounts (+4 more)
+
+### Community 762 - "Community 762"
+Cohesion: 0.15
+Nodes (12): _accountKeys, _db, ensure, find, linkedAccount, linkedSubject, preferences, reassignTo (+4 more)
+
+### Community 763 - "Community 763"
+Cohesion: 0.18
+Nodes (13): Application plan, Contest Director persona, Definitions, General Design, Group, Matrix, Offline Contest Application, Online Contest Application (+5 more)
+
+### Community 764 - "Community 764"
+Cohesion: 0.15
+Nodes (13): Computational Rules, Examples, Motor Restart, Out of Bounds Landing, RC Soar Score - Discipline Scoring Rules - ALES, Scoring Components, Scoring Formula, Scoring Options (+5 more)
+
+### Community 765 - "Community 765"
+Cohesion: 0.15
+Nodes (13): Edit `docs/shared-discipline-scoring-pipeline-plan.md`, Edit `packages/soar_score_core/lib/scoring/README.md`, Edit `plan/architecture-requirements/data/disciplines-and-configuration.md`, Edit `plan/architecture-requirements/discipline-scoring.md`, Edit `plan/business-requirements/contest-configuration.md`, Edit `plan/business-requirements/disciplines/f3l.md`, Edit `plan/business-requirements/disciplines/f5l.md`, Edit `plan/business-requirements/disciplines/README.md` (+5 more)
+
+### Community 766 - "Community 766"
 Cohesion: 0.15
 Nodes (13): Create `apps/soar_score_contest/test/pages/scoring_res_test.dart`, Create `apps/soar_score_contest/test/server/res_scoring_embedded_test.dart`, Edit `apps/soar_score_contest/test/services/reports/pilot_cards/card_sizing_test.dart`, Edit `apps/soar_score_contest/test/services/reports/scoring_sheet/scoring_sheet_columns_test.dart`, Edit `apps/soar_score_contest/test/services/reports/standings/standings_layout_test.dart`, Edit `apps/soar_score_contest/test/services/reports/standings/standings_table_test.dart`, Edit `apps/soar_score_contest/test/services/scoring/score_check_test.dart`, Edit `apps/soar_score_contest/test/services/scoring/score_components_text_test.dart` (+5 more)
 
-### Community 1049 - "participant_principal.dart"
+### Community 767 - "Community 767"
 Cohesion: 0.15
-Nodes (12): access, contestId, guestAccountId, invitationId, mutationMetadata, ParticipantPrincipal, participantPrincipalContextKey, participantPrincipalOf (+4 more)
+Nodes (13): Banners (text plus icon), Contest stages, Deliverables, Design brief: Contest Participants page — Soar Score (Contest Administration app), Editing and saving, Header area, Open points for the design, Page layout (+5 more)
 
-### Community 1050 - "progress_lag.dart"
-Cohesion: 0.25
-Nodes (7): groupNumber, pending, ProgressLag, props, roundOrdinal, scored, total
+### Community 768 - "Community 768"
+Cohesion: 0.15
+Nodes (13): Decisions made, Deliverables, Design brief: Draw Matrix report — Soar Score (Contest Administration app), Filtering, Heading, Options, Pagination, Questions to carry into the design (+5 more)
 
-### Community 1051 - "acceptor_harness.dart"
-Cohesion: 0.04
-Nodes (47): SyncAcceptorService, main, hiddenAt, main, main, main, makePreset, makeRevision (+39 more)
+### Community 769 - "Community 769"
+Cohesion: 0.15
+Nodes (13): Deliverables, Design brief: Scoring screen (official score entry for one group) — Soar Score (Contest Administration app), Discipline columns, Group grid, Official status and locks, Page behaviour, Penalties, Per-pilot entry (F5J) (+5 more)
 
-### Community 1052 - "static const String"
-Cohesion: 0.05
-Nodes (32): _, _at, baseUrl, openSourceLicences, privacyPolicy, PublicSite, support, termsOfService (+24 more)
+### Community 770 - "Community 770"
+Cohesion: 0.15
+Nodes (13): 1. Next step (the primary action), 2. Readiness checklist (before the contest runs), 3. Progress (contest day), 4. Contest controls (state actions), 5. Contest facts, 6. Recent activity, Contest state model (must be respected exactly), Deliverables (+5 more)
 
-### Community 1053 - "../../services/participants/participant_row.dart"
+### Community 771 - "Community 771"
+Cohesion: 0.15
+Nodes (13): Contest results, Contest search, Deliverables, Design brief: Public site (shell, homepage, contest search and results) — Soar Score, Docs and support (layout only), Flight group scores, Homepage, Loading and failure (+5 more)
+
+### Community 772 - "Community 772"
 Cohesion: 0.17
-Nodes (9): ParticipantEmailStatus, explanation, label, ParticipantEmailText, build, colorsFor, size, team (+1 more)
+Nodes (10): entries, entryOf, failed, _kindOf, none, of, props, shown (+2 more)
 
-### Community 1054 - "storage_monitor.dart"
+### Community 773 - "Community 773"
 Cohesion: 0.17
-Nodes (9): _checking, dispose, _disposed, _lastError, _lastObservedAt, retry, _status, _timer (+1 more)
+Nodes (11): FairnessTier, FairnessView, feasiblePairs, histogram, label, laneUniformity, maxRepeats, meanAbsoluteDeviation (+3 more)
 
-### Community 1055 - "native_promotion_queue_test.dart"
-Cohesion: 0.03
-Nodes (62): UnsupportedEntityTypeError, main, main, _backToBack, _draw, _id, _ids, main (+54 more)
-
-### Community 1056 - "workspace_focus_link.dart"
+### Community 774 - "Community 774"
 Cohesion: 0.17
-Nodes (10): WorkspaceFocusController, _active, attach, detach, focus, isAttached, link, maybeOf (+2 more)
+Nodes (12): _, clock, _clock, display, error, isEmpty, isValid, outOfRange (+4 more)
 
-### Community 1057 - "startup_mode.dart"
-Cohesion: 0.20
-Nodes (9): minimumSplashDuration, mode, noSplashRequested, noSplashVariable, splashSuppressedByBuild, StartupMode, startupModeFor, StartupPlan (+1 more)
-
-### Community 1058 - "score_export_tasks_test.dart"
+### Community 775 - "Community 775"
 Cohesion: 0.17
-Nodes (11): _first, fixture, fromIterables, main, _options, roundOf, row, _rows (+3 more)
+Nodes (11): description, environment, sdk, flutter, assets, generate, uses-material-design, name (+3 more)
 
-### Community 1059 - "demo_flight.dart"
-Cohesion: 0.05
-Nodes (36): base64Url, constantTimeEquals, diff, embeddedGuard, generateEmbeddedSecret, left, random, _refuse (+28 more)
-
-### Community 1060 - "pilot_import_matcher_test.dart"
-Cohesion: 0.25
-Nodes (7): _draft, main, matcher, _now, one, _owner, _profile
-
-### Community 1061 - "DESIGN.md (design tokens and design system)"
+### Community 776 - "Community 776"
 Cohesion: 0.17
-Nodes (3): DESIGN.md (design tokens and design system), Saira Stencil One (stencil accent font), Working-Time Dial (signature 320px SVG instrument)
+Nodes (12): dev_dependencies, cupertino_ui, drift, fake_async, flutter_lints, flutter_test, integration_test, msix (+4 more)
 
-### Community 1062 - "soar_score_data/lib/repositories/flight_result_repository.dart"
-Cohesion: 0.17
-Nodes (9): DriftRepository, findById, findForPlaceholder, FlightResultRepository, listForContest, listForParticipation, listForRound, replaceForContest (+1 more)
-
-### Community 1063 - "PilotInvitationSource"
-Cohesion: 0.29
-Nodes (7): StubPilotInvitationSource, ApiPilotInvitationSource, PilotInvitationSource, UnavailablePilotInvitationSource, _Source, _FakeInvitations, FakePilotInvitationSource
-
-### Community 1064 - "glider_score_res_mapping_test.dart"
-Cohesion: 0.17
-Nodes (11): _changed, _detail, _flight, json, _landing, main, _plan, result (+3 more)
-
-### Community 1065 - "soar_score_data/lib/repositories/import_provenance_repository.dart"
-Cohesion: 0.17
-Nodes (9): delete, DriftRepository, findByDedupeKey, findById, ImportProvenanceRepository, listForContest, listForEntity, save (+1 more)
-
-### Community 1066 - "soar_score_data/lib/repositories/installation_activation_repository.dart"
-Cohesion: 0.17
-Nodes (9): DriftRepository, findById, findOpen, InstallationActivationRepository, listForContest, listForInstallation, remove, save (+1 more)
-
-### Community 1067 - "res_scores_handlers_test.dart"
-Cohesion: 0.29
-Nodes (6): api, _contestId, drawnContest, main, ok, _owner
-
-### Community 1068 - "soar_score_data/lib/repositories/re_flight_participant_repository.dart"
-Cohesion: 0.17
-Nodes (9): delete, DriftRepository, findById, listForContest, listForParticipation, listForReFlight, ReFlightParticipantRepository, save (+1 more)
-
-### Community 1069 - "soar_score_data/lib/repositories/sync_cursor_repository.dart"
-Cohesion: 0.17
-Nodes (9): DriftRepository, findById, findForContest, findForOwner, listForInstallation, remove, save, _store (+1 more)
-
-### Community 1070 - "ContestDraftStore"
-Cohesion: 0.20
-Nodes (8): ContestDraftInherited, contestDraftStoreOf, store, updateShouldNotify, ContestDraftStore, build, DraftStatusLabel, store
-
-### Community 1071 - "INDEX.md"
-Cohesion: 0.03
-Nodes (61): ADR 0002: Score entry layout for the contest administration app, byId, inDependencyOrder, ordered, place, placed, visiting, Delisted (+53 more)
-
-### Community 1072 - "re_flight_detail_dialog.dart"
+### Community 777 - "Community 777"
 Cohesion: 0.18
-Nodes (9): ReFlightDetail, build, decimals, detail, _flight, _group, pilot, _reFlight (+1 more)
+Nodes (5): main, main, opened, theirs, _v
 
-### Community 1073 - "F3K Discipline Example"
-Cohesion: 0.22
-Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, Example score, F3K Discipline Example (+1 more)
+### Community 778 - "Community 778"
+Cohesion: 0.17
+Nodes (10): account, accountId, clear, failing, FakeDraftPersistence, load, loadGate, save (+2 more)
 
-### Community 1074 - "Step 6: update the existing tests"
-Cohesion: 0.22
-Nodes (9): Edit `apps/soar_score_contest/test/server/embedded_server_test.dart`, Edit `packages/soar_score_core/test/models/discipline/system_discipline_profiles_test.dart`, Edit `packages/soar_score_core/test/models/discipline/system_profiles_engine_test.dart`, Edit `packages/soar_score_core/test/models/landing/landing_table_with_results_test.dart`, Edit `packages/soar_score_data/test/repositories/discipline_profile_repository_test.dart`, Edit `packages/soar_score_data/test/repositories/landing_table_repository_test.dart`, Edit `packages/soar_score_data/test/seeding/system_data_seeder_statements_test.dart`, Edit `packages/soar_score_data/test/seeding/system_data_seeder_test.dart` (+1 more)
+### Community 779 - "Community 779"
+Cohesion: 0.17
+Nodes (10): create, delete, DriftRepository, findById, installSystemTable, isInUse, listVisibleTo, _results (+2 more)
 
-### Community 1075 - "CurrentMatrix"
-Cohesion: 0.47
-Nodes (5): matrix, MoveNeedsReload, MoveOutcome, PilotMoved, CurrentMatrix
+### Community 780 - "Community 780"
+Cohesion: 0.17
+Nodes (9): code, ContestStateError, message, toString, count, maxPilotsPerDirector, PilotLimitError, pilotLimitMessage (+1 more)
 
-### Community 1076 - "stub_team_repositories.dart"
+### Community 781 - "Community 781"
+Cohesion: 0.17
+Nodes (9): BackendOnlyError, entityType, toString, message, SyncPayloadError, toString, AlreadySupersededError, ParticipantSubmissionRefusal (+1 more)
+
+### Community 782 - "Community 782"
+Cohesion: 0.17
+Nodes (10): _, delete, entity, isDelete, MutationPayload, parse, save, supersedes (+2 more)
+
+### Community 783 - "Community 783"
+Cohesion: 0.18
+Nodes (11): API Layer, Architecture overview, Data Layer, Domain Layer, Three-layer shared package architecture, Soar Score Shared Packages, Sync Layer, UI Layer (+3 more)
+
+### Community 784 - "Community 784"
+Cohesion: 0.17
+Nodes (11): api, _contestId, groupWithRoom, joins, joinsWithoutRoom, main, _owner, _participationId (+3 more)
+
+### Community 785 - "Community 785"
+Cohesion: 0.17
+Nodes (11): api, _contestId, drawn, _firstRevisionId, main, _owner, placement, readRevision (+3 more)
+
+### Community 786 - "Community 786"
+Cohesion: 0.17
+Nodes (11): add, addBody, api, _contestId, _other, _owner, _participationId, path (+3 more)
+
+### Community 787 - "Community 787"
 Cohesion: 0.17
 Nodes (9): delete, findById, listForContest, listForTeam, memberships, save, StubTeamMembershipRepository, StubTeamRepository (+1 more)
 
-### Community 1077 - "round_task_rules_test.dart"
-Cohesion: 0.33
-Nodes (4): list, main, of, _of
+### Community 788 - "Community 788"
+Cohesion: 0.26
+Nodes (11): code, GliderScoreImportError, ImportCorruptDatabaseError, ImportDatabaseNotFoundError, ImportMalformedTableError, ImportTableMissingError, ImportUnavailableError, ImportUnsupportedFileError (+3 more)
 
-### Community 1078 - "startup_splash_setting.dart"
+### Community 789 - "Community 789"
+Cohesion: 0.17
+Nodes (11): deductions, flightPoints, _floorAtZero, hasResult, landingBonus, pilotId, PilotRound, props (+3 more)
+
+### Community 790 - "Community 790"
+Cohesion: 0.17
+Nodes (11): _changed, _detail, _flight, json, _landing, main, _plan, result (+3 more)
+
+### Community 792 - "Community 792"
+Cohesion: 0.17
+Nodes (11): capabilityRecheckInterval, installationId, label, maxExchangeBytes, maxExchangeMutations, platform, protocolVersion, schemaVersion (+3 more)
+
+### Community 793 - "Community 793"
 Cohesion: 0.20
-Nodes (9): build, _change, control, createState, _enabled, _saveFailed, _saving, StartupSplashSetting (+1 more)
+Nodes (11): Assignment history, Invariants, Late additions, Matrix and Assignments, Matrix and draw, Re-flights, Draw Options, Draw fairness indicator (+3 more)
 
-### Community 1079 - "soar_score_data/lib/repositories/audit_event_repository.dart"
+### Community 794 - "Community 794"
+Cohesion: 0.26
+Nodes (8): Conflict-directed simulated annealing optimizer, Back-to-back flights constraint, Flight matrix draw engine, Fairness report, Overall fairness score, Incremental draw (adding rounds mid-contest), Matrix revision, Seeded Man on Man draw mode
+
+### Community 795 - "Community 795"
+Cohesion: 0.17
+Nodes (12): Computational rules, Contest format, Examples, Landing bonus, Not handled by the application, RC Soar Score Contest Scoring Rules - F3L, Re-flights, Scoring components (+4 more)
+
+### Community 796 - "Community 796"
+Cohesion: 0.17
+Nodes (12): API Layer, CI/CD, Client Applications, Identity Provider, Integration Testing, Projects, RC Soar Score Implementation Plan, Repository Structure (+4 more)
+
+### Community 797 - "Community 797"
+Cohesion: 0.17
+Nodes (12): 1. Contest details & copy source, 2. Discipline, 3. Participant options, 4. Participants (the most complex step; needs the most attention), 5. Scoring & publication defaults, 6. Draw options, 7. Summary & create, Deliverables (+4 more)
+
+### Community 798 - "Community 798"
 Cohesion: 0.18
-Nodes (8): append, AuditEventRepository, DriftRepository, findById, listForContest, listForPublication, _store, systemPublishRevisions
+Nodes (10): hasRetiredBy, matches, MatrixPilot, name, number, numberText, participationId, retiredAtRound (+2 more)
 
-### Community 1080 - "unique_violation_test.dart"
+### Community 799 - "Community 799"
 Cohesion: 0.18
-Nodes (5): buildExceptionFromErrorFields, fields, main, _pg, _sqlite
+Nodes (11): msix_config, capabilities, display_name, identity_name, languages, logo_path, protocol_activation, publisher (+3 more)
 
-### Community 1081 - "profile_names.dart"
+### Community 800 - "Community 800"
 Cohesion: 0.18
-Nodes (10): _clean, family, full, given, local, names, newAccountNames, null (+2 more)
+Nodes (11): _, defaultDecimals, error, FlightTimeInput, format, isValid, parse, _pow10 (+3 more)
 
-### Community 1082 - "Matrix and Assignments"
-Cohesion: 0.33
-Nodes (6): Assignment history, Invariants, Late additions, Matrix and Assignments, Matrix and draw, Re-flights
-
-### Community 1083 - "Participants and Participation"
-Cohesion: 0.33
-Nodes (6): Contest participation link, Participant-account link, Participant directory, Participant profile, Participants and Participation, Privacy
-
-### Community 1084 - "Data Model"
-Cohesion: 0.33
-Nodes (6): Data Model, Dates and Times, Global invariants, Physical schema and architectural decisions, Reading order, Relationship summary
-
-### Community 1085 - "Synchronization and Audit"
-Cohesion: 0.40
-Nodes (5): Audit events, Conflicts and tombstones, Installation authority, Mutation and synchronization records, Synchronization and Audit
-
-### Community 1086 - "Discipline final check (ALES, F3J, F5J, Thermal Duration, F3L, F5L)"
-Cohesion: 0.25
-Nodes (7): Compared with the rules documents (2026-12-22), Discipline final check (ALES, F3J, F5J, Thermal Duration, F3L, F5L), Hosted checks (needs a person with network access), Left for a person, Real GliderScore contests (2026-12-22), The six disciplines, What the checks assert
-
-### Community 1087 - "draw_status_dto.dart"
+### Community 801 - "Community 801"
 Cohesion: 0.18
-Nodes (10): fromJson, id, of, percent, running, seed, seedCount, state (+2 more)
+Nodes (10): count, readsOf, reset, runBatched, runCustom, runDelete, runInsert, runSelect (+2 more)
 
-### Community 1088 - "Design brief: GliderScore Import Wizard (redesign) — Soar Score contest app"
+### Community 802 - "Community 802"
+Cohesion: 0.38
+Nodes (8): apiRequestHeaders(), apiTarget(), forwardedClientHeader, proxySecretHeader, visitorAddress(), config, localeProxy, proxy()
+
+### Community 803 - "Community 803"
 Cohesion: 0.18
-Nodes (10): App structure the redesign must fit, Behaviour and content rules, Deliverables, Design brief: GliderScore Import Wizard (redesign) — Soar Score contest app, Out of scope, References (in the repo), States to show, The flow (keep the logic, redesign the presentation) (+2 more)
+Nodes (7): DriftRepository, findById, InstallationRepository, listForAccount, remove, save, _store
 
-### Community 1089 - "round_header_cell.dart"
+### Community 804 - "Community 804"
+Cohesion: 0.18
+Nodes (8): delete, DriftRepository, findById, listForContest, listForRound, RoundGroupRepository, save, _store
+
+### Community 805 - "Community 805"
+Cohesion: 0.18
+Nodes (8): delete, DriftRepository, findById, listForContest, listForTeam, save, _store, TeamMembershipRepository
+
+### Community 806 - "Community 806"
+Cohesion: 0.18
+Nodes (8): DriftRepository, findById, listAsOfRound, listForContest, listForTeam, replaceForContest, _store, TeamStandingRepository
+
+### Community 807 - "Community 807"
 Cohesion: 0.20
-Nodes (8): GridRound, build, dropNumber, pilotCount, round, RoundHeaderCell, task, textScale
+Nodes (10): Contest app architecture notes, Application Page Map, Contest app (`soar_score_contest`), Public site (`soar_score_web`), Self-scoring app (`soar_score_self_score`), Server (`soar_score_server`), Re-flight lifecycle, Score lifecycle invariants (+2 more)
 
-### Community 1090 - "save_csv_native.dart"
+### Community 808 - "Community 808"
+Cohesion: 0.18
+Nodes (10): api, _contestId, create, errorCode, main, _other, _owner, _profileId (+2 more)
+
+### Community 809 - "Community 809"
+Cohesion: 0.18
+Nodes (10): amy, example, joe, main, of, other, other2, rob (+2 more)
+
+### Community 810 - "Community 810"
+Cohesion: 0.18
+Nodes (10): contests, _f3l, _f5l, _Flight, flightsOf, inst, main, repository (+2 more)
+
+### Community 811 - "Community 811"
+Cohesion: 0.22
+Nodes (11): Account kinds, Accounts and Ownership, Anonymous publishers, Claiming, Deleting an account, Linking and self-scoring access, Participants, the directory, and the public profile, Preferences (+3 more)
+
+### Community 812 - "Community 812"
+Cohesion: 0.24
+Nodes (11): Public profile, Delisting, Participants and redaction, Publication, Publication revision, Published contest identity, Published-contest record, Results hiding (+3 more)
+
+### Community 813 - "Community 813"
+Cohesion: 0.18
+Nodes (11): Edit `docs/discipline-final-check.md`, Edit `plan/business-requirements/contest-configuration.md`, Edit `plan/business-requirements/disciplines/f3l.md`, Edit `plan/business-requirements/disciplines/f5l.md`, Edit `plan/business-requirements/disciplines/README.md`, Edit `plan/data-model/examples/disciplines/f3l.md`, Edit `plan/data-model/examples/disciplines/f5l.md`, Edit `plan/ui/contest-administration/briefs/configuration.md` (+3 more)
+
+### Community 814 - "Community 814"
+Cohesion: 0.18
+Nodes (11): `apps/soar_score_contest`, Architecture, Backend plan: call the GliderScore tooling from the Dart application, Docs, File-by-file changes, Grounding, `packages/soar_score_api_handlers`, `packages/soar_score_core` (+3 more)
+
+### Community 815 - "Community 815"
+Cohesion: 0.18
+Nodes (11): 1.10 Roles, teams, models, countries, 1.1 Times are packed `M:SS`, not minutes and seconds (plan is wrong), 1.2 `FlightScoreDeduction` is the F5J launch height in metres, and it is the penalty input (Q16 is wrong), 1.3 `Updated = False` rows are the draw, so GliderScore does keep the matrix (plan is wrong), 1.4 Zero outcomes: there is a usable rule, 1.5 `SeqNo` is the pilot's slot in the group, not an attempt counter (plan is wrong), 1.6 `TaskNo` is not global; task overlap does not occur for mappable classes, 1.7 Re-flights: present in F5J, all whole-group (+3 more)
+
+### Community 816 - "Community 816"
+Cohesion: 0.18
+Nodes (11): 1. Round strip, 2. Needs-attention list, Progress and Needs Attention — Implementation Analysis, Progress card, Recommended sequencing, Resolved design decisions for the progress widget, Status of the code (13 Oct 2026), Tickets (+3 more)
+
+### Community 817 - "Community 817"
+Cohesion: 0.18
+Nodes (11): Conclusion, Data per row, Gaps the design must settle before implementation, Optional items (3), Outstanding tickets, Required items (4), Setup Checklist — Implementation Analysis, The three variants (+3 more)
+
+### Community 818 - "Community 818"
+Cohesion: 0.18
+Nodes (11): Accessibility & Inclusion, Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product (+3 more)
+
+### Community 819 - "Community 819"
 Cohesion: 0.20
-Nodes (8): bare, basename, extension, finalSavePath, location, path, saveCsvFile, wanted
+Nodes (7): reason, requiresUpdate, code, isActionable, isActionableCode, SyncReasonCode, tryParse
 
-### Community 1091 - "PublicationParticipant"
-Cohesion: 0.25
-Nodes (8): Audit and Synchronization, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, PublicationParticipant, Relationships
-
-### Community 1092 - "Step 7: the new tests"
-Cohesion: 0.25
-Nodes (8): Create `packages/soar_score_core/test/scoring/recalculation/recalculate_res_contest_test.dart`, Create `packages/soar_score_core/test/scoring/res/res_scoring_test.dart`, Create `packages/soar_score_core/test/scoring/res/res_validation_test.dart`, Create `packages/soar_score_core/test/scoring/res/support.dart`, Edit `packages/soar_score_api_handlers/test/handlers/configuration_handlers_test.dart`, Edit `packages/soar_score_core/test/services/contest_configuration_service_test.dart`, Edit `packages/soar_score_core/test/services/discipline_config_validator_test.dart`, Step 7: the new tests
-
-### Community 1093 - "5.5 `Scores` and the flight structure -> matrix, scores"
-Cohesion: 0.25
-Nodes (8): 5.5.1 `TaskNo` -> `MatrixRevision`, 5.5.2 `RoundNo` -> `Round`, 5.5.3 `GroupNo` -> `RoundGroup`, 5.5.4 `Scores` rows -> `MatrixAssignment` + `ScorePlaceholder` + `ScoreAttempt` + `OfficialScore`, 5.5.5 Re-flights, 5.5.6 `LndgNames` + `LndgPoints` -> `LandingTable` + `LandingResult`, 5.5.7 Unmappable or degraded values, 5.5 `Scores` and the flight structure -> matrix, scores
-
-### Community 1094 - "_"
+### Community 820 - "Community 820"
 Cohesion: 0.20
-Nodes (9): _, derive, hasScores, lastScoredRound, missingByRound, ScoreStanding, status, unofficial (+1 more)
+Nodes (6): getString, RegistryStore, setString, getString, setString, Win32RegistryStore
 
-### Community 1095 - "demo_re_flight_seeder.dart"
+### Community 821 - "Community 821"
 Cohesion: 0.20
-Nodes (8): _actorId, add, _award, DemoReFlightSeeder, _draw, _fly, _reason, _repository
+Nodes (9): CollapsibleArea, collapsibleAreas, defaultOpen, drawAdvancedArea, drawDetailsArea, id, landingEntriesArea, matrixSummaryArea (+1 more)
 
-### Community 1096 - "GliderScore reference database: findings"
-Cohesion: 0.29
-Nodes (7): State, 0. This is not the file the plan was written against, 2. Open questions: answered, partly answered, still open, 3. Documentation, GliderScore reference database: findings, 1. What the mapper consumes, 5.3 `Pilots` -> `ParticipantProfile`
+### Community 822 - "Community 822"
+Cohesion: 0.20
+Nodes (7): contestLine, footer, PilotCardsText, contestPlaceAndDates, end, place, start
 
-### Community 1097 - "enum_values_test.dart"
+### Community 823 - "Community 823"
+Cohesion: 0.20
+Nodes (6): FakeReportLauncher, open, opened, openedHere, openHere, outcome
+
+### Community 824 - "Community 824"
+Cohesion: 0.20
+Nodes (10): Cutting a release, Hotfix, Release notes, Releasing, Rollback, Store package version, Store submission, The Store client secret expires after 365 days (+2 more)
+
+### Community 825 - "Community 825"
+Cohesion: 0.22
+Nodes (7): delay, DelayedDrawRunner, inner, run, _step, HeldDrawRunner, _HeldRunner
+
+### Community 826 - "Community 826"
 Cohesion: 0.20
 Nodes (8): constant, core, _coreEnumTexts, dir, enums, main, name, value
 
-### Community 1098 - "results_handlers_test.dart"
+### Community 827 - "Community 827"
 Cohesion: 0.20
-Nodes (9): api, _contestId, enter, main, mutations, _owner, results, scoreRoundOne (+1 more)
+Nodes (9): bulk, _contestId, entry, failures, _flight, main, _owner, recalculate (+1 more)
 
-### Community 1099 - "glider_score_duration_mapping_test.dart"
+### Community 828 - "Community 828"
 Cohesion: 0.20
-Nodes (9): _compare, _flight, json, landing, main, _plan, _profile, _reference (+1 more)
+Nodes (9): changedAgainst, changedIds, check, expectedNew, ownerAccountId, PilotImportReviewChangedError, ReviewedParticipants, revisions (+1 more)
 
-### Community 1100 - "5. Entity-by-entity mapping"
-Cohesion: 0.29
-Nodes (7): 5.1 `Comps` -> `Contest`, 5.2 Config tables -> first `ContestConfigurationRevision`, 5.4 `CompPilots` -> `ContestParticipation` + `Role` + `Team`/`TeamMembership` + `ContestModelLink`, 5. Entity-by-entity mapping, Core options (from `Comps` and the class config table), Discipline fields (per class config table), Roles table
-
-### Community 1101 - "Validation Report: GS-vs-Soar Score Delta"
-Cohesion: 0.29
-Nodes (7): Comparison Targets, Known Approximation Causes, Row Shape, Summary Sections, Tolerance Bands and Status, Validation Report: GS-vs-Soar Score Delta, Which GS Flight Counts
-
-### Community 1102 - "glider_score_import_service_test.dart"
+### Community 829 - "Community 829"
 Cohesion: 0.20
-Nodes (9): availability, available, exportTable, listTables, main, _row, rowsByTable, tables (+1 more)
+Nodes (9): contestColumn, contestExchangeTables, derivedExchangeTables, directorExchangeTables, entityType, ExchangeClass, exchangeClassByTable, ExchangeTable (+1 more)
 
-### Community 1103 - "draw_import_fixtures.dart"
+### Community 830 - "Community 830"
 Cohesion: 0.20
-Nodes (9): compNo, drawDraft, drawRows, fingerprint, lanes, pilots, result, scoreRow (+1 more)
+Nodes (8): fill, inst, main, now, other, owner, profile, repo
 
-### Community 1104 - "Step 6: the documents"
-Cohesion: 0.18
-Nodes (11): Edit `docs/architecture/contest-app-architecture.md`, Edit `docs/discipline-final-check.md`, Edit `plan/business-requirements/contest-configuration.md`, Edit `plan/business-requirements/disciplines/f3l.md`, Edit `plan/business-requirements/disciplines/f5l.md`, Edit `plan/business-requirements/disciplines/README.md`, Edit `plan/ui/contest-administration/official-scoring.md`, Edit `plan/ui/contest-administration/reports/overall-standings.md` (+3 more)
+### Community 831 - "Community 831"
+Cohesion: 0.24
+Nodes (8): Calculation results, Cumulative penalty, Flight penalty, Locks and review interaction, Immutable score attempt, Score placeholder, Score placeholder and attempt, Scores and Results
 
-### Community 1105 - "api_client_sync_gateway.dart"
+### Community 832 - "Community 832"
 Cohesion: 0.20
-Nodes (8): ApiClientSyncGateway, _client, exchange, firstUpload, registerInstallation, resolveConflict, syncInfo, systemData
+Nodes (9): ALES (Altitude Limited Electronic Soaring) Discipline Example, DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, LandingResult (+1 more)
 
-### Community 1106 - "internet_probe.dart"
+### Community 833 - "Community 833"
+Cohesion: 0.20
+Nodes (9): DisciplineConfigField, DisciplineFormula, DisciplineProfile, DisciplineRule, DisciplineScoreField, DisciplineValidation, LandingResult, LandingTable (+1 more)
+
+### Community 834 - "Community 834"
+Cohesion: 0.20
+Nodes (10): Application Plans, Architecture Requirements, Business Specifications and Requirements, Contest Disciplines, Data Model, Plan Index, Research, Roadmaps (+2 more)
+
+### Community 835 - "Community 835"
+Cohesion: 0.31
+Nodes (6): GliderScoreImportError hierarchy and HTTP status mapping, gs_importer tooling (mdb-tables.exe, mdb-json.exe), POST /api/v1/imports/gliderscore endpoint, GliderScoreImportService (pure Dart), GliderScoreImportRunner port in soar_score_core, GliderScoreImportProcessRunner in soar_score_data
+
+### Community 836 - "Community 836"
+Cohesion: 0.20
+Nodes (8): Landing value resolution against system landing tables, FlightScoreDeduction as F5J launch height, F5JMotorRestartOption value mapping, Packed M:SS time encoding in GliderScore, SeqNo as pilot slot in group, Updated False rows encode the drawn matrix, Whole-group re-flights with Awarded and GroupMember roles, Zero outcome classifier
+
+### Community 837 - "Community 837"
+Cohesion: 0.20
+Nodes (10): App structure the redesign must fit, Behaviour and content rules, Deliverables, Design brief: GliderScore Import Wizard (redesign) — Soar Score contest app, Out of scope, References (in the repo), States to show, The flow (keep the logic, redesign the presentation) (+2 more)
+
+### Community 838 - "Community 838"
+Cohesion: 0.20
+Nodes (10): Deliverables, Design brief: Landings page (landing tables) — Soar Score (Contest Administration app), New landing table form, Page layout, Rules the design must respect, States, Table detail (detail pane), Table list (master pane) (+2 more)
+
+### Community 839 - "Community 839"
+Cohesion: 0.20
+Nodes (10): Last step: Summary and creation, Participant row rules, RC Soar Score User Interface - New Contest Wizard, Step 1: Contest details and copy source, Step 2: Discipline, Step 3: Participant options, Step 4: Participants, Step 5: Scoring and publication defaults (+2 more)
+
+### Community 840 - "Community 840"
+Cohesion: 0.20
+Nodes (10): Card Header, F3K, Filtering, Heading, Options, Pilot Identity, Printing, QR Code (+2 more)
+
+### Community 841 - "Community 841"
+Cohesion: 0.22
+Nodes (10): Branding and theme, Contests Page, General information, Invitation handler page, Landing page, RC Soar Score User Interface - Participant Scoring, Re-flights, Routes (+2 more)
+
+### Community 842 - "Community 842"
 Cohesion: 0.25
-Nodes (7): check, ConnectivityInternetProbe, dispose, InternetProbe, subscribe, _subscription, FakeInternetProbe
+Nodes (7): _inner, queuesPromotions, SwitchablePromotionPolicy, use, NoPromotionIntents, PromotionIntentPolicy, queuesPromotions
 
-### Community 1107 - "row_outcome.dart"
+### Community 843 - "Community 843"
 Cohesion: 0.22
-Nodes (8): isPartial, late, message, outcome, removed, RemoveResult, RowOutcome, RowState
+Nodes (7): counts, distinctClasses, name, normalizeTeamName, spelling, summarizeTeams, titleCase
 
-### Community 1108 - "startup_splash_store.dart"
+### Community 844 - "Community 844"
 Cohesion: 0.22
-Nodes (7): StartupSplashControl, enabled, _marker, markerName, setEnabled, StartupSplashStore, _Control
+Nodes (7): _byContest, CompletionDismissals, dismiss, _Dismissal, dismissedAt, isDismissed, latestScoreAt
 
-### Community 1109 - "Persistence Compatibility"
-Cohesion: 0.33
-Nodes (6): Flight placement and sequence, Landing equivalence and validation statuses, Persistence Compatibility, Profile, role, configuration, and lifecycle scope, Re-flight lifecycle and result semantics, Score facts and persistence pathway
+### Community 845 - "Community 845"
+Cohesion: 0.22
+Nodes (7): group, listOf, locked, OpenReviewFact, pilot, props, round
 
-### Community 1110 - "landing_entries_table.dart"
+### Community 846 - "Community 846"
+Cohesion: 0.22
+Nodes (8): missing, ordinal, ProgressTile, ProgressTileState, props, scored, state, total
+
+### Community 847 - "Community 847"
 Cohesion: 0.22
 Nodes (7): build, keyHeader, LandingEntriesTable, pointsRange, summary, view, LandingTableView
 
-### Community 1111 - "RC Soar Score Architecture - Contest Publishing"
+### Community 848 - "Community 848"
 Cohesion: 0.22
-Nodes (9): Anonymous publishing, Deletion and delisting, Hiding overall results, Implementation & Tests, Public projection and privacy, Publishing requirements, Purpose and boundaries, RC Soar Score Architecture - Contest Publishing (+1 more)
+Nodes (7): body, confirmDiscard, discard, discardLabel, false, keepLabel, title
 
-### Community 1112 - "e2e_signed_out_session.dart"
+### Community 849 - "Community 849"
+Cohesion: 0.22
+Nodes (8): Build and run, Demo data, Manual checklist: offline proof of concept, Native offline app (Windows), Prerequisites, soar_score_contest, Web, Where the data lives
+
+### Community 850 - "Community 850"
+Cohesion: 0.22
+Nodes (7): Demo data mode for the contest app, Native offline Windows contest app, Public support form via Amazon SES, Developer environment setup, API server environment variables, Melos Dart/Flutter monorepo layout, RC Soar Score repository overview
+
+### Community 852 - "Community 852"
+Cohesion: 0.22
+Nodes (7): Discipline verification matrix, Comparison gate against GliderScore, GliderScore competition import (restore), Pilot CSV import, GliderScore pilot import, Scoreable discipline scope, End-to-end test runners
+
+### Community 853 - "Community 853"
+Cohesion: 0.22
+Nodes (8): Contest options audit, Discipline-specific code in the scoring path, Gaps and follow-ups, How to read this, Participant options, Presentation options, Recalculating options, Structural options
+
+### Community 854 - "Community 854"
+Cohesion: 0.22
+Nodes (8): _contestId, main, _owner, recalculations, results, save, score, scoredContest
+
+### Community 855 - "Community 855"
+Cohesion: 0.22
+Nodes (8): api, assignmentOf, contest, _contestId, enter, main, mutations, _owner
+
+### Community 856 - "Community 856"
+Cohesion: 0.22
+Nodes (8): count, hit, purgeBefore, read, RequestThrottleStore, ThrottleCount, toString, windowStart
+
+### Community 857 - "Community 857"
+Cohesion: 0.22
+Nodes (7): AcceptanceTable, _build, instance, length, probability, _step, _values
+
+### Community 858 - "Community 858"
+Cohesion: 0.22
+Nodes (8): contest, _contestId, _contestStamp, _highId, _lowId, main, preferredTests, _stamp
+
+### Community 859 - "Community 859"
+Cohesion: 0.22
+Nodes (8): General Information About Documents, Per-Pilot, Per-pilot score card with QR code, Per-Round, Per-round score card, RC Soar Score Business Requirements - Contest Documents, Score Cards, Scoring Sheet
+
+### Community 860 - "Community 860"
+Cohesion: 0.22
+Nodes (9): Edit `apps/soar_score_contest/test/server/embedded_server_test.dart`, Edit `packages/soar_score_core/test/models/discipline/system_discipline_profiles_test.dart`, Edit `packages/soar_score_core/test/models/discipline/system_profiles_engine_test.dart`, Edit `packages/soar_score_core/test/models/landing/landing_table_with_results_test.dart`, Edit `packages/soar_score_data/test/repositories/discipline_profile_repository_test.dart`, Edit `packages/soar_score_data/test/repositories/landing_table_repository_test.dart`, Edit `packages/soar_score_data/test/seeding/system_data_seeder_statements_test.dart`, Edit `packages/soar_score_data/test/seeding/system_data_seeder_test.dart` (+1 more)
+
+### Community 861 - "Community 861"
+Cohesion: 0.22
+Nodes (9): 2. Overall shape, 3. Id scheme, 4. Class to discipline mapping, 6. Not mapped, with reasons, 7. Open Questions and Decisions, 8. What this is not, 9. Follow-up checkpoints, GliderScore to Soar Score mapping (+1 more)
+
+### Community 862 - "Community 862"
+Cohesion: 0.22
+Nodes (9): Contest list, Creating a New Contest, Deleting or delisting a selected contest, Landing Bonuses, Managing Participant Roles, Opening a contest, Page actions, RC Soar Score User Interface - Contest Selection (+1 more)
+
+### Community 864 - "Community 864"
 Cohesion: 0.25
-Nodes (7): accessToken, displayName, E2eSignedOutSession, isSignedIn, restore, signIn, signOut
+Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
 
-### Community 1113 - "cell_focus_registry.dart"
+### Community 865 - "Community 865"
 Cohesion: 0.25
-Nodes (7): CellFocusRegistry, dispose, moveDown, node, ParticipantColumn, retain, rowOrder
+Nodes (6): StartupSplashControl, enabled, _marker, markerName, setEnabled, StartupSplashStore
 
-### Community 1114 - "Step 4: the discipline profiles"
-Cohesion: 0.50
-Nodes (4): Create `.dart_tool/gen_res_profiles.dart`, Edit `packages/soar_score_core/lib/models/discipline/system_discipline_profiles.dart`, Edit `packages/soar_score_core/lib/models/sync/system_seed.dart`, Step 4: the discipline profiles
-
-### Community 1116 - "re_flight_draw_draft_test.dart"
+### Community 866 - "Community 866"
 Cohesion: 0.25
-Nodes (6): _draft, _expectPlaysThrough, _ids, main, _pilots, _rereadWithout
+Nodes (5): label, of, ofRefresh, SyncStatusText, tooltip
 
-### Community 1117 - "Step 3: the score form"
-Cohesion: 0.20
-Nodes (10): Edit `apps/soar_score_contest/lib/services/scoring/score_check.dart`, Edit `apps/soar_score_contest/lib/services/scoring/score_components_text.dart`, Edit `apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart`, Edit `apps/soar_score_contest/lib/services/scoring/score_row_draft.dart`, Edit `apps/soar_score_contest/lib/widgets/scoring/review_decision_dialog.dart`, Edit `apps/soar_score_contest/lib/widgets/scoring/score_entry_panel.dart`, Edit `apps/soar_score_contest/lib/widgets/scoring/score_history_dialog.dart`, Edit `apps/soar_score_contest/lib/widgets/scoring/score_row_tile.dart` (+2 more)
+### Community 867 - "Community 867"
+Cohesion: 0.32
+Nodes (7): endsAt, of, remainingAt, ResultsHidden, ResultsHiding, ResultsVisible, throughRound
 
-### Community 1118 - "table_groups.dart"
+### Community 868 - "Community 868"
 Cohesion: 0.25
-Nodes (4): DatabaseProfile, groups, tableGroupByName, tablesFor
+Nodes (7): dispose, FieldRegistry, _focus, focusNode, reveal, rowKey, _rows
 
-### Community 1120 - "participation_update_result.dart"
+### Community 869 - "Community 869"
 Cohesion: 0.25
-Nodes (7): fromJson, matrixRowsRemoved, participation, ParticipationUpdateResult, props, recalculationWarning, toJson
+Nodes (6): _AbortAwareClient, close, recorder, RecordingHttpClient, send, _TimedClient
 
-### Community 1121 - "glider_score_restore_mapper_test.dart"
+### Community 870 - "Community 870"
 Cohesion: 0.25
-Nodes (7): _context, _flight, json, main, _mapper, _plan, _snapshot
+Nodes (5): main, _noteFor, pumpWidget, review, tester
 
-### Community 1122 - "gs_compare.dart"
+### Community 871 - "Community 871"
+Cohesion: 0.25
+Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
+
+### Community 872 - "Community 872"
+Cohesion: 0.25
+Nodes (6): GliderScore: F3J, Thermal Duration and ALES scoring, Group score, Landing tables, Open questions, Raw score, What each competition does
+
+### Community 873 - "Community 873"
+Cohesion: 0.36
+Nodes (6): import_provenance table, round_tasks configuration option, ADR index and process, Remembered pilot links, Sync compatibility, DurationScoringProfile contract
+
+### Community 874 - "Community 874"
+Cohesion: 0.25
+Nodes (6): AccountIdentityRepository, findById, findBySubject, listForAccount, remove, save
+
+### Community 875 - "Community 875"
+Cohesion: 0.25
+Nodes (7): _account, api, claim, _local, main, _other, _path
+
+### Community 876 - "Community 876"
+Cohesion: 0.25
+Nodes (7): api, create, _createBody, main, _other, _owner, _profileId
+
+### Community 877 - "Community 877"
+Cohesion: 0.25
+Nodes (7): alesCalculationVersion, f3jCalculationVersion, f3kCalculationVersion, f3lCalculationVersion, f5jCalculationVersion, f5lCalculationVersion, thermalCalculationVersion
+
+### Community 878 - "Community 878"
+Cohesion: 0.25
+Nodes (7): _id, _ids, _improve, main, _pilots, Rounds, _start
+
+### Community 879 - "Community 879"
 Cohesion: 0.25
 Nodes (7): failed, files, json, _landingPoints, main, _read, table
 
-### Community 1123 - "config_drift.dart"
+### Community 880 - "Community 880"
+Cohesion: 0.25
+Nodes (7): drift_dev, builders, options, sql, dialects, targets, $default
+
+### Community 881 - "Community 881"
+Cohesion: 0.25
+Nodes (6): components, Key widgets, Packages, Shared theme, soar_score_ui, Tests
+
+### Community 882 - "Community 882"
+Cohesion: 0.25
+Nodes (8): Contest configuration revision, Contest configuration, Derived configuration metadata, Discipline profile, Discipline rules, validation, and zero conditions, Disciplines and Configuration, Landing tables, Scoring Rules
+
+### Community 883 - "Community 883"
+Cohesion: 0.25
+Nodes (8): Computational Rules, Out of Bounds Landing, RC Soar Score Contest Scoring Rules - F3J, Re-Flights, Scoring Components, Scoring Formula, Scoring Options, Scoring Rules
+
+### Community 884 - "Community 884"
+Cohesion: 0.25
+Nodes (8): Audit and Synchronization, Audit Event, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+
+### Community 885 - "Community 885"
+Cohesion: 0.25
+Nodes (8): Audit and Synchronization, DelistRequest, Fields/Properties, Implementation & Tests, Invariants and Constraints, Lifecycle, Privacy and Scope, Relationships
+
+### Community 886 - "Community 886"
+Cohesion: 0.25
+Nodes (8): Create `packages/soar_score_core/test/scoring/recalculation/recalculate_res_contest_test.dart`, Create `packages/soar_score_core/test/scoring/res/res_scoring_test.dart`, Create `packages/soar_score_core/test/scoring/res/res_validation_test.dart`, Create `packages/soar_score_core/test/scoring/res/support.dart`, Edit `packages/soar_score_api_handlers/test/handlers/configuration_handlers_test.dart`, Edit `packages/soar_score_core/test/services/contest_configuration_service_test.dart`, Edit `packages/soar_score_core/test/services/discipline_config_validator_test.dart`, Step 7: the new tests
+
+### Community 887 - "Community 887"
+Cohesion: 0.25
+Nodes (8): Edit `apps/soar_score_contest/test/pages/contest_configuration_page_test.dart`, Edit `apps/soar_score_contest/test/pages/new_contest_wizard_scoring_test.dart`, Edit `apps/soar_score_contest/test/pages/new_contest_wizard_steps_test.dart`, Edit `apps/soar_score_contest/test/services/configuration_draft_test.dart`, Edit `apps/soar_score_contest/test/services/new_contest/contest_creator_test.dart`, Edit `apps/soar_score_contest/test/services/new_contest/wizard_text_test.dart`, Edit `apps/soar_score_contest/test/support/configuration_fixtures.dart`, Step 3: the tests
+
+### Community 888 - "Community 888"
+Cohesion: 0.25
+Nodes (8): DurationScoringProfile, Participant entry context target and working time, EntryFormHints, ParticipantEntryContextDto, ParticipantViews handler, ResProfile, Synced payload fingerprint, SyncProtocol minSchemaVersion
+
+### Community 889 - "Community 889"
+Cohesion: 0.25
+Nodes (8): Automatic sync, Connectivity status, Exporting and importing a contest, Offline-capable pages, Publishing, RC Soar Score User Interface - Offline Application Frame, Recovery and warnings, Synchronization status
+
+### Community 890 - "Community 890"
+Cohesion: 0.25
+Nodes (8): Accessibility and responsive behavior, Contest state presentation, Design analysis, Design briefs, Documents, Navigation and route contract, RC Soar Score User Interface, Technology and visual rules
+
+### Community 891 - "Community 891"
 Cohesion: 0.29
-Nodes (6): ConfigDrift, differences, _drawMode, drawModeText, _laneMode, laneModeText
+Nodes (7): Data requests runbook and scripts (issue 641), Public site launch milestone, Getting-started guides (issue 165), Monitoring and cost alerts (issue 159), Privacy and terms (issue 219), Production environment and restore (issue 158), Support delivery (issue 220)
 
-### Community 1124 - "wizard_step.dart"
+### Community 892 - "Community 892"
 Cohesion: 0.29
-Nodes (5): intro, of, summary, title, WizardStep
+Nodes (7): StubPilotInvitationSource, ApiPilotInvitationSource, PilotInvitationSource, UnavailablePilotInvitationSource, _Source, _FakeInvitations, FakePilotInvitationSource
 
-### Community 1125 - "time_hint.dart"
+### Community 893 - "Community 893"
 Cohesion: 0.29
-Nodes (5): howToType, maximum, text, timeFlownHint, workingTimeError
+Nodes (5): completed, ConfigPhase, isDrawn, isRunning, of
 
-### Community 1126 - "participations_late_add_room_handlers_test.dart"
+### Community 894 - "Community 894"
 Cohesion: 0.29
-Nodes (6): api, _contestId, join, main, _owner, scoreRoundOne
+Nodes (6): director, E2eDatabase, _includeLocalTables, profileTables, repository, seedE2eDatabase
 
-### Community 1127 - "soar_score_core/lib/repositories/participation_standing_repository.dart"
+### Community 895 - "Community 895"
 Cohesion: 0.29
-Nodes (6): findById, listAsOfRound, listForContest, listForParticipation, ParticipationStandingRepository, replaceForContest
+Nodes (7): State, 0. This is not the file the plan was written against, 2. Open questions: answered, partly answered, still open, 3. Documentation, GliderScore reference database: findings, 1. What the mapper consumes, 5.3 `Pilots` -> `ParticipantProfile`
 
-### Community 1128 - "Step 4: standings, score cards and scoring sheets"
-Cohesion: 0.22
-Nodes (9): Edit `apps/soar_score_contest/lib/services/reports/pilot_cards/card_columns.dart`, Edit `apps/soar_score_contest/lib/services/reports/scoring_sheet/scoring_sheet_columns.dart`, Edit `apps/soar_score_contest/lib/services/reports/standings/standings_key.dart`, Edit `apps/soar_score_contest/lib/services/reports/standings/standings_layout.dart`, Edit `apps/soar_score_contest/lib/services/reports/standings/standings_table.dart`, Edit `apps/soar_score_contest/lib/widgets/reports/standings/standings_controls.dart`, Edit `apps/soar_score_contest/lib/widgets/reports/standings/standings_report.dart`, Edit `apps/soar_score_contest/lib/widgets/reports/standings/standings_table_view.dart` (+1 more)
-
-### Community 1129 - "soar_score_core/lib/repositories/team_standing_repository.dart"
+### Community 896 - "Community 896"
 Cohesion: 0.29
-Nodes (6): findById, listAsOfRound, listForContest, listForTeam, replaceForContest, TeamStandingRepository
+Nodes (5): entities, ExampleRegistry, register, RoundTrip, _roundTrips
 
-### Community 1130 - "demo_review_seeder.dart"
+### Community 898 - "Community 898"
 Cohesion: 0.29
-Nodes (6): _actorId, add, DemoReviewSeeder, firstSlot, _repository, reserves
+Nodes (6): api, _body, create, main, _owner, _tableId
 
-### Community 1131 - "RC Soar Score Architecture - Self-Scoring Invitations"
+### Community 899 - "Community 899"
 Cohesion: 0.29
-Nodes (7): Access through a linked account, Implementation & Tests, Invitation and access, Invitation delivery and audit, Purpose and boundaries, RC Soar Score Architecture - Self-Scoring Invitations, Related requirements
+Nodes (6): a, b, h, _hex, stableHash, _step
 
-### Community 1132 - "demo_contest_plan.dart"
+### Community 900 - "Community 900"
+Cohesion: 0.29
+Nodes (6): entityId, entityType, expectedRevision, StaleRevisionError, storedRevision, toString
+
+### Community 901 - "Community 901"
+Cohesion: 0.29
+Nodes (6): alesOptions, flightOf, fly, main, run, total
+
+### Community 902 - "Community 902"
+Cohesion: 0.29
+Nodes (6): flightOf, fly, main, noPenalty, run, total
+
+### Community 903 - "Community 903"
+Cohesion: 0.29
+Nodes (6): flightOf, fly, main, run, thermalOptions, total
+
+### Community 904 - "Community 904"
+Cohesion: 0.29
+Nodes (6): _abCd, _id, main, _pilots, _slot, _together
+
+### Community 905 - "Community 905"
+Cohesion: 0.29
+Nodes (6): entity, ExampleRow, file, index, json, toString
+
+### Community 907 - "Community 907"
 Cohesion: 0.33
-Nodes (4): DemoConfiguration, _disciplineDefaults, of, _profile
+Nodes (5): Invitation, Review request, Reviews and Invitations, Review audit trail, Score review process
 
-### Community 1133 - "imported_contest_note.dart"
+### Community 908 - "Community 908"
+Cohesion: 0.29
+Nodes (7): ALES, F3J, F3K (planned), F3L and F5L (planned), F5J, Initial discipline profiles, Thermal Duration
+
+### Community 909 - "Community 909"
+Cohesion: 0.29
+Nodes (7): Comparison Targets, Known Approximation Causes, Row Shape, Summary Sections, Tolerance Bands and Status, Validation Report: GS-vs-Soar Score Delta, Which GS Flight Counts
+
+### Community 910 - "Community 910"
+Cohesion: 0.29
+Nodes (7): Attempt Field, Group results, Review request, Score Calculation, Up now, Up next, Just flown team indicators, Results, Team Overview
+
+### Community 911 - "Community 911"
+Cohesion: 0.29
+Nodes (7): Competition Help, Index / Landing Page, Not Found, Pages, Public Contests Help, RC Soar Score Public Site UI - Documentation and Help, User Account Help
+
+### Community 912 - "Community 912"
+Cohesion: 0.62
+Nodes (7): Contest Not Visible, View Contest Page, Flight Group Scores, Overall Individual Results, Re-flight Round Score Indicators, Team Scores, Views
+
+### Community 913 - "Community 913"
 Cohesion: 0.33
-Nodes (4): fromStamps, importedAt, ImportedContestNote, lanesKept
+Nodes (4): fromJson, installationId, kind, toJson
 
-### Community 1134 - "utc_timestamp.dart"
+### Community 914 - "Community 914"
 Cohesion: 0.33
-Nodes (4): formatUtcTimestamp, parse, parseUtcTimestamp, _utcSuffix
+Nodes (5): analyzer, exclude, include, linter, rules
 
-### Community 1135 - "@visibleForTesting"
+### Community 915 - "Community 915"
+Cohesion: 0.33
+Nodes (5): configuration, loadCopySource, participations, pilots, profiles
+
+### Community 916 - "Community 916"
+Cohesion: 0.33
+Nodes (4): errors, main, problems, showWarnings
+
+### Community 917 - "Community 917"
+Cohesion: 0.33
+Nodes (5): analyzer, exclude, include, linter, rules
+
+### Community 918 - "Community 918"
+Cohesion: 0.33
+Nodes (6): Auth middleware seam, Dependencies, Key exports, soar_score_api_handlers, Tests, Usage
+
+### Community 919 - "Community 919"
+Cohesion: 0.33
+Nodes (5): api, archiveBody, contestId, main, query
+
+### Community 920 - "Community 920"
+Cohesion: 0.33
+Nodes (5): _account, api, exchange, _installation, main
+
+### Community 921 - "Community 921"
+Cohesion: 0.33
+Nodes (5): kind, message, SyncConstraintError, SyncConstraintKind, toString
+
+### Community 922 - "Community 922"
+Cohesion: 0.33
+Nodes (5): code, message, statusCode, SyncRefusal, toString
+
+### Community 923 - "Community 923"
+Cohesion: 0.33
+Nodes (6): Configuration and control state, Configuration fields, Contest, Identity and ownership, Invariants, Time zone policy
+
+### Community 924 - "Community 924"
+Cohesion: 0.33
+Nodes (6): Completed, Configuration, Initialization, Matrix Creation, RC Soar Score Business Requirements, Started or In Progress
+
+### Community 925 - "Community 925"
+Cohesion: 0.33
+Nodes (6): Differences from F3L, Examples, No launch height penalty, No motor restart flag, RC Soar Score Contest Scoring Rules - F5L, Scoring components
+
+### Community 926 - "Community 926"
+Cohesion: 0.33
+Nodes (6): Flight placement and sequence, Landing equivalence and validation statuses, Persistence Compatibility, Profile, role, configuration, and lifecycle scope, Re-flight lifecycle and result semantics, Score facts and persistence pathway
+
+### Community 927 - "Community 927"
+Cohesion: 0.33
+Nodes (5): Basic Layout, Filtering, Heading, Options, Reports & Documents - Draw Matrix
+
+### Community 928 - "Community 928"
 Cohesion: 0.40
-Nodes (4): semantics, newEntryMutationId, newReviewMutationId, reviewNoteTooLong
+Nodes (6): Cumulative Penalty, F5J score entry form, Flight Penalty, Request review flow, Single final submit per flight, Compact time input (630 means 6:30)
 
-### Community 1136 - "GliderScoreImportRunner"
+### Community 929 - "Community 929"
+Cohesion: 0.33
+Nodes (6): Changed Task Banner, Round Cards, Entry and Review, Pilot Overview, Re-flights in Participant Scoring, Request Review
+
+### Community 930 - "Community 930"
+Cohesion: 0.40
+Nodes (6): No task, or a changed task, Poker Task E, Task Description, Task Header, F3K Task Codes, The round's task
+
+### Community 931 - "Community 931"
+Cohesion: 0.60
+Nodes (5): cleanup(), e2e-contest.sh script, start_server(), stop_server(), timeout_for()
+
+### Community 933 - "Community 933"
+Cohesion: 0.60
+Nodes (4): DocsLayout(), DocsNav(), current(), item()
+
+### Community 936 - "Community 936"
+Cohesion: 0.40
+Nodes (4): description, documentation, extensions, drift
+
+### Community 937 - "Community 937"
+Cohesion: 0.40
+Nodes (4): AccountClaimError, code, message, toString
+
+### Community 938 - "Community 938"
+Cohesion: 0.40
+Nodes (4): entityId, EntityNotFoundError, entityType, toString
+
+### Community 939 - "Community 939"
+Cohesion: 0.40
+Nodes (4): code, ForbiddenError, message, toString
+
+### Community 940 - "Community 940"
+Cohesion: 0.40
+Nodes (4): code, InvitationAccessError, message, toString
+
+### Community 941 - "Community 941"
+Cohesion: 0.40
+Nodes (4): code, message, ParticipantLinkError, toString
+
+### Community 942 - "Community 942"
+Cohesion: 0.40
+Nodes (4): AlreadyStoredError, entityId, entityType, toString
+
+### Community 943 - "Community 943"
+Cohesion: 0.40
+Nodes (3): apply, applyAggregate, ReplicatedChangeApplier
+
+### Community 944 - "Community 944"
+Cohesion: 0.40
+Nodes (4): contest, main, _stamp, type
+
+### Community 945 - "Community 945"
+Cohesion: 0.40
+Nodes (5): After submitting, Before submitting, Entering a score, The attempt field, The layout: the main problem to solve
+
+### Community 946 - "Community 946"
+Cohesion: 0.70
+Nodes (4): cleanup(), e2e-score.sh script, start_server(), stop_server()
+
+### Community 947 - "Community 947"
+Cohesion: 0.40
+Nodes (4): Files, Invocation, tools/gs_importer, Why prebuilt binaries
+
+### Community 948 - "Community 948"
 Cohesion: 0.50
-Nodes (4): FakeGliderScoreImportRunner, GliderScoreImportRunner, _FakeRunner, GliderScoreImportProcessRunner
+Nodes (3): AccountLink, id, pilotName
+
+### Community 949 - "Community 949"
+Cohesion: 0.50
+Nodes (3): ordinal, score, ScoreFormat
+
+### Community 950 - "Community 950"
+Cohesion: 0.50
+Nodes (3): contestImportMaxBodyBytes, syncExchangeMaxBodyBytes, syncExchangeMaxMutations
+
+### Community 951 - "Community 951"
+Cohesion: 0.50
+Nodes (3): hasAtMostDecimals, scale, scaled
+
+### Community 952 - "Community 952"
+Cohesion: 0.50
+Nodes (3): lastEntryRound, PilotRetirementRule, roundAfterLastEntry
+
+### Community 953 - "Community 953"
+Cohesion: 0.50
+Nodes (3): Golden test fixtures for f5j and gliderscore, Exact-fraction rational oracle for expected values, F5J golden case fixtures for flights, groups and contests
+
+### Community 954 - "Community 954"
+Cohesion: 0.50
+Nodes (3): F5J scoring fixtures, Files, Rules for the numbers
+
+### Community 955 - "Community 955"
+Cohesion: 0.50
+Nodes (3): accountColumnsNotReassigned, localAccountJsonReferences, localAccountReferences
+
+### Community 956 - "Community 956"
+Cohesion: 0.50
+Nodes (3): analyzer, exclude, include
+
+### Community 957 - "Community 957"
+Cohesion: 0.67
+Nodes (4): Move Pilot to Group, Random Draw Re-flight, Re-Flight Types, Re-Fly Entire Group
+
+### Community 958 - "Community 958"
+Cohesion: 0.50
+Nodes (4): Create `.dart_tool/gen_res_profiles.dart`, Edit `packages/soar_score_core/lib/models/discipline/system_discipline_profiles.dart`, Edit `packages/soar_score_core/lib/models/sync/system_seed.dart`, Step 4: the discipline profiles
+
+### Community 959 - "Community 959"
+Cohesion: 0.50
+Nodes (4): Actions, Contest List, Filtering, RC Soar Score Public Site UI - Contest Search
+
+### Community 960 - "Community 960"
+Cohesion: 0.67
+Nodes (3): Overall standings report, F3K Task column in Flight Details CSV, Flight details option in standings
+
+### Community 975 - "Community 975"
+Cohesion: 0.67
+Nodes (3): RC Soar Score User Interface - View Contest, Route, View Navigation
+
+## Ambiguous Edges - Review These
+- `schema_snapshots/README.md` → `Versioning`  [AMBIGUOUS]
+  packages/soar_score_data/schema_snapshots/README.md · relation: conceptually_related_to
+- `Sync payload contract pins` → `Schema version 8 upgrade (F5L discipline type)`  [AMBIGUOUS]
+  packages/soar_score_data/schema_snapshots/README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **27485 isolated node(s):** `_TaskNotice`, `contestId`, `initialIntent`, `guard`, `_data` (+27480 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 31727 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **94 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **27609 isolated node(s):** `entityType`, `toString`, `code`, `message`, `toString` (+27604 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 32283 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **58 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Id` connect `Id` to `package:soar_score_data/soar_score_data.dart`, `static const`, `package:soar_score_core/soar_score_core.dart`, `recorded_score.dart`, `api_client.dart`, `pages/participants_page.dart`, `ContestStateError`, `String? get`, `discipline_rule.dart`, `../support/acceptor_harness.dart`, `package:shelf/shelf.dart`, `director_review_controller.dart`, `services.dart`, `demo_score_seeder.dart`, `installation.dart`, `List`, `package:soar_score_api_handlers/soar_score_api_handlers.dart`, `models/id.dart`, `repositories/repository.dart`, `native_promotion_queue_test.dart`, `ValueChanged`, `scoring_controller.dart`, `review_supersession_applier_test.dart`, `participant_directory_entry.dart`, `workspace_page.dart`, `scores_service.dart`, `publication_projection_builder.dart`, `scoring_test_support.dart`, `draw_form_panel.dart`, `discipline_formula.dart`, `participant_link_service.dart`, `tombstone.dart`, `participants_controller.dart`, `DateTime`, `discipline_config_field.dart`, `late_placement_service.dart`, `Map`, `draw_status_dto.dart`, `bool get`, `int?`, `landing_detail_pane.dart`, `report_viewer_controller.dart`, `_`, `contest_creator.dart`, `SliceClient`, `participant_invitation_dto.dart`, `demo_re_flight_seeder.dart`, `draw_import_draft.dart`, `package:soar_score_api_handlers/soar_score_api_handlers.dart`, `glider_score_import_service_test.dart`, `acceptor_move_test.dart`, `contest_import_plan.dart`, `report_pilot.dart`, `find_filter_bar.dart`, `create_random_draw_request.dart`, `dart:io`, `sync_exchange_request.dart`, `flight_result.dart`, `contest_exchange.dart`, `String?`, `linked_participation.dart`, `support/matrix_test_support.dart`, `fake_store.dart`, `publication_projection.dart`, `invitation_email_service.dart`, `submission_review_slice_test.dart`, `demo_contest_plan.dart`, `demo_review_seeder.dart`, `contest_invitations_dto.dart`, `Object?`, `contest_list.dart`, `draft_participant.dart`, `VoidCallback?`, `participant_links_slice_test.dart`, `participant_submission.dart`, `matrix_page.dart`, `participant_editor_controller.dart`, `sync_engine.dart`, `contest_draft.dart`, `bulk_score_entry.dart`, `pilot_invitations.dart`, `re_flight.dart`, `re_flight_draw_page.dart`, `contest_importer.dart`, `participants_page_support.dart`, `pilot_models_backend.dart`, `import_provenance.dart`, `participants_page_directory_test.dart`, `participants_step.dart`, `participant_entry_dto.dart`, `embedded_server.dart`, `participant_cells.dart`, `matrix_revision_summary.dart`, `sync_acceptor_store.dart`, `re_flight_participant.dart`, `refly_existing_dialog.dart`, `submission_review.dart`, `activity_log_reader.dart`, `report_spec.dart`, `participant_overview_dto.dart`, `re_flight_draw_draft.dart`, `participant_access.dart`, `native_sync.dart`, `review_request.dart`, `model_entry.dart`, `discipline_profile.dart`, `account_sessions_slice_test.dart`, `basic_draw.dart`, `publication_identity.dart`, `score_history.dart`, `refly_move_dialog.dart`, `local_account_reassign_test.dart`, `acceptor_promotion_race_test.dart`, `acceptor_publish_test.dart`, `demo_data_seeder.dart`, `directory_entry_slice_test.dart`, `mutation_record.dart`, `stored_participant.dart`, `public_publication_dto.dart`, `contest.dart`, `landing_picker_dialog.dart`, `participant_disciplines_slice_test.dart`, `re_flight_page.dart`, `participant_account_link.dart`, `pilot_import_match.dart`, `configuration_validation.dart`, `soar_score_contest/lib/pages/home_page.dart`, `participant_submit_dto.dart`, `activity_log_reader.dart`, `matrix_grid_model.dart`, `workspace_invitations.dart`, `contest_configuration_preset.dart`, `account_participation_dto.dart`, `profile_delayed_operations_test.dart`, `participant_team_overview_dto.dart`, `discipline_score_field.dart`, `helper_access_slice_test.dart`, `conflict_record.dart`, `invitation.dart`, `contest_participation.dart`, `score_locks_slice_test.dart`, `team_overview_calculator.dart`, `res_slice_test.dart`, `promote_submission_slice_test.dart`, `account_links_slice_test.dart`, `enter_scores_request.dart`, `sync_slice_support.dart`, `matrix_grid.dart`, `pilot_models_dialog.dart`, `standings_fixtures.dart`, `submission_review_dto.dart`, `account.dart`, `move_plan.dart`, `draw_job.dart`, `directory_lookup_dto.dart`, `participants_dialogs.dart`, `competition_import_fakes.dart`, `id.dart`, `landing_editor_page.dart`, `matrix_pilot.dart`, `slice_client.dart`, `move_pilot_dialog.dart`, `acceptor_container_locks_test.dart`, `publication_participant.dart`, `exchange_support.dart`, `matrix_assignment.dart`, `sync_poller.dart`, `director_review_dto.dart`, `submission_review_controller.dart`, `landing_section_body.dart`, `matrix_revision.dart`, `statement_count_test.dart`, `import_pilots_request.dart`, `participant_candidate.dart`, `pilot_import_service_test.dart`, `participants_page_directory_test.dart`, `soar_score_contest/lib/pages/home_page.dart`, `sync_exchange.dart`, `package:json_annotation/json_annotation.dart`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **What connects `_TaskNotice`, `contestId`, `initialIntent` to the rest of the system?**
-  _27485 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `package:soar_score_data/soar_score_data.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.007450493431801843 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `_` to `package:soar_score_data/soar_score_data.dart`, `package:soar_score_api/soar_score_api.dart`, `String? get`, `services.dart`, `List`, `Equatable`, `static const String`, `repositories/repository.dart`, `models/id.dart`, `soar_score_core.dart`, `int get`, `demo_flight.dart`, `glider_score_restore_builder.dart`, `draw_optimizer.dart`, `late_placement_service.dart`, `re_flight_participant.dart`, `Map`, `bool get`, `static const int`, `int?`, `public_update_service.dart`, `create_random_draw_request.dart`, `String?`, `flight_results_table.dart`, `Id`, `package:json_annotation/json_annotation.dart`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Should `package:soar_score_api/soar_score_api.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.008410443699190561 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `contest-search.tsx` to `api.ts`, `support-form.tsx`, `package.json`, `contest-search.tsx`, `Link`, `contest-view.tsx`, `standing-cells.tsx`, `open-source-view.tsx`, `PublishedContest`?**
+- **Why does `_` connect `Community 51` to `Community 1`, `Community 6`, `Community 518`, `Community 12`, `Community 20`, `Community 23`, `Community 408`, `Community 25`, `Community 27`, `Community 28`, `Community 34`, `Community 49`, `Community 50`, `Community 52`, `Community 55`, `Community 56`, `Community 58`, `Community 61`, `Community 63`, `Community 70`, `Community 328`, `Community 89`, `Community 247`, `Community 121`, `Community 250`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **What connects `entityType`, `toString`, `code` to the rest of the system?**
+  _27609 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Community 0` be split into smaller, more focused modules?**
+  _Cohesion score 0.008223258223258223 - nodes in this community are weakly interconnected._
+- **Why does `Id` connect `Community 58` to `Community 0`, `Community 6`, `Community 10`, `Community 12`, `Community 14`, `Community 16`, `Community 20`, `Community 25`, `Community 537`, `Community 27`, `Community 28`, `Community 29`, `Community 33`, `Community 35`, `Community 41`, `Community 45`, `Community 557`, `Community 50`, `Community 51`, `Community 55`, `Community 56`, `Community 61`, `Community 63`, `Community 578`, `Community 580`, `Community 75`, `Community 81`, `Community 593`, `Community 91`, `Community 95`, `Community 608`, `Community 101`, `Community 105`, `Community 618`, `Community 622`, `Community 640`, `Community 647`, `Community 137`, `Community 655`, `Community 147`, `Community 662`, `Community 679`, `Community 178`, `Community 181`, `Community 197`, `Community 198`, `Community 724`, `Community 212`, `Community 215`, `Community 216`, `Community 238`, `Community 245`, `Community 248`, `Community 250`, `Community 261`, `Community 265`, `Community 271`, `Community 273`, `Community 275`, `Community 792`, `Community 798`, `Community 293`, `Community 297`, `Community 303`, `Community 308`, `Community 314`, `Community 828`, `Community 328`, `Community 329`, `Community 342`, `Community 353`, `Community 355`, `Community 357`, `Community 377`, `Community 382`, `Community 383`, `Community 900`, `Community 398`, `Community 407`, `Community 414`, `Community 938`, `Community 942`, `Community 432`, `Community 443`, `Community 452`, `Community 454`, `Community 476`, `Community 488`, `Community 500`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
-- **Should `static const` be split into smaller, more focused modules?**
-  _Cohesion score 0.008649367930805056 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.009320554622402265 - nodes in this community are weakly interconnected._
+
+### Low-confidence Hints
+_AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
+
+- **What is the exact relationship between `schema_snapshots/README.md` and `Versioning`?**
+  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
+- **What is the exact relationship between `Sync payload contract pins` and `Schema version 8 upgrade (F5L discipline type)`?**
+  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
