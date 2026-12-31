@@ -124,6 +124,30 @@ const _afterDismissal = NextStep(
   ),
 );
 
+String _place(int round, int group) =>
+    'round $round, group ${NextStepText.group(group)}';
+
+NextStepAction _openScoringAt(int round, int group) => NextStepActions.scoring(
+  'Open Scoring at ${_place(round, group)}',
+  round: round,
+  group: group,
+);
+
+/// Opens scoring while other rounds still need a task: where the last score
+/// was entered, else at the first round that has a task. `null` when no round
+/// can take scores.
+NextStepAction? _scoringMeanwhile(WorkspaceFacts f) {
+  if (f.currentGroup case final group?) {
+    return _openScoringAt(group.roundOrdinal, group.groupNumber);
+  }
+  final missing = f.roundTasks!.missing;
+  final ready = [
+    for (final round in f.matrix.rounds)
+      if (round.isCurrent && !missing.contains(round.ordinal)) round.ordinal,
+  ]..sort();
+  return ready.isEmpty ? null : _openScoringAt(ready.first, 1);
+}
+
 NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
   switch (kind) {
     case NextStepKind.publishResults:
@@ -171,9 +195,8 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
           label: l10n.workspaceTasksChoose,
           target: NextStepTarget.matrix,
         ),
-        // The other rounds can still be scored meanwhile.
         secondary: f.contest.lifecycleState == LifecycleState.running
-            ? _build(NextStepKind.continueScoring, f, l10n).primary
+            ? _scoringMeanwhile(f)
             : null,
       );
     case NextStepKind.drawMatrix:
@@ -221,16 +244,11 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
     case NextStepKind.continueScoring:
       final round = f.currentGroup?.roundOrdinal ?? 1;
       final group = f.currentGroup?.groupNumber ?? 1;
-      final where = 'round $round, group ${NextStepText.group(group)}';
       return NextStep(
         kind: kind,
-        title: 'Continue scoring: $where',
+        title: 'Continue scoring: ${_place(round, group)}',
         body: NextStepCopy.continueScoringBody(f),
-        primary: NextStepActions.scoring(
-          'Open Scoring at $where',
-          round: round,
-          group: group,
-        ),
+        primary: _openScoringAt(round, group),
       );
     case NextStepKind.drawNextSeededRound:
       final round = f.roundCount + 1;

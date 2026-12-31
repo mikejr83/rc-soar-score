@@ -299,56 +299,6 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
     }
   }
 
-  /// Removes the tasks stored for rounds that can't have one, and nothing
-  /// else: the director's unsaved changes stay unsaved.
-  Future<void> _removeTasksBeyondLimit() async {
-    final data = _data!;
-    final client = apiClientOf(context);
-    if (client == null || _saving || data.readOnly) {
-      return;
-    }
-    final revision = data.configuration!;
-    final mine = {
-      for (final c in _draft!.changes) c.def.key: _draft![c.def.key],
-    };
-    setState(() {
-      _saving = true;
-      _saveError = null;
-    });
-    try {
-      final saved = await client.saveConfiguration(
-        data.contest.id,
-        SaveConfigurationRequest(
-          baseRevisionNumber: revision.revisionNumber,
-          disciplineProfileId: revision.disciplineProfileId,
-          landingTableId: revision.landingTableId,
-          config: data.configWithinTaskLimit,
-        ),
-      );
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _saving = false;
-        _show(data.withSaved(saved), keep: mine);
-      });
-      _message(
-        AppLocalizations.of(context)
-            .configSavedRevision(saved.revision.revisionNumber, ''),
-      );
-    } on Object catch (error) {
-      if (!mounted) {
-        return;
-      }
-      if (error is ApiHttpError && error.statusCode == 409) {
-        await _reloadAfterConflict(client, mine);
-        return;
-      }
-      setState(() => _saving = false);
-      _message(apiErrorText(error));
-    }
-  }
-
   Future<bool> _confirmSave(ConfigurationDraft draft, ConfigurationData data) =>
       showDialog<bool>(
         context: context,
@@ -669,7 +619,6 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
                       onOpenParticipants: () =>
                           context.go(contestParticipantsPath(widget.contestId)),
                       onGoToMatrix: _goToMatrix,
-                      onRemoveTasksBeyondLimit: _removeTasksBeyondLimit,
                       onOpenWorkspace: () =>
                           context.go(contestWorkspacePath(widget.contestId)),
                     ),

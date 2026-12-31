@@ -66,9 +66,13 @@ class _MatrixPageState extends State<MatrixPage> {
   DrawFormController? _form;
   bool _busy = false;
 
-  /// Whether a sync brought changes while a form was open or a request was
-  /// running. The page then loads them once it is idle.
+  /// Whether a sync brought changes while the page could not take them (see
+  /// [_refreshIfDue]). It then loads them once it can.
   bool _refreshDue = false;
+
+  /// How many steps that must finish on the shown data are running: asking
+  /// about a draw and sending it, or moving a pilot.
+  int _holds = 0;
   String? _rejection;
   bool _networkFailure = false;
   bool _conflict = false;
@@ -379,10 +383,20 @@ class _MatrixPageState extends State<MatrixPage> {
     }
   }
 
-  /// Makes [data] the shown data. The form is rebuilt only when it is
-  /// needed, so a reload with no matrix keeps what was typed.
+  /// Whether [data] is shown with a first-draw form nobody has changed. The
+  /// page opens that form by itself, so it holds nothing to lose.
+  bool _untouchedFirstDraw(MatrixPageData data) =>
+      _intent == null &&
+      (_form?.untouched(data.usesTasks ? data.tasks : const {}) ?? false);
+
+  /// Makes [data] the shown data. A form that was changed stays, so a reload
+  /// with no matrix keeps what was typed; an untouched one is filled in again.
   void _show(MatrixPageData data) {
     final before = _data;
+    if (before != null && _untouchedFirstDraw(before)) {
+      _form?.dispose();
+      _form = null;
+    }
     _data = data;
     _dropDrawnForm();
     if (_form case final form? when before != null && data.usesTasks) {
@@ -422,11 +436,16 @@ class _MatrixPageState extends State<MatrixPage> {
   void _onForm() {
     if (mounted) {
       setState(() {});
+      if (_refreshDue) {
+        // Undoing the last change makes the form safe to replace. Not from
+        // inside its own notification, though.
+        scheduleMicrotask(_refreshIfDue);
+      }
     }
   }
 
-  /// Loads what a sync brought, unless a form is open or a request is running:
-  /// then it waits for [_refreshIfDue], so nothing typed is lost.
+  /// Loads what a sync brought, or leaves it to [_refreshIfDue] while that
+  /// would lose something typed or replace data a request works on.
   void _onSynced() {
     _refreshDue = true;
     _refreshIfDue();
@@ -434,8 +453,24 @@ class _MatrixPageState extends State<MatrixPage> {
 
   /// Call after closing a form and after a request has ended.
   void _refreshIfDue() {
-    if (mounted && _refreshDue && _form == null && !_busy) {
+    if (!mounted || !_refreshDue || _busy || _holds > 0) {
+      return;
+    }
+    final data = _data;
+    if (_form == null || (data != null && _untouchedFirstDraw(data))) {
       _retry();
+    }
+  }
+
+  /// Runs [step] on the shown data: what a sync brings meanwhile shows after
+  /// it, so the answer to a request never replaces newer data.
+  Future<void> _holding(Future<void> Function() step) async {
+    _holds++;
+    try {
+      await step();
+    } finally {
+      _holds--;
+      _refreshIfDue();
     }
   }
 
@@ -504,7 +539,10 @@ class _MatrixPageState extends State<MatrixPage> {
     }
   }
 
-  Future<void> _draw({bool confirmed = false}) async {
+  Future<void> _draw({bool confirmed = false}) =>
+      _holding(() => _confirmAndSend(confirmed: confirmed));
+
+  Future<void> _confirmAndSend({required bool confirmed}) async {
     final data = _data!;
     final form = _form!;
     if (_busy) {
@@ -562,7 +600,7 @@ class _MatrixPageState extends State<MatrixPage> {
         removed: tasks?.removed ?? const {},
       );
     }
-    if (!accepted || !mounted) {
+    if (!accepted || !mounted || _form == null) {
       return;
     }
     await _send(data, check);
@@ -596,6 +634,7 @@ class _MatrixPageState extends State<MatrixPage> {
         ),
       );
     }
+    _refreshIfDue();
   }
 
   /// Stores the form's [tasks] when they changed, and shows why when that
@@ -932,8 +971,6 @@ class _MatrixPageState extends State<MatrixPage> {
       );
       if (_fromWizard && intent == null) {
         context.go(contestWorkspacePath(widget.contestId));
-      } else {
-        _refreshIfDue();
       }
     } on ApiNetworkError {
       _unwatch();
@@ -991,7 +1028,10 @@ class _MatrixPageState extends State<MatrixPage> {
 
   /// Moves the pilot of [assignmentId]: reads the scores (which groups have
   /// them, which are locked), asks where to, and sends the move.
-  Future<void> _movePilot(Id assignmentId) async {
+  Future<void> _movePilot(Id assignmentId) =>
+      _holding(() => _chooseAndMove(assignmentId));
+
+  Future<void> _chooseAndMove(Id assignmentId) async {
     final data = _data;
     final client = apiClientOf(context);
     if (data == null || client == null || _busy) {

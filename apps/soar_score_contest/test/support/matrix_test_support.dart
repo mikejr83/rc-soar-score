@@ -330,6 +330,9 @@ class MatrixServer {
   /// answered 201 with the matrix after it, unless [moveStatus] says
   /// otherwise (then with [moveCode] and [moveError]).
   final List<Map<String, dynamic>> moves = [];
+
+  /// While set, a move is stored and then waits here before it is answered.
+  Completer<void>? holdMove;
   int moveStatus = 201;
   String moveCode = 'lane_taken';
   String moveError = 'lane 1 of group 2 is taken by another pilot';
@@ -475,7 +478,9 @@ class MatrixServer {
         }, moveStatus);
       }
       matrix = _moved(matrix!, Id.parse(move.group(1)!), body);
-      return _json(matrix!.toJson(), 201);
+      final answer = _json(matrix!.toJson(), 201);
+      await holdMove?.future;
+      return answer;
     }
     if (request.method == 'GET' && path.endsWith('/scores')) {
       if (scoresStatus != 200) {

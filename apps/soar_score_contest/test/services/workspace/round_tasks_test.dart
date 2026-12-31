@@ -135,6 +135,28 @@ void main() {
       expect(step.secondary!.round, 1);
     });
 
+    test('opens scoring at a round with a task when no score is left', () {
+      final step = stepAt(
+        _facts(
+          const {2: 'A10'},
+          state: LifecycleState.running,
+          matrix: drawnMatrix(),
+        ),
+      );
+      expect(step.title, 'Round 1 needs a task');
+      expect(step.secondary!.label, 'Open Scoring at round 2, group A');
+      expect(step.secondary!.round, 2);
+      expect(step.secondary!.group, 1);
+    });
+
+    test('does not open scoring when no round has a task', () {
+      final step = stepAt(
+        _facts(const {}, state: LifecycleState.running, matrix: drawnMatrix()),
+      );
+      expect(step.kind, NextStepKind.chooseTasks);
+      expect(step.secondary, isNull);
+    });
+
     test('ignores a round that already has a score', () {
       final step = stepAt(
         _facts(

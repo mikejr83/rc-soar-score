@@ -17352,28 +17352,6 @@
       }
     }
   },
-  "configTasksBeyondTitle": "Solo i round da 1 a {max} possono avere un compito",
-  "@configTasksBeyondTitle": {
-    "description": "Title of an error on the Configuration page when F3K tasks are stored for later rounds.",
-    "placeholders": {
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "configTasksBeyondText": "{count, plural, =1{1 compito è salvato per un round successivo. Finché non viene rimosso, nessun’altra modifica a questa configurazione può essere salvata.} other{{count} compiti sono salvati per round successivi. Finché non vengono rimossi, nessun’altra modifica a questa configurazione può essere salvata.}}",
-  "@configTasksBeyondText": {
-    "description": "Body of that error; a button removes the tasks.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "configTasksBeyondRemove": "Rimuovi",
-  "@configTasksBeyondRemove": {
-    "description": "Button that removes the tasks of rounds that can’t have one."
-  },
   "matrixTasksRoundsFull": "Questa gara ha già {max} round, il massimo possibile.",
   "@matrixTasksRoundsFull": {
     "description": "Error in the Add rounds form of an F3K contest.",

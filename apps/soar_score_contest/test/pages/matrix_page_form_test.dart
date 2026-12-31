@@ -41,6 +41,16 @@ Future<void> _confirm(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Tells the page that sync number [revision] brought changes.
+void _synced(FakeAppSync sync, int revision) => sync.state = AppSyncState(
+  scopes: {
+    ContestScopeKey(contestId): SyncScopeSummary(dataRevision: revision),
+  },
+);
+
+String? _text(WidgetTester tester, Finder field) =>
+    tester.widget<TextField>(field).controller?.text;
+
 void main() {
   testWidgets('prefills groups and rounds from the wizard it was created in', (
     tester,
@@ -155,6 +165,96 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Back-to-back flights is now'), findsOneWidget);
+  });
+
+  group('a sync behind the first-draw form', () {
+    testWidgets('shows a matrix drawn elsewhere when nothing was typed', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = _server();
+      await pumpMatrixPage(tester, server, sync: sync);
+      server.matrix = drawnMatrix();
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the first matrix'), findsNothing);
+      expect(find.text('Round 1'), findsOneWidget);
+    });
+
+    testWidgets('shows it over the values from the wizard as well', (
+      tester,
+    ) async {
+      final drafts = ContestDraftStore();
+      drafts.drawSuggestions[contestId] = const DrawSettings(
+        groups: '2',
+        rounds: '5',
+      );
+      final sync = FakeAppSync();
+      final server = _server();
+      await pumpMatrixPage(tester, server, sync: sync, drafts: drafts);
+      server.matrix = drawnMatrix();
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(find.text('Round 1'), findsOneWidget);
+    });
+
+    testWidgets('waits while something is typed, until it is undone', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = _server();
+      await pumpMatrixPage(tester, server, sync: sync);
+      await _fill(tester, rounds: '3', groups: '');
+      server.matrix = drawnMatrix();
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the first matrix'), findsOneWidget);
+      expect(_text(tester, _rounds), '3');
+
+      await tester.enterText(_rounds, '');
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the first matrix'), findsNothing);
+      expect(find.text('Round 1'), findsOneWidget);
+    });
+
+    testWidgets('fills an untouched form in again', (tester) async {
+      MatrixServer seeded(int rounds) => MatrixServer(
+        configuration: matrixConfiguration({
+          'draw_mode': 'SeededManOnMan',
+          'preliminary_rounds': rounds,
+        }),
+      );
+      final sync = FakeAppSync();
+      final server = seeded(3);
+      await pumpMatrixPage(tester, server, sync: sync);
+      expect(_text(tester, _rounds), '3');
+      server.configuration = seeded(4).configuration;
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(_text(tester, _rounds), '4');
+    });
+
+    testWidgets('waits while the draw is being confirmed', (tester) async {
+      final drafts = ContestDraftStore();
+      drafts.drawSuggestions[contestId] = const DrawSettings(
+        groups: '2',
+        rounds: '5',
+      );
+      final sync = FakeAppSync();
+      final server = _server();
+      await pumpMatrixPage(tester, server, sync: sync, drafts: drafts);
+      await _confirm(tester);
+      server.matrix = drawnMatrix();
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the matrix?'), findsOneWidget);
+      expect(find.text('Round 1'), findsNothing);
+
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(server.draws, isEmpty);
+      expect(find.text('Round 1'), findsOneWidget);
+    });
   });
 
   testWidgets('cancelling the confirmation draws nothing', (tester) async {

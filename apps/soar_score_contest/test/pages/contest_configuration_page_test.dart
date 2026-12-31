@@ -800,35 +800,6 @@ void main() {
       expect(find.text('Ready to draw'), findsOneWidget);
     });
 
-    testWidgets('offers to remove tasks of rounds that cannot have one', (
-      tester,
-    ) async {
-      final f3k = server({1: 'A10', 2: 'G', 900000000: 'D'});
-      await _pump(tester, f3k);
-      expect(inSummary(_l10n.configTasksBeyondTitle(50)), findsOneWidget);
-      expect(inSummary('1 task is stored for a later round'), findsOneWidget);
-
-      // An unsaved change is neither saved nor lost.
-      await _segment(tester, SettingKeys.roundingMode, 'Truncate');
-      final remove = find.byKey(
-        const ValueKey('config-tasks-beyond-remove'),
-        skipOffstage: false,
-      );
-      await tester.ensureVisible(remove);
-      await tester.pumpAndSettle();
-      await tester.tap(remove);
-      await tester.pumpAndSettle();
-
-      final core = (f3k.saved!['config'] as Map)['core'] as Map;
-      expect(core['round_tasks'], [
-        {'round': 1, 'task': 'A10'},
-        {'round': 2, 'task': 'G'},
-      ]);
-      expect(core['rounding_mode'], isNot('Truncate'));
-      expect(remove, findsNothing);
-      expect(_saveButton, findsOneWidget);
-    });
-
     testWidgets('says when no task is chosen', (tester) async {
       await _pump(tester, server({}));
       expect(inSummary('No tasks chosen yet'), findsOneWidget);

@@ -1401,28 +1401,6 @@
     "description": "Detail under Open scoring access."
   },
   "configSummaryOnly": "Solo riepilogo",
-  "@configTasksBeyondRemove": {
-    "description": "Button that removes the tasks of rounds that can’t have one."
-  },
-  "configTasksBeyondRemove": "Rimuovi",
-  "configTasksBeyondText": "{count, plural, =1{1 compito è salvato per un round successivo. Finché non viene rimosso, nessun’altra modifica a questa configurazione può essere salvata.} other{{count} compiti sono salvati per round successivi. Finché non vengono rimossi, nessun’altra modifica a questa configurazione può essere salvata.}}",
-  "@configTasksBeyondText": {
-    "description": "Body of that error; a button removes the tasks.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@configTasksBeyondTitle": {
-    "description": "Title of an error on the Configuration page when F3K tasks are stored for later rounds.",
-    "placeholders": {
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "configTasksBeyondTitle": "Solo i round da 1 a {max} possono avere un compito",
   "@configSummaryOnly": {
     "description": "Chip on the participants section: the list is a summary."
   },

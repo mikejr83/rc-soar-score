@@ -110,29 +110,6 @@ class ConfigurationData {
     return {for (var round = 1; round <= last; round++) round: tasks[round]};
   }
 
-  /// How many tasks are stored for rounds after the last one that can have a
-  /// task. The service refuses every save that still holds them.
-  int get tasksBeyondLimit => usesTasks
-      ? configuration!.config.coreOptions.roundTasks
-            .where((entry) => entry.round > f3kMaximumRounds)
-            .length
-      : 0;
-
-  /// The saved configuration without those tasks.
-  ContestConfig get configWithinTaskLimit {
-    final config = configuration!.config;
-    return ContestConfig(
-      core: {
-        ...config.core,
-        'round_tasks': [
-          for (final entry in config.coreOptions.roundTasks)
-            if (entry.round <= f3kMaximumRounds) entry.toJson(),
-        ],
-      },
-      discipline: config.discipline,
-    );
-  }
-
   LandingTableView? landingTable(Id? id) {
     for (final view in landingTables) {
       if (view.table.id == id) {

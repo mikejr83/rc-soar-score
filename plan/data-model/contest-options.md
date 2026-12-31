@@ -68,7 +68,7 @@ _Design: [ADR 0009](../../docs/adr/0009-f3k-tasks-and-attempts.md)._
 ]
 ```
 
-- `round` is the round number, from 1 to 50, and appears once. The service refuses a task for a later round, online and from a synced installation. The Configuration page offers to remove such a task when it is already stored. The list is stored in round order. It may have gaps, and may name rounds that are not drawn yet.
+- `round` is the round number, from 1 to 50, and appears once. The service refuses a task for a later round, online and from a synced installation. The list is stored in round order. It may have gaps, and may name rounds that are not drawn yet.
 - `task` is a code from the profile's [task catalogue](examples/disciplines/f3k.md#task-catalogue).
 - A round without an entry has no task and cannot take scores.
 - The entry of a round is fixed while any flight credited to that round has an accepted score, including a participant's submission that is not official yet. Discarding every score of the round releases it. Entries of other rounds stay editable until the contest is completed.

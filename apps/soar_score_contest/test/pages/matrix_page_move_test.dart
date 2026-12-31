@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/services/sync/app_sync_state.dart';
+import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../support/fake_app_sync.dart';
 import '../support/matrix_move_support.dart';
 import '../support/matrix_test_support.dart';
 
@@ -48,6 +53,36 @@ void main() {
       expect(find.text('Moved'), findsOneWidget);
       expect(find.text('Moves'), findsOneWidget);
       expect(find.text('Round 2: Lane swap for the sun'), findsOneWidget);
+    });
+
+    testWidgets('its answer does not replace what a sync brought meanwhile', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = moveServer()..holdMove = Completer<void>();
+      await pumpMatrixPage(tester, server, sync: sync);
+      await openMove(tester, 'Ann Lee', 1);
+      await tapAndSettle(tester, keyOf('move-group-B'));
+      await enterReason(tester, 'Lane swap for the sun');
+      await tester.ensureVisible(keyOf('move-confirm'));
+      await tester.tap(keyOf('move-confirm'));
+      await tester.pump();
+      expect(server.moves, hasLength(1));
+
+      // Another device cancels round 2 before the answer arrives.
+      server.matrix = drawnMatrix(round2Status: RoundStatus.cancelled);
+      sync.state = AppSyncState(
+        scopes: {
+          ContestScopeKey(contestId): const SyncScopeSummary(dataRevision: 1),
+        },
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      server.holdMove!.complete();
+      await settle(tester);
+
+      expect(find.text('Ann Lee moved.'), findsOneWidget);
+      expect(tileOf('Ann Lee', 1), findsOneWidget);
+      expect(tileOf('Ann Lee', 2), findsNothing);
     });
 
     testWidgets('a reason is required and the dialog stays', (tester) async {

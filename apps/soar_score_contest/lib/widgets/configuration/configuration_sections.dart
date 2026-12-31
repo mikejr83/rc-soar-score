@@ -35,7 +35,6 @@ class ConfigurationSections extends StatelessWidget {
     required this.onOpenLandings,
     required this.onOpenParticipants,
     required this.onGoToMatrix,
-    required this.onRemoveTasksBeyondLimit,
     required this.onOpenWorkspace,
   });
 
@@ -57,7 +56,6 @@ class ConfigurationSections extends StatelessWidget {
   final VoidCallback onOpenLandings;
   final VoidCallback onOpenParticipants;
   final VoidCallback onGoToMatrix;
-  final VoidCallback onRemoveTasksBeyondLimit;
   final VoidCallback onOpenWorkspace;
 
   @override
@@ -111,11 +109,7 @@ class ConfigurationSections extends StatelessWidget {
               onChanged: onChanged,
             ),
         if (id == SectionId.draw && data.usesTasks)
-          RoundTasksSummary(
-            data: data,
-            onGoToMatrix: onGoToMatrix,
-            onRemoveBeyondLimit: onRemoveTasksBeyondLimit,
-          ),
+          RoundTasksSummary(data: data, onGoToMatrix: onGoToMatrix),
         if (id == SectionId.draw && inlineReadiness)
           MatrixReadinessPanel(
             inline: true,

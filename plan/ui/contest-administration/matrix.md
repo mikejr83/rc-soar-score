@@ -8,6 +8,8 @@ The director can inspect the fairness summary, add future rounds, redraw permitt
 
 For seeded man-on-man, the view shows preliminary rounds, whether scores are complete and validated, and whether the next seeded round can be drawn. A draw operation shows the target rounds, configuration revision, matrix revision, and warning before confirmation. The result displays success, rejected constraints, or a recoverable failure without losing the prior matrix.
 
+When a sync brings changes, the page shows them without being reopened. It waits while an Add rounds or Redraw form is open, while something in the first-draw form has been changed, and while a draw, a pilot move or a task change is under way, and shows them right after. A first-draw form that nobody has changed does not hold them back.
+
 ## Round tasks (F3K only)
 
 This page is where the director changes the task of a round after the wizard. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md). Tasks are saved in the contest configuration by round number, apart from the draw.

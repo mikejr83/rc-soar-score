@@ -1240,26 +1240,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get configSummaryOnly => 'Solo resumen';
 
   @override
-  String get configTasksBeyondRemove => 'Eliminar';
-
-  @override
-  String configTasksBeyondText(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Hay $count tareas guardadas para rondas posteriores. Hasta que se eliminen, no se puede guardar ningún otro cambio en esta configuración.',
-      one: 'Hay 1 tarea guardada para una ronda posterior. Hasta que se elimine, no se puede guardar ningún otro cambio en esta configuración.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String configTasksBeyondTitle(int max) {
-    return 'Solo las rondas 1 a $max pueden tener una tarea';
-  }
-
-  @override
   String get configTasksChange => 'Cambiar en la página Matriz';
 
   @override

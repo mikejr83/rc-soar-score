@@ -19,7 +19,7 @@ Every round of an F3K contest needs a task, chosen in the wizard or on the Matri
 **Next step.** `Choose tasks` comes after the configuration and at least two pilots, and before `Draw the matrix`. It shows when no task is chosen or a round before the last one has none, and it opens the Matrix page. `Draw the matrix` mentions the tasks ("6 rounds, all with a task."). On a drawn matrix, the card names the rounds that have neither a task nor a score ("Round 5 needs a task"):
 
 - Redrawing after a configuration change comes first.
-- While the contest is running, the card also has a button to continue scoring, because the other rounds can still be scored.
+- While the contest is running, the card also has a button to continue scoring, because the other rounds can still be scored. It opens where the last score was entered or, with no scores, the first round that has a task. It is left out when no round has one.
 - The suggestion to complete a contest after 48 hours without scores comes first. If the director dismisses it, the missing task shows again.
 - When administration is locked, the step becomes `Unlock administration`, as for the other steps.
 

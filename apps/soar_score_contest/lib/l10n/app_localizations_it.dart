@@ -1238,26 +1238,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get configSummaryOnly => 'Solo riepilogo';
 
   @override
-  String get configTasksBeyondRemove => 'Rimuovi';
-
-  @override
-  String configTasksBeyondText(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count compiti sono salvati per round successivi. Finché non vengono rimossi, nessun’altra modifica a questa configurazione può essere salvata.',
-      one: '1 compito è salvato per un round successivo. Finché non viene rimosso, nessun’altra modifica a questa configurazione può essere salvata.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String configTasksBeyondTitle(int max) {
-    return 'Solo i round da 1 a $max possono avere un compito';
-  }
-
-  @override
   String get configTasksChange => 'Modifica nella pagina Matrice';
 
   @override
