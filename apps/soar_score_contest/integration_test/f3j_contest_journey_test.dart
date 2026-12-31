@@ -340,22 +340,7 @@ Future<void> _enterF3JFlight(
   final id = row.id.value;
   final name = row.pilot.name;
   Finder timeField() => fieldWithKey('score-time-$id');
-  // Saving one row opens the next a moment later, but a tap on a row that is
-  // already open closes it, so look and open again.
-  for (var attempt = 0; attempt < 3; attempt++) {
-    await tester.pump(const Duration(milliseconds: 500));
-    if (timeField().evaluate().isNotEmpty) {
-      break;
-    }
-    if (_key('score-row-$id').evaluate().isEmpty) {
-      await rowOf(tester, name);
-    }
-    await tapVisible(tester, _key('score-row-$id'));
-  }
-  if (timeField().evaluate().isEmpty) {
-    fail('Could not open the row of $name ($id).');
-  }
-  await pumpUntilFound(tester, timeField());
+  await openScoringRow(tester, row);
   await tapVisible(tester, timeField());
   await enterIn(tester, timeField(), time);
   if (late) {
