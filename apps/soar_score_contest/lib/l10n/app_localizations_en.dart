@@ -12,6 +12,11 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String sheetTargetTime(String time) {
+    return 'Target Time $time';
+  }
+
+  @override
   String get aboutHeading => 'About';
 
   @override

@@ -31,7 +31,7 @@ F3L and F5L follow [f3l.md](disciplines/f3l.md) and [f5l.md](disciplines/f5l.md)
 
 ### Round tasks
 
-_Planned with F3K._ When the discipline flies a different task in each round, the director chooses the task of each round. This can be done during setup, after the draw, or between rounds, and a round's task can change until its first score is entered. A round without a task cannot be scored. The rules and warnings are in [f3k.md](disciplines/f3k.md#choosing-and-changing-tasks).
+_Planned with F3K._ When the discipline flies a different task in each round, the director chooses the task of each round. This is done in the New Contest wizard, and later on the Matrix page. Every round needs a task before the matrix is drawn, and a round's task can change until its first score is entered. A round without a task cannot be scored. The rules and warnings are in [f3k.md](disciplines/f3k.md#choosing-and-changing-tasks).
 
 ### Competitors and Pilots
 
@@ -63,7 +63,7 @@ Non-flier participants can be added or removed from the team at any point. These
 
 The contest director will need to make a determination on how pilots will compete against each other. This is done by specifying options to draw pilots into groups for the number of rounds in the competition.
 
-There is are two modes for the draw that can be selected, "man on man" or "seeded man on man". The "man on man" mode is the default and is used to maximize the number of different pilots that a pilot will fly against. The seeded option uses a new draw after every round. It places pilots with similar progressive scores into groups.
+There is are two modes for the draw that can be selected, "man on man" or "seeded man on man". The "man on man" mode is the default and is used to maximize the number of different pilots that a pilot will fly against. The seeded option uses a new draw after every round. It places pilots with similar progressive scores into groups. F3K is always man on man, and the seeded option is not offered for it.
 
 The number of groups per round is required. This is a positive integer number. When the contest director adjusts this number the application will display the number of pilots in which will be allocated to the group. The total number of pilots in the contest may not be split evenly across all groups within the round. Thus, the minimum and maximum number of pilots in a group are shown. The number of groups per round may be influenced by other settings. The minimum number of groups per round will be the maximum number of pilots in a team if team protection is enabled.
 

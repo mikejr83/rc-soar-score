@@ -26,12 +26,14 @@ class ScoringSheetTableView extends StatelessWidget {
     super.key,
     required this.page,
     required this.workingTime,
+    this.targetTime,
     required this.label,
     this.prefilled = false,
   });
 
   final ScoringSheetPage page;
-  final String workingTime;
+  final String? workingTime;
+  final String? targetTime;
 
   /// Names the table for a screen reader ("Page 2").
   final String label;
@@ -202,7 +204,7 @@ class ScoringSheetTableView extends StatelessWidget {
               TextSpan(
                 text:
                     '${row.continued ? l10n.sheetContinued : ''} · '
-                    '${l10n.sheetWorkingTime(workingTime)}',
+                    '${_times(l10n)}',
                 style: const TextStyle(fontWeight: FontWeight.w400),
               ),
             ],
@@ -212,6 +214,12 @@ class ScoringSheetTableView extends StatelessWidget {
       ),
     ),
   );
+
+  /// "Working Time 9:00 - Target Time 6:00", or the one the discipline has.
+  String _times(AppLocalizations l10n) => [
+    if (workingTime case final time?) l10n.sheetWorkingTime(time),
+    if (targetTime case final time?) l10n.sheetTargetTime(time),
+  ].join(' - ');
 
   Widget _group(AppLocalizations l10n, ScoringSheetGroupRow row) => Semantics(
     header: true,

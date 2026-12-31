@@ -12,6 +12,11 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String sheetTargetTime(String time) {
+    return 'Tempo obiettivo $time';
+  }
+
+  @override
   String get aboutHeading => 'Informazioni';
 
   @override

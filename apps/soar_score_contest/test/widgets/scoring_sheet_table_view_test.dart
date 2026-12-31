@@ -1,6 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/services/reports/report_pilot.dart';
 import 'package:soar_score_contest/services/reports/scoring_sheet/scoring_sheet_columns.dart';
 import 'package:soar_score_contest/services/reports/scoring_sheet/scoring_sheet_data.dart';
@@ -53,6 +54,49 @@ Future<void> _pump(
 }
 
 void main() {
+  for (final (working, target, heading) in [
+    ('10:00', null, 'Working Time 10:00'),
+    (null, '10:00', 'Target Time 10:00'),
+    ('9:00', '6:00', 'Working Time 9:00 - Target Time 6:00'),
+  ]) {
+    testWidgets('a round row reads "$heading"', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ScoringSheetTableView(
+                page: ScoringSheetPage(
+                  items: const [ScoringSheetRoundRow(ordinal: 1)],
+                  strip: ScoringSheetColumns.plan(
+                    ScoringSheetColumns.forContest(
+                      discipline: 'F5J',
+                      lanes: true,
+                      restart: true,
+                      options: sheetOptions(),
+                    ),
+                    letterLandscapeBody.width,
+                  ).first,
+                  band: 1,
+                  stripIndex: 0,
+                ),
+                workingTime: working,
+                targetTime: target,
+                label: 'Page 1',
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        find.textContaining('Round 1 · $heading', findRichText: true),
+        findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('a very long name stays whole inside its cell', (tester) async {
     tester.view.physicalSize = const Size(1280, 400);
     tester.view.devicePixelRatio = 1;
