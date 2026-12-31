@@ -258,6 +258,23 @@ void _tests(Backend backend) {
         final proposed = await propose();
         expect(proposed.reFlight.requestedGroupSize, 7);
       });
+
+      test('above the maximum still asks for another discipline', () async {
+        await draw(prefix: 'uneven-round');
+        // Three groups, one of them empty: the usual group of 4 is now more
+        // than the round allows.
+        await inst.db.customUpdate(
+          'UPDATE rounds SET group_count = 3 WHERE ordinal = 1',
+        );
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 4);
+        expect(context.maximumSize, 3);
+
+        await expectRefused(propose(), 'size_exceeds_maximum');
+        final proposed = await propose(confirm: true);
+        expect(proposed.reFlight.requestedGroupSize, 4);
+        expect(proposed.reFlight.sizeExceptionConfirmed, isTrue);
+      });
     });
 
     group('created in one step', () {

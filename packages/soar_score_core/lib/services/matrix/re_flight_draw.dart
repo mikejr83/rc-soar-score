@@ -144,7 +144,8 @@ extension ReFlightRandomDraw on ReFlightService {
   /// from the pool of the pilots of the round. Returns the draw.
   ///
   /// The group size [requestedGroupSize] defaults to the median group size of
-  /// the round (at least the number of claimants). More than the achievable
+  /// the round, or for F3K to 4 or the achievable maximum when that is smaller
+  /// (at least the number of claimants). More than the achievable
   /// maximum, the largest group the contest allows, needs
   /// [sizeExceptionConfirmed]. [seed] makes the draw reproducible; a fresh
   /// one is made when it is null. [deviationAcknowledged] records that the
@@ -207,14 +208,14 @@ extension ReFlightRandomDraw on ReFlightService {
     await _requireClaimants(context, round, sources);
     await _requireNoPendingDraw(context, awardedParticipationIds);
 
-    final recommended = _recommendedSize(
-      round,
-      live,
-      fixed: context.fixedReFlightSize,
-    );
+    final fixed = context.fixedReFlightSize;
+    final recommended = _recommendedSize(round, live, fixed: fixed);
     final maximum = _rules.groupCapacity(round, rows);
-    final size =
-        requestedGroupSize ?? max(min(recommended, maximum), sources.length);
+    // Only a size from the rules is lowered to what the round allows. The
+    // median of an uneven round can be above it too, but the director confirms
+    // that one.
+    final usual = fixed == null ? recommended : min(fixed, maximum);
+    final size = requestedGroupSize ?? max(usual, sources.length);
     _requireSize(size, claimants: sources.length);
     if (size > maximum && !sizeExceptionConfirmed) {
       throw ContestStateError(
