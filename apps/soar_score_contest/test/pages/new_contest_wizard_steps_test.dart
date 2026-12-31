@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/semantics.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/new_contest/scoring_settings.dart';
 import 'package:soar_score_contest/services/participants/participant_option.dart';
@@ -347,6 +348,24 @@ void main() {
     await tester.tap(find.text(l10n.commonClose));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('the discipline card exposes its info button as its own '
+      'semantics node', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpWizard(tester, respond: emptyApi);
+    await fillDetails(tester);
+    await next(tester);
+
+    final info = tester.getSemantics(
+      find.byKey(ValueKey('discipline-info-F5J')),
+    );
+    expect(info.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+
+    // The card node keeps its consolidated selection semantics.
+    final card = tester.getSemantics(find.byKey(ValueKey('discipline-F5J')));
+    expect(card.label, contains('F5J'));
+    handle.dispose();
   });
 
   testWidgets('narrow windows show the dot stepper and reflow the fields', (

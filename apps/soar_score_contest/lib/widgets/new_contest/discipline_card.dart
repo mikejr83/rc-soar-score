@@ -38,7 +38,6 @@ class DisciplineCard extends StatelessWidget {
         : '${discipline.name}, '
               '${AppLocalizations.of(context).wizardDisciplineUnsupported}. '
               '${discipline.task}',
-    excludeSemantics: true,
     child: lift
         ? Stack(
             children: [
@@ -86,10 +85,12 @@ class DisciplineCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      discipline.name,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: foreground,
+                    child: ExcludeSemantics(
+                      child: Text(
+                        discipline.name,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: foreground,
+                        ),
                       ),
                     ),
                   ),
@@ -114,18 +115,22 @@ class DisciplineCard extends StatelessWidget {
                     ),
                   const SizedBox(width: 4),
                   if (selected)
-                    _Badge(
-                      icon: Icons.check,
-                      label: l10n.wizardSelected,
-                      background: scheme.primaryContainer,
-                      foreground: scheme.onPrimaryContainer,
+                    ExcludeSemantics(
+                      child: _Badge(
+                        icon: Icons.check,
+                        label: l10n.wizardSelected,
+                        background: scheme.primaryContainer,
+                        foreground: scheme.onPrimaryContainer,
+                      ),
                     )
                   else if (!supported)
-                    _Badge(
-                      icon: Icons.block,
-                      label: l10n.wizardDisciplineUnsupported,
-                      background: scheme.surfaceContainerHighest,
-                      foreground: scheme.onSurfaceVariant,
+                    ExcludeSemantics(
+                      child: _Badge(
+                        icon: Icons.block,
+                        label: l10n.wizardDisciplineUnsupported,
+                        background: scheme.surfaceContainerHighest,
+                        foreground: scheme.onSurfaceVariant,
+                      ),
                     ),
                   const SizedBox(width: 8),
                   Icon(
@@ -141,61 +146,70 @@ class DisciplineCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Text(discipline.task, style: body?.copyWith(color: secondary)),
+              ExcludeSemantics(
+                child: Text(
+                  discipline.task,
+                  style: body?.copyWith(color: secondary),
+                ),
+              ),
               if (supported) ...[
                 const SizedBox(height: 12),
-                Table(
-                  columnWidths: const {
-                    0: IntrinsicColumnWidth(),
-                    1: FlexColumnWidth(),
-                  },
-                  children: [
-                    for (final (label, value) in [
-                      (l10n.wizardTimeLabel, discipline.time!),
-                      (l10n.wizardLandingLabel, discipline.landing!),
-                    ])
-                      TableRow(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              right: 16,
-                              bottom: 4,
-                            ),
-                            child: Text(
-                              label,
-                              style: body?.copyWith(
-                                color: scheme.onSurfaceVariant,
+                ExcludeSemantics(
+                  child: Table(
+                    columnWidths: const {
+                      0: IntrinsicColumnWidth(),
+                      1: FlexColumnWidth(),
+                    },
+                    children: [
+                      for (final (label, value) in [
+                        (l10n.wizardTimeLabel, discipline.time!),
+                        (l10n.wizardLandingLabel, discipline.landing!),
+                      ])
+                        TableRow(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                right: 16,
+                                bottom: 4,
+                              ),
+                              child: Text(
+                                label,
+                                style: body?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
                               ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 4),
-                            child: Text(value, style: body),
-                          ),
-                        ],
-                      ),
-                  ],
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Text(value, style: body),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Divider(height: 1, color: scheme.outlineVariant),
                 const SizedBox(height: 10),
                 for (final rule in discipline.rules)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Icon(
-                            Icons.rule,
-                            size: 16,
-                            color: scheme.onSurfaceVariant,
+                  ExcludeSemantics(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Icon(
+                              Icons.rule,
+                              size: 16,
+                              color: scheme.onSurfaceVariant,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(rule, style: body)),
-                      ],
+                          const SizedBox(width: 8),
+                          Expanded(child: Text(rule, style: body)),
+                        ],
+                      ),
                     ),
                   ),
               ],
