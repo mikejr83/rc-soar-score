@@ -9,6 +9,7 @@ class RoundTaskFacts extends Equatable {
     required this.drawn,
     required this.rounds,
     required this.missing,
+    required this.withTask,
   });
 
   /// The facts for [data], or `null` when its rounds have no tasks.
@@ -25,6 +26,11 @@ class RoundTaskFacts extends Equatable {
         drawn: true,
         rounds: data.matrix.rounds.where((round) => round.isCurrent).length,
         missing: data.drawnRoundsWithoutTask,
+        withTask: [
+          for (final round in data.matrix.rounds)
+            if (round.isCurrent && data.tasks[round.ordinal] != null)
+              round.ordinal,
+        ]..sort(),
       );
     }
     final tasks = data.tasks;
@@ -35,6 +41,10 @@ class RoundTaskFacts extends Equatable {
       missing: [
         for (var round = 1; round <= rounds; round++)
           if (tasks[round] == null) round,
+      ],
+      withTask: [
+        for (var round = 1; round <= rounds; round++)
+          if (tasks[round] != null) round,
       ],
     );
   }
@@ -49,10 +59,14 @@ class RoundTaskFacts extends Equatable {
   /// The rounds that still need a task.
   final List<int> missing;
 
+  /// The rounds that have a task, so can take scores once drawn. A round with
+  /// a score but no task is in neither list.
+  final List<int> withTask;
+
   /// Whether nothing needs a task. A drawn matrix may have no rounds left,
   /// when all of them are cancelled.
   bool get complete => missing.isEmpty && (drawn || rounds > 0);
 
   @override
-  List<Object?> get props => [drawn, rounds, missing];
+  List<Object?> get props => [drawn, rounds, missing, withTask];
 }

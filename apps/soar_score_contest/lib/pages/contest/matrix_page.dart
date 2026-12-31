@@ -180,7 +180,12 @@ class _MatrixPageState extends State<MatrixPage> {
     super.dispose();
   }
 
-  Future<MatrixPageData> _load() async {
+  /// Loads the data and shows it.
+  ///
+  /// With [synced], what it loads is shown only when the page can still be
+  /// replaced and shows the same data as when the load began. Otherwise the
+  /// page loads again later.
+  Future<MatrixPageData> _load({bool synced = false}) async {
     final client = apiClientOf(context);
     if (client == null) {
       throw StateError('No API client is available.');
@@ -197,6 +202,7 @@ class _MatrixPageState extends State<MatrixPage> {
     final drawRequested =
         contestDraftStoreOf(context)?.pendingDraws.remove(id) ?? false;
     _refreshDue = false;
+    final shown = _data;
     final MatrixPageData data;
     try {
       data = await MatrixPageData.load(client, id);
@@ -205,6 +211,11 @@ class _MatrixPageState extends State<MatrixPage> {
       rethrow;
     }
     if (!mounted) {
+      return data;
+    }
+    if (synced && (!_replaceable || !identical(_data, shown))) {
+      _refreshDue = true;
+      _refreshIfDue();
       return data;
     }
     _show(data);
@@ -453,13 +464,18 @@ class _MatrixPageState extends State<MatrixPage> {
 
   /// Call after closing a form and after a request has ended.
   void _refreshIfDue() {
-    if (!mounted || !_refreshDue || _busy || _holds > 0) {
-      return;
+    if (mounted && _refreshDue && _replaceable) {
+      _retry(synced: true);
     }
+  }
+
+  /// Whether newer data can be shown without losing something typed or
+  /// replacing data a request works on.
+  bool get _replaceable {
     final data = _data;
-    if (_form == null || (data != null && _untouchedFirstDraw(data))) {
-      _retry();
-    }
+    return !_busy &&
+        _holds == 0 &&
+        (_form == null || (data != null && _untouchedFirstDraw(data)));
   }
 
   /// Runs [step] on the shown data: what a sync brings meanwhile shows after
@@ -474,8 +490,8 @@ class _MatrixPageState extends State<MatrixPage> {
     }
   }
 
-  void _retry() {
-    final loading = _load();
+  void _retry({bool synced = false}) {
+    final loading = _load(synced: synced);
     setState(() {
       _loading = loading;
       _conflict = false;

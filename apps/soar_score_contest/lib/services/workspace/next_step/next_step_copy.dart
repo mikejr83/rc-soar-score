@@ -106,10 +106,12 @@ abstract final class NextStepCopy {
   /// Added to the step's text while it offers to send invitations.
   static const optionalInvitations = 'Sending invitations is optional.';
 
+  static const openScoringBody = 'Open Scoring to continue.';
+
   static String _groupProgress(WorkspaceFacts f) {
     final group = f.currentGroup;
     if (group == null) {
-      return 'Open Scoring to continue.';
+      return openScoringBody;
     }
     return 'Group ${NextStepText.group(group.groupNumber)} has '
         '${group.scored} of ${group.total} scores in.';

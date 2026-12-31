@@ -167,6 +167,44 @@ void main() {
         ),
       );
       expect(step.kind, NextStepKind.continueScoring);
+      // Round 1 can't take scores without a task.
+      expect(step.title, 'Continue scoring: round 2, group A');
+      expect(step.body, 'Open Scoring to continue.');
+      expect(step.primary.round, 2);
+      expect(step.primary.group, 1);
+    });
+
+    test('opens scoring past a scored round that has no task', () {
+      WorkspaceFacts facts(Map<int, String> tasks) {
+        final drawn = drawnMatrix(scored: (1, 0));
+        return _facts(
+          tasks,
+          state: LifecycleState.running,
+          matrix: CurrentMatrix(
+            revision: drawn.revision,
+            rounds: [
+              ...drawn.rounds,
+              Round(
+                id: Id.parse('019c0000-0000-7000-8000-000200000003'),
+                contestId: contestId,
+                matrixRevisionId: drawn.rounds.first.matrixRevisionId,
+                ordinal: 3,
+                groupCount: 2,
+                status: RoundStatus.open,
+              ),
+            ],
+            groups: drawn.groups,
+            assignments: drawn.assignments,
+            progress: drawn.progress,
+          ),
+          scored: {(1, 1): at(0)},
+        );
+      }
+
+      final step = stepAt(facts(const {3: 'A10'}));
+      expect(step.title, 'Round 2 needs a task');
+      expect(step.secondary!.label, 'Open Scoring at round 3, group A');
+      expect(stepAt(facts(const {})).secondary, isNull);
     });
 
     test('ignores a cancelled round', () {

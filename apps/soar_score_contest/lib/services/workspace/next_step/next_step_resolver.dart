@@ -133,20 +133,34 @@ NextStepAction _openScoringAt(int round, int group) => NextStepActions.scoring(
   group: group,
 );
 
-/// Opens scoring while other rounds still need a task: where the last score
-/// was entered, else at the first round that has a task. `null` when no round
-/// can take scores.
-NextStepAction? _scoringMeanwhile(WorkspaceFacts f) {
-  if (f.currentGroup case final group?) {
-    return _openScoringAt(group.roundOrdinal, group.groupNumber);
+/// Where to go on scoring: where the last score was entered, or, when that
+/// round has no task and so can't take scores, the next round that has one.
+/// `null` when no round has a task, or nothing is scored in a contest without
+/// tasks.
+({int round, int group})? _scoringPlace(WorkspaceFacts f) {
+  final current = f.currentGroup;
+  final withTask = f.roundTasks?.withTask;
+  if (current != null &&
+      (withTask == null || withTask.contains(current.roundOrdinal))) {
+    return (round: current.roundOrdinal, group: current.groupNumber);
   }
-  final missing = f.roundTasks!.missing;
-  final ready = [
-    for (final round in f.matrix.rounds)
-      if (round.isCurrent && !missing.contains(round.ordinal)) round.ordinal,
-  ]..sort();
-  return ready.isEmpty ? null : _openScoringAt(ready.first, 1);
+  if (withTask == null || withTask.isEmpty) {
+    return null;
+  }
+  final round = withTask.firstWhere(
+    (round) => round > (current?.roundOrdinal ?? 0),
+    orElse: () => withTask.first,
+  );
+  return (round: round, group: 1);
 }
+
+/// Opens scoring while other rounds still need a task. `null` when no round
+/// can take scores.
+NextStepAction? _scoringMeanwhile(WorkspaceFacts f) =>
+    switch (_scoringPlace(f)) {
+      (:final round, :final group) => _openScoringAt(round, group),
+      null => null,
+    };
 
 NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
   switch (kind) {
@@ -242,12 +256,17 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
         ),
       );
     case NextStepKind.continueScoring:
-      final round = f.currentGroup?.roundOrdinal ?? 1;
-      final group = f.currentGroup?.groupNumber ?? 1;
+      final current = f.currentGroup;
+      final place = _scoringPlace(f);
+      final round = place?.round ?? current?.roundOrdinal ?? 1;
+      final group = place?.group ?? current?.groupNumber ?? 1;
       return NextStep(
         kind: kind,
         title: 'Continue scoring: ${_place(round, group)}',
-        body: NextStepCopy.continueScoringBody(f),
+        // The progress in the text is that of the current group.
+        body: round == current?.roundOrdinal
+            ? NextStepCopy.continueScoringBody(f)
+            : NextStepCopy.openScoringBody,
         primary: _openScoringAt(round, group),
       );
     case NextStepKind.drawNextSeededRound:

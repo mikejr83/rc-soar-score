@@ -8,7 +8,7 @@ The director can inspect the fairness summary, add future rounds, redraw permitt
 
 For seeded man-on-man, the view shows preliminary rounds, whether scores are complete and validated, and whether the next seeded round can be drawn. A draw operation shows the target rounds, configuration revision, matrix revision, and warning before confirmation. The result displays success, rejected constraints, or a recoverable failure without losing the prior matrix.
 
-When a sync brings changes, the page shows them without being reopened. It waits while an Add rounds or Redraw form is open, while something in the first-draw form has been changed, and while a draw, a pilot move or a task change is under way, and shows them right after. A first-draw form that nobody has changed does not hold them back.
+When a sync brings changes, the page shows them without being reopened. It waits while an Add rounds or Redraw form is open, while something in the first-draw form has been changed, and while a draw, a pilot move or a task change is under way, and shows them right after. A first-draw form that nobody has changed does not hold them back. If the director starts one of these while the changes are still loading, the page keeps what it shows and loads them again afterwards.
 
 ## Round tasks (F3K only)
 

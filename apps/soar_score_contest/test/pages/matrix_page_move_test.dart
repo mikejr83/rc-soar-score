@@ -4,11 +4,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/services/sync/app_sync_state.dart';
 import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
+import 'package:soar_score_contest/widgets/matrix/matrix_drawn_view.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/fake_app_sync.dart';
 import '../support/matrix_move_support.dart';
 import '../support/matrix_test_support.dart';
+
+/// The number of the group the page shows [pilot] in for [round].
+int _shownGroup(WidgetTester tester, {required int pilot, required int round}) {
+  final matrix = tester
+      .widget<MatrixDrawnView>(find.byType(MatrixDrawnView))
+      .data
+      .matrix;
+  final shown = matrix.rounds.singleWhere((r) => r.ordinal == round);
+  return matrix.assignments
+      .singleWhere(
+        (a) =>
+            a.contestParticipationId == participationId(pilot) &&
+            a.scheduledRoundId == shown.id &&
+            a.supersededByAssignmentId == null,
+      )
+      .group;
+}
 
 /// Moving a pilot from the matrix page (#263): the flow and when it is off.
 void main() {
@@ -70,7 +88,13 @@ void main() {
       expect(server.moves, hasLength(1));
 
       // Another device cancels round 2 before the answer arrives.
-      server.matrix = drawnMatrix(round2Status: RoundStatus.cancelled);
+      final moved = server.matrix!;
+      server.matrix = CurrentMatrix(
+        revision: moved.revision,
+        rounds: drawnMatrix(round2Status: RoundStatus.cancelled).rounds,
+        groups: moved.groups,
+        assignments: moved.assignments,
+      );
       sync.state = AppSyncState(
         scopes: {
           ContestScopeKey(contestId): const SyncScopeSummary(dataRevision: 1),
@@ -82,7 +106,33 @@ void main() {
 
       expect(find.text('Ann Lee moved.'), findsOneWidget);
       expect(tileOf('Ann Lee', 1), findsOneWidget);
+      expect(_shownGroup(tester, pilot: 1, round: 1), 2);
       expect(tileOf('Ann Lee', 2), findsNothing);
+    });
+
+    testWidgets('a sync read before it does not undo it', (tester) async {
+      final sync = FakeAppSync();
+      final server = moveServer();
+      await pumpMatrixPage(tester, server, sync: sync);
+      final read = server.holdNextMatrixRead = Completer<void>();
+      sync.state = AppSyncState(
+        scopes: {
+          ContestScopeKey(contestId): const SyncScopeSummary(dataRevision: 1),
+        },
+      );
+      await settle(tester);
+      expect(server.holdNextMatrixRead, isNull, reason: 'the read started');
+
+      await openMove(tester, 'Ann Lee', 1);
+      await tapAndSettle(tester, keyOf('move-group-B'));
+      await enterReason(tester, 'Lane swap for the sun');
+      await tapAndSettle(tester, keyOf('move-confirm'));
+      expect(tileOf('Ann Lee', 1), findsOneWidget);
+      expect(_shownGroup(tester, pilot: 1, round: 1), 2);
+      read.complete();
+      await settle(tester);
+      expect(tileOf('Ann Lee', 1), findsOneWidget);
+      expect(_shownGroup(tester, pilot: 1, round: 1), 2);
     });
 
     testWidgets('a reason is required and the dialog stays', (tester) async {

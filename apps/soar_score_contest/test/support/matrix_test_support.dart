@@ -333,6 +333,10 @@ class MatrixServer {
 
   /// While set, a move is stored and then waits here before it is answered.
   Completer<void>? holdMove;
+
+  /// Holds the answer to the next read of the matrix, which still shows the
+  /// matrix as it was when the read arrived. Used once.
+  Completer<void>? holdNextMatrixRead;
   int moveStatus = 201;
   String moveCode = 'lane_taken';
   String moveError = 'lane 1 of group 2 is taken by another pilot';
@@ -610,7 +614,11 @@ class MatrixServer {
       });
     }
     if (path.endsWith('/matrix')) {
-      return _json((matrix ?? CurrentMatrix()).toJson());
+      final answer = _json((matrix ?? CurrentMatrix()).toJson());
+      final hold = holdNextMatrixRead;
+      holdNextMatrixRead = null;
+      await hold?.future;
+      return answer;
     }
     return _json(contest.toJson());
   }

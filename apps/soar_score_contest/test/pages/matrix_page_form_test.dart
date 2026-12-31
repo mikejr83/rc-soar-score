@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/widgets/contest_scope.dart';
@@ -232,6 +234,27 @@ void main() {
       _synced(sync, 1);
       await tester.pumpAndSettle();
       expect(_text(tester, _rounds), '4');
+    });
+
+    testWidgets('keeps what is typed while it is loading', (tester) async {
+      final sync = FakeAppSync();
+      final server = _server();
+      await pumpMatrixPage(tester, server, sync: sync);
+      server.matrix = drawnMatrix();
+      final read = server.holdNextMatrixRead = Completer<void>();
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(server.holdNextMatrixRead, isNull, reason: 'the read started');
+      await tester.enterText(_rounds, '3');
+      read.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the first matrix'), findsOneWidget);
+      expect(_text(tester, _rounds), '3');
+
+      await tester.enterText(_rounds, '');
+      await tester.pumpAndSettle();
+      expect(find.text('Draw the first matrix'), findsNothing);
+      expect(find.text('Round 1'), findsOneWidget);
     });
 
     testWidgets('waits while the draw is being confirmed', (tester) async {
