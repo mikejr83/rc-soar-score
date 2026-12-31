@@ -1787,6 +1787,24 @@ abstract class AppLocalizations {
   /// **'Summary only'**
   String get configSummaryOnly;
 
+  /// Button that removes the tasks of rounds that can’t have one.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get configTasksBeyondRemove;
+
+  /// Body of that error; a button removes the tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task is stored for a later round. Until it is removed, no other change to this configuration can be saved.} other{{count} tasks are stored for later rounds. Until they are removed, no other change to this configuration can be saved.}}'**
+  String configTasksBeyondText(int count);
+
+  /// Title of an error on the Configuration page when F3K tasks are stored for later rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Only rounds 1 to {max} can have a task'**
+  String configTasksBeyondTitle(int max);
+
   /// Link from the read-only list of round tasks to the Matrix page.
   ///
   /// In en, this message translates to:
@@ -7167,6 +7185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From the saved tasks: {count, plural, =1{1 round} other{{count} rounds}}'**
   String matrixTasksRoundsFromTasks(int count);
+
+  /// Error in the Add rounds form of an F3K contest.
+  ///
+  /// In en, this message translates to:
+  /// **'This contest already has {max} rounds, the most it can have.'**
+  String matrixTasksRoundsFull(int max);
 
   /// Button that saves the task of each round without drawing the matrix.
   ///

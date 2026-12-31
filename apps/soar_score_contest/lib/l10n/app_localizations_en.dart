@@ -1231,6 +1231,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configSummaryOnly => 'Summary only';
 
   @override
+  String get configTasksBeyondRemove => 'Remove';
+
+  @override
+  String configTasksBeyondText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tasks are stored for later rounds. Until they are removed, no other change to this configuration can be saved.',
+      one: '1 task is stored for a later round. Until it is removed, no other change to this configuration can be saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configTasksBeyondTitle(int max) {
+    return 'Only rounds 1 to $max can have a task';
+  }
+
+  @override
   String get configTasksChange => 'Change on the Matrix page';
 
   @override
@@ -5023,6 +5043,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 round',
     );
     return 'From the saved tasks: $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'This contest already has $max rounds, the most it can have.';
   }
 
   @override

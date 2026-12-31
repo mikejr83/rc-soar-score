@@ -154,6 +154,10 @@ void _tests(Backend backend) {
         throwsArgumentError,
       );
       expect(
+        saveTasks(harness.serverRepository, {1: 'G', 51: 'H'}),
+        throwsArgumentError,
+      );
+      expect(
         RoundTaskRules.problem(
           core.DisciplineType.f5j,
           core.CoreOptions(
@@ -248,6 +252,36 @@ void _tests(Backend backend) {
       );
       expect(await serverTask(2), 'H');
     });
+
+    test(
+      'cannot send a task for a round after the last possible one',
+      () async {
+        Future<core.MutationOutcome> sendTaskOf(int round) async {
+          final previous = await latest(harness.serverRepository);
+          final out = await harness.exchange(
+            scope,
+            mutations: [
+              harness.save('ContestConfigurationRevision', {
+                ...previous.toJson(),
+                'id': core.Id.create().value,
+                'revision_number': previous.revisionNumber + 1,
+                'config': {
+                  'core': {
+                    ...previous.config.core,
+                    'round_tasks': _tasks({1: 'G', round: 'H'}),
+                  },
+                  'discipline': <String, Object?>{},
+                },
+              }),
+            ],
+          );
+          return out.results.single.outcome;
+        }
+
+        expect(await sendTaskOf(51), core.MutationOutcome.rejected);
+        expect(await sendTaskOf(50), core.MutationOutcome.accepted);
+      },
+    );
 
     test('cannot send a seeded draw', () async {
       final previous = await latest(harness.serverRepository);

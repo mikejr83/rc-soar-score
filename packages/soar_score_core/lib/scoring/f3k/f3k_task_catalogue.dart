@@ -5,6 +5,9 @@ import 'f3k_task.dart';
 /// Fewest pilots in an F3K group (F3K.9.1).
 const int f3kMinimumGroupSize = 5;
 
+/// The most rounds an F3K contest can have tasks for.
+const int f3kMaximumRounds = 50;
+
 /// The recommended size of a new group drawn for a re-flight.
 const int f3kReFlightGroupSize = 4;
 

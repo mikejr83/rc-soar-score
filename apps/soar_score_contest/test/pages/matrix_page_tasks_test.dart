@@ -64,6 +64,13 @@ MatrixServer _drawn(
   matrix: drawnMatrix(scored: scored),
 );
 
+/// Tells the page that sync number [revision] brought changes.
+void _synced(FakeAppSync sync, int revision) => sync.state = AppSyncState(
+  scopes: {
+    ContestScopeKey(contestId): SyncScopeSummary(dataRevision: revision),
+  },
+);
+
 void main() {
   group('the first draw', () {
     testWidgets('starts from the saved tasks and lists them before drawing', (
@@ -335,6 +342,19 @@ void main() {
       );
       expect(find.text(_l10n.matrixTasksNeedRounds), findsOneWidget);
     });
+
+    testWidgets('a stored task far beyond the last round is left out', (
+      tester,
+    ) async {
+      final server = _undrawn({1: 'D', 2: 'F', 900000000: 'G'});
+      await pumpMatrixPage(tester, server);
+      expect(_text(tester, 'draw-rounds'), '2');
+      await _type(tester, 'draw-groups', '1');
+      await _tap(tester, _draw);
+      await _tap(tester, _key('confirm-draw'));
+      expect(server.storedTasks, {1: 'D', 2: 'F'});
+      expect(server.draws, hasLength(1));
+    });
   });
 
   group('add rounds', () {
@@ -357,6 +377,23 @@ void main() {
       await _tap(tester, _key('confirm-rounds'));
       expect(server.storedTasks, {1: 'D', 2: 'F', 3: 'F'});
       expect(server.redraws.single['first_round'], 3);
+    });
+
+    testWidgets('counts the drawn rounds towards the limit of 50', (
+      tester,
+    ) async {
+      await pumpMatrixPage(tester, _drawn({1: 'D', 2: 'F'}));
+      await _tap(tester, _key('add-rounds'));
+      await _type(tester, 'draw-rounds', '49');
+      expect(
+        find.textContaining(_l10n.wizardValidationRoundsMax(48)),
+        findsWidgets,
+      );
+      await _type(tester, 'draw-rounds', '48');
+      expect(
+        find.textContaining(_l10n.wizardValidationRoundsMax(48)),
+        findsNothing,
+      );
     });
 
     testWidgets('going back with new tasks asks first', (tester) async {
@@ -545,6 +582,71 @@ void main() {
       await _tap(tester, _key('change-round-task'));
       await _pick(tester, 'G');
       expect(server.storedTasks, {1: 'G', 2: 'F'});
+    });
+
+    testWidgets('a sync while a task is saved shows once it is saved', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = _drawn({1: 'D', 2: 'F'})..holdSave = Completer<void>();
+      await pumpMatrixPage(tester, server, sync: sync);
+      await _tap(tester, _key('round-task-2'));
+      await _tap(tester, _key('change-round-task'));
+      await _tap(tester, _key('task-option-G'));
+      await tester.tap(_key('use-task'));
+      await tester.pump();
+
+      // Round 1 gets a score on another device while the save is on its way.
+      server.matrix = drawnMatrix(scored: (1, 0));
+      _synced(sync, 1);
+      await tester.pump();
+      server.holdSave!.complete();
+      await tester.pumpAndSettle();
+
+      expect(_inside('round-task-2', _title('G')), findsOneWidget);
+      expect(_key('banner-task-change'), findsOneWidget);
+      await _tap(tester, _key('round-task-1'));
+      expect(_key('change-round-task'), findsNothing);
+    });
+
+    testWidgets('a sync while a task save fails shows as well', (tester) async {
+      final sync = FakeAppSync();
+      final server = _drawn({1: 'D', 2: 'F'})
+        ..holdSave = Completer<void>()
+        ..saveStatus = 500;
+      await pumpMatrixPage(tester, server, sync: sync);
+      await _tap(tester, _key('round-task-2'));
+      await _tap(tester, _key('change-round-task'));
+      await _tap(tester, _key('task-option-G'));
+      await tester.tap(_key('use-task'));
+      await tester.pump();
+      server.matrix = drawnMatrix(scored: (1, 0));
+      _synced(sync, 1);
+      await tester.pump();
+      server.holdSave!.complete();
+      await tester.pumpAndSettle();
+
+      expect(_key('banner-task-change'), findsOneWidget);
+      await _tap(tester, _key('round-task-1'));
+      expect(_key('change-round-task'), findsNothing);
+    });
+
+    testWidgets('a sync while a form is open waits until it is closed', (
+      tester,
+    ) async {
+      final sync = FakeAppSync();
+      final server = _drawn({1: 'D', 2: 'F'});
+      await pumpMatrixPage(tester, server, sync: sync);
+      await _tap(tester, _key('add-rounds'));
+      await _type(tester, 'draw-rounds', '4');
+
+      server.configuration = f3kConfiguration({1: 'G', 2: 'F'});
+      _synced(sync, 1);
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'draw-rounds'), '4');
+
+      await _tap(tester, _key('back-to-matrix'));
+      expect(_inside('round-task-1', _title('G')), findsOneWidget);
     });
 
     testWidgets('a discipline without tasks shows none', (tester) async {

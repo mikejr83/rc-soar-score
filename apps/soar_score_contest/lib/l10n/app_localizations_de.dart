@@ -1241,6 +1241,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get configSummaryOnly => 'Nur Zusammenfassung';
 
   @override
+  String get configTasksBeyondRemove => 'Entfernen';
+
+  @override
+  String configTasksBeyondText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Aufgaben sind für spätere Runden gespeichert. Bis sie entfernt sind, kann keine andere Änderung an dieser Konfiguration gespeichert werden.',
+      one: '1 Aufgabe ist für eine spätere Runde gespeichert. Bis sie entfernt ist, kann keine andere Änderung an dieser Konfiguration gespeichert werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configTasksBeyondTitle(int max) {
+    return 'Nur die Runden 1 bis $max können eine Aufgabe haben';
+  }
+
+  @override
   String get configTasksChange => 'Auf der Matrix-Seite ändern';
 
   @override
@@ -5082,6 +5102,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Runde',
     );
     return 'Aus den gespeicherten Aufgaben: $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'Dieser Wettbewerb hat bereits $max Runden, mehr sind nicht möglich.';
   }
 
   @override

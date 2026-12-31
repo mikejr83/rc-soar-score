@@ -1404,6 +1404,28 @@
   "@configSummaryOnly": {
     "description": "Chip on the participants section: the list is a summary."
   },
+  "@configTasksBeyondRemove": {
+    "description": "Button that removes the tasks of rounds that can’t have one."
+  },
+  "configTasksBeyondRemove": "Entfernen",
+  "@configTasksBeyondText": {
+    "description": "Body of that error; a button removes the tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configTasksBeyondText": "{count, plural, =1{1 Aufgabe ist für eine spätere Runde gespeichert. Bis sie entfernt ist, kann keine andere Änderung an dieser Konfiguration gespeichert werden.} other{{count} Aufgaben sind für spätere Runden gespeichert. Bis sie entfernt sind, kann keine andere Änderung an dieser Konfiguration gespeichert werden.}}",
+  "configTasksBeyondTitle": "Nur die Runden 1 bis {max} können eine Aufgabe haben",
+  "@configTasksBeyondTitle": {
+    "description": "Title of an error on the Configuration page when F3K tasks are stored for later rounds.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "@configTasksChange": {
     "description": "Link from the read-only list of round tasks to the Matrix page."
   },
@@ -6668,6 +6690,15 @@
     }
   },
   "matrixTasksRoundsFromTasks": "Aus den gespeicherten Aufgaben: {count, plural, =1{1 Runde} other{{count} Runden}}",
+  "matrixTasksRoundsFull": "Dieser Wettbewerb hat bereits {max} Runden, mehr sind nicht möglich.",
+  "@matrixTasksRoundsFull": {
+    "description": "Error in the Add rounds form of an F3K contest.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "@matrixTasksSave": {
     "description": "Button that saves the task of each round without drawing the matrix."
   },

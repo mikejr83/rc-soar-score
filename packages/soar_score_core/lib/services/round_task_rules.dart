@@ -5,6 +5,7 @@ import '../models/contest/core_options.dart';
 import '../models/id.dart';
 import '../repositories/repository.dart';
 import '../repositories/sync_acceptor_store.dart';
+import '../scoring/f3k/f3k_task_catalogue.dart';
 import '../scoring/task/task_catalogues.dart';
 
 /// The rules of the `round_tasks` option (`plan/data-model/contest-options.md`,
@@ -21,6 +22,16 @@ abstract final class RoundTaskRules {
     if (type == DisciplineType.f3k &&
         options.drawMode == DrawMode.seededManOnMan) {
       return 'F3K contests cannot use a seeded draw';
+    }
+    if (type == DisciplineType.f3k) {
+      final beyond = [
+        for (final entry in options.roundTasks)
+          if (entry.round > f3kMaximumRounds) entry.round,
+      ];
+      if (beyond.isNotEmpty) {
+        return 'an F3K contest has tasks for at most $f3kMaximumRounds rounds, '
+            'but round ${beyond.first} has one';
+      }
     }
     final unknown = [
       for (final entry in options.roundTasks)

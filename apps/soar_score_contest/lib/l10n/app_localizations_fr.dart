@@ -1242,6 +1242,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get configSummaryOnly => 'Résumé uniquement';
 
   @override
+  String get configTasksBeyondRemove => 'Supprimer';
+
+  @override
+  String configTasksBeyondText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tâches sont enregistrées pour des manches ultérieures. Tant qu’elles ne sont pas supprimées, aucune autre modification de cette configuration ne peut être enregistrée.',
+      one: '1 tâche est enregistrée pour une manche ultérieure. Tant qu’elle n’est pas supprimée, aucune autre modification de cette configuration ne peut être enregistrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configTasksBeyondTitle(int max) {
+    return 'Seules les manches 1 à $max peuvent avoir une tâche';
+  }
+
+  @override
   String get configTasksChange => 'Modifier sur la page Matrice';
 
   @override
@@ -5083,6 +5103,11 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 manche',
     );
     return 'À partir des tâches enregistrées : $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'Ce concours a déjà $max manches, le maximum possible.';
   }
 
   @override

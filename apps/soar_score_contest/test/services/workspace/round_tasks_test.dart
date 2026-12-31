@@ -62,6 +62,12 @@ void main() {
       expect(step.body, startsWith('Round 2 needs a task. Every round'));
     });
 
+    test('leaves out a task stored far beyond the last possible round', () {
+      final facts = _facts(const {1: 'A10', 2: 'G', 900000000: 'D'});
+      expect(facts.roundTasks!.rounds, 2);
+      expect(facts.roundTasks!.missing, isEmpty);
+    });
+
     test('is adding pilots first', () {
       final step = stepAt(_facts(const {}, participations: const []));
       expect(step.kind, NextStepKind.addPilots);

@@ -16,7 +16,6 @@ import '../../services/api_failure.dart';
 import '../../services/matrix/draw_form_controller.dart';
 import '../../services/matrix/draw_form_tasks.dart';
 import '../../services/matrix/matrix_tasks.dart';
-import '../../services/tasks/round_task_rules.dart';
 import '../../services/tasks/round_task_text.dart';
 import '../../services/matrix/matrix_page_data.dart';
 import '../../services/matrix/matrix_rounds_plan.dart';
@@ -66,6 +65,10 @@ class _MatrixPageState extends State<MatrixPage> {
   MatrixPageData? _data;
   DrawFormController? _form;
   bool _busy = false;
+
+  /// Whether a sync brought changes while a form was open or a request was
+  /// running. The page then loads them once it is idle.
+  bool _refreshDue = false;
   String? _rejection;
   bool _networkFailure = false;
   bool _conflict = false;
@@ -189,7 +192,14 @@ class _MatrixPageState extends State<MatrixPage> {
     // visit draws by itself.
     final drawRequested =
         contestDraftStoreOf(context)?.pendingDraws.remove(id) ?? false;
-    final data = await MatrixPageData.load(client, id);
+    _refreshDue = false;
+    final MatrixPageData data;
+    try {
+      data = await MatrixPageData.load(client, id);
+    } on Object {
+      _refreshDue = true;
+      rethrow;
+    }
     if (!mounted) {
       return data;
     }
@@ -297,6 +307,7 @@ class _MatrixPageState extends State<MatrixPage> {
       _form = null;
       _clearProblems();
     });
+    _refreshIfDue();
   }
 
   /// The tasks of the form being shown, or `null` when there is no form or
@@ -352,7 +363,11 @@ class _MatrixPageState extends State<MatrixPage> {
     pilots: data.scoringPilots,
     minimumGroups: data.options?.teamProtection ?? false ? data.largestTeam : 0,
     submitted: submitted,
-    maxRounds: data.usesTasks ? f3kMaximumRounds : null,
+    maxRounds: data.roundsLeftFrom(
+      _intent == null
+          ? 1
+          : MatrixRoundsPlan.of(data.matrix).firstRound(_intent!),
+    ),
   );
 
   /// Lets go of the first-draw form once there is a matrix. The page takes
@@ -407,6 +422,20 @@ class _MatrixPageState extends State<MatrixPage> {
   void _onForm() {
     if (mounted) {
       setState(() {});
+    }
+  }
+
+  /// Loads what a sync brought, unless a form is open or a request is running:
+  /// then it waits for [_refreshIfDue], so nothing typed is lost.
+  void _onSynced() {
+    _refreshDue = true;
+    _refreshIfDue();
+  }
+
+  /// Call after closing a form and after a request has ended.
+  void _refreshIfDue() {
+    if (mounted && _refreshDue && _form == null && !_busy) {
+      _retry();
     }
   }
 
@@ -720,7 +749,8 @@ class _MatrixPageState extends State<MatrixPage> {
       final warning = saved.recalculationWarning;
       setState(() {
         _busy = false;
-        _data = data.withConfiguration(saved);
+        // A load may have finished meanwhile; keep the matrix it brought.
+        _data = _data!.withConfiguration(saved);
         _taskNotice = (
           failed: false,
           title: l10n.roundTaskChanged(round, _taskNamed(l10n, task)),
@@ -732,6 +762,7 @@ class _MatrixPageState extends State<MatrixPage> {
           ].join(' '),
         );
       });
+      _refreshIfDue();
     } on Object catch (error) {
       if (!mounted) {
         return;
@@ -747,7 +778,9 @@ class _MatrixPageState extends State<MatrixPage> {
           );
         }
       });
-      if (changed) {
+      if (!changed) {
+        _refreshIfDue();
+      } else {
         // The page holds an old version: show why only once it is current.
         final fresh = await _reload();
         if (mounted) {
@@ -899,6 +932,8 @@ class _MatrixPageState extends State<MatrixPage> {
       );
       if (_fromWizard && intent == null) {
         context.go(contestWorkspacePath(widget.contestId));
+      } else {
+        _refreshIfDue();
       }
     } on ApiNetworkError {
       _unwatch();
@@ -1038,7 +1073,7 @@ class _MatrixPageState extends State<MatrixPage> {
     }
     switch (outcome) {
       case PilotMoved(:final matrix):
-        setState(() => _data = data.withMatrix(matrix));
+        setState(() => _data = _data!.withMatrix(matrix));
         messenger.showSnackBar(
           SnackBar(content: Text(l10n.matrixPilotMoved(pilot.name))),
         );
@@ -1122,9 +1157,7 @@ class _MatrixPageState extends State<MatrixPage> {
   @override
   Widget build(BuildContext context) => ReloadOnSync.contest(
     contestId: widget.contestId,
-    onSynced: () {
-      if (_form == null && !_busy) _retry();
-    },
+    onSynced: _onSynced,
     child: _content(context),
   );
 

@@ -1170,6 +1170,43 @@
   "@configSummaryOnly": {
     "description": "Chip on the participants section: the list is a summary."
   },
+  "@configTasksBeyondRemove": {
+    "description": "Button that removes the tasks of rounds that can’t have one.",
+    "x-translations": {
+      "de": "Entfernen",
+      "es": "Eliminar",
+      "fr": "Supprimer",
+      "it": "Rimuovi"
+    }
+  },
+  "@configTasksBeyondText": {
+    "description": "Body of that error; a button removes the tasks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{1 Aufgabe ist für eine spätere Runde gespeichert. Bis sie entfernt ist, kann keine andere Änderung an dieser Konfiguration gespeichert werden.} other{{count} Aufgaben sind für spätere Runden gespeichert. Bis sie entfernt sind, kann keine andere Änderung an dieser Konfiguration gespeichert werden.}}",
+      "es": "{count, plural, =1{Hay 1 tarea guardada para una ronda posterior. Hasta que se elimine, no se puede guardar ningún otro cambio en esta configuración.} other{Hay {count} tareas guardadas para rondas posteriores. Hasta que se eliminen, no se puede guardar ningún otro cambio en esta configuración.}}",
+      "fr": "{count, plural, =1{1 tâche est enregistrée pour une manche ultérieure. Tant qu’elle n’est pas supprimée, aucune autre modification de cette configuration ne peut être enregistrée.} other{{count} tâches sont enregistrées pour des manches ultérieures. Tant qu’elles ne sont pas supprimées, aucune autre modification de cette configuration ne peut être enregistrée.}}",
+      "it": "{count, plural, =1{1 compito è salvato per un round successivo. Finché non viene rimosso, nessun’altra modifica a questa configurazione può essere salvata.} other{{count} compiti sono salvati per round successivi. Finché non vengono rimossi, nessun’altra modifica a questa configurazione può essere salvata.}}"
+    }
+  },
+  "@configTasksBeyondTitle": {
+    "description": "Title of an error on the Configuration page when F3K tasks are stored for later rounds.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Nur die Runden 1 bis {max} können eine Aufgabe haben",
+      "es": "Solo las rondas 1 a {max} pueden tener una tarea",
+      "fr": "Seules les manches 1 à {max} peuvent avoir une tâche",
+      "it": "Solo i round da 1 a {max} possono avere un compito"
+    }
+  },
   "@configTasksChange": {
     "description": "Link from the read-only list of round tasks to the Matrix page.",
     "x-translations": {
@@ -6131,6 +6168,20 @@
     },
     "x-translations": {
       "fr": "À partir des tâches enregistrées : {count, plural, =1{1 manche} other{{count} manches}}"
+    }
+  },
+  "@matrixTasksRoundsFull": {
+    "description": "Error in the Add rounds form of an F3K contest.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Dieser Wettbewerb hat bereits {max} Runden, mehr sind nicht möglich.",
+      "es": "Este concurso ya tiene {max} rondas, el máximo posible.",
+      "fr": "Ce concours a déjà {max} manches, le maximum possible.",
+      "it": "Questa gara ha già {max} round, il massimo possibile."
     }
   },
   "@matrixTasksSave": {
@@ -16546,6 +16597,9 @@
   "configStateScoringClosedDetail": "Participants can’t submit scores.",
   "configStateScoringOpenDetail": "Participants can submit scores.",
   "configSummaryOnly": "Summary only",
+  "configTasksBeyondRemove": "Remove",
+  "configTasksBeyondText": "{count, plural, =1{1 task is stored for a later round. Until it is removed, no other change to this configuration can be saved.} other{{count} tasks are stored for later rounds. Until they are removed, no other change to this configuration can be saved.}}",
+  "configTasksBeyondTitle": "Only rounds 1 to {max} can have a task",
   "configTasksChange": "Change on the Matrix page",
   "configTasksHelp": "Each round is flown for one task. Tasks are chosen on the Matrix page.",
   "configTasksNone": "No tasks chosen yet",
@@ -17434,6 +17488,7 @@
   "matrixTasksRoundsEdited": "{count, plural, =1{The saved tasks are for 1 round.} other{The saved tasks are for {count} rounds.}}",
   "matrixTasksRoundsEmpty": "Each round gets a task below.",
   "matrixTasksRoundsFromTasks": "From the saved tasks: {count, plural, =1{1 round} other{{count} rounds}}",
+  "matrixTasksRoundsFull": "This contest already has {max} rounds, the most it can have.",
   "matrixTasksSave": "Save tasks",
   "matrixTasksSavedOnly": "Tasks saved. The matrix is not drawn yet.",
   "matrixTasksSaving": "Saving tasks…",
