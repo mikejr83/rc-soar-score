@@ -328,7 +328,9 @@ void main() {
       find.text(l10n.wizardDisciplineAdditionalInfoTitle('F5J')),
       findsOneWidget,
     );
-    final dialog = find.byKey(const ValueKey('discipline-additional-info-dialog'));
+    final dialog = find.byKey(
+      const ValueKey('discipline-additional-info-dialog'),
+    );
     for (final section in discipline.additionalInfo) {
       expect(
         find.descendant(of: dialog, matching: find.text(section.header)),

@@ -293,8 +293,16 @@ enum WizardDiscipline {
       ),
     ],
   ),
-  f3b(name: 'F3B', task: 'Multi-task: duration, distance and speed', position: 7),
-  f3k(name: 'F3K', task: 'Hand launch, a different task each round', position: 8);
+  f3b(
+    name: 'F3B',
+    task: 'Multi-task: duration, distance and speed',
+    position: 7,
+  ),
+  f3k(
+    name: 'F3K',
+    task: 'Hand launch, a different task each round',
+    position: 8,
+  );
 
   const WizardDiscipline({
     required this.name,
