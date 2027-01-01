@@ -2,6 +2,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../matrix/matrix_page_data.dart';
+import 'score_entry_area.dart';
 import 'score_entry_settings.dart';
 import 're_flight_link.dart';
 import 'score_grid_options.dart';
@@ -262,6 +263,20 @@ class ScoringPageData {
 
   final ScoreEntrySettings settings;
   final Map<Id, ScoreSlot> _slots;
+
+  late final ScoreEntryArea _entry = DurationEntryArea(
+    settings: settings,
+    options: base.configuration?.config.discipline ?? const {},
+    landings: landings,
+    landingTableName: landingTableName,
+  );
+
+  /// The fields [assignment]'s flight is scored with.
+  ScoreEntryArea entryOf(MatrixAssignment assignment) => _entry;
+
+  /// The fields the flights of [group] in [round] are scored with, which the
+  /// table's headings show.
+  ScoreEntryArea entryOfGroup(Round round, int group) => _entry;
 
   /// The assignments this read holds a slot for.
   Iterable<Id> get slotIds => _slots.keys;

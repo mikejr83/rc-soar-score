@@ -14,7 +14,6 @@ import '../../services/scoring/pilot_history.dart';
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
 import '../../services/scoring/score_lock_target.dart';
-import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/preferences/director_time.dart';
 import '../../services/scoring/scoring_row.dart';
@@ -34,6 +33,7 @@ import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
 import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
 import '../../services/scoring/re_flight_row.dart';
+import '../../widgets/scoring/entry/score_entry_fields.dart';
 import '../../widgets/scoring/score_grid_columns.dart';
 import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
@@ -1091,7 +1091,11 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
             ScoreGridHeader(
               mode: mode,
               medium: medium,
-              showHeight: c.data!.settings.hasLaunchHeight,
+              entries: scoreEntryHeadings(
+                c.data!.entryOfGroup(c.currentRound!, c.group),
+                mode,
+                medium,
+              ),
               options: c.data!.gridOptions,
             ),
           Expanded(
@@ -1125,39 +1129,22 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     MediumColumns medium,
   ) {
     final data = c.data!;
-    final draft = c.draftOf(row);
+    final entry = data.entryOf(row.assignment);
+    final draft = c.formOf(row);
     final save = c.saveOf(row.id);
     return ScoreRowTile(
       key: ValueKey('tile-${row.id.value}'),
       row: row,
+      entry: entry,
       draft: draft,
       save: save,
       active: c.activeId == row.id,
       block: c.block,
-      landings: data.landings,
-      landingTableName: data.landingTableName,
       mode: mode,
       medium: medium,
-      showHeight: data.settings.hasLaunchHeight,
       grid: data.gridOptions,
       focusOrder: c.showFocusOrder,
-      heightPenalty: draft.height != null && draft.height! > 0
-          ? previewHeightPenalty(
-              draft.height!,
-              discipline:
-                  data.base.configuration?.config.discipline ?? const {},
-              disciplineType: data.settings.disciplineType,
-            )
-          : null,
-      preview: draft.isDirty
-          ? previewRawScore(
-              draft.components,
-              discipline:
-                  data.base.configuration?.config.discipline ?? const {},
-              landings: data.landings,
-              disciplineType: data.settings.disciplineType,
-            )
-          : null,
+      preview: draft.isDirty ? entry.preview(draft.components) : null,
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,

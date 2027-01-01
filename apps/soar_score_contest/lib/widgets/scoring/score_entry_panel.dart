@@ -1,24 +1,22 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
-import '../../services/scoring/score_row_draft.dart';
+import '../../services/scoring/score_entry_draft.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../page_states/page_banner.dart';
+import 'entry/score_entry_fields.dart';
 import 'focus_step.dart';
-import 'score_landing_chips.dart';
 import 'score_penalty_cards.dart';
 import 'score_row_banners.dart';
 import 'score_row_tile.dart';
-import 'score_toggle_tile.dart';
 
-/// The band under the active row: messages, the landing choice, the toggles
-/// the discipline offers, the two penalties and Save row. Time and height
-/// stay in the row.
+/// The band under the active row: messages, the entry area's own part ([fields],
+/// such as the landing choice), the penalties and Save row. What is typed on
+/// the quick path stays in the row.
 class ScoreEntryPanel extends StatelessWidget {
   const ScoreEntryPanel({
     super.key,
@@ -26,8 +24,7 @@ class ScoreEntryPanel extends StatelessWidget {
     required this.draft,
     required this.save,
     required this.block,
-    required this.landings,
-    required this.landingTableName,
+    required this.fields,
     required this.theirs,
     required this.findings,
     required this.actions,
@@ -35,18 +32,16 @@ class ScoreEntryPanel extends StatelessWidget {
     required this.penaltyNode,
     required this.cumulativePenaltyController,
     required this.cumulativePenaltyNode,
-    this.landingFocused = false,
     required this.readOnly,
     required this.keyOf,
     this.focusOrder = false,
   });
 
   final ScoringRow row;
-  final ScoreRowDraft draft;
+  final ScoreEntryDraft draft;
   final RowSave save;
   final EntryBlock? block;
-  final List<LandingResult> landings;
-  final String? landingTableName;
+  final ScoreEntryFields fields;
   final Map<String, Object?>? theirs;
   final List<ScoreFinding> findings;
   final ScoreRowActions actions;
@@ -54,9 +49,6 @@ class ScoreEntryPanel extends StatelessWidget {
   final FocusNode penaltyNode;
   final TextEditingController cumulativePenaltyController;
   final FocusNode cumulativePenaltyNode;
-
-  /// True while the Landing field in the row has focus.
-  final bool landingFocused;
   final bool readOnly;
   final String Function(String name) keyOf;
 
@@ -78,49 +70,18 @@ class ScoreEntryPanel extends StatelessWidget {
     final words = AppLocalizations.of(context);
     final busy = save.isBusy;
     final enabled = !readOnly && !busy;
-    final settings = draft.settings;
     final problems = draft.problems;
     final canSave =
         enabled &&
         problems.isEmpty &&
         (draft.isDirty || !row.isOfficial) &&
         (!draft.needsZeroConfirmation || draft.zeroConfirmed);
-    final landingReason = draft.landingOffReasonIn(words);
     final awaitingZeroConfirm =
         enabled &&
         problems.isEmpty &&
         (draft.isDirty || !row.isOfficial) &&
         draft.needsZeroConfirmation &&
         !draft.zeroConfirmed;
-
-    var step = 3;
-    Widget toggle(
-      String name,
-      String label,
-      bool value,
-      String? off,
-      String note,
-      ValueChanged<bool> set,
-    ) {
-      step++;
-      return SizedBox(
-        width: 236,
-        child: FocusStep(
-          order: step.toDouble(),
-          badge: focusOrder ? '$step' : null,
-          corner: FocusBadgeCorner.topLeft,
-          child: ScoreToggleTile(
-            key: ValueKey(keyOf(name)),
-            label: label,
-            value: value,
-            offReason: off,
-            note: note,
-            enabled: enabled,
-            onChanged: set,
-          ),
-        ),
-      );
-    }
 
     return Container(
       key: ValueKey(keyOf('band')),
@@ -141,33 +102,7 @@ class ScoreEntryPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (draft.time.error != null && !draft.zeroing)
-            ScoreErrorBanner(
-              key: const ValueKey('score-time-error'),
-              text: draft.time.error!,
-            ),
-          if (draft.heightUnusual)
-            ScoreInlineNote(
-              icon: Icons.help_outline,
-              kind: PageBannerKind.status,
-              text: words.scoreHighLaunch(draft.height!),
-            ),
-          if (draft.heightZero)
-            ScoreInlineNote(
-              icon: Icons.help_outline,
-              kind: PageBannerKind.status,
-              text: words.scoreZeroHeight,
-              actionLabel: words.scoreTurnOnNoAltitude,
-              onAction: enabled ? () => draft.setNoAltitude(true) : null,
-            ),
-          if (draft.overflightSuggested)
-            ScoreInlineNote(
-              icon: Icons.help_outline,
-              kind: PageBannerKind.status,
-              text: words.scoreOverflightHint,
-              actionLabel: words.scoreTurnOnOverflight,
-              onAction: enabled ? () => draft.setOverflight(true) : null,
-            ),
+          ...fields.notes(context, enabled: enabled),
           for (final finding in findings)
             ScoreInlineNote(
               icon: Icons.fact_check_outlined,
@@ -205,157 +140,7 @@ class ScoreEntryPanel extends StatelessWidget {
                 row.pilot.retiredAtRound!,
               ),
             ),
-          // Landing.
-          const SizedBox(height: 6),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 10,
-            runSpacing: 4,
-            children: [
-              Text(
-                words.scoreLandingHeading,
-                style: theme.textTheme.labelLarge?.copyWith(fontSize: 14),
-              ),
-              if (landingTableName != null)
-                Text(landingTableName!, style: theme.textTheme.bodySmall),
-              if (landingFocused && landingReason == null)
-                Container(
-                  key: const ValueKey('landing-follows-tag'),
-                  padding: const EdgeInsets.fromLTRB(6, 2, 10, 2),
-                  decoration: BoxDecoration(
-                    color: scheme.primary,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.keyboard, size: 16, color: scheme.onPrimary),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          words.scoreLandingFollows,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: scheme.onPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              if (landingReason != null)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.block, size: 16, color: scheme.onSurfaceVariant),
-                    const SizedBox(width: 4),
-                    Text(landingReason, style: theme.textTheme.bodySmall),
-                  ],
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (landings.isEmpty)
-            Text(
-              words.scoreNoLandingTableBand,
-              style: theme.textTheme.bodySmall,
-            )
-          else
-            ScoreLandingChoice(
-              landings: landings,
-              selected: draft.landing,
-              enabled: enabled && landingReason == null,
-              keyPrefix: keyOf('landing'),
-              followsField: landingFocused && landingReason == null,
-              onSelected: (landing) => draft.setLandingEntry(
-                '${landing.pointValue}',
-                landing.entryKey,
-              ),
-            ),
-          // Toggles, the ones the discipline scores.
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            children: [
-              if (settings.lateLandingAvailable)
-                toggle(
-                  'late',
-                  words.scoreLateLanding,
-                  draft.lateLanding,
-                  draft.lateLandingOffReasonIn(words),
-                  words.scoreLateLandingNote,
-                  draft.setLateLanding,
-                ),
-              if (settings.noLandingBonusAvailable)
-                toggle(
-                  'nobonus',
-                  words.scoreNoLandingBonus,
-                  draft.noLandingBonus,
-                  draft.noLandingBonusOffReasonIn(words),
-                  words.scoreNoLandingBonusNote,
-                  draft.setNoLandingBonus,
-                ),
-              if (settings.motorRestartAvailable && settings.restartsAllowed)
-                toggle(
-                  'restart',
-                  words.scoreMotorRestart,
-                  draft.motorRestart,
-                  draft.motorRestartOffReason,
-                  settings.restartsNonDroppable
-                      ? words.scoreMotorRestartNonDroppable
-                      : words.scoreMotorRestartZero,
-                  draft.setMotorRestart,
-                ),
-              if (settings.overflightAvailable)
-                toggle(
-                  'overflight',
-                  words.scoreOverflight,
-                  draft.overflight,
-                  draft.overflightOffReason,
-                  words.scoreOverflightNote,
-                  draft.setOverflight,
-                ),
-              toggle(
-                'oob',
-                words.scoreOutOfBounds,
-                draft.outOfBounds,
-                draft.outOfBoundsOffReasonIn(words),
-                settings.isRes
-                    ? words.scoreOutOfBoundsZoneNote
-                    : words.scoreOutOfBoundsNote,
-                draft.setOutOfBounds,
-              ),
-              if (settings.overThirtyAvailable)
-                toggle(
-                  'over30',
-                  words.scoreOverThirty,
-                  draft.overThirty,
-                  draft.overThirtyOffReasonIn(words),
-                  words.scoreOverThirtyNote,
-                  draft.setOverThirty,
-                ),
-              if (settings.limiterAvailable)
-                toggle(
-                  'limiter',
-                  words.scoreLimiterInvalid,
-                  draft.limiterInvalid,
-                  draft.limiterInvalidOffReasonIn(words),
-                  words.scoreLimiterInvalidNote,
-                  draft.setLimiterInvalid,
-                ),
-              // Only F5J records a launch height, so only F5J can record its
-              // absence.
-              if (settings.hasLaunchHeight)
-                toggle(
-                  'noalt',
-                  words.scoreNoAltitude,
-                  draft.noAltitude,
-                  draft.noAltitudeOffReason,
-                  words.scoreNoAltitudeNote,
-                  draft.setNoAltitude,
-                ),
-            ],
-          ),
+          ...fields.panel(context, enabled: enabled),
           // Penalties.
           const SizedBox(height: 14),
           ScorePenaltyCards(
@@ -443,7 +228,7 @@ class ScoreEntryPanel extends StatelessWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 360),
                   child: Text(
-                    words.scoreEnterHint,
+                    fields.enterHint(words),
                     textAlign: TextAlign.end,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
@@ -460,20 +245,6 @@ class ScoreEntryPanel extends StatelessWidget {
 
   Widget _zeroConfirm(BuildContext context, bool enabled) {
     final words = AppLocalizations.of(context);
-    final why =
-        draft.lateLanding && !draft.zeroing && draft.timeText.trim().isEmpty
-        ? words.scoreZeroWhyLateNoTime
-        : draft.noLandingBonus &&
-              !draft.zeroing &&
-              draft.timeText.trim().isEmpty
-        ? words.scoreZeroWhyNoBonusNoTime
-        : draft.landing != null &&
-              !draft.zeroing &&
-              draft.timeText.trim().isEmpty
-        ? words.scoreZeroWhyLandingNoTime
-        : draft.isBlank
-        ? words.scoreZeroWhyBlank
-        : words.scoreZeroWhy;
     if (draft.zeroConfirmed) {
       return ScoreInlineNote(
         icon: Icons.check_circle_outline,
@@ -484,7 +255,7 @@ class ScoreEntryPanel extends StatelessWidget {
     return ScoreInlineNote(
       icon: Icons.help_outline,
       kind: PageBannerKind.status,
-      text: why,
+      text: fields.zeroReason(words),
       actionLabel: words.scoreConfirmZero,
       onAction: enabled ? draft.confirmZero : null,
       actionKey: ValueKey(keyOf('confirm-zero')),

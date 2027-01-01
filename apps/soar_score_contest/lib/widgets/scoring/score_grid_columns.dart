@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../services/scoring/score_grid_options.dart';
+import 'entry/score_entry_fields.dart' show ScoreEntryHeading;
 
 /// How a pilot row is laid out for the width it has.
 enum ScoreGridMode {
@@ -116,7 +117,7 @@ class ScoreGridHeader extends StatelessWidget {
     super.key,
     this.mode = ScoreGridMode.wide,
     this.medium = MediumColumns.design,
-    this.showHeight = true,
+    required this.entries,
     this.options = const ScoreGridOptions(),
   });
 
@@ -124,7 +125,9 @@ class ScoreGridHeader extends StatelessWidget {
 
   /// The medium table's right block, for the width the page has.
   final MediumColumns medium;
-  final bool showHeight;
+
+  /// The headings of the entry area's columns (`scoreEntryHeadings`).
+  final List<ScoreEntryHeading> entries;
   final ScoreGridOptions options;
 
   @override
@@ -194,25 +197,13 @@ class ScoreGridHeader extends StatelessWidget {
           ],
           cell(options.showTeams ? 'Pilot · team' : 'Pilot', '', null),
           gap,
-          if (mode == ScoreGridMode.medium) ...[
-            cell('Time flown', 'm:ss', medium.time),
+          for (final entry in entries) ...[
+            cell(entry.title, entry.unit, entry.width),
             gap,
-            if (showHeight) ...[
-              cell('Launch height', 'metres', medium.height),
-              gap,
-            ],
-            cell('Landing · flags', 'points', medium.land),
-            gap,
-            const SizedBox(width: MediumColumns.menu),
-          ] else ...[
-            cell('Time flown', 'm:ss', ScoreGridColumns.time),
-            gap,
-            if (showHeight) ...[
-              cell('Launch height', 'metres', ScoreGridColumns.height),
-              gap,
-            ],
-            cell('Landing · flags', 'points', ScoreGridColumns.land),
-            gap,
+          ],
+          if (mode == ScoreGridMode.medium)
+            const SizedBox(width: MediumColumns.menu)
+          else ...[
             cell(
               'Raw score',
               'points',
