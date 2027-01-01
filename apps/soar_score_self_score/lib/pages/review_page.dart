@@ -113,7 +113,7 @@ class _ReviewPageState extends State<ReviewPage> {
       ),
       builder: (context, data) {
         final (entry, review) = data;
-        if (!entry.formSupported) {
+        if (!entry.reviewSupported) {
           return Center(
             child: Padding(
               padding: const EdgeInsets.all(24),

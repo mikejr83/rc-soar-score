@@ -44,6 +44,8 @@ class ScoreDetails {
     this.official = false,
     this.rawScore,
     this.roundScore,
+    this.rawValue,
+    this.roundValue,
     this.cumulativePenalty,
     this.enteredBy,
     this.enteredAt,
@@ -55,6 +57,11 @@ class ScoreDetails {
   final bool official;
   final String? rawScore;
   final String? roundScore;
+
+  /// The same scores as numbers, for a form that shows them with the decimals
+  /// the contest is set to.
+  final num? rawValue;
+  final num? roundValue;
   final String? cumulativePenalty;
   final String? enteredBy;
 

@@ -61,7 +61,9 @@
   "@invitationBody": {
     "description": "Explains what the invitation link does. Placeholder is the contest name.",
     "placeholders": {
-      "contest": {"type": "String"}
+      "contest": {
+        "type": "String"
+      }
     }
   },
   "invitationHelperBody": "You are helping your team in {contest}. Continue to see your team's pilots and enter scores for them. You can come back through the same link at any time.",
@@ -106,7 +108,9 @@
   "@invitationClaimBody": {
     "description": "Explains the invitation page to a signed-in pilot. Placeholder is the contest name.",
     "placeholders": {
-      "contest": {"type": "String"}
+      "contest": {
+        "type": "String"
+      }
     }
   },
   "continueAsName": "Continue as {name}",
@@ -676,14 +680,18 @@
   "@accountUnlinkFor": {
     "description": "Screen reader label of a pilot's Unlink button on the account page.",
     "placeholders": {
-      "pilot": {"type": "String"}
+      "pilot": {
+        "type": "String"
+      }
     }
   },
   "contestPublicResultsFor": "Public results for {contest}",
   "@contestPublicResultsFor": {
     "description": "Screen reader label of a contest's Public results button.",
     "placeholders": {
-      "contest": {"type": "String"}
+      "contest": {
+        "type": "String"
+      }
     }
   },
   "homeMyContests": "My contests",
@@ -723,7 +731,9 @@
   "@isThisYouContest": {
     "description": "One contest line of the Is this you card.",
     "placeholders": {
-      "contest": {"type": "String"},
+      "contest": {
+        "type": "String"
+      },
       "dates": {
         "type": "String"
       }
@@ -1529,5 +1539,795 @@
   "entryLimiterInvalidHint": "The launch limiter was not set as the rules require. The flight scores zero.",
   "@entryLimiterInvalidHint": {
     "description": "Explanation under the launch limiter invalid switch."
+  },
+  "f3kTaskNameA": "Last flight",
+  "@f3kTaskNameA": {
+    "description": "The name of F3K Task A, without its letter."
+  },
+  "f3kTaskNameB": "Last two flights",
+  "@f3kTaskNameB": {
+    "description": "The name of F3K Task B, without its letter."
+  },
+  "f3kTaskNameC": "All up, last down",
+  "@f3kTaskNameC": {
+    "description": "The name of F3K Task C, without its letter."
+  },
+  "f3kTaskNameD": "Two flights",
+  "@f3kTaskNameD": {
+    "description": "The name of F3K Task D, without its letter."
+  },
+  "f3kTaskNameE": "Poker",
+  "@f3kTaskNameE": {
+    "description": "The name of F3K Task E, without its letter."
+  },
+  "f3kTaskNameF": "Three longest of six",
+  "@f3kTaskNameF": {
+    "description": "The name of F3K Task F, without its letter."
+  },
+  "f3kTaskNameG": "Five longest flights",
+  "@f3kTaskNameG": {
+    "description": "The name of F3K Task G, without its letter."
+  },
+  "f3kTaskNameH": "One, two, three, four",
+  "@f3kTaskNameH": {
+    "description": "The name of F3K Task H, without its letter."
+  },
+  "f3kTaskNameI": "Three longest flights",
+  "@f3kTaskNameI": {
+    "description": "The name of F3K Task I, without its letter."
+  },
+  "f3kTaskNameJ": "Last three flights",
+  "@f3kTaskNameJ": {
+    "description": "The name of F3K Task J, without its letter."
+  },
+  "f3kTaskNameK": "Big Ladder",
+  "@f3kTaskNameK": {
+    "description": "The name of F3K Task K, without its letter."
+  },
+  "f3kTaskNameL": "One flight",
+  "@f3kTaskNameL": {
+    "description": "The name of F3K Task L, without its letter."
+  },
+  "f3kTaskNameM": "Huge Ladder",
+  "@f3kTaskNameM": {
+    "description": "The name of F3K Task M, without its letter."
+  },
+  "f3kTaskNameN": "Best flight",
+  "@f3kTaskNameN": {
+    "description": "The name of F3K Task N, without its letter."
+  },
+  "f3kTaskDescriptionA": "Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.",
+  "@f3kTaskDescriptionA": {
+    "description": "What F3K Task A asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionB": "Any number of launches in {time}. Only the last two attempts count, up to {max} each.",
+  "@f3kTaskDescriptionB": {
+    "description": "What F3K Task B asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionC": "The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.",
+  "@f3kTaskDescriptionC": {
+    "description": "What F3K Task C asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.",
+    "placeholders": {
+      "launches": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionD": "Two launches in 10:00. Both attempts count, up to 5:00 each.",
+  "@f3kTaskDescriptionD": {
+    "description": "What F3K Task D asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionE": "Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.",
+  "@f3kTaskDescriptionE": {
+    "description": "What F3K Task E asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionF": "Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.",
+  "@f3kTaskDescriptionF": {
+    "description": "What F3K Task F asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionG": "Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.",
+  "@f3kTaskDescriptionG": {
+    "description": "What F3K Task G asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionH": "Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.",
+  "@f3kTaskDescriptionH": {
+    "description": "What F3K Task H asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionI": "Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.",
+  "@f3kTaskDescriptionI": {
+    "description": "What F3K Task I asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionJ": "Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.",
+  "@f3kTaskDescriptionJ": {
+    "description": "What F3K Task J asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionK": "Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "@f3kTaskDescriptionK": {
+    "description": "What F3K Task K asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionL": "One launch in {time}. It counts up to {max}.",
+  "@f3kTaskDescriptionL": {
+    "description": "What F3K Task L asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "f3kTaskDescriptionM": "Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "@f3kTaskDescriptionM": {
+    "description": "What F3K Task M asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "f3kTaskDescriptionN": "Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.",
+  "@f3kTaskDescriptionN": {
+    "description": "What F3K Task N asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md."
+  },
+  "taskTitle": "{letter}: {name}",
+  "@taskTitle": {
+    "description": "A task by its letter and name, such as \"G: Five longest flights\".",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskShort": "Task {letter}",
+  "@taskShort": {
+    "description": "A task by its letter alone, where there is little room.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "taskAbout": "About Task {task}",
+  "@taskAbout": {
+    "description": "Screen reader label of the button that opens the description of a task. The task is its letter, or its letter and name.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskForFlyOffs": "For fly-offs",
+  "@taskForFlyOffs": {
+    "description": "Chip beside a task that is meant for fly-off rounds (F3K Task M)."
+  },
+  "taskSheetClose": "Close",
+  "@taskSheetClose": {
+    "description": "Closes the description of a task."
+  },
+  "taskEnterLast": "{count, plural, one{Enter the last attempt} other{Enter the last {count} attempts, in the order flown}}",
+  "@taskEnterLast": {
+    "description": "Which attempts to type on the score entry form: the last ones flown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskEnterLongest": "{count, plural, one{Enter the longest attempt} other{Enter the {count} longest attempts, in any order}}",
+  "@taskEnterLongest": {
+    "description": "Which attempts to type on the score entry form: the longest ones.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskEnterAll": "{count, plural, one{Enter the one attempt} =2{Enter both attempts, in the order flown} other{Enter all {count} attempts, in the order flown}}",
+  "@taskEnterAll": {
+    "description": "Which attempts to type on the score entry form: every one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskEnterTargets": "Enter one credited time for each target met",
+  "@taskEnterTargets": {
+    "description": "Which times to type for poker (F3K Task E)."
+  },
+  "taskMostEach": "Most for each",
+  "@taskMostEach": {
+    "description": "Label before the most that each attempt can score, such as 2:00."
+  },
+  "taskMostOne": "Most it can score",
+  "@taskMostOne": {
+    "description": "Label before the most that the only attempt can score."
+  },
+  "taskMostTarget": "the target",
+  "@taskMostTarget": {
+    "description": "Follows \"Most for each\" in poker: an attempt scores the target that was called."
+  },
+  "taskWorkingTime": "Working time",
+  "@taskWorkingTime": {
+    "description": "Label before the time in which the group may fly."
+  },
+  "taskWorkingTimeNone": "No single working time: each launch has its own window",
+  "@taskWorkingTimeNone": {
+    "description": "Replaces the working time for F3K Task C, where the group launches together several times."
+  },
+  "taskCreditedHint": "Type the credited time: the target that was called and met, not the time flown. For a last call of \"end of working time\", type the time flown to the end.",
+  "@taskCreditedHint": {
+    "description": "What to type for poker (F3K Task E)."
+  },
+  "taskNotSetTitle": "Task not set yet",
+  "@taskNotSetTitle": {
+    "description": "Heading or line for a round whose task the contest director has not chosen."
+  },
+  "taskNotSetBody": "The contest director has not set the task for this round yet.",
+  "@taskNotSetBody": {
+    "description": "Why a round cannot be scored yet."
+  },
+  "taskNotSetNote": "You can enter the score here once it is set. Rounds open in order, so later rounds wait too.",
+  "@taskNotSetNote": {
+    "description": "What to expect when a round has no task yet."
+  },
+  "taskWaitingChip": "Waiting for task",
+  "@taskWaitingChip": {
+    "description": "Chip on the card of the next round to score while it has no task."
+  },
+  "attemptLabel": "Attempt {number}",
+  "@attemptLabel": {
+    "description": "The name of one attempt: one launch and landing.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "creditedLabel": "Credited time {number}",
+  "@creditedLabel": {
+    "description": "The name of one time in poker (F3K Task E).",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptTarget": "target {time}",
+  "@attemptTarget": {
+    "description": "Beside an attempt that has a target of its own, such as 1:30.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptReads": "Reads {time}",
+  "@attemptReads": {
+    "description": "Under an attempt while its time is typed: how the digits are read.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptReadsCounts": "Reads {time}, counts {most}",
+  "@attemptReadsCounts": {
+    "description": "Under an attempt while a time over the most it can score is typed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptCounts": "Counts {most}",
+  "@attemptCounts": {
+    "description": "Under an attempt with a time over the most it can score.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptMatched": "Matched to {most}",
+  "@attemptMatched": {
+    "description": "Under an attempt of F3K Task H: the target its time is matched to.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptMatchedCounts": "Matched to {most} · counts {most}",
+  "@attemptMatchedCounts": {
+    "description": "Under an attempt of F3K Task H whose time is over its target.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptScoredZero": "Scored zero",
+  "@attemptScoredZero": {
+    "description": "Under an attempt that was flown and scores nothing."
+  },
+  "attemptSaysNotFlown": "not flown",
+  "@attemptSaysNotFlown": {
+    "description": "Screen reader text for an empty attempt, after its name."
+  },
+  "attemptSaysEmpty": "empty",
+  "@attemptSaysEmpty": {
+    "description": "Screen reader text for an empty credited time, after its name."
+  },
+  "attemptSaysZero": "scored zero",
+  "@attemptSaysZero": {
+    "description": "Screen reader text for an attempt that scores nothing, after its name."
+  },
+  "attemptSaysCounts": "{time}, counts {most}",
+  "@attemptSaysCounts": {
+    "description": "An attempt over the most it can score: the time flown and what it counts for.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptSaysMatched": "matched to {most}",
+  "@attemptSaysMatched": {
+    "description": "Screen reader text for an attempt of F3K Task H, after its time.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptsHint": "Type {digits} for {time}. {count, plural, one{Leave it empty if it was not flown.} other{Leave an attempt empty if it was not flown.}} Type 0 if it was flown but does not count.",
+  "@attemptsHint": {
+    "description": "Under the attempts on the score entry form.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creditedHint": "Type {digits} for {time}. Leave a target that was not met empty. 0 is not accepted.",
+  "@creditedHint": {
+    "description": "Under the credited times of poker on the score entry form.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptUnreadable": "Type minutes and seconds as digits, for example {digits} for {time}.",
+  "@attemptUnreadable": {
+    "description": "Error under an attempt whose text is not a time.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptTooLong": "Longer than the {limit} working time. Check the time.",
+  "@attemptTooLong": {
+    "description": "Error under an attempt longer than the working time.",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptTooLongLaunch": "Longer than {limit}, from the launch signal to the end of the landing window. Check the time.",
+  "@attemptTooLongLaunch": {
+    "description": "Error under an attempt of F3K Task C that is longer than one launch can last.",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "creditedZeroRefused": "Poker does not take 0. Leave a target that was not met empty.",
+  "@creditedZeroRefused": {
+    "description": "Error under a credited time of 0."
+  },
+  "attemptGap": "Empty before a later attempt. Move the later times up, or type 0 if it was flown but does not count.",
+  "@attemptGap": {
+    "description": "Error under an attempt left empty before a filled one."
+  },
+  "creditedGap": "Empty before a later time. Move the later times up.",
+  "@creditedGap": {
+    "description": "Error under a credited time left empty before a filled one."
+  },
+  "attemptsOverTotal": "The attempts add up to {total}, more than the {limit} working time. Check your times.",
+  "@attemptsOverTotal": {
+    "description": "Error when the attempts together are longer than the working time.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "creditedOverTotal": "The times add up to {total}, more than the {limit} working time. Check your times.",
+  "@creditedOverTotal": {
+    "description": "Error when the credited times together are longer than the working time.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptsFix": "Fix the marked attempt to see the raw score.",
+  "@attemptsFix": {
+    "description": "In the summary, while an attempt has an error."
+  },
+  "creditedFix": "Fix the marked time to see the raw score.",
+  "@creditedFix": {
+    "description": "In the summary, while a credited time has an error."
+  },
+  "attemptsNotSentFix": "Not sent. Fix the marked attempt, then submit.",
+  "@attemptsNotSentFix": {
+    "description": "Above Submit after it was pressed with an error in an attempt."
+  },
+  "creditedNotSentFix": "Not sent. Fix the marked time, then submit.",
+  "@creditedNotSentFix": {
+    "description": "Above Submit after it was pressed with an error in a credited time."
+  },
+  "attemptsNotSent": "Not sent. {reason}",
+  "@attemptsNotSent": {
+    "description": "Above Submit after it was pressed with times that cannot be sent. The reason is a sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptZeroLine": "0, scored zero",
+  "@attemptZeroLine": {
+    "description": "An attempt of zero in the list of how a score adds up."
+  },
+  "attemptNotFlownLine": "Not flown",
+  "@attemptNotFlownLine": {
+    "description": "An attempt without a time in a submitted score."
+  },
+  "scorePoints": "{points} points",
+  "@scorePoints": {
+    "description": "A score with its unit.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreRawLabel": "Raw score",
+  "@scoreRawLabel": {
+    "description": "Label before a raw score."
+  },
+  "scoreRoundLabel": "Round score",
+  "@scoreRoundLabel": {
+    "description": "Label before a round score."
+  },
+  "attemptsLimited": "{sum} counted, limited to {raw}",
+  "@attemptsLimited": {
+    "description": "Says that the limit on the total took points off a raw score.",
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptsLimitedWhy": "The {time} working time, less 1 second for {count, plural, one{the attempt} other{each of the {count} attempts}} that scored.",
+  "@attemptsLimitedWhy": {
+    "description": "Explains the limit on the total of a raw score.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "creditedLimitedWhy": "The {time} working time, less 1 second for {count, plural, one{the time} other{each of the {count} times}} that scored.",
+  "@creditedLimitedWhy": {
+    "description": "Explains the limit on the total of a raw score in poker.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptsFewer": "{entered} of {total} attempts entered. {missing, plural, one{The other one counts} other{The other {missing} count}} as not flown.",
+  "@attemptsFewer": {
+    "description": "In the summary, when some attempts are empty.",
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptsNone": "No attempts entered yet.",
+  "@attemptsNone": {
+    "description": "In the summary of a form without attempts."
+  },
+  "creditedNone": "No credited time entered yet.",
+  "@creditedNone": {
+    "description": "In the summary of a poker form without times."
+  },
+  "attemptsZeroRecorded": "Zero recorded",
+  "@attemptsZeroRecorded": {
+    "description": "Chip on a submitted score of zero without attempts."
+  },
+  "attemptsNoneEntered": "No attempts entered",
+  "@attemptsNoneEntered": {
+    "description": "Beside the \"Zero recorded\" chip."
+  },
+  "creditedNoneEntered": "No credited time entered",
+  "@creditedNoneEntered": {
+    "description": "Beside the \"Zero recorded\" chip, for poker."
+  },
+  "scoreWorkedOutHere": "Worked out on this phone and not sent yet.",
+  "@scoreWorkedOutHere": {
+    "description": "Says that the raw score on the form is not the server's."
+  },
+  "scoreSubmitFinal": "Submit is final. After you submit, this score is read-only.",
+  "@scoreSubmitFinal": {
+    "description": "Before the Submit button of a score with attempts."
+  },
+  "scoreReadOnly": "This score is read-only.",
+  "@scoreReadOnly": {
+    "description": "On a submitted score with attempts."
+  },
+  "scoreZeroNoAttempts": "No attempts are entered. {pilot} scores zero for this round.",
+  "@scoreZeroNoAttempts": {
+    "description": "Asks for confirmation before a zero is submitted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreZeroAllZeros": "Every attempt is a zero. {pilot} scores zero for this round.",
+  "@scoreZeroAllZeros": {
+    "description": "Asks for confirmation before a zero is submitted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreZeroNoCredited": "No credited time is entered. {pilot} scores zero for this round.",
+  "@scoreZeroNoCredited": {
+    "description": "Asks for confirmation before a zero is submitted in poker.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreZeroBack": "Go back to the attempts",
+  "@scoreZeroBack": {
+    "description": "Button that leaves the confirmation of a zero."
+  },
+  "scoreZeroSubmit": "Submit a zero",
+  "@scoreZeroSubmit": {
+    "description": "The Submit button once it asks for confirmation of a zero."
+  },
+  "typingRaw": "Raw score {points} points",
+  "@typingRaw": {
+    "description": "On the bar above the keyboard.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "typingRawNone": "Raw score –",
+  "@typingRawNone": {
+    "description": "On the bar above the keyboard, without a raw score."
+  },
+  "typingOver": "Adds up to {total}, over the {limit} working time",
+  "@typingOver": {
+    "description": "On the bar above the keyboard, when the times are too long together.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "typingNext": "Next: {field}",
+  "@typingNext": {
+    "description": "Screen reader label of the button that goes to the next field.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "typingCheck": "Check",
+  "@typingCheck": {
+    "description": "Button above the keyboard, on the last field. Goes to the summary and never submits."
+  },
+  "typingCheckSays": "Go to the check before you submit",
+  "@typingCheckSays": {
+    "description": "Screen reader label of the Check button."
+  },
+  "taskChangedTitle": "The task has changed",
+  "@taskChangedTitle": {
+    "description": "Heading of the notice that the round has another task than the times were typed for."
+  },
+  "taskChangedNotSentTitle": "The task has changed. No score was sent.",
+  "@taskChangedNotSentTitle": {
+    "description": "Heading of the same notice when Submit had been pressed."
+  },
+  "taskChangedNotSentYours": "Your score for Task {task} was waiting on this phone. It did not reach the contest director.",
+  "@taskChangedNotSentYours": {
+    "description": "Under the heading, for the pilot.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedNotSentOther": "{pilot}'s score for Task {task} was waiting on this phone. It did not reach the contest director.",
+  "@taskChangedNotSentOther": {
+    "description": "Under the heading, for a helper.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedNow": "Round {round} is now Task {now} (it was Task {was}).",
+  "@taskChangedNow": {
+    "description": "What changed. The tasks are letters.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "now": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedRemoved": "Round {round} has no task now (it was Task {was}).",
+  "@taskChangedRemoved": {
+    "description": "What changed, when the director took the task away.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedTimesYours": "Your {count, plural, one{time for Task {task} was} other{times for Task {task} were}} {times}.",
+  "@taskChangedTimesYours": {
+    "description": "The times typed for the old task, for the pilot.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedTimesOther": "{pilot}'s {count, plural, one{time for Task {task} was} other{times for Task {task} were}} {times}.",
+  "@taskChangedTimesOther": {
+    "description": "The times typed for the old task, for a helper.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "task": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedNoTimes": "No times were entered for Task {task}.",
+  "@taskChangedNoTimes": {
+    "description": "Replaces the old times, for a zero without attempts.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedEnter": "Enter the times for Task {task}.",
+  "@taskChangedEnter": {
+    "description": "What to do after the task changed.",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "taskChangedReopen": "The task has changed. No score was sent. Go back to all rounds and open this round again to see the new task.",
+  "@taskChangedReopen": {
+    "description": "Shown when the server refused a score for its task without naming the new one."
+  },
+  "listAnd": "{first} and {last}",
+  "@listAnd": {
+    "description": "Joins the last two items of a list; the first part can hold several, with commas.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
   }
 }

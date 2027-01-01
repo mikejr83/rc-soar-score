@@ -1149,4 +1149,531 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get entryLimiterInvalidHint =>
       'The launch limiter was not set as the rules require. The flight scores zero.';
+
+  @override
+  String get f3kTaskNameA => 'Last flight';
+
+  @override
+  String get f3kTaskNameB => 'Last two flights';
+
+  @override
+  String get f3kTaskNameC => 'All up, last down';
+
+  @override
+  String get f3kTaskNameD => 'Two flights';
+
+  @override
+  String get f3kTaskNameE => 'Poker';
+
+  @override
+  String get f3kTaskNameF => 'Three longest of six';
+
+  @override
+  String get f3kTaskNameG => 'Five longest flights';
+
+  @override
+  String get f3kTaskNameH => 'One, two, three, four';
+
+  @override
+  String get f3kTaskNameI => 'Three longest flights';
+
+  @override
+  String get f3kTaskNameJ => 'Last three flights';
+
+  @override
+  String get f3kTaskNameK => 'Big Ladder';
+
+  @override
+  String get f3kTaskNameL => 'One flight';
+
+  @override
+  String get f3kTaskNameM => 'Huge Ladder';
+
+  @override
+  String get f3kTaskNameN => 'Best flight';
+
+  @override
+  String f3kTaskDescriptionA(String time) {
+    return 'Any number of launches in $time. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.';
+  }
+
+  @override
+  String f3kTaskDescriptionB(String time, String max) {
+    return 'Any number of launches in $time. Only the last two attempts count, up to $max each.';
+  }
+
+  @override
+  String f3kTaskDescriptionC(String launches) {
+    return 'The whole group launches together, $launches times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.';
+  }
+
+  @override
+  String get f3kTaskDescriptionD =>
+      'Two launches in 10:00. Both attempts count, up to 5:00 each.';
+
+  @override
+  String f3kTaskDescriptionE(String time) {
+    return 'Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in $time. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.';
+  }
+
+  @override
+  String get f3kTaskDescriptionF =>
+      'Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.';
+
+  @override
+  String get f3kTaskDescriptionG =>
+      'Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.';
+
+  @override
+  String get f3kTaskDescriptionH =>
+      'Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.';
+
+  @override
+  String get f3kTaskDescriptionI =>
+      'Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.';
+
+  @override
+  String get f3kTaskDescriptionJ =>
+      'Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.';
+
+  @override
+  String get f3kTaskDescriptionK =>
+      'Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.';
+
+  @override
+  String f3kTaskDescriptionL(String time, String max) {
+    return 'One launch in $time. It counts up to $max.';
+  }
+
+  @override
+  String get f3kTaskDescriptionM =>
+      'Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.';
+
+  @override
+  String get f3kTaskDescriptionN =>
+      'Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.';
+
+  @override
+  String taskTitle(String letter, String name) {
+    return '$letter: $name';
+  }
+
+  @override
+  String taskShort(String letter) {
+    return 'Task $letter';
+  }
+
+  @override
+  String taskAbout(String task) {
+    return 'About Task $task';
+  }
+
+  @override
+  String get taskForFlyOffs => 'For fly-offs';
+
+  @override
+  String get taskSheetClose => 'Close';
+
+  @override
+  String taskEnterLast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enter the last $count attempts, in the order flown',
+      one: 'Enter the last attempt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskEnterLongest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enter the $count longest attempts, in any order',
+      one: 'Enter the longest attempt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskEnterAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enter all $count attempts, in the order flown',
+      two: 'Enter both attempts, in the order flown',
+      one: 'Enter the one attempt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskEnterTargets => 'Enter one credited time for each target met';
+
+  @override
+  String get taskMostEach => 'Most for each';
+
+  @override
+  String get taskMostOne => 'Most it can score';
+
+  @override
+  String get taskMostTarget => 'the target';
+
+  @override
+  String get taskWorkingTime => 'Working time';
+
+  @override
+  String get taskWorkingTimeNone =>
+      'No single working time: each launch has its own window';
+
+  @override
+  String get taskCreditedHint =>
+      'Type the credited time: the target that was called and met, not the time flown. For a last call of \"end of working time\", type the time flown to the end.';
+
+  @override
+  String get taskNotSetTitle => 'Task not set yet';
+
+  @override
+  String get taskNotSetBody =>
+      'The contest director has not set the task for this round yet.';
+
+  @override
+  String get taskNotSetNote =>
+      'You can enter the score here once it is set. Rounds open in order, so later rounds wait too.';
+
+  @override
+  String get taskWaitingChip => 'Waiting for task';
+
+  @override
+  String attemptLabel(int number) {
+    return 'Attempt $number';
+  }
+
+  @override
+  String creditedLabel(int number) {
+    return 'Credited time $number';
+  }
+
+  @override
+  String attemptTarget(String time) {
+    return 'target $time';
+  }
+
+  @override
+  String attemptReads(String time) {
+    return 'Reads $time';
+  }
+
+  @override
+  String attemptReadsCounts(String time, String most) {
+    return 'Reads $time, counts $most';
+  }
+
+  @override
+  String attemptCounts(String most) {
+    return 'Counts $most';
+  }
+
+  @override
+  String attemptMatched(String most) {
+    return 'Matched to $most';
+  }
+
+  @override
+  String attemptMatchedCounts(String most) {
+    return 'Matched to $most · counts $most';
+  }
+
+  @override
+  String get attemptScoredZero => 'Scored zero';
+
+  @override
+  String get attemptSaysNotFlown => 'not flown';
+
+  @override
+  String get attemptSaysEmpty => 'empty';
+
+  @override
+  String get attemptSaysZero => 'scored zero';
+
+  @override
+  String attemptSaysCounts(String time, String most) {
+    return '$time, counts $most';
+  }
+
+  @override
+  String attemptSaysMatched(String most) {
+    return 'matched to $most';
+  }
+
+  @override
+  String attemptsHint(String digits, String time, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Leave an attempt empty if it was not flown.',
+      one: 'Leave it empty if it was not flown.',
+    );
+    return 'Type $digits for $time. $_temp0 Type 0 if it was flown but does not count.';
+  }
+
+  @override
+  String creditedHint(String digits, String time) {
+    return 'Type $digits for $time. Leave a target that was not met empty. 0 is not accepted.';
+  }
+
+  @override
+  String attemptUnreadable(String digits, String time) {
+    return 'Type minutes and seconds as digits, for example $digits for $time.';
+  }
+
+  @override
+  String attemptTooLong(String limit) {
+    return 'Longer than the $limit working time. Check the time.';
+  }
+
+  @override
+  String attemptTooLongLaunch(String limit) {
+    return 'Longer than $limit, from the launch signal to the end of the landing window. Check the time.';
+  }
+
+  @override
+  String get creditedZeroRefused =>
+      'Poker does not take 0. Leave a target that was not met empty.';
+
+  @override
+  String get attemptGap =>
+      'Empty before a later attempt. Move the later times up, or type 0 if it was flown but does not count.';
+
+  @override
+  String get creditedGap =>
+      'Empty before a later time. Move the later times up.';
+
+  @override
+  String attemptsOverTotal(String total, String limit) {
+    return 'The attempts add up to $total, more than the $limit working time. Check your times.';
+  }
+
+  @override
+  String creditedOverTotal(String total, String limit) {
+    return 'The times add up to $total, more than the $limit working time. Check your times.';
+  }
+
+  @override
+  String get attemptsFix => 'Fix the marked attempt to see the raw score.';
+
+  @override
+  String get creditedFix => 'Fix the marked time to see the raw score.';
+
+  @override
+  String get attemptsNotSentFix =>
+      'Not sent. Fix the marked attempt, then submit.';
+
+  @override
+  String get creditedNotSentFix =>
+      'Not sent. Fix the marked time, then submit.';
+
+  @override
+  String attemptsNotSent(String reason) {
+    return 'Not sent. $reason';
+  }
+
+  @override
+  String get attemptZeroLine => '0, scored zero';
+
+  @override
+  String get attemptNotFlownLine => 'Not flown';
+
+  @override
+  String scorePoints(String points) {
+    return '$points points';
+  }
+
+  @override
+  String get scoreRawLabel => 'Raw score';
+
+  @override
+  String get scoreRoundLabel => 'Round score';
+
+  @override
+  String attemptsLimited(String sum, String raw) {
+    return '$sum counted, limited to $raw';
+  }
+
+  @override
+  String attemptsLimitedWhy(String time, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'each of the $count attempts',
+      one: 'the attempt',
+    );
+    return 'The $time working time, less 1 second for $_temp0 that scored.';
+  }
+
+  @override
+  String creditedLimitedWhy(String time, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'each of the $count times',
+      one: 'the time',
+    );
+    return 'The $time working time, less 1 second for $_temp0 that scored.';
+  }
+
+  @override
+  String attemptsFewer(int entered, int total, int missing) {
+    String _temp0 = intl.Intl.pluralLogic(
+      missing,
+      locale: localeName,
+      other: 'The other $missing count',
+      one: 'The other one counts',
+    );
+    return '$entered of $total attempts entered. $_temp0 as not flown.';
+  }
+
+  @override
+  String get attemptsNone => 'No attempts entered yet.';
+
+  @override
+  String get creditedNone => 'No credited time entered yet.';
+
+  @override
+  String get attemptsZeroRecorded => 'Zero recorded';
+
+  @override
+  String get attemptsNoneEntered => 'No attempts entered';
+
+  @override
+  String get creditedNoneEntered => 'No credited time entered';
+
+  @override
+  String get scoreWorkedOutHere => 'Worked out on this phone and not sent yet.';
+
+  @override
+  String get scoreSubmitFinal =>
+      'Submit is final. After you submit, this score is read-only.';
+
+  @override
+  String get scoreReadOnly => 'This score is read-only.';
+
+  @override
+  String scoreZeroNoAttempts(String pilot) {
+    return 'No attempts are entered. $pilot scores zero for this round.';
+  }
+
+  @override
+  String scoreZeroAllZeros(String pilot) {
+    return 'Every attempt is a zero. $pilot scores zero for this round.';
+  }
+
+  @override
+  String scoreZeroNoCredited(String pilot) {
+    return 'No credited time is entered. $pilot scores zero for this round.';
+  }
+
+  @override
+  String get scoreZeroBack => 'Go back to the attempts';
+
+  @override
+  String get scoreZeroSubmit => 'Submit a zero';
+
+  @override
+  String typingRaw(String points) {
+    return 'Raw score $points points';
+  }
+
+  @override
+  String get typingRawNone => 'Raw score –';
+
+  @override
+  String typingOver(String total, String limit) {
+    return 'Adds up to $total, over the $limit working time';
+  }
+
+  @override
+  String typingNext(String field) {
+    return 'Next: $field';
+  }
+
+  @override
+  String get typingCheck => 'Check';
+
+  @override
+  String get typingCheckSays => 'Go to the check before you submit';
+
+  @override
+  String get taskChangedTitle => 'The task has changed';
+
+  @override
+  String get taskChangedNotSentTitle =>
+      'The task has changed. No score was sent.';
+
+  @override
+  String taskChangedNotSentYours(String task) {
+    return 'Your score for Task $task was waiting on this phone. It did not reach the contest director.';
+  }
+
+  @override
+  String taskChangedNotSentOther(String pilot, String task) {
+    return '$pilot\'s score for Task $task was waiting on this phone. It did not reach the contest director.';
+  }
+
+  @override
+  String taskChangedNow(int round, String now, String was) {
+    return 'Round $round is now Task $now (it was Task $was).';
+  }
+
+  @override
+  String taskChangedRemoved(int round, String was) {
+    return 'Round $round has no task now (it was Task $was).';
+  }
+
+  @override
+  String taskChangedTimesYours(int count, String task, String times) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'times for Task $task were',
+      one: 'time for Task $task was',
+    );
+    return 'Your $_temp0 $times.';
+  }
+
+  @override
+  String taskChangedTimesOther(
+    String pilot,
+    int count,
+    String task,
+    String times,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'times for Task $task were',
+      one: 'time for Task $task was',
+    );
+    return '$pilot\'s $_temp0 $times.';
+  }
+
+  @override
+  String taskChangedNoTimes(String task) {
+    return 'No times were entered for Task $task.';
+  }
+
+  @override
+  String taskChangedEnter(String task) {
+    return 'Enter the times for Task $task.';
+  }
+
+  @override
+  String get taskChangedReopen =>
+      'The task has changed. No score was sent. Go back to all rounds and open this round again to see the new task.';
+
+  @override
+  String listAnd(String first, String last) {
+    return '$first and $last';
+  }
 }

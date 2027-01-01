@@ -1,5 +1,6 @@
 import 'package:soar_score_api/soar_score_api.dart' show F3kSelection;
-import 'package:soar_score_core/soar_score_core.dart' show attemptField;
+import 'package:soar_score_core/soar_score_core.dart'
+    show F3kTask, attemptField, f3kTaskForCode;
 
 export 'package:soar_score_api/soar_score_api.dart' show F3kSelection;
 
@@ -13,6 +14,21 @@ class RoundTask {
     this.attemptMaxSeconds,
     this.selection,
   });
+
+  /// The task [code] of this build's catalogue, or null when it has none.
+  static RoundTask? ofCode(String? code) {
+    final task = code == null ? null : f3kTaskForCode(code);
+    return task == null
+        ? null
+        : RoundTask(
+            code: task.code,
+            name: task.definition.name,
+            workingTimeSeconds: task.definition.workingTimeSeconds,
+            attemptCount: task.attemptCount,
+            attemptMaxSeconds: task.attemptMaxSeconds,
+            selection: task.selection,
+          );
+  }
 
   /// The task code, such as `H` or `A10`.
   final String code;
@@ -35,6 +51,10 @@ class RoundTask {
 
   /// The task letter, `A` to `N`.
   String get letter => code.substring(0, 1);
+
+  /// The rules this build has for the task, or null for a task it does not
+  /// know.
+  F3kTask? get rules => f3kTaskForCode(code);
 
   /// The component key of attempt [number], from 1.
   static String attemptKey(int number) => attemptField(number);

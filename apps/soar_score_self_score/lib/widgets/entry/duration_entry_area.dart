@@ -441,7 +441,7 @@ class DurationEntryArea extends ScoreEntryArea {
   }
 
   @override
-  List<Widget> buildSummary(BuildContext context) => [
+  List<Widget> buildSummary(BuildContext context, {ScoreDetails? stored}) => [
     Text(
       _summary(AppLocalizations.of(context)),
       style: Theme.of(context).textTheme.titleMedium?.copyWith(

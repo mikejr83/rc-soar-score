@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_core/soar_score_core.dart' show f3kTaskCatalogue;
 import 'package:soar_score_self_score/models/entry_context.dart';
+import 'package:soar_score_self_score/models/round_task.dart';
 
 EntryContext _context({String? taskType, List<String> fieldKeys = const []}) =>
     EntryContext(
@@ -96,6 +98,55 @@ void main() {
         _context(taskType: 'poker', fieldKeys: ['time_flown']).formSupported,
         isFalse,
       );
+    });
+
+    test('every task of the catalogue is supported with its own attempts', () {
+      expect(f3kTaskCatalogue, hasLength(20));
+      for (final task in f3kTaskCatalogue) {
+        final context = _context().withTask(RoundTask.ofCode(task.code));
+        expect(context.fieldKeys, [
+          for (var i = 1; i <= task.attemptCount; i++) 'attempt_${i}_time',
+        ]);
+        expect(context.formSupported, isTrue, reason: task.code);
+        // The review form does not show attempts yet.
+        expect(context.reviewSupported, isFalse, reason: task.code);
+      }
+    });
+
+    test('a task this build has other rules for is not supported', () {
+      const keys = ['attempt_1_time', 'attempt_2_time', 'attempt_3_time'];
+      EntryContext context(
+        String code, {
+        int working = 600,
+        int most = 200,
+        List<String> fieldKeys = keys,
+        int? timeDecimals,
+      }) => EntryContext(
+        pilotName: 'Alex Rivera',
+        round: 1,
+        roundCount: 3,
+        group: 'A',
+        task: RoundTask(
+          code: code,
+          name: 'A task',
+          workingTimeSeconds: working,
+          attemptCount: 3,
+          attemptMaxSeconds: [most, most, most],
+        ),
+        fieldKeys: fieldKeys,
+        timeDecimals: timeDecimals,
+        landingTable: const [],
+      );
+      expect(context('I').formSupported, isTrue);
+      expect(context('Z').formSupported, isFalse);
+      expect(context('I', working: 420).formSupported, isFalse);
+      expect(context('I', most: 180).formSupported, isFalse);
+      expect(context('I', timeDecimals: 2).formSupported, isFalse);
+      expect(
+        context('I', fieldKeys: [...keys, 'flight_penalty']).formSupported,
+        isFalse,
+      );
+      expect(context('I', fieldKeys: keys.sublist(1)).formSupported, isFalse);
     });
   });
 }

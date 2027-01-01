@@ -10,6 +10,7 @@ import '../../data/self_score_scope.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/re_flight_labels.dart';
 import '../../models/entry_context.dart';
+import '../../models/round_task.dart';
 import '../../models/score_submission.dart';
 import '../../router.dart';
 import '../../services/entered_by_label.dart';
@@ -18,6 +19,10 @@ import '../../session/score_draft_store.dart';
 import '../review/review_section.dart';
 import '../status_chip.dart';
 import 'score_entry_area.dart';
+import 'task_changed_banner.dart';
+import 'typing_bars.dart';
+import 'unsupported_flight.dart';
+import 'zero_confirmation.dart';
 
 /// The score entry form for one flight. Submit is final: the form then becomes
 /// read-only and the button goes away.
@@ -57,8 +62,30 @@ enum _Phase {
 }
 
 class _ScoreEntryFormState extends State<ScoreEntryForm>
+    with WidgetsBindingObserver
     implements ScoreEntryHost {
-  late final ScoreEntryArea _area = ScoreEntryArea.of(widget.data, this);
+  /// What the form scores. Its task can differ from the one the page loaded:
+  /// the server can name a newer one, and a score waiting to be sent keeps the
+  /// one it was entered for.
+  late EntryContext _data = widget.data;
+  late ScoreEntryArea _area = ScoreEntryArea.of(_data, this);
+
+  /// What was typed for the task before this one, shown until the score for
+  /// the new task is in.
+  ReplacedAttempts? _replaced;
+
+  /// Why Submit did not send what is typed.
+  String? _refusal;
+
+  /// What the pilot is asked to confirm before a zero is sent.
+  String? _zeroQuestion;
+
+  /// Set for a moment after [_zeroQuestion] is asked, so that a double tap on
+  /// Submit does not answer it.
+  Timer? _zeroGuard;
+
+  /// Checks the round's task when the pilot comes back to the page.
+  late final AppLifecycleListener _lifecycle;
 
   _Phase _phase = _Phase.editing;
   PendingSubmission? _pending;
@@ -79,8 +106,21 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
   final _bannerKey = GlobalKey();
   final _queuedKey = GlobalKey();
   final _groupResultsKey = GlobalKey();
+  final _summaryKey = GlobalKey();
+  final _zeroKey = GlobalKey();
 
   bool get _submitted => _phase == _Phase.accepted;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _lifecycle = AppLifecycleListener(onResume: _checkTask);
+  }
+
+  /// The keyboard opened or closed, which changes how much of the page shows.
+  @override
+  void didChangeMetrics() => _area.reveal();
 
   @override
   void didChangeDependencies() {
@@ -107,19 +147,84 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
       flight: widget.data.flight,
     );
     if (draft == null) return;
-    _area.restore(draft);
     _pending = draft.pending;
-    if (_pending != null) {
-      // The last send never got an answer: send it again with the same id.
-      _phase = _Phase.sending;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _send());
+    if (_pending == null) {
+      final current = draft.forTask(_data.task?.code);
+      _show(current);
+      if (!identical(current, draft)) _saveDraft();
+      return;
     }
+    // The last send never got an answer: send it again with the same id, and
+    // for the task it was entered for. Only the server can say whether that
+    // score arrived.
+    if (RoundTask.ofCode(draft.taskCode) case final task?
+        when task.code != _data.task?.code) {
+      _useTask(task);
+    }
+    _show(draft);
+    _phase = _Phase.sending;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _send());
+  }
+
+  void _show(ScoreDraft draft) {
+    _area.restore(draft);
+    _replaced = draft.replaced;
+  }
+
+  /// Gives the form the fields of [task], or of a round without one.
+  void _useTask(RoundTask? task) {
+    final old = _area;
+    _data = _data.withTask(task);
+    _area = ScoreEntryArea.of(_data, this);
+    // The old fields are on screen until the next frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+  }
+
+  /// The round has another task than the one on the form. What was typed stays
+  /// readable and is not carried over.
+  void _changeTask(RoundTask? task, {required bool wasSent}) {
+    final next = _area
+        .draft()
+        .withReplaced(_replaced)
+        .forTask(task?.code, wasSent: wasSent, wasShown: true);
+    _useTask(task);
+    _show(next);
+    _refusal = null;
+    _zeroQuestion = null;
+  }
+
+  /// Asks the server for the round's task again, which the director can change
+  /// until the round has a score. Only for rounds that fly a task.
+  Future<void> _checkTask() async {
+    if (!isEditable || !(_data.task != null || _data.taskNotSet)) return;
+    final EntryContext latest;
+    try {
+      latest = await context.repository.entryContext(
+        widget.contestId,
+        widget.pilotId,
+        _data.round,
+        flight: _data.flight,
+      );
+    } on Object {
+      // The form goes on with what it has; Submit has the last word.
+      return;
+    }
+    if (!mounted || !isEditable || latest.alreadySubmitted) return;
+    if (latest.task == null && !latest.taskNotSet) return;
+    if (latest.task?.code == _data.task?.code) return;
+    setState(() => _changeTask(latest.task, wasSent: false));
+    _saveDraft();
+    _scrollTo(bottom: false, key: _bannerKey);
   }
 
   @override
   void didUpdateWidget(ScoreEntryForm oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _area.data = widget.data;
+    if (identical(oldWidget.data, widget.data)) return;
+    // The task may be newer than the one the page loaded.
+    if (_data.task == null && !_data.taskNotSet) {
+      _area.data = _data = widget.data;
+    }
   }
 
   /// Fills the read-only form with the score the server holds.
@@ -142,12 +247,15 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
       widget.pilotId,
       widget.data.round,
       flight: widget.data.flight,
-      _area.draft(pending: _pending),
+      _area.draft(pending: _pending).withReplaced(_replaced),
     );
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _lifecycle.dispose();
+    _zeroGuard?.cancel();
     _retryTimer?.cancel();
     _scroll.dispose();
     _area.dispose();
@@ -166,7 +274,22 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
   bool isRefused(String field) => _rejectedFields.contains(field);
 
   @override
-  void edit(VoidCallback change) => _update(change);
+  void edit(VoidCallback change) => _update(() {
+    change();
+    _refusal = null;
+    _zeroQuestion = null;
+  });
+
+  @override
+  void refresh() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void showSummary() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _scrollTo(bottom: true, key: _summaryKey, alignment: 0);
+  }
 
   @override
   void clearRefusal(String field, {bool withMessage = false}) {
@@ -175,20 +298,48 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     if (withMessage) _rejection = null;
   }
 
-  bool get _canSubmit => isEditable && _area.isComplete;
+  bool get _canSubmit => isEditable && _area.canSubmit;
 
   String _newMutationId() =>
       newEntryMutationId(widget.pilotId, widget.data.round);
 
   void _submit() {
     if (!_canSubmit) return;
+    final l10n = AppLocalizations.of(context);
+    if (_area.refuseSubmit(l10n) case final refusal?) {
+      setState(() {
+        _refusal = refusal;
+        _zeroQuestion = null;
+      });
+      return;
+    }
+    if (_zeroQuestion == null) {
+      if (_area.zeroQuestion(l10n) case final question?) {
+        FocusManager.instance.primaryFocus?.unfocus();
+        setState(() {
+          _refusal = null;
+          _zeroQuestion = question;
+        });
+        _zeroGuard?.cancel();
+        _zeroGuard = Timer(const Duration(milliseconds: 500), () {});
+        _scrollTo(bottom: true, key: _zeroKey);
+        return;
+      }
+    } else if (_zeroGuard?.isActive ?? false) {
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
     // One id per attempt; a retry reuses it so the server never stores the
     // score twice.
     _pending = PendingSubmission(
       mutationId: _newMutationId(),
-      matrixRevision: widget.data.matrixRevision,
+      matrixRevision: _data.matrixRevision,
+      taskCode: _area.taskCode,
+      components: _area.taskCode == null ? null : _area.components,
     );
     _rejection = null;
+    _refusal = null;
+    _zeroQuestion = null;
     _rejectedFields = const {};
     _update(() => _phase = _Phase.sending);
     _send();
@@ -201,7 +352,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     final repository = context.repository;
     final drafts = context.scoreDrafts;
     final sessions = context.guestSessions;
-    final components = _area.components;
+    final components = pending.components ?? _area.components;
     try {
       final result = await repository.submitScore(
         ScoreSubmission(
@@ -212,6 +363,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
           clientMutationId: pending.mutationId,
           components: components,
           flight: widget.data.flight,
+          taskCode: pending.taskCode,
         ),
       );
       if (!mounted) return;
@@ -220,6 +372,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
           _accept(flightScore, details, alreadyThere: false);
         case ScoreAlreadySubmitted(:final flightScore, :final details):
           _accept(flightScore, details, alreadyThere: true);
+        case ScoreRejected(code: 'task_not_set'):
+          _taskRefused(null);
+        case ScoreRejected(code: 'task_changed', :final currentTask?):
+          _taskRefused(currentTask);
         case ScoreRejected(:final code):
           // The server ended the session: drop it so nothing routes from it.
           if (code == 'session_invalid') {
@@ -272,6 +428,19 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     }
   }
 
+  /// The server did not take the score because the round has [task] now.
+  void _taskRefused(RoundTask? task) {
+    setState(() {
+      _pending = null;
+      _phase = _Phase.editing;
+      _rejection = null;
+      _rejectedFields = const {};
+      _changeTask(task, wasSent: true);
+    });
+    _saveDraft();
+    _scrollTo(bottom: false, key: _bannerKey);
+  }
+
   void _accept(
     String? flightScore,
     ScoreDetails? details, {
@@ -280,10 +449,16 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     setState(() {
       _phase = _Phase.accepted;
       _pending = null;
+      // Someone else's score is for the task the round has, not for the one a
+      // waiting score was entered for.
+      if (alreadyThere && _data.task?.code != widget.data.task?.code) {
+        _useTask(widget.data.task);
+      }
       _flightScore = flightScore;
       _details = details;
       _alreadyThere = alreadyThere;
       _rejection = null;
+      _replaced = null;
     });
     scoreChanges.value++;
     _scrollTo(bottom: true, key: _groupResultsKey);
@@ -294,7 +469,11 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
   /// button; either leaves the old scroll offset pointing at nothing. The
   /// list builds lazily, so the target widget may not exist yet: scroll by
   /// offset first, then settle on the widget.
-  void _scrollTo({required bool bottom, required GlobalKey key}) {
+  void _scrollTo({
+    required bool bottom,
+    required GlobalKey key,
+    double? alignment,
+  }) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted || !_scroll.hasClients) return;
       final animate = !MediaQuery.disableAnimationsOf(context);
@@ -313,7 +492,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
       if (target == null || !target.mounted) return;
       await Scrollable.ensureVisible(
         target,
-        alignment: bottom ? 1 : 0,
+        alignment: alignment ?? (bottom ? 1 : 0),
         duration: animate ? const Duration(milliseconds: 100) : Duration.zero,
       );
     });
@@ -340,8 +519,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     final details = _details;
     if (details == null) return const [];
     return [
-      if (details.rawScore case final value?) l10n.scoreRawLine(value),
-      if (details.roundScore case final value?) l10n.scoreRoundLine(value),
+      if (!_area.showsStoredScores) ...[
+        if (details.rawScore case final value?) l10n.scoreRawLine(value),
+        if (details.roundScore case final value?) l10n.scoreRoundLine(value),
+      ],
       if (details.cumulativePenalty case final value?)
         l10n.scorePenaltyLine(value),
       if (details.enteredBy case final name?)
@@ -359,6 +540,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
       'score_locked' => l10n.scoreRejectedLocked,
       'out_of_order' => l10n.scoreRejectedOutOfOrder,
       'stale_matrix' => l10n.scoreRejectedStaleDraw,
+      'task_changed' => l10n.taskChangedReopen,
       'session_invalid' => l10n.scoreRejectedSession,
       _ => l10n.scoreRejectedOther,
     };
@@ -369,8 +551,44 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
+    // The director can choose a task this build does not know.
+    if (!_data.formSupported && !_data.taskNotSet) {
+      return const UnsupportedFlight();
+    }
+    final aid = _area.typingAid(context);
+    return Column(
+      children: [
+        if (aid != null) TypingStrip(aid),
+        Expanded(
+          key: const ValueKey('entry-form'),
+          child: _buildForm(context, theme, scheme, l10n),
+        ),
+        if (aid != null) TypingBar(aid),
+      ],
+    );
+  }
+
+  Widget _buildForm(
+    BuildContext context,
+    ThemeData theme,
+    ColorScheme scheme,
+    AppLocalizations l10n,
+  ) {
+    final details = _details;
+    // An area that shows the server's raw and round score leaves only what it
+    // does not show: who was first, and that the score is official.
+    final showsAccepted =
+        !_area.showsStoredScores ||
+        _alreadyThere ||
+        (details?.official ?? false) ||
+        details?.roundScore == null;
     return ListView(
       controller: _scroll,
+      // Submit goes to the first attempt that is wrong, so those fields have to
+      // exist while Submit is on screen.
+      scrollCacheExtent: _data.task == null
+          ? null
+          : const ScrollCacheExtent.pixels(3000),
       padding: const EdgeInsets.all(16),
       children: [
         TextButton.icon(
@@ -496,104 +714,178 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
           ),
           const SizedBox(height: 16),
         ],
-        ..._area.buildFields(context),
-        const SizedBox(height: 18),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _submitted ? 'Submitted score' : 'Check before you submit',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                if (widget.data.alreadySubmitted &&
-                    widget.data.submittedScore == null)
-                  Text(
-                    l10n.scoreExistingReadOnly,
-                    style: theme.textTheme.titleMedium,
-                  )
-                else ...[
-                  ..._area.buildSummary(context),
-                  if (_submitted) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      _acceptedLine(l10n),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    for (final line in _detailLines(l10n))
-                      Text(line, style: theme.textTheme.bodyMedium),
-                  ],
-                ],
-                const SizedBox(height: 8),
-                Text(
-                  _submitted
-                      ? 'This flight is read-only.'
-                      : 'Submit is final. After you submit, this flight '
-                            'is read-only.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
+        if (_replaced case final replaced? when !_submitted) ...[
+          TaskChangedBanner(
+            key: _rejection == null ? _bannerKey : null,
+            replaced: replaced,
+            round: _data.round,
+            current: _data.task,
+            timeDecimals: _data.timeDecimalPlaces,
+            pilotName: context.guestSessions.read()?.role == 'helper'
+                ? _data.pilotName
+                : null,
           ),
-        ),
-        if (_submitted)
-          ReviewSection(
-            contestId: widget.contestId,
-            pilotId: widget.pilotId,
-            round: widget.data.round,
-            flight: widget.data.flight,
-          ),
-        if (!_submitted) ...[
           const SizedBox(height: 16),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-              textStyle: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            onPressed: _canSubmit ? _submit : null,
-            child: Text(
-              _phase == _Phase.editing ? 'Submit score' : l10n.scoreSending,
-            ),
-          ),
-        ] else ...[
-          const SizedBox(height: 16),
-          FilledButton(
-            key: _groupResultsKey,
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-              textStyle: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            onPressed: () => context.go(
-              groupResultsPath(
-                widget.contestId,
-                widget.pilotId,
-                '${widget.data.round}',
-                // The results are those of the group of the flight being
-                // viewed, the original's too: without it the counting
-                // flight's group is shown, which a re-flight can make another.
-                flight: widget.data.flight,
-              ),
-            ),
-            child: Text(l10n.seeGroupResults),
-          ),
         ],
+        ..._area.buildFields(context),
+        if (_area.takesScore)
+          ..._buildSubmit(
+            context,
+            theme,
+            scheme,
+            l10n,
+            showsAccepted: showsAccepted,
+          ),
       ],
     );
   }
+
+  /// The summary and what follows from it.
+  List<Widget> _buildSubmit(
+    BuildContext context,
+    ThemeData theme,
+    ColorScheme scheme,
+    AppLocalizations l10n, {
+    required bool showsAccepted,
+  }) => [
+    const SizedBox(height: 18),
+    Card(
+      key: _summaryKey,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _submitted ? 'Submitted score' : 'Check before you submit',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (widget.data.alreadySubmitted &&
+                widget.data.submittedScore == null)
+              Text(
+                l10n.scoreExistingReadOnly,
+                style: theme.textTheme.titleMedium,
+              )
+            else ...[
+              ..._area.buildSummary(context, stored: _details),
+              if (_submitted) ...[
+                const SizedBox(height: 8),
+                if (showsAccepted)
+                  Text(
+                    _acceptedLine(l10n),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                for (final line in _detailLines(l10n))
+                  Text(line, style: theme.textTheme.bodyMedium),
+              ],
+            ],
+            const SizedBox(height: 8),
+            Text(
+              _data.task != null
+                  ? (_submitted ? l10n.scoreReadOnly : l10n.scoreSubmitFinal)
+                  : _submitted
+                  ? 'This flight is read-only.'
+                  : 'Submit is final. After you submit, this flight '
+                        'is read-only.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    if (_submitted)
+      ReviewSection(
+        contestId: widget.contestId,
+        pilotId: widget.pilotId,
+        round: widget.data.round,
+        flight: widget.data.flight,
+      ),
+    if (!_submitted) ...[
+      const SizedBox(height: 16),
+      if (_refusal case final refusal?) ...[
+        Semantics(
+          liveRegion: true,
+          container: true,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.error_outline, size: 20, color: scheme.error),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  refusal,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: scheme.error,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
+      if (_zeroQuestion case final question?) ...[
+        ZeroConfirmation(
+          question: question,
+          onBack: () {
+            setState(() => _zeroQuestion = null);
+            _area.focusFirst();
+          },
+        ),
+        const SizedBox(height: 10),
+      ],
+      FilledButton(
+        key: _zeroKey,
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          textStyle: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        onPressed: _canSubmit ? _submit : null,
+        child: Text(
+          _phase != _Phase.editing
+              ? l10n.scoreSending
+              : _zeroQuestion != null
+              ? l10n.scoreZeroSubmit
+              : 'Submit score',
+        ),
+      ),
+    ] else ...[
+      const SizedBox(height: 16),
+      FilledButton(
+        key: _groupResultsKey,
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          textStyle: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        onPressed: () => context.go(
+          groupResultsPath(
+            widget.contestId,
+            widget.pilotId,
+            '${widget.data.round}',
+            // The results are those of the group of the flight being
+            // viewed, the original's too: without it the counting
+            // flight's group is shown, which a re-flight can make another.
+            flight: widget.data.flight,
+          ),
+        ),
+        child: Text(l10n.seeGroupResults),
+      ),
+    ],
+  ];
 }
 
 final _random = Random();
