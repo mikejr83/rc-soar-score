@@ -5,14 +5,17 @@ import 'package:flutter/foundation.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import 'attempts_draft.dart';
 import 'pilot_history.dart';
 import 'row_save.dart';
 import 'score_check.dart';
 import 'score_lock_target.dart';
 import 'score_entry_draft.dart';
 import 'score_row_draft.dart';
+import 'score_entry_area.dart';
 import 'scoring_page_data.dart';
 import 'scoring_row.dart';
+import 'task_change.dart';
 
 /// State and actions of the scoring page: the loaded contest, the group in
 /// view, a draft per pilot, and the save of each row.
@@ -53,6 +56,10 @@ class ScoringController extends ChangeNotifier {
   RoundResults? roundResults;
 
   final Map<Id, ScoreEntryDraft> _drafts = {};
+
+  /// The fields each form was made for, to notice that a round's task changed
+  /// under it.
+  final Map<Id, ScoreEntryArea> _formAreas = {};
   final Map<Id, RowSave> _saves = {};
   final Map<Id, Map<String, Object?>> _theirs = {};
   final Map<Id, String> _mutationIds = {};
@@ -61,6 +68,16 @@ class ScoringController extends ChangeNotifier {
   /// applied cumulative penalty. It outlives a failed or stale save so a
   /// retry or a "Keep mine" re-uses it instead of a new or generic one.
   final Map<Id, String> _removalReasons = {};
+
+  /// Set when the task of the round in view changed on another device, until
+  /// the director closes the notice.
+  TaskChange? taskChange;
+
+  void dismissTaskChange() {
+    if (taskChange == null) return;
+    taskChange = null;
+    notifyListeners();
+  }
 
   Id? activeId;
 
@@ -264,8 +281,10 @@ class ScoringController extends ChangeNotifier {
         next = next.withSlot(_withLockOf(slot, read[row.id]));
       }
     }
+    final entryBefore = _entryInView;
     data = next;
     _clampGroup();
+    _dropOtherTaskForms(entryBefore);
     // Every slot of the read is applied except those of rows with a save in
     // flight, which keep their own copy.
     for (final id in next.slotIds) {
@@ -281,6 +300,9 @@ class ScoringController extends ChangeNotifier {
       final typed = draft.editedSinceLoad;
       if (!typed) {
         draft.resetTo(row.savedComponents, shown: _shown(row));
+      } else if (before[row.id]?.baseRevision != row.baseRevision &&
+          _isSameScore(row)) {
+        _settle(row);
       } else if (before[row.id]?.baseRevision != row.baseRevision) {
         _theirs[row.id] = row.savedComponents;
         _saves[row.id] = const RowSave(
@@ -384,11 +406,10 @@ class ScoringController extends ChangeNotifier {
     final existing = _drafts[row.id];
     if (existing != null) return existing;
     // The page header counts unsaved rows, so it listens to every draft.
-    final draft =
-        data!
-            .entryOf(row.assignment)
-            .newDraft(saved: row.savedComponents, shown: _shown(row))
-          ..addListener(notifyListeners);
+    final area = data!.entryOf(row.assignment);
+    _formAreas[row.id] = area;
+    final draft = area.newDraft(saved: row.savedComponents, shown: _shown(row))
+      ..addListener(notifyListeners);
     return _drafts[row.id] = draft;
   }
 
@@ -471,6 +492,7 @@ class ScoringController extends ChangeNotifier {
     _saves.clear();
     _theirs.clear();
     _removalReasons.clear();
+    taskChange = null;
     check = null;
     activeId = null;
     round = toRound;
@@ -645,6 +667,7 @@ class ScoringController extends ChangeNotifier {
             baseScoreRevision: row.baseRevision,
             components: draft.components,
             reason: effectiveReason,
+            taskCode: _formAreas[row.id]?.taskCode,
           ),
         ),
       );
@@ -663,13 +686,19 @@ class ScoringController extends ChangeNotifier {
         // An existing attempt with this mutation id is not this save: the
         // next save must not replay it over what was typed.
         if (code == 'already_stored') _mutationIds.remove(row.id);
-        await _markStale([row]);
+        if ((await _markStale([row])).contains(row.id)) {
+          notifyListeners();
+          return true;
+        }
       } else if (error.statusCode == 409 || error.statusCode == 400) {
         _mutationIds.remove(row.id);
         _saves[row.id] = RowSave(
           RowSaveKind.refused,
           message: error.error?.message ?? 'The entry was refused.',
         );
+        // The read finds the new task, and clears what was typed for the old
+        // one. When it can't be read, the refusal stays on the row.
+        if (_isTaskRefusal(code)) await _readNewTask([row]);
       } else {
         _saves[row.id] = RowSave(
           RowSaveKind.failed,
@@ -791,6 +820,7 @@ class ScoringController extends ChangeNotifier {
           baseScoreRevision: row.baseRevision,
           components: formOf(row).components,
           reason: reason,
+          taskCode: _formAreas[row.id]?.taskCode,
         ),
       );
     }
@@ -809,6 +839,7 @@ class ScoringController extends ChangeNotifier {
         );
       }
       final stale = <ScoringRow>[];
+      var taskRefused = false;
       for (final (i, row) in batch.indexed) {
         final outcome = answer.results[i];
         final result = outcome.result;
@@ -822,6 +853,7 @@ class ScoringController extends ChangeNotifier {
           stale.add(row);
         } else if (outcome.statusCode == 409 || outcome.statusCode == 400) {
           _mutationIds.remove(row.id);
+          if (_isTaskRefusal(outcome.code)) taskRefused = true;
           _saves[row.id] = RowSave(
             RowSaveKind.refused,
             message: outcome.message ?? 'The entry was refused.',
@@ -837,7 +869,8 @@ class ScoringController extends ChangeNotifier {
         recalculationWarning = answer.recalculationWarning;
         _applyPublicWarning(ticket, answer.publicUpdateWarning);
       }
-      if (stale.isNotEmpty) await _markStale(stale);
+      if (stale.isNotEmpty) saved += (await _markStale(stale)).length;
+      if (taskRefused) await _readNewTask(batch);
     } on ApiHttpError catch (error) {
       if (error.statusCode == 404 || error.statusCode == 405) {
         // A server older than this app has no bulk route: save row by row.
@@ -881,7 +914,104 @@ class ScoringController extends ChangeNotifier {
     }
   }
 
-  Future<void> _markStale(List<ScoringRow> stale) async {
+  /// Whether a save was refused because its attempts are not for the round's
+  /// task.
+  static bool _isTaskRefusal(String? code) =>
+      code == 'task_changed' || code == 'round_has_no_task';
+
+  /// Reads the task that [refused] rows were refused for. A row with nothing
+  /// left to save, cleared now or by a sync that came first, has no refusal to
+  /// show either.
+  Future<void> _readNewTask(List<ScoringRow> refused) async {
+    await refreshAfterSync();
+    for (final row in refused) {
+      if (_saves[row.id]?.kind != RowSaveKind.refused) continue;
+      if (!(_drafts[row.id]?.editedSinceLoad ?? false)) _saves.remove(row.id);
+    }
+    notifyListeners();
+  }
+
+  ScoreEntryArea? get _entryInView {
+    final current = currentRound;
+    return current == null ? null : data?.entryOfGroup(current, group);
+  }
+
+  /// Drops the forms whose round has another task than they were made for:
+  /// a time typed for one task is never read as a time of another. What was
+  /// typed is listed in [taskChange]; an unsaved penalty is for the round,
+  /// whatever its task, and stays.
+  void _dropOtherTaskForms(ScoreEntryArea? before) {
+    final cleared = <ClearedAttempts>[];
+    for (final row in rows) {
+      final draft = _drafts[row.id];
+      final area = _formAreas[row.id];
+      if (draft == null || area == null) continue;
+      if (data!.entryOf(row.assignment).taskCode == area.taskCode) continue;
+      final penalty = draft.cumulativePenaltyText;
+      final penaltyTyped =
+          draft.cumulativePenalty != row.savedComponents['cumulative_penalty'];
+      if (draft is AttemptsDraft && draft.editedSinceLoad && draft.filled > 0) {
+        cleared.add((
+          id: row.id,
+          pilot: row.pilot.name,
+          times: [
+            for (final text in draft.texts)
+              if (text.trim().isNotEmpty) text.trim(),
+          ],
+        ));
+      }
+      _drafts.remove(row.id);
+      _formAreas.remove(row.id);
+      _saves.remove(row.id);
+      _theirs.remove(row.id);
+      _mutationIds.remove(row.id);
+      if (penaltyTyped) formOf(row).setCumulativePenalty(penalty);
+    }
+    final now = _entryInView;
+    if (before == null || now == null || before.taskCode == now.taskCode) {
+      if (cleared.isEmpty) return;
+    }
+    check = null;
+    final again = {for (final p in cleared) p.id};
+    taskChange = TaskChange(
+      round: data!.taskRoundOf(currentRound!, group),
+      now: now,
+      was: before,
+      cleared: [
+        // The task changed once more before these were entered again.
+        for (final earlier in taskChange?.cleared ?? const <ClearedAttempts>[])
+          if (!again.contains(earlier.id) &&
+              !(_rowOf(earlier.id)?.isEntered ?? true))
+            earlier,
+        ...cleared,
+      ],
+    );
+  }
+
+  /// Whether what was typed on [row] is the score saved meanwhile.
+  bool _isSameScore(ScoringRow row) {
+    final draft = _drafts[row.id];
+    return draft != null &&
+        row.isOfficial &&
+        draft.problems.isEmpty &&
+        data!
+            .entryOf(row.assignment)
+            .isSameScore(draft.components, row.savedComponents);
+  }
+
+  /// Shows the saved version of [row], which is what was typed.
+  void _settle(ScoringRow row) {
+    _drafts[row.id]?.resetTo(row.savedComponents, shown: _shown(row));
+    _saves.remove(row.id);
+    _theirs.remove(row.id);
+    _mutationIds.remove(row.id);
+    _clearRemovalReason(row.id);
+  }
+
+  /// Marks the rows [stale] and reads what was saved instead. Returns the
+  /// rows where that is the same score as the one typed, which are settled.
+  Future<Set<Id>> _markStale(List<ScoringRow> stale) async {
+    final settled = <Id>{};
     try {
       final ids = {for (final row in stale) row.id};
       final versions = {for (final id in ids) id: _slotVersion(id)};
@@ -899,11 +1029,18 @@ class ScoringController extends ChangeNotifier {
       // The conflict is still shown; the other values may be missing.
     }
     for (final row in stale) {
+      final fresh = _rowOf(row.id);
+      if (fresh != null && _theirs.containsKey(row.id) && _isSameScore(fresh)) {
+        _settle(fresh);
+        settled.add(row.id);
+        continue;
+      }
       _saves[row.id] = const RowSave(
         RowSaveKind.stale,
         message: 'This row changed since you opened it.',
       );
     }
+    return settled;
   }
 
   /// Keeps the typed values over the newer revision, then saves again.
@@ -940,7 +1077,9 @@ class ScoringController extends ChangeNotifier {
       final read = await ScoringPageData.load(client, contestId);
       final kept = <Id>{};
       final loaded = _keepNewer(read, versions, kept);
+      final entryBefore = _entryInView;
       data = loaded;
+      _dropOtherTaskForms(entryBefore);
       loaded.slotIds.where((id) => !kept.contains(id)).forEach(_slotApplied);
       loadError = null;
       syncRefreshFailed = false;
@@ -1852,6 +1991,7 @@ class ScoringController extends ChangeNotifier {
   void runCheck() {
     final current = currentRound;
     if (current == null) return;
+    final area = data!.entryOfGroup(current, group);
     final inputs = <CheckInput>[];
     for (final row in rows.where((r) => r.isCounted)) {
       final draft = _drafts[row.id];
@@ -1864,12 +2004,14 @@ class ScoringController extends ChangeNotifier {
           pilot: row.pilot.name,
           components: components,
           entered:
-              (row.isEntered && components.isNotEmpty) ||
+              (row.isEntered &&
+                  (components.isNotEmpty ||
+                      (area.emptyIsScore && row.isOfficial))) ||
               (draft != null && !draft.isBlank),
         ),
       );
     }
-    check = data!.entryOfGroup(current, group).check(inputs);
+    check = area.check(inputs);
     notifyListeners();
   }
 

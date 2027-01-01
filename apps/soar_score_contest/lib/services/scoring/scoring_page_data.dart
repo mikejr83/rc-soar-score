@@ -2,6 +2,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../matrix/matrix_page_data.dart';
+import '../matrix/matrix_tasks.dart';
 import 'score_entry_area.dart';
 import 'score_entry_settings.dart';
 import 're_flight_link.dart';
@@ -264,19 +265,80 @@ class ScoringPageData {
   final ScoreEntrySettings settings;
   final Map<Id, ScoreSlot> _slots;
 
-  late final ScoreEntryArea _entry = DurationEntryArea(
+  /// Whether each round of the contest is flown for a task of its own.
+  bool get usesTasks => base.usesTasks;
+
+  Map<String, Object?> get _options =>
+      base.configuration?.config.discipline ?? const {};
+
+  late final ScoreEntryArea _durationEntry = DurationEntryArea(
     settings: settings,
-    options: base.configuration?.config.discipline ?? const {},
+    options: _options,
     landings: landings,
     landingTableName: landingTableName,
   );
 
+  late final Map<int, F3kTask> _tasks = usesTasks ? base.tasks : const {};
+  late final Map<int, ScoreEntryArea> _taskEntries = {
+    for (final MapEntry(key: round, value: task) in _tasks.entries)
+      round: AttemptsEntryArea(task: task, options: _options),
+  };
+
+  /// The fields of the flights that count for round [ordinal].
+  ScoreEntryArea entryOfRound(int ordinal) => usesTasks
+      ? _taskEntries[ordinal] ?? const NoTaskEntryArea()
+      : _durationEntry;
+
+  /// The task of round [ordinal], or null when it has none.
+  F3kTask? taskOfRound(int ordinal) => _tasks[ordinal];
+
+  late final Map<Id, int> _ordinals = {
+    for (final round in matrix.rounds) round.id: round.ordinal,
+  };
+
+  /// The round [assignment]'s score counts for: its own, or the one a
+  /// re-flight is credited to.
+  int? creditedRoundOf(MatrixAssignment assignment) =>
+      _ordinals[assignment.creditedRoundId] ??
+      _ordinals[assignment.scheduledRoundId];
+
   /// The fields [assignment]'s flight is scored with.
-  ScoreEntryArea entryOf(MatrixAssignment assignment) => _entry;
+  ScoreEntryArea entryOf(MatrixAssignment assignment) => usesTasks
+      ? entryOfRound(creditedRoundOf(assignment) ?? 0)
+      : _durationEntry;
+
+  /// The round whose task [group] of [round] flies: a re-flight group flies
+  /// the task of the round it is credited to.
+  int taskRoundOf(Round round, int group) {
+    final reFlight = reFlightGroup(round, group);
+    if (reFlight == null) return round.ordinal;
+    final flight = matrix.assignments
+        .where((a) => a.reFlightId == reFlight.id)
+        .firstOrNull;
+    return flight == null
+        ? round.ordinal
+        : creditedRoundOf(flight) ?? round.ordinal;
+  }
 
   /// The fields the flights of [group] in [round] are scored with, which the
   /// table's headings show.
-  ScoreEntryArea entryOfGroup(Round round, int group) => _entry;
+  ScoreEntryArea entryOfGroup(Round round, int group) =>
+      usesTasks ? entryOfRound(taskRoundOf(round, group)) : _durationEntry;
+
+  late final Set<int> _fixedRounds = {
+    ...base.scoredRounds,
+    // A score saved since the matrix was read fixes its round at once.
+    for (final assignment in matrix.assignments)
+      if (_slots[assignment.id]?.officialScore != null)
+        ?creditedRoundOf(assignment),
+  };
+
+  /// Whether the task of round [ordinal] is fixed, because it has a score.
+  bool isTaskFixed(int ordinal) => _fixedRounds.contains(ordinal);
+
+  /// Whether the director can choose or change the task of round [ordinal].
+  bool canChangeTask(int ordinal) =>
+      usesTasks && base.tasksEditable && !isTaskFixed(ordinal);
 
   /// The assignments this read holds a slot for.
   Iterable<Id> get slotIds => _slots.keys;

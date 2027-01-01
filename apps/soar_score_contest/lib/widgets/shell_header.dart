@@ -7,6 +7,8 @@ import '../contest_draft_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../router.dart';
 import '../services/gliderscore_import/import_wizard_status.dart';
+import '../services/scoring/scoring_place.dart';
+import '../services/tasks/round_task_text.dart';
 import 'gliderscore_import/import_status_label.dart';
 import 'new_contest/draft_status_label.dart';
 
@@ -153,12 +155,38 @@ class ShellHeader extends StatelessWidget {
                 ImportWizardStatus.current.phase != ImportWizardPhase.finished,
           ),
         )
-      : _header(context);
+      : ListenableBuilder(
+          listenable: ScoringPlace.current,
+          builder: (context, _) => _header(
+            context,
+            place: path.endsWith('/scoring')
+                ? ScoringPlace.current.value
+                : null,
+          ),
+        );
+
+  /// From this width the crumb of a round names its task; below it only the
+  /// task's letter.
+  static const double _fullTaskMin = 1140;
+
+  static String _placeText(
+    AppLocalizations l10n,
+    ScoringPlace place, {
+    required bool full,
+  }) => [
+    l10n.scoreCrumbRound(place.round),
+    switch (place.task) {
+      null => l10n.scorePickerNoTask,
+      final task => full ? taskTitle(l10n, task) : task.letter,
+    },
+    place.groupName,
+  ].join(' · ');
 
   Widget _header(
     BuildContext context, {
     Widget? trailingStatus,
     bool rootIsLink = true,
+    ScoringPlace? place,
   }) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
@@ -255,6 +283,25 @@ class ShellHeader extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           child: Text(
                             _label(l10n, segment),
+                            style: crumbStyle,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (place != null) ...[
+                      separator,
+                      Flexible(
+                        flex: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            _placeText(
+                              l10n,
+                              place,
+                              full: constraints.maxWidth >= _fullTaskMin,
+                            ),
+                            key: const ValueKey('breadcrumb-place'),
                             style: crumbStyle,
                             overflow: TextOverflow.ellipsis,
                           ),

@@ -209,6 +209,9 @@ abstract class ScoreEntryDraft extends ChangeNotifier {
 
   // State.
 
+  /// Whether the flight's own fields hold nothing, whatever the penalties.
+  bool get fieldsAreBlank => fieldsBlank;
+
   /// Nothing entered at all: no values, no status, no penalty.
   bool get isBlank =>
       fieldsBlank &&

@@ -18,12 +18,13 @@ import 'support/wizard_steps.dart';
 /// F3K from the wizard: a contest whose rounds each fly a task, created with
 /// tasks picked by hand and suggested, then copied, then drawn on the Matrix
 /// page with changed tasks. The Workspace and Configuration pages show the
-/// tasks, and the Workspace asks for one that goes missing.
+/// tasks, and the Workspace asks for one that goes missing. Then the director
+/// scores a round: five attempts, a short row and a confirmed zero.
 ///
 /// This flow keeps its own launch because the lifecycle journey is F5J
 /// specific: only F3K has the Tasks step, and its scores are attempts rather
 /// than a flight, a landing and a launch height. #1284 extends it with
-/// scoring and results.
+/// results.
 /// See "Standalone files" in `apps/soar_score_contest/AGENTS.md`.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -278,6 +279,147 @@ Future<void> _runJourney(Journey journey) async {
       await pumpUntilFound(tester, find.text('Start scoring'));
     });
   });
+
+  await journey.phase(5, 'Scoring: attempts', () async {
+    late List<String> ids;
+
+    await journey.step('Open round 6, flown for Task K', () async {
+      await tapVisible(tester, find.text('Enter scores'));
+      await pumpUntilFound(tester, _key('round-picker'));
+      await tapVisible(tester, _key('round-picker'));
+      await pumpUntilFound(tester, _key('picker-item-6'));
+      await tapVisible(tester, _key('picker-item-6'));
+      await pumpUntilFound(tester, find.textContaining('Task K: Big Ladder'));
+      expect(
+        find.text('Enter all 5 attempts, in the order flown'),
+        findsOneWidget,
+      );
+      expect(_key('score-change-task'), findsOneWidget);
+      ids = _rowIds();
+      expect(ids, hasLength(demoPilots.length));
+    });
+
+    await journey.step('Five attempts, saved with Enter', () async {
+      await _typeAttempts(tester, ids[0], ['101', '128.5', '0', '220', '305']);
+      await pumpUntilFound(
+        tester,
+        _inRow(ids[0], find.text('468.5', skipOffstage: false)),
+      );
+      await pumpUntilFound(
+        tester,
+        _inRow(ids[0], find.text('Official', skipOffstage: false)),
+      );
+      await pumpUntilFound(tester, _key('score-task-fixed'));
+      expect(_key('score-change-task'), findsNothing);
+      // The next pilot is open.
+      await pumpUntilFound(tester, _key('score-band-${ids[1]}'));
+    });
+
+    await journey.step('A short row: Enter asks, then saves', () async {
+      await _typeAttempts(tester, ids[1], ['55', '125']);
+      await pumpUntilFound(
+        tester,
+        find.textContaining('Enter again', findRichText: true),
+      );
+      await _enter(tester);
+      await pumpUntilFound(
+        tester,
+        _inRow(ids[1], find.text('140.0', skipOffstage: false)),
+      );
+      await pumpUntilFound(
+        tester,
+        _inRow(ids[1], find.text('Official', skipOffstage: false)),
+      );
+    });
+
+    await journey.step('A zero is confirmed in the row', () async {
+      await pumpUntilFound(tester, _key('score-band-${ids[2]}'));
+      await tapVisible(tester, _key('score-save-${ids[2]}'));
+      await pumpUntilFound(tester, _key('score-confirm-zero-${ids[2]}'));
+      await tapVisible(tester, _key('score-confirm-zero-${ids[2]}'));
+      await tapVisible(tester, _key('score-save-${ids[2]}'));
+      await pumpUntilFound(
+        tester,
+        _inRow(ids[2], find.text('Official', skipOffstage: false)),
+      );
+      expect(
+        _inRow(ids[2], find.textContaining('confirmed', skipOffstage: false)),
+        findsOneWidget,
+      );
+      expect(
+        _inRow(ids[3], find.textContaining('confirmed', skipOffstage: false)),
+        findsNothing,
+      );
+    });
+
+    await journey.step('The attempts are still there after leaving', () async {
+      await tapRail(tester, 'Workspace');
+      await pumpUntilGone(tester, _key('round-picker'));
+      await tapRail(tester, 'Scoring');
+      await pumpUntilFound(tester, _key('round-picker'));
+      await tapVisible(tester, _key('round-picker'));
+      await pumpUntilFound(tester, _key('picker-item-6'));
+      await tapVisible(tester, _key('picker-item-6'));
+      await pumpUntilFound(tester, _key('score-attempt-5-${ids[0]}'));
+      expect(
+        [
+          for (var i = 1; i <= 5; i++)
+            tester
+                .widget<TextField>(_key('score-attempt-$i-${ids[0]}'))
+                .controller!
+                .text,
+        ],
+        ['1:01.0', '1:28.5', '0', '2:20.0', '3:05.0'],
+      );
+    });
+  });
+}
+
+/// [what] in the row [id], also once the next pilot has scrolled it away.
+Finder _inRow(String id, Finder what) => find.descendant(
+  of: find.byKey(ValueKey('score-row-$id'), skipOffstage: false),
+  matching: what,
+  skipOffstage: false,
+);
+
+/// The assignment ids of the rows on screen, from top to bottom.
+List<String> _rowIds() {
+  const prefix = 'score-row-';
+  return [
+    for (final element
+        in find
+            .byWidgetPredicate(
+              (w) => switch (w.key) {
+                ValueKey<String>(:final value) => value.startsWith(prefix),
+                _ => false,
+              },
+              description: 'score rows',
+              // A small window shows only the first rows.
+              skipOffstage: false,
+            )
+            .evaluate())
+      (element.widget.key! as ValueKey<String>).value.substring(prefix.length),
+  ];
+}
+
+/// Types [times] into the attempts of row [id], with Enter after each.
+Future<void> _typeAttempts(
+  WidgetTester tester,
+  String id,
+  List<String> times,
+) async {
+  for (final (i, time) in times.indexed) {
+    final field = _key('score-attempt-${i + 1}-$id');
+    await pumpUntilFound(tester, field);
+    await enterIn(tester, field, time);
+    await _enter(tester);
+  }
+  if (times.length < 5) await _enter(tester);
+}
+
+Future<void> _enter(WidgetTester tester) async {
+  await tester.testTextInput.receiveAction(TextInputAction.next);
+  await tester.pump(const Duration(milliseconds: 300));
 }
 
 /// Takes the task of [round] away, as an import or another device could.

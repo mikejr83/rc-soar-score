@@ -6,6 +6,7 @@ import '../../../services/scoring/score_entry_area.dart';
 import '../../../services/scoring/score_entry_draft.dart';
 import '../focus_step.dart';
 import '../score_grid_columns.dart';
+import 'attempts_entry_fields.dart';
 import 'duration_entry_fields.dart';
 
 /// What an entry area's widgets need from the row they sit in.
@@ -18,6 +19,14 @@ abstract interface class ScoreEntryHost {
   /// Whether a score is entered for the flight, official or waiting.
   bool get isEntered;
 
+  /// Whether the form holds exactly the saved official score.
+  bool get isSavedAsTyped;
+
+  String get pilotName;
+
+  /// The number of the round the score counts for.
+  int get taskRound;
+
   /// Where Enter goes after the last field, and where the cursor starts when
   /// no field can be typed in.
   FocusNode get penaltyNode;
@@ -27,6 +36,9 @@ abstract interface class ScoreEntryHost {
 
   /// Opens the row.
   void activateRow();
+
+  /// Saves the row and moves on. A row with nothing to save only moves on.
+  void submit();
 
   /// Builds the row again after a change the draft does not report.
   void rebuild();
@@ -51,6 +63,8 @@ abstract class ScoreEntryFields {
     ScoreEntryHost host,
   ) => switch (area) {
     DurationEntryArea() => DurationEntryFields(area, draft, host),
+    AttemptsEntryArea() => AttemptsEntryFields(area, draft, host),
+    NoTaskEntryArea() => NoTaskEntryFields(host),
   };
 
   final ScoreEntryHost host;
@@ -79,11 +93,55 @@ abstract class ScoreEntryFields {
     required bool editable,
   });
 
+  /// Whether the fields have a line of their own under the pilot ([line]),
+  /// instead of columns in the row ([cells]).
+  bool get hasOwnLine => false;
+
+  /// The fields' own line, when they have one.
+  Widget line(
+    BuildContext context, {
+    required bool labels,
+    required bool editable,
+  }) => const SizedBox.shrink();
+
+  /// A short note under the raw score, or null.
+  String? rawNote(AppLocalizations words, {required bool dirty}) => null;
+
+  /// Notes about the values under the status. [saved] is whether the form
+  /// holds the official score.
+  List<(IconData, String)> statusNotes(
+    AppLocalizations words, {
+    required bool saved,
+  }) => const [];
+
   /// Messages about the typed values, over the panel.
   List<Widget> notes(BuildContext context, {required bool enabled});
 
   /// The entry area's own part of the panel, over the penalties.
   List<Widget> panel(BuildContext context, {required bool enabled});
+
+  /// Whether [panel] sits beside the penalties where there is room.
+  bool get panelBesidePenalties => false;
+
+  /// Buttons beside Save row and Revert.
+  List<Widget> buttons(BuildContext context, {required bool enabled}) =>
+      const [];
+
+  /// A reference list of penalties for the penalty card, or null.
+  Widget? penaltyGuidance(BuildContext context) => null;
+
+  /// The typed score beside the one another device saved, or null to list
+  /// both in the banner's text.
+  Widget? comparison(
+    BuildContext context, {
+    required Map<String, Object?> mine,
+    required Map<String, Object?>? theirs,
+  }) => null;
+
+  /// Whether the zero confirmation shows as soon as the row would save a
+  /// zero. When false, Save row opens it with [askZero].
+  bool get zeroAsked => true;
+  void askZero() {}
 
   /// Why saving now would record a zero.
   String zeroReason(AppLocalizations words);
@@ -113,6 +171,7 @@ abstract class ScoreEntryFields {
     IconData? icon,
     Color? color,
     bool bold = false,
+    double minHeight = 32,
   }) {
     final theme = Theme.of(context);
     final tint =
@@ -120,7 +179,7 @@ abstract class ScoreEntryFields {
         (error ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant);
     final lead = icon ?? (error ? Icons.error : null);
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 32),
+      constraints: BoxConstraints(minHeight: minHeight),
       child: text == null
           ? null
           : Padding(
@@ -165,8 +224,19 @@ abstract class ScoreEntryFields {
     required double order,
     required String badge,
     KeyEventResult Function(KeyEvent event)? onKey,
+
+    /// Leaves it to [onSubmitted] where Enter goes.
+    bool keepsFocus = false,
+
+    /// The 48 px field in every layout.
+    bool large = false,
+    String? hint,
+    Color? fill,
+    bool bold = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
+    final font = large ? 18.0 : _fieldFont;
+    final height = large ? 48.0 : _fieldHeight;
     final input = TextField(
       key: key,
       controller: controller,
@@ -178,24 +248,28 @@ abstract class ScoreEntryFields {
       onTap: host.activateRow,
       onChanged: onChanged,
       onSubmitted: onSubmitted,
+      onEditingComplete: keepsFocus ? () {} : null,
       // The design's field is 44 px (medium) or 48 px tall with 17 or 18 px
       // text. The line is pinned to the font size and the rest is padding, so
       // the border is drawn at that height whatever the font's own metrics
       // (a decoration's `constraints` reserve the room but leave the border
       // at the height of the text).
-      style: TextStyle(fontSize: _fieldFont, height: 1),
-      strutStyle: StrutStyle(
-        fontSize: _fieldFont,
+      style: TextStyle(
+        fontSize: font,
         height: 1,
-        forceStrutHeight: true,
+        fontWeight: bold ? FontWeight.w700 : null,
       ),
+      strutStyle: StrutStyle(fontSize: font, height: 1, forceStrutHeight: true),
       decoration: InputDecoration(
         isDense: true,
-        filled: !enabled,
-        fillColor: scheme.onSurface.withValues(alpha: 0.06),
+        filled: !enabled || fill != null,
+        fillColor: enabled && fill != null
+            ? fill
+            : scheme.onSurface.withValues(alpha: 0.06),
+        hintText: hint,
         contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: (_fieldHeight - _fieldFont) / 2,
+          horizontal: large ? 12 : 10,
+          vertical: (height - font) / 2,
         ),
         suffixText: suffix,
         suffixStyle: TextStyle(
@@ -242,6 +316,7 @@ List<ScoreEntryHeading> scoreEntryHeadings(
   MediumColumns medium,
 ) => switch (area) {
   DurationEntryArea() => DurationEntryFields.headings(area, mode, medium),
+  AttemptsEntryArea() || NoTaskEntryArea() => const [],
 };
 
 /// The name of a cell, over it, when [on].

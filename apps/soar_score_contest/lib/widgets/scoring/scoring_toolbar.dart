@@ -4,6 +4,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/scoring/score_lock_target.dart';
 import '../../services/scoring/scoring_controller.dart';
+import '../../services/tasks/round_task_text.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import 'completeness_menu.dart';
@@ -127,6 +128,11 @@ class ScoringToolbar extends StatelessWidget {
               controller.round,
               rounds.length,
             ),
+            trailing: switch (data.taskOfRound(controller.round)) {
+              _ when !data.usesTasks => null,
+              null => words.scorePickerNoTask,
+              final task => taskTitle(words, task),
+            },
             completeness: round == null
                 ? data.roundCompleteness(rounds.first)
                 : data.roundCompleteness(round),
@@ -135,8 +141,23 @@ class ScoringToolbar extends StatelessWidget {
               for (final r in rounds)
                 PickerChoice(
                   value: r.ordinal,
-                  label: words.scoreToolbarRoundChoice(r.ordinal),
-                  sub: words.scoreToolbarGroups(r.groupCount),
+                  label: [
+                    words.scoreToolbarRoundChoice(r.ordinal),
+                    if (data.usesTasks)
+                      switch (data.taskOfRound(r.ordinal)) {
+                        null => words.scorePickerNoTask,
+                        final task => taskTitle(words, task),
+                      },
+                  ].join(' · '),
+                  sub: !data.usesTasks
+                      ? words.scoreToolbarGroups(r.groupCount)
+                      : data.taskOfRound(r.ordinal) == null
+                      ? words.scorePickerNoTaskNote
+                      : [
+                          words.scoreToolbarGroups(r.groupCount),
+                          if (data.canChangeTask(r.ordinal))
+                            words.scorePickerCanChange,
+                        ].join(' · '),
                   completeness: data.roundCompleteness(r),
                 ),
             ],
@@ -405,7 +426,12 @@ class ScoringToolbar extends StatelessWidget {
           key: const ValueKey('score-check'),
           icon: Icons.fact_check_outlined,
           label: words.scoreToolbarScoreCheck,
-          onTap: rows.isEmpty ? null : controller.runCheck,
+          onTap:
+              rows.isEmpty ||
+                  (round != null &&
+                      !data.entryOfGroup(round, controller.group).takesScores)
+              ? null
+              : controller.runCheck,
         ),
         Tooltip(
           message: lockHint ? words.scoreLockToolbarHint : '',

@@ -45,6 +45,7 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
   required bool groupLocked,
   required bool retired,
   double latePenaltyPoints = 0,
+  bool attempts = false,
 }) => showDialog<ReviewDialogResult>(
   context: context,
   builder: (context) => ReviewDecisionDialog(
@@ -57,6 +58,7 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
     groupLocked: groupLocked,
     retired: retired,
     latePenaltyPoints: latePenaltyPoints,
+    attempts: attempts,
   ),
 );
 
@@ -72,7 +74,11 @@ class ReviewDecisionDialog extends StatefulWidget {
     required this.groupLocked,
     required this.retired,
     this.latePenaltyPoints = 0,
+    this.attempts = false,
   });
+
+  /// Whether the contest scores attempts, where no values are a zero.
+  final bool attempts;
 
   final DirectorReviewController controller;
   final DirectorReviewDto review;
@@ -232,14 +238,16 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
       review.proposedComponents,
       landings: widget.landings,
       latePenaltyPoints: widget.latePenaltyPoints,
+      attempts: widget.attempts,
       words: words,
     );
-    final current = review.currentComponents.isEmpty
+    final current = review.currentComponents.isEmpty && !widget.attempts
         ? words.reviewNoCurrentScore
         : ScoreComponentsText.describe(
             review.currentComponents,
             landings: widget.landings,
             latePenaltyPoints: widget.latePenaltyPoints,
+            attempts: widget.attempts,
             words: words,
           );
     final message = review.message?.trim();

@@ -34,8 +34,12 @@ class ScoreEntryPanel extends StatelessWidget {
     required this.cumulativePenaltyNode,
     required this.readOnly,
     required this.keyOf,
+    this.flightPenalty = true,
     this.focusOrder = false,
   });
+
+  /// Whether a flight can have a penalty of its own.
+  final bool flightPenalty;
 
   final ScoringRow row;
   final ScoreEntryDraft draft;
@@ -82,6 +86,65 @@ class ScoreEntryPanel extends StatelessWidget {
         (draft.isDirty || !row.isOfficial) &&
         draft.needsZeroConfirmation &&
         !draft.zeroConfirmed;
+    final penalties = ScorePenaltyCards(
+      fieldKey: ValueKey(keyOf('penalty')),
+      focusOrder: focusOrder,
+      controller: penaltyController,
+      focusNode: penaltyNode,
+      enabled: enabled,
+      errorText: problems
+          .where((p) => p.field == 'flight_penalty')
+          .map((p) => p.message)
+          .firstOrNull,
+      onChanged: draft.setPenalty,
+      onSubmitted: () {
+        if (canSave) actions.onSave();
+      },
+      cumulativeController: cumulativePenaltyController,
+      cumulativeFocusNode: cumulativePenaltyNode,
+      cumulativeOnChanged: draft.setCumulativePenalty,
+      cumulativeErrorText: problems
+          .where((p) => p.field == 'cumulative_penalty')
+          .map((p) => p.message)
+          .firstOrNull,
+      showFlight: flightPenalty,
+      guidance: fields.penaltyGuidance(context),
+    );
+    final extraButtons = fields.buttons(context, enabled: enabled);
+    final main = <Widget>[
+      FocusStep(
+        order: 10,
+        badge: focusOrder ? '10 → next pilot 1' : null,
+        enterPath: true,
+        child: FilledButton.icon(
+          key: ValueKey(keyOf('save')),
+          onPressed: canSave
+              ? actions.onSave
+              : awaitingZeroConfirm && !fields.zeroAsked
+              ? fields.askZero
+              : null,
+          icon: busy
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.save, size: 20),
+          label: Text(busy ? words.scoreSaving : words.scoreSaveRow),
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+        ),
+      ),
+      const SizedBox(width: 8),
+      FocusStep(
+        order: 11,
+        child: TextButton(
+          key: ValueKey(keyOf('revert')),
+          onPressed: enabled && (draft.canRevert || _hasSaveError)
+              ? actions.onRevert
+              : null,
+          child: Text(words.scoreRevert),
+        ),
+      ),
+    ];
 
     return Container(
       key: ValueKey(keyOf('band')),
@@ -105,11 +168,16 @@ class ScoreEntryPanel extends StatelessWidget {
           ...fields.notes(context, enabled: enabled),
           for (final finding in findings)
             ScoreInlineNote(
-              icon: Icons.fact_check_outlined,
-              kind: PageBannerKind.status,
-              text: finding.message,
+              icon: finding.isInformation
+                  ? Icons.info_outline
+                  : Icons.fact_check_outlined,
+              kind: finding.isInformation
+                  ? PageBannerKind.neutral
+                  : PageBannerKind.status,
+              text: finding.textIn(words),
             ),
           if (draft.needsZeroConfirmation &&
+              fields.zeroAsked &&
               !readOnly &&
               (draft.isDirty || !row.isOfficial))
             _zeroConfirm(context, enabled),
@@ -118,6 +186,13 @@ class ScoreEntryPanel extends StatelessWidget {
               save: save,
               theirs: theirs,
               mine: draft.components,
+              comparison: save.kind == RowSaveKind.stale
+                  ? fields.comparison(
+                      context,
+                      mine: draft.components,
+                      theirs: theirs,
+                    )
+                  : null,
               onRetry: save.promotion
                   ? actions.onRetryPromotion
                   : actions.onSave,
@@ -140,33 +215,15 @@ class ScoreEntryPanel extends StatelessWidget {
                 row.pilot.retiredAtRound!,
               ),
             ),
-          ...fields.panel(context, enabled: enabled),
-          // Penalties.
+          if (fields.panelBesidePenalties)
+            _beside(fields.panel(context, enabled: enabled), penalties)
+          else ...[
+            ...fields.panel(context, enabled: enabled),
+            const SizedBox(height: 14),
+            penalties,
+          ],
           const SizedBox(height: 14),
-          ScorePenaltyCards(
-            fieldKey: ValueKey(keyOf('penalty')),
-            focusOrder: focusOrder,
-            controller: penaltyController,
-            focusNode: penaltyNode,
-            enabled: enabled,
-            errorText: problems
-                .where((p) => p.field == 'flight_penalty')
-                .map((p) => p.message)
-                .firstOrNull,
-            onChanged: draft.setPenalty,
-            onSubmitted: () {
-              if (canSave) actions.onSave();
-            },
-            cumulativeController: cumulativePenaltyController,
-            cumulativeFocusNode: cumulativePenaltyNode,
-            cumulativeOnChanged: draft.setCumulativePenalty,
-            cumulativeErrorText: problems
-                .where((p) => p.field == 'cumulative_penalty')
-                .map((p) => p.message)
-                .firstOrNull,
-          ),
-          const SizedBox(height: 14),
-          if (awaitingZeroConfirm)
+          if (awaitingZeroConfirm && fields.zeroAsked)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
@@ -186,45 +243,17 @@ class ScoreEntryPanel extends StatelessWidget {
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FocusStep(
-                      order: 10,
-                      badge: focusOrder ? '10 → next pilot 1' : null,
-                      enterPath: true,
-                      child: FilledButton.icon(
-                        key: ValueKey(keyOf('save')),
-                        onPressed: canSave ? actions.onSave : null,
-                        icon: busy
-                            ? const SizedBox.square(
-                                dimension: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.save, size: 20),
-                        label: Text(
-                          busy ? words.scoreSaving : words.scoreSaveRow,
-                        ),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 48),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    FocusStep(
-                      order: 11,
-                      child: TextButton(
-                        key: ValueKey(keyOf('revert')),
-                        onPressed: enabled && (draft.canRevert || _hasSaveError)
-                            ? actions.onRevert
-                            : null,
-                        child: Text(words.scoreRevert),
-                      ),
-                    ),
-                  ],
-                ),
+                if (extraButtons.isEmpty)
+                  Row(mainAxisSize: MainAxisSize.min, children: main)
+                else
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final button in [...main, ...extraButtons])
+                        if (button is! SizedBox) button,
+                    ],
+                  ),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 360),
                   child: Text(
@@ -242,6 +271,29 @@ class ScoreEntryPanel extends StatelessWidget {
       ),
     );
   }
+
+  /// The entry area's part and the penalties, side by side where both fit.
+  Widget _beside(List<Widget> panel, Widget penalties) => Padding(
+    padding: const EdgeInsets.only(top: 10),
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final part = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: panel,
+        );
+        return box.maxWidth >= 680
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: part),
+                  const SizedBox(width: 12),
+                  Expanded(flex: 2, child: penalties),
+                ],
+              )
+            : Column(children: [part, const SizedBox(height: 12), penalties]);
+      },
+    ),
+  );
 
   Widget _zeroConfirm(BuildContext context, bool enabled) {
     final words = AppLocalizations.of(context);
