@@ -8,14 +8,17 @@ export function formatPercent(value: number): string {
   return `${text.endsWith(".0") ? text.slice(0, -2) : text}%`;
 }
 
-/** Seconds as `m:ss`, with tenths when the time has them. */
+/** Seconds as `m:ss`, rounded to thousandths first, with up to three decimals and trailing zeros dropped. */
 export function formatTime(value: unknown): string {
   if (typeof value !== "number") return value == null ? "-" : String(value);
-  const minutes = Math.floor(value / 60);
-  const seconds = value - minutes * 60;
-  const text = Number.isInteger(seconds)
-    ? String(seconds).padStart(2, "0")
-    : seconds.toFixed(1).padStart(4, "0");
+  const thousandths = Math.round(value * 1000);
+  const minutes = Math.floor(thousandths / 60_000);
+  const rest = thousandths % 60_000;
+  const seconds = Math.floor(rest / 1000);
+  const fraction = rest % 1000;
+  const text = `${String(seconds).padStart(2, "0")}${
+    fraction === 0 ? "" : `.${String(fraction).padStart(3, "0").replace(/0+$/, "")}`
+  }`;
   return `${minutes}:${text}`;
 }
 

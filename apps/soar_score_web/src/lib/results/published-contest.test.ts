@@ -182,6 +182,17 @@ describe("flight groups", () => {
     expect(formatTime(598.8)).toBe("9:58.8");
     expect(formatTime(null)).toBe("-");
   });
+
+  test("times round the whole value to thousandths, showing up to three decimals without trailing zeros", () => {
+    expect(formatTime(599.96)).toBe("9:59.96");
+    expect(formatTime(59.95)).toBe("0:59.95");
+    expect(formatTime(583.25)).toBe("9:43.25");
+    expect(formatTime(583.123)).toBe("9:43.123");
+    expect(formatTime(420.004)).toBe("7:00.004");
+    expect(formatTime(419.9996)).toBe("7:00");
+    expect(formatTime(0)).toBe("0:00");
+    expect(formatTime(0.05)).toBe("0:00.05");
+  });
 });
 
 describe("re-flights (#1085)", () => {
