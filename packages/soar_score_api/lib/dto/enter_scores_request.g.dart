@@ -47,6 +47,7 @@ EnterScoresEntry _$EnterScoresEntryFromJson(Map<String, dynamic> json) =>
             (v) => v as Map<String, dynamic>,
           ),
           reason: $checkedConvert('reason', (v) => v as String?),
+          taskCode: $checkedConvert('task_code', (v) => v as String?),
         );
         return val;
       },
@@ -54,6 +55,7 @@ EnterScoresEntry _$EnterScoresEntryFromJson(Map<String, dynamic> json) =>
         'assignmentId': 'assignment_id',
         'clientMutationId': 'client_mutation_id',
         'baseScoreRevision': 'base_score_revision',
+        'taskCode': 'task_code',
       },
     );
 
@@ -64,4 +66,5 @@ Map<String, dynamic> _$EnterScoresEntryToJson(EnterScoresEntry instance) =>
       'base_score_revision': instance.baseScoreRevision,
       'components': instance.components,
       'reason': instance.reason,
+      'task_code': ?instance.taskCode,
     };

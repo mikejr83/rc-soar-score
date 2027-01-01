@@ -296,6 +296,24 @@ void _tests(Backend backend) {
         expect(again.single.isSaved, isTrue);
       });
 
+      test('a task is ignored in a discipline without tasks', () async {
+        final outcomes = await enterMany([
+          BulkScoreEntry(
+            assignmentId: slots.first,
+            clientMutationId: 'bulk-task',
+            baseScoreRevision: 0,
+            components: const {
+              'time_flown': 540,
+              'launch_height': 200,
+              'landing': 'points_50',
+            },
+            taskCode: 'G',
+          ),
+        ]);
+
+        expect(outcomes.single.isSaved, isTrue);
+      });
+
       test('a second entry for one slot is refused', () async {
         final outcomes = await enterMany([
           bulkEntry(slots[0], 'bulk-0'),

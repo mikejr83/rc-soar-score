@@ -257,6 +257,7 @@ void addScoreRoutes(
             baseScoreRevision: entry.baseScoreRevision,
             components: entry.components,
             reason: entry.reason,
+            taskCode: entry.taskCode,
           ),
       ],
       actorId: principal.accountId,
@@ -469,6 +470,7 @@ void addScoreRoutes(
       components: body.components,
       reason: body.reason,
       correctLocked: body.correctLocked,
+      taskCode: body.taskCode,
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );

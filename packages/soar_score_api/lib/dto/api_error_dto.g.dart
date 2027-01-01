@@ -10,6 +10,7 @@ ApiErrorDto _$ApiErrorDtoFromJson(Map<String, dynamic> json) => ApiErrorDto(
   code: json['code'] as String,
   message: json['message'] as String,
   requestId: json['requestId'] as String?,
+  currentTaskCode: json['current_task_code'] as String?,
 );
 
 Map<String, dynamic> _$ApiErrorDtoToJson(ApiErrorDto instance) =>
@@ -17,4 +18,5 @@ Map<String, dynamic> _$ApiErrorDtoToJson(ApiErrorDto instance) =>
       'code': instance.code,
       'message': instance.message,
       'requestId': instance.requestId,
+      'current_task_code': ?instance.currentTaskCode,
     };

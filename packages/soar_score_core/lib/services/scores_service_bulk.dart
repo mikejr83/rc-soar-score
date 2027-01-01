@@ -85,6 +85,7 @@ extension BulkScoresService on ScoresService {
           baseScoreRevision: entry.baseScoreRevision,
           components: entry.components,
           reason: entry.reason,
+          taskCode: entry.taskCode,
           actorId: actorId,
           metadata: metadata.forPart(entry.clientMutationId),
           // The contest is started once, after the entries are stored, so
@@ -247,6 +248,13 @@ extension BulkScoresService on ScoresService {
       code: 'not_found',
       message: '$error',
     ),
+    TaskChangedError(:final code, :final message, :final currentTaskCode) =>
+      BulkScoreOutcome.refused(
+        statusCode: 409,
+        code: code,
+        message: message,
+        currentTaskCode: currentTaskCode,
+      ),
     ContestStateError(:final code, :final message) => BulkScoreOutcome.refused(
       statusCode: 409,
       code: code,
