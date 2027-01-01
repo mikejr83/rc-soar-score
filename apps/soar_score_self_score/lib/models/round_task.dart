@@ -1,4 +1,5 @@
 import 'package:soar_score_api/soar_score_api.dart' show F3kSelection;
+import 'package:soar_score_core/soar_score_core.dart' show attemptField;
 
 export 'package:soar_score_api/soar_score_api.dart' show F3kSelection;
 
@@ -36,7 +37,7 @@ class RoundTask {
   String get letter => code.substring(0, 1);
 
   /// The component key of attempt [number], from 1.
-  static String attemptKey(int number) => 'attempt_${number}_time';
+  static String attemptKey(int number) => attemptField(number);
 }
 
 /// One flown attempt of a stored score, as entered and as counted.

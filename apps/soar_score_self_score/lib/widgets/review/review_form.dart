@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -13,17 +12,10 @@ import '../../data/self_score_repository.dart';
 import '../../data/self_score_scope.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/entry_context.dart';
-import '../../models/landing_result.dart';
 import '../../models/score_review.dart';
 import '../../router.dart';
-import '../../services/score_values.dart';
-import '../../services/flight_time_input.dart';
 import '../../session/guest_session_scope.dart';
-import '../entry/changed_label.dart';
-import '../entry/entry_number_field.dart';
-import '../entry/entry_toggle_row.dart';
-import '../entry/time_hint.dart';
-import '../landing_control.dart';
+import 'review_area.dart';
 import 'review_status_card.dart';
 
 /// The review request of one flight (#1174): the score's form prefilled with
@@ -36,6 +28,10 @@ import 'review_status_card.dart';
 /// says the score is under review. A decided request shows the decision, the
 /// director's message when it was rejected, and the values asked for. With no
 /// request and none available it says why and shows the score.
+///
+/// This is the frame: the notices, the note, Send, sending and trying again.
+/// The values between them are a [ReviewArea], chosen from what the server asks
+/// for, so the frame never asks which discipline it is.
 class ReviewForm extends StatefulWidget {
   const ReviewForm({
     required this.contestId,
@@ -61,21 +57,14 @@ class ReviewForm extends StatefulWidget {
 
 enum _Phase { editing, sending, queued, sent }
 
-class _ReviewFormState extends State<ReviewForm> {
-  final _time = TextEditingController();
-  final _height = TextEditingController();
-  final _penalty = TextEditingController(text: '0');
+class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
   final _message = TextEditingController();
 
-  LandingResult? _landing;
-  bool _lateLanding = false;
-  bool _motorRestart = false;
-  bool _outOfBounds = false;
-  bool _noAltitude = false;
-  bool _overflight = false;
-  bool _noLandingBonus = false;
-  bool _over30Late = false;
-  bool _limiterInvalid = false;
+  late final ReviewArea _area = ReviewArea.of(
+    widget.data,
+    this,
+    entered: widget.review.components,
+  );
 
   _Phase _phase = _Phase.editing;
 
@@ -91,15 +80,6 @@ class _ReviewFormState extends State<ReviewForm> {
   /// Why the last send was refused, and whether looking again can help.
   String? _refusal;
   bool _refusalNeedsReload = false;
-
-  /// The score as entered, in the form's terms.
-  late final ScoreValues _baseline;
-
-  /// The time the field was filled with, and the exact seconds behind it. The
-  /// field types tenths only, but a stored time can have more places, so an
-  /// untouched field keeps the stored seconds instead of the rounded text.
-  String _loadedTimeText = '';
-  double? _loadedSeconds;
 
   /// Where the page scrolls to: the request's status card, and the queued
   /// notice (both can be on screen together, so they need their own keys).
@@ -122,16 +102,15 @@ class _ReviewFormState extends State<ReviewForm> {
   @override
   void initState() {
     super.initState();
-    _baseline = ScoreValues.fromComponents(widget.review.components);
     _request = widget.review.request;
     final onView = _request;
     // The form starts from the score as entered; a request on view shows its
     // own values and note instead.
     if (onView != null && !_editable) {
-      _load(ScoreValues.fromComponents(onView.components));
+      _area.load(onView.components);
       _message.text = onView.message ?? '';
     } else {
-      _load(_baseline);
+      _area.load(widget.review.components);
     }
   }
 
@@ -142,128 +121,46 @@ class _ReviewFormState extends State<ReviewForm> {
       !(_request?.isOpen ?? false) &&
       _phase != _Phase.sent;
 
-  void _load(ScoreValues values) {
-    final seconds = values.seconds;
-    _time.text = seconds == null
-        ? ''
-        : FlightTimeInput.typed(seconds, decimals: _decimalsFor(seconds));
-    _loadedTimeText = _time.text;
-    _loadedDecimals = seconds == null ? _decimals : _decimalsFor(seconds);
-    _loadedSeconds = seconds;
-    _height.text = values.height == null ? '' : '${values.height}';
-    _penalty.text = '${values.penalty}';
-    _noLandingBonus = values.noLandingBonus;
-    _lateLanding = values.lateLanding;
-    _motorRestart = values.motorRestart && widget.data.hasMotorRestart;
-    _outOfBounds = values.outOfBounds;
-    _noAltitude = values.noAltitude;
-    _overflight = values.overflight;
-    _over30Late = values.over30Late;
-    _limiterInvalid = values.limiterInvalid;
-    _landing = [
-      for (final option in widget.data.landingTable)
-        if (option.id == values.landingId) option,
-    ].firstOrNull;
+  @override
+  void didUpdateWidget(ReviewForm oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _area.data = widget.data;
   }
 
   @override
   void dispose() {
     _retryTimer?.cancel();
-    _time.dispose();
-    _height.dispose();
-    _penalty.dispose();
+    _area.dispose();
     _message.dispose();
     _scroll.dispose();
     super.dispose();
   }
 
-  bool get _zeroed =>
-      _outOfBounds ||
-      _motorRestart ||
-      _noAltitude ||
-      _overflight ||
-      _over30Late ||
-      _limiterInvalid;
+  // What the review area asks of the frame.
 
-  int get _decimals => widget.data.timeDecimalPlaces;
+  @override
+  bool get isEditable => _editable && _phase == _Phase.editing;
 
-  /// Whether the typed time is under the working time, when the server names
-  /// one; a time of the working time or more is refused.
-  bool get _underWorkingTime =>
-      (_timeInput.seconds ?? 0) < (widget.data.workingTime ?? double.infinity);
+  @override
+  bool get isWaiting => _phase != _Phase.editing;
 
-  /// The places to show a stored time with: the contest's, or more when the
-  /// stored value has more, so the form never rounds the score as entered.
-  int _decimalsFor(double seconds) {
-    final fraction = seconds.toStringAsFixed(3).split('.').last;
-    final stored = fraction.replaceFirst(RegExp(r'0+$'), '').length;
-    return stored > _decimals ? stored : _decimals;
-  }
+  @override
+  bool isRefused(String field) => _refusedFields.contains(field);
 
-  /// The places the field was filled with, which an untouched field keeps
-  /// even when the stored time has more than the contest times to.
-  int _loadedDecimals = 1;
+  @override
+  void clearRefusal(String field) =>
+      _refusedFields = {..._refusedFields}..remove(field);
 
-  FlightTimeInput get _timeInput => FlightTimeInput.parse(
-    _time.text,
-    decimals: _time.text == _loadedTimeText ? _loadedDecimals : _decimals,
-  );
-
-  /// The time the form holds: the stored seconds while the field is as it was
-  /// filled, else what was typed.
-  double? get _seconds =>
-      _time.text == _loadedTimeText ? _loadedSeconds : _timeInput.seconds;
-  int? get _heightValue => int.tryParse(_height.text.trim());
-  int? get _penaltyValue => int.tryParse(_penalty.text.trim());
-
-  bool get _heightInvalid {
-    if (_zeroed || _height.text.trim().isEmpty) return false;
-    final value = _heightValue;
-    return value == null || value <= 0;
-  }
-
-  bool get _penaltyInvalid =>
-      _penalty.text.trim().isNotEmpty && (_penaltyValue ?? -1) < 0;
-
-  /// What the form holds now.
-  ScoreValues get _values => ScoreValues(
-    seconds: _seconds,
-    height: _heightValue,
-    landingId: _landing?.id,
-    lateLanding: _lateLanding,
-    motorRestart: _motorRestart,
-    outOfBounds: _outOfBounds,
-    noAltitude: _noAltitude,
-    overflight: _overflight,
-    over30Late: _over30Late,
-    limiterInvalid: _limiterInvalid,
-    noLandingBonus: _noLandingBonus,
-    penalty: _penaltyValue ?? 0,
-  );
-
-  /// The values the markers compare with the score as entered: the form's
-  /// while editing, the request's when read-only.
-  ScoreValues get _shown => _editable
-      ? _values
-      : ScoreValues.fromComponents(
-          _request?.components ?? widget.review.components,
-        );
-
-  bool get _hasChange => !mapEquals(_values.components, _baseline.components);
+  @override
+  void edit(VoidCallback change) => setState(() {
+    _refusal = null;
+    change();
+  });
 
   bool get _noteTooLong => reviewNoteTooLong(_message.text);
 
-  bool get _valid {
-    if (_noteTooLong) return false;
-    if (_penaltyValue == null || _penaltyInvalid) return false;
-    if (_zeroed) return true;
-    if (!_timeInput.isValid || !_underWorkingTime) return false;
-    if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
-    return _lateLanding || _noLandingBonus || _landing != null;
-  }
-
   bool get _canSend =>
-      _editable && _phase == _Phase.editing && _hasChange && _valid;
+      isEditable && _area.hasChange && _area.isComplete && !_noteTooLong;
 
   /// Markers show where the request differs from the score as entered. A
   /// request that was approved has become the score, so it has none.
@@ -276,56 +173,6 @@ class _ReviewFormState extends State<ReviewForm> {
     ReviewStatus.superseded => true,
     ReviewStatus.approved => _editable,
   };
-
-  void _update(VoidCallback change) => setState(() {
-    _refusal = null;
-    // The over-flight refusal is about the time and the switch: editing
-    // either takes it away.
-    _refusedFields = {..._refusedFields}..remove('overflight_gt_one_min');
-    change();
-  });
-
-  void _setZeroing({
-    bool? outOfBounds,
-    bool? motorRestart,
-    bool? noAltitude,
-    bool? overflight,
-    bool? over30Late,
-    bool? limiterInvalid,
-  }) {
-    _update(() {
-      // One zero reason at a time: the request carries a single reason, so
-      // turning one on replaces the previous one instead of leaving a flag
-      // on that the proposal would drop.
-      if (outOfBounds ??
-          motorRestart ??
-          noAltitude ??
-          overflight ??
-          over30Late ??
-          limiterInvalid ??
-          false) {
-        _outOfBounds = false;
-        _motorRestart = false;
-        _noAltitude = false;
-        _overflight = false;
-        _over30Late = false;
-        _limiterInvalid = false;
-      }
-      _outOfBounds = outOfBounds ?? _outOfBounds;
-      _motorRestart = motorRestart ?? _motorRestart;
-      _noAltitude = noAltitude ?? _noAltitude;
-      _overflight = overflight ?? _overflight;
-      _over30Late = over30Late ?? _over30Late;
-      _limiterInvalid = limiterInvalid ?? _limiterInvalid;
-      if (_zeroed) {
-        _time.clear();
-        _height.clear();
-        _landing = null;
-        _noLandingBonus = false;
-        _lateLanding = false;
-      }
-    });
-  }
 
   void _submit() {
     if (!_canSend) return;
@@ -348,7 +195,7 @@ class _ReviewFormState extends State<ReviewForm> {
     _retryTimer?.cancel();
     final sessions = context.guestSessions;
     final repository = context.repository;
-    final components = _sending ??= _values.components;
+    final components = _sending ??= _area.components;
     final message = _sendingMessage ??= _message.text.trim().isEmpty
         ? null
         : _message.text.trim();
@@ -376,7 +223,7 @@ class _ReviewFormState extends State<ReviewForm> {
             _sending = null;
             _sendingMessage = null;
             // Read-only now: show what the server holds, not what was typed.
-            _load(ScoreValues.fromComponents(request.components));
+            _area.load(request.components);
             _message.text = request.message ?? '';
           });
           _scrollTo(_statusKey);
@@ -400,10 +247,13 @@ class _ReviewFormState extends State<ReviewForm> {
                 fields.contains('message');
             _refusal = onlyNote
                 ? null
-                : code == 'validation_failed' &&
-                      fields.contains('overflight_gt_one_min')
-                ? AppLocalizations.of(context).entryOverflightRefused
-                : _refusalText(code);
+                : (code == 'validation_failed'
+                          ? _area.refusalText(
+                              fields,
+                              AppLocalizations.of(context),
+                            )
+                          : null) ??
+                      _refusalText(code);
             _refusalNeedsReload = _reloadHelps(code);
           });
           if (_refusal == null) {
@@ -502,12 +352,7 @@ class _ReviewFormState extends State<ReviewForm> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
-    final editable = _editable && _phase == _Phase.editing;
-    final shown = _shown;
-    final baseline = _baseline;
-    bool changed(bool Function(ScoreValues a, ScoreValues b) differs) =>
-        _showMarkers && differs(shown, baseline);
-    final timeSeconds = _timeInput.seconds;
+    final editable = isEditable;
     final request = _request;
     return ListView(
       controller: _scroll,
@@ -609,179 +454,12 @@ class _ReviewFormState extends State<ReviewForm> {
           ),
           const SizedBox(height: 16),
         ],
-        EntryNumberField(
-          label: 'Time flown',
-          controller: _time,
-          enabled: editable && !_zeroed,
-          allowDecimal: true,
-          changed: changed((a, b) => a.seconds != b.seconds),
-          onChanged: (_) => _update(() {}),
-          errorText: editable
-              ? _timeInput.error ??
-                    workingTimeError(
-                      l10n,
-                      seconds: timeSeconds,
-                      workingTime: widget.data.workingTime,
-                    )
-              : null,
-          hint: timeFlownHint(
-            l10n,
-            decimals: _decimals,
-            seconds: timeSeconds,
-            maximum: widget.data.targetTime,
-          ),
-        ),
-        const SizedBox(height: 18),
-        if (widget.data.hasLaunchHeight) ...[
-          EntryNumberField(
-            label: 'Launch height (m)',
-            controller: _height,
-            enabled: editable && !_zeroed,
-            changed: changed((a, b) => a.height != b.height),
-            onChanged: (_) => _update(() {}),
-            errorText: editable && _heightInvalid
-                ? l10n.reviewHeightInvalid
-                : null,
-            hint: _zeroed
-                ? 'The flight scores zero, so no height is needed.'
-                : 'Whole metres. Zero is not valid.',
-          ),
-          const SizedBox(height: 18),
-        ],
-        ChangedLabel(
-          label: 'Landing',
-          changed: changed((a, b) => a.landingId != b.landingId),
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 6),
-        LandingControl(
-          table: widget.data.landingTable,
-          selected: _landing,
-          disabledReason: !editable
-              ? (_phase == _Phase.editing ? '' : 'Waiting to send.')
-              : _zeroed
-              ? 'The flight scores zero, so landing is not scored.'
-              : _lateLanding
-              ? 'Late landing is on, so landing is cleared.'
-              : _noLandingBonus
-              ? l10n.landingClearedNoBonus
-              : null,
-          onChanged: (value) => _update(() => _landing = value),
-        ),
-        const SizedBox(height: 18),
-        if (widget.data.hasNoLandingBonus)
-          EntryToggleRow(
-            label: l10n.entryNoLandingBonusLabel,
-            hint: widget.data.hasLimiterInvalid
-                ? l10n.entryNoLandingBonusHintF5l
-                : l10n.entryNoLandingBonusHintF3l,
-            changed: changed((a, b) => a.noLandingBonus != b.noLandingBonus),
-            value: _noLandingBonus,
-            onChanged: editable && !_zeroed && !_lateLanding
-                ? (value) => _update(() {
-                    _noLandingBonus = value;
-                    if (value) _landing = null;
-                  })
-                : null,
-          ),
-        if (widget.data.hasLateLanding)
-          EntryToggleRow(
-            label: 'Late landing',
-            hint: widget.data.usesLandingZone
-                ? l10n.entryLateLandingHint
-                : null,
-            changed: changed((a, b) => a.lateLanding != b.lateLanding),
-            value: _lateLanding,
-            onChanged: editable && !_zeroed
-                ? (value) => _update(() {
-                    _lateLanding = value;
-                    if (value) {
-                      _landing = null;
-                      _noLandingBonus = false;
-                    }
-                  })
-                : null,
-          ),
-        if (widget.data.hasMotorRestart)
-          EntryToggleRow(
-            label: 'Motor restart',
-            hint: 'Time, height and landing are zeroed.',
-            changed: changed((a, b) => a.motorRestart != b.motorRestart),
-            value: _motorRestart,
-            onChanged: editable
-                ? (value) => _setZeroing(motorRestart: value)
-                : null,
-          ),
-        if (widget.data.hasOutOfBounds)
-          EntryToggleRow(
-            label: 'Out of bounds',
-            hint: widget.data.usesLandingZone
-                ? l10n.entryOutOfBoundsZoneHint
-                : 'Landed more than 75 m from the marker.',
-            changed: changed((a, b) => a.outOfBounds != b.outOfBounds),
-            value: _outOfBounds,
-            onChanged: editable
-                ? (value) => _setZeroing(outOfBounds: value)
-                : null,
-          ),
-        if (widget.data.hasOverflight)
-          EntryToggleRow(
-            label: l10n.entryOverflightLabel,
-            hint: l10n.entryOverflightHint,
-            errorText: _refusedFields.contains('overflight_gt_one_min')
-                ? l10n.entryOverflightRefused
-                : null,
-            changed: changed((a, b) => a.overflight != b.overflight),
-            value: _overflight,
-            onChanged: editable
-                ? (value) => _setZeroing(overflight: value)
-                : null,
-          ),
-        if (widget.data.hasOver30Late)
-          EntryToggleRow(
-            label: l10n.entryOver30LateLabel,
-            hint: l10n.entryOver30LateHint,
-            changed: changed((a, b) => a.over30Late != b.over30Late),
-            value: _over30Late,
-            onChanged: editable
-                ? (value) => _setZeroing(over30Late: value)
-                : null,
-          ),
-        if (widget.data.hasLimiterInvalid)
-          EntryToggleRow(
-            label: l10n.entryLimiterInvalidLabel,
-            hint: l10n.entryLimiterInvalidHint,
-            changed: changed((a, b) => a.limiterInvalid != b.limiterInvalid),
-            value: _limiterInvalid,
-            onChanged: editable
-                ? (value) => _setZeroing(limiterInvalid: value)
-                : null,
-          ),
-        if (widget.data.hasNoAltitude)
-          EntryToggleRow(
-            label: 'No altitude recorded',
-            hint: 'Time, height and landing are zeroed.',
-            changed: changed((a, b) => a.noAltitude != b.noAltitude),
-            value: _noAltitude,
-            onChanged: editable
-                ? (value) => _setZeroing(noAltitude: value)
-                : null,
-          ),
-        const SizedBox(height: 18),
-        EntryNumberField(
-          label: 'Flight penalty (points)',
-          controller: _penalty,
-          enabled: editable,
-          changed: changed((a, b) => a.penalty != b.penalty),
-          onChanged: (_) => _update(() {}),
-          errorText: editable && _penaltyInvalid
-              ? l10n.reviewPenaltyInvalid
-              : null,
-          hint:
-              'For an infraction on this flight, such as flying outside '
-              'your group. Dropped if this round is dropped.',
+        ..._area.buildFields(
+          context,
+          shown: _editable
+              ? null
+              : _request?.components ?? widget.review.components,
+          showMarkers: _showMarkers,
         ),
         const SizedBox(height: 18),
         if (_editable || (request?.message?.isNotEmpty ?? false)) ...[
@@ -821,7 +499,7 @@ class _ReviewFormState extends State<ReviewForm> {
                   ? l10n.reviewNoteTooLong(reviewMessageMaxLength)
                   : null,
             ),
-            onChanged: (_) => _update(() => _refusedFields = const {}),
+            onChanged: (_) => edit(() => _refusedFields = const {}),
           ),
           const SizedBox(height: 12),
         ],
@@ -838,7 +516,7 @@ class _ReviewFormState extends State<ReviewForm> {
               _phase == _Phase.editing ? l10n.reviewSubmit : l10n.reviewSending,
             ),
           ),
-          if (!_hasChange) ...[
+          if (!_area.hasChange) ...[
             const SizedBox(height: 8),
             Text(
               l10n.reviewNoChangeHint,
