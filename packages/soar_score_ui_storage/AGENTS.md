@@ -21,4 +21,4 @@ A typed, per-account key-value store for UI-only state on the client: theme, hid
 ## Testing
 
 - `dart test` runs the contract suite (`test/support/local_ui_store_contract.dart`) against the in-memory and SQLite backends.
-- The same suite runs against IndexedDB in a browser: `dart test -p chrome test/indexed_db_local_ui_store_test.dart` (needs Chrome; set `CHROME_EXECUTABLE`). `melos test` skips it because it is `@TestOn('browser')`.
+- The same suite runs against IndexedDB in a browser: `dart test -p chrome test/indexed_db_local_ui_store_test.dart` (needs Chrome; set `CHROME_EXECUTABLE`). The scenario runner and `melos test` skip it because it is `@TestOn('browser')`.

@@ -38,7 +38,61 @@
       }
     },
     {
-      "label": "melos: test",
+      "label": "Tests: all (fast)",
+      "type": "shell",
+      "command": "./scripts/test-scenarios.ps1",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tests: server",
+      "type": "shell",
+      "command": "./scripts/test-scenarios.ps1",
+      "args": ["server"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tests: server + PG (sensitive)",
+      "type": "shell",
+      "command": "./scripts/test-scenarios.ps1",
+      "args": ["server", "--pg", "sensitive"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tests: data",
+      "type": "shell",
+      "command": "./scripts/test-scenarios.ps1",
+      "args": ["data"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tests: full (both backends)",
+      "type": "shell",
+      "command": "./scripts/test-scenarios.ps1",
+      "args": ["full"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tests: melos (escape hatch)",
       "type": "shell",
       "command": "melos",
       "args": ["test"],

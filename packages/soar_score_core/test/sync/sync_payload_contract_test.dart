@@ -101,7 +101,13 @@ void main() {
       '${entries.entries.map((e) => '${e.key} ${e.value}').join('\n')}\n';
 
   Map<String, String> parse(String text) => {
-    for (final line in text.split('\n').where((l) => l.trim().isNotEmpty))
+    // The fingerprint file may be checked out with CRLF line endings on
+    // Windows; normalize before splitting so recorded hashes carry no \r.
+    for (final line
+        in text
+            .replaceAll('\r\n', '\n')
+            .split('\n')
+            .where((l) => l.trim().isNotEmpty))
       line.substring(0, line.lastIndexOf(' ')): line.substring(
         line.lastIndexOf(' ') + 1,
       ),

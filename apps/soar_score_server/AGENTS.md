@@ -24,8 +24,8 @@ Thin executable that wires dependencies, starts the shelf_io server, and exposes
 ## Testing
 
 - In-process only. Tests spin up the shelf handler in memory and issue synthetic HTTP requests; no socket/port binding in tests.
-- Tests mock repositories from the `soar_score_core` interfaces. No real Postgres needed for handler tests.
-- Run: `dart test`
+- Tests mock repositories from the `soar_score_core` interfaces. The `createServerHandler` wiring group in `test/handler_test.dart` is the exception: it creates and drops a scratch PostgreSQL database per test, and skips when no instance is configured.
+- Run: `scripts/test-scenarios.ps1 server` for the fast suite (the PostgreSQL slice groups skip), or `dart test` for a targeted run. `scripts/test-scenarios.ps1 server --pg sensitive` runs the backend-sensitive slice files against PostgreSQL (requires a configured server; the registry lives in `scripts/test_scenarios.dart`); the `full` scenario runs every slice file on both backends (nightly, `.github/workflows/test-nightly.yml`).
 
 ## Auth0 Config
 
