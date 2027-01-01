@@ -116,102 +116,15 @@ final class DurationEntryArea extends ScoreEntryArea {
 /// The problem id of a limit on the attempts together.
 const String attemptsTotalField = 'attempts_total';
 
-/// The component key of attempt [number], from 1.
-String attemptField(int number) => 'attempt_${number}_time';
-
-final _attemptKey = RegExp(r'^attempt_(\d)_time$');
-
-/// Whether [key] is the component of an attempt.
-bool isAttemptField(String key) => _attemptKey.hasMatch(key);
-
-/// One attempt as it scores.
-typedef AttemptLine = ({
-  /// From 1, in the order of the fields.
-  int number,
-
-  /// The typed time in seconds, or null when it was not flown.
-  double? time,
-
-  /// The most it can score, or null in poker, where the time is the target.
-  int? most,
-
-  /// What it counts for.
-  double counted,
-});
-
-/// How a flight's attempts add up to its raw score.
-class AttemptsBreakdown {
-  const AttemptsBreakdown({
-    required this.lines,
-    required this.sum,
-    required this.raw,
-  });
-
-  final List<AttemptLine> lines;
-
-  /// The counted times together, in seconds.
-  final double sum;
-
-  /// The raw score, or null while the attempts are not a valid flight.
-  final double? raw;
-
-  /// Attempts with a time above 0, which each cost a second of the limit.
-  int get scoring => lines.where((l) => (l.time ?? 0) > 0).length;
-
-  /// Whether the limit on the total took something off.
-  bool get isLimited => raw != null && raw! < sum;
-}
-
 /// One to five attempts of a round's task (F3K).
-final class AttemptsEntryArea extends ScoreEntryArea {
-  AttemptsEntryArea({required this.task, this.options = const {}})
-    : timeDecimals = _profile.options(options).timeDecimals;
+final class AttemptsEntryArea extends ScoreEntryArea with F3kAttemptRules {
+  AttemptsEntryArea({required this.task, this.options = const {}});
 
-  static final F3kProfile _profile = F3kProfile();
-
+  @override
   final F3kTask task;
 
-  /// The contest's `discipline` options, as the profile reads them.
+  @override
   final Map<String, Object?> options;
-
-  /// The most decimals a time may have.
-  final int timeDecimals;
-
-  int get attemptCount => task.attemptCount;
-
-  /// Null in the task where each launch has its own window.
-  int? get workingTimeSeconds => task.definition.workingTimeSeconds;
-
-  /// The longest time one attempt can have.
-  int get longestSeconds => F3kProfile.longestTimeSeconds(task.definition);
-
-  /// Whether the attempts are the credited targets of poker, where a missed
-  /// target is left empty instead of 0.
-  bool get isCredited => task.selection == F3kSelection.targets;
-  bool get acceptsZero => !isCredited;
-
-  /// Whether the attempts may be entered in any order, so that two scores
-  /// that differ only in order are the same.
-  bool get anyOrder => task.selection == F3kSelection.longest;
-
-  /// Whether the most an attempt can score follows from how long it is among
-  /// the others, not from its place.
-  bool get matchesByLength => task.letter == 'H';
-
-  /// Whether each place has a target of its own.
-  bool get hasLadder =>
-      !matchesByLength && (task.attemptMaxSeconds?.toSet().length ?? 0) > 1;
-
-  /// [seconds] as a time with the contest's decimals: `1:58.2`, `2:00.0`.
-  String clock(num seconds) {
-    final scale = pow(10, timeDecimals).toInt();
-    final units = (seconds * scale).round();
-    final whole = units ~/ scale;
-    final base = '${whole ~/ 60}:${(whole % 60).toString().padLeft(2, '0')}';
-    return timeDecimals == 0
-        ? base
-        : '$base.${(units % scale).toString().padLeft(timeDecimals, '0')}';
-  }
 
   @override
   AttemptsDraft newDraft({
@@ -220,13 +133,7 @@ final class AttemptsEntryArea extends ScoreEntryArea {
   }) => AttemptsDraft(area: this, saved: saved, shown: shown);
 
   @override
-  double? preview(Map<String, Object?> components) => previewRawScore(
-    components,
-    discipline: options,
-    landings: const [],
-    disciplineType: DisciplineType.f3k,
-    task: task.definition,
-  );
+  double? preview(Map<String, Object?> components) => rawScoreOf(components);
 
   /// None while an attempt is wrong: leaving it out would show a score that
   /// the row can't get.
@@ -236,66 +143,12 @@ final class AttemptsEntryArea extends ScoreEntryArea {
       ? preview(draft.components)
       : null;
 
-  /// The attempt times in [components], in entry order.
-  List<double?> timesOf(Map<String, Object?> components) => [
-    for (var i = 1; i <= attemptCount; i++)
-      (components[attemptField(i)] as num?)?.toDouble(),
-  ];
-
-  /// How [times] count. It works for times that do not make a valid flight
-  /// yet, so each field can say what it counts for while others are typed.
-  AttemptsBreakdown breakdown(List<double?> times) {
-    final lines = [
-      for (final (i, time) in times.indexed)
-        (
-          number: i + 1,
-          time: time,
-          most: _mostAt(i, times),
-          counted: time == null
-              ? 0.0
-              : min(time, (_mostAt(i, times) ?? double.infinity).toDouble()),
-        ),
-    ];
-    return AttemptsBreakdown(
-      lines: lines,
-      sum: lines.fold(0, (sum, l) => sum + (l.counted * 1000).round()) / 1000,
-      raw: preview({
-        for (final (i, time) in times.indexed) attemptField(i + 1): ?time,
-      }),
-    );
-  }
-
-  int? _mostAt(int index, List<double?> times) {
-    final most = task.attemptMaxSeconds;
-    if (most == null) return null;
-    if (!matchesByLength) return most[index];
-    final time = times[index];
-    if (time == null) return null;
-    // Its place from longest to shortest; equal times keep their order.
-    var place = 0;
-    for (final (i, other) in times.indexed) {
-      if (other != null && (other > time || (other == time && i < index))) {
-        place++;
-      }
-    }
-    return most[place];
-  }
-
   /// The same attempts in another order are the same score where the task
   /// takes them in any order. A penalty always counts.
   @override
-  bool isSameScore(Map<String, Object?> a, Map<String, Object?> b) {
-    List<double> times(Map<String, Object?> components) {
-      final found = timesOf(components).nonNulls.toList();
-      return anyOrder ? (found..sort()) : found;
-    }
-
-    final x = times(a);
-    final y = times(b);
-    return x.length == y.length &&
-        x.indexed.every((e) => y[e.$1] == e.$2) &&
-        a['cumulative_penalty'] == b['cumulative_penalty'];
-  }
+  bool isSameScore(Map<String, Object?> a, Map<String, Object?> b) =>
+      hasSameAttempts(a, b) &&
+      a['cumulative_penalty'] == b['cumulative_penalty'];
 
   /// Names what may be missing. Apart from a row with nothing entered, it is
   /// information only: fewer attempts than the task allows is a normal score.

@@ -1,35 +1,11 @@
 import 'package:flutter/foundation.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/app_localizations_en.dart';
 import 'score_entry_area.dart';
 import 'score_entry_draft.dart';
 import 'time_entry.dart';
-
-/// Why an attempt, or the attempts together, cannot be saved.
-enum AttemptProblemKind {
-  /// Not a time at all.
-  unreadable,
-
-  /// More than 59 seconds.
-  secondsTooHigh,
-
-  /// More decimals than the contest records.
-  tooPrecise,
-
-  /// A 0 in a task that leaves a missed target empty.
-  zeroRefused,
-
-  /// Longer than an attempt of the task can last.
-  tooLong,
-
-  /// Empty, with a time after it.
-  gap,
-
-  /// The times add up to more than the working time. The row's problem, not
-  /// one attempt's.
-  total,
-}
 
 /// A problem with the typed attempts, worded for the reader's language by
 /// [textIn].
@@ -145,9 +121,7 @@ class AttemptsDraft extends ScoreEntryDraft {
   }
 
   @override
-  Map<String, Object?> get fieldComponents => {
-    for (final (i, time) in times.indexed) attemptField(i + 1): ?time,
-  };
+  Map<String, Object?> get fieldComponents => area.componentsOf(times);
 
   @override
   bool get fieldsBlank => _texts.every((t) => t.trim().isEmpty);
@@ -160,41 +134,34 @@ class AttemptsDraft extends ScoreEntryDraft {
   bool get needsZeroConfirmation => times.every((t) => t == null || t == 0);
 
   @override
-  List<AttemptProblem> get fieldProblems {
-    final times = this.times;
-    var last = -1;
-    for (final (i, text) in _texts.indexed) {
-      if (text.trim().isNotEmpty) last = i;
-    }
-    final found = [
-      for (var i = 0; i < _texts.length; i++)
-        if (_problemAt(i, times[i], last) case final kind?)
-          AttemptProblem(kind, area, number: i + 1),
-    ];
-    final limit = area.workingTimeSeconds;
-    if (found.isEmpty && limit != null) {
-      final total =
-          times.fold(0, (sum, t) => sum + ((t ?? 0) * 1000).round()) / 1000;
-      if (total > limit) {
-        return [AttemptProblem(AttemptProblemKind.total, area, total: total)];
-      }
-    }
-    return found;
+  List<AttemptProblem> get fieldProblems => [
+    for (final issue in area.problemsOf([
+      for (var i = 0; i < _texts.length; i++) _typedAt(i),
+    ]))
+      AttemptProblem(
+        issue.kind,
+        area,
+        number: issue.number,
+        total: issue.total,
+      ),
+  ];
+
+  TypedAttempt _typedAt(int index) {
+    final entry = entryAt(index);
+    final time = _seconds(entry);
+    return (
+      time: time,
+      unread: time != null || entry.isEmpty ? null : _unreadKind(entry.display),
+    );
   }
 
-  AttemptProblemKind? _problemAt(int index, double? time, int last) {
-    final entry = entryAt(index);
-    if (entry.isEmpty) return index < last ? AttemptProblemKind.gap : null;
-    if (time == null) {
-      final shown = entry.display;
-      if (shown == null) return AttemptProblemKind.unreadable;
-      final seconds = int.parse(shown.split(':').last.split('.').first);
-      return seconds > 59
-          ? AttemptProblemKind.secondsTooHigh
-          : AttemptProblemKind.tooPrecise;
-    }
-    if (time == 0 && !area.acceptsZero) return AttemptProblemKind.zeroRefused;
-    return time > area.longestSeconds ? AttemptProblemKind.tooLong : null;
+  /// Why text read as [shown] is not a time.
+  static AttemptProblemKind _unreadKind(String? shown) {
+    if (shown == null) return AttemptProblemKind.unreadable;
+    final seconds = int.parse(shown.split(':').last.split('.').first);
+    return seconds > 59
+        ? AttemptProblemKind.secondsTooHigh
+        : AttemptProblemKind.tooPrecise;
   }
 
   /// The problem of the attempt at [index], or null.
