@@ -6,6 +6,7 @@
   "group": "B",
   "lane": 1,
   "task_type": "G",
+  "decimal_places": 1,
   "matrix_revision": 3,
   "score_revision": 0,
   "rules_version": "f3k-2026.1",

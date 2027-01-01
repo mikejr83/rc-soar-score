@@ -289,6 +289,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     taskType: task?.code,
     task: participantTask(task?.code),
     taskNotSet: attemptKeys != null && task == null ? true : null,
+    decimalPlaces: task == null
+        ? null
+        : profile
+              .groupScoreOptions(ResultsService.engineOptions(revision))
+              .decimalPlaces,
     matrixRevision: flights.matrixRevision,
     scoreRevision: flight.scoreRevision,
     rulesVersion: '${profile.discipline.name}-${profile.rulesVersion}',
