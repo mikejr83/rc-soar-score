@@ -91,6 +91,30 @@ void main() {
       expect(c.taskChange, isNull);
     });
 
+    for (final (name, refresh) in [
+      ('a sync', (ScoringController c) => c.refreshAfterSync()),
+      ('a refresh', (ScoringController c) => c.refresh()),
+    ]) {
+      test('$name takes over a penalty saved elsewhere with it', () async {
+        final server = f3kServer({1: 'H'});
+        final c = await _open(server);
+        expect(_form(c, 1).cumulativePenaltyText, isEmpty);
+
+        server
+          ..flyTasks({1: 'I'})
+          ..seedScore(first, {
+            ...attemptTimes([60]),
+            'cumulative_penalty': 100,
+          });
+        await refresh(c);
+
+        expect(_form(c, 1).area.taskCode, 'I');
+        expect(_form(c, 1).cumulativePenaltyText, '100');
+        expect(c.isDirty(_row(c, 1)), isFalse);
+        expect(c.hasUnsaved, isFalse);
+      });
+    }
+
     test('a second change keeps the times of the first', () async {
       final server = f3kServer({1: 'H'});
       final c = await _open(server);

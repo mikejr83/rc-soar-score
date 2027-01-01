@@ -948,8 +948,9 @@ class ScoringController extends ChangeNotifier {
       if (draft == null || area == null) continue;
       if (data!.entryOf(row.assignment).taskCode == area.taskCode) continue;
       final penalty = draft.cumulativePenaltyText;
-      final penaltyTyped =
-          draft.cumulativePenalty != row.savedComponents['cumulative_penalty'];
+      // Compared with what the form started with: [row] may already hold a
+      // penalty that was saved elsewhere.
+      final penaltyTyped = draft.cumulativePenaltyEdited;
       if (draft is AttemptsDraft && draft.editedSinceLoad && draft.filled > 0) {
         cleared.add((
           id: row.id,
