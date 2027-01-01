@@ -91,6 +91,7 @@ abstract class ScoreEntryDraft extends ChangeNotifier {
     final cumulative = saved['cumulative_penalty'];
     cumulativePenaltyText = cumulative is num ? '${cumulative.toInt()}' : '';
     zeroConfirmed = false;
+    _loadedCumulative = cumulativePenaltyText;
     _loadedFields = _fields;
   }
 
@@ -103,6 +104,13 @@ abstract class ScoreEntryDraft extends ChangeNotifier {
   /// from a score. Unlike [isDirty] this sees invalid text too, which parses
   /// to nothing and so compares equal to an empty row.
   bool get editedSinceLoad => _fields != _loadedFields;
+
+  late String _loadedCumulative;
+
+  /// Whether the cumulative penalty was typed over since the fields were last
+  /// filled from a score.
+  bool get cumulativePenaltyEdited =>
+      cumulativePenaltyText != _loadedCumulative;
 
   /// Whether Revert has anything to undo: the fields differ from the values
   /// the form started with (the saved score or the pilot's submission), or a
@@ -208,6 +216,9 @@ abstract class ScoreEntryDraft extends ChangeNotifier {
   }
 
   // State.
+
+  /// Whether the flight's own fields hold nothing, whatever the penalties.
+  bool get fieldsAreBlank => fieldsBlank;
 
   /// Nothing entered at all: no values, no status, no penalty.
   bool get isBlank =>

@@ -12,114 +12,6 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String f3kTaskDescriptionA(String time) {
-    return 'Beliebig viele Starts in $time. Nur der letzte Versuch zählt, bis 5:00. Jeder neue Start verwirft die Zeit davor.';
-  }
-
-  @override
-  String f3kTaskDescriptionB(String time, String max) {
-    return 'Beliebig viele Starts in $time. Nur die letzten zwei Versuche zählen, jeweils bis $max.';
-  }
-
-  @override
-  String f3kTaskDescriptionC(String launches) {
-    return 'Die ganze Gruppe startet gemeinsam, $launches-mal. Jeder Start muss innerhalb von 3 Sekunden nach Beginn des Signals erfolgen; ein zu früher oder zu später Start zählt null. Jeder Versuch zählt, bis 3:00.';
-  }
-
-  @override
-  String get f3kTaskDescriptionD =>
-      'Zwei Starts in 10:00. Beide Versuche zählen, jeweils bis 5:00.';
-
-  @override
-  String f3kTaskDescriptionE(String time) {
-    return 'Vor dem Start wird eine Zielzeit angesagt. Wird sie erreicht, zählt die Zielzeit, und die nächste kann angesagt werden; eine verfehlte Zielzeit muss erneut versucht werden und kann nicht geändert werden. Bis zu drei Zielzeiten zählen in $time. Die letzte Ansage darf „Ende der Rahmenzeit“ sein: nur ein Start, der die geflogene Zeit zählt, wenn das Modell am Ende noch fliegt.';
-  }
-
-  @override
-  String get f3kTaskDescriptionF =>
-      'Bis zu sechs Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:00.';
-
-  @override
-  String get f3kTaskDescriptionG =>
-      'Beliebig viele Starts in 10:00. Die fünf längsten Versuche zählen, jeweils bis 2:00.';
-
-  @override
-  String get f3kTaskDescriptionH =>
-      'Beliebig viele Starts in 10:00, in beliebiger Reihenfolge. Die vier längsten Versuche zählen: der längste bis 4:00, der nächste bis 3:00, dann 2:00 und 1:00.';
-
-  @override
-  String get f3kTaskDescriptionI =>
-      'Beliebig viele Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:20.';
-
-  @override
-  String get f3kTaskDescriptionJ =>
-      'Beliebig viele Starts in 10:00. Nur die letzten drei Versuche zählen, jeweils bis 3:00.';
-
-  @override
-  String get f3kTaskDescriptionK =>
-      'Fünf Starts in 10:00, mit Zielzeiten von 1:00, 1:30, 2:00, 2:30 und 3:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.';
-
-  @override
-  String f3kTaskDescriptionL(String time, String max) {
-    return 'Ein Start in $time. Er zählt bis $max.';
-  }
-
-  @override
-  String get f3kTaskDescriptionM =>
-      'Drei Starts in 15:00, mit Zielzeiten von 3:00, 5:00 und 7:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.';
-
-  @override
-  String get f3kTaskDescriptionN =>
-      'Beliebig viele Starts in 10:00. Nur der längste Versuch zählt, bis 9:59.';
-
-  @override
-  String get f3kTaskNameA => 'Letzter Flug';
-
-  @override
-  String get f3kTaskNameB => 'Letzte zwei Flüge';
-
-  @override
-  String get f3kTaskNameC => 'All up, last down';
-
-  @override
-  String get f3kTaskNameD => 'Zwei Flüge';
-
-  @override
-  String get f3kTaskNameE => 'Poker';
-
-  @override
-  String get f3kTaskNameF => 'Drei längste von sechs';
-
-  @override
-  String get f3kTaskNameG => 'Fünf längste Flüge';
-
-  @override
-  String get f3kTaskNameH => 'Eins, zwei, drei, vier';
-
-  @override
-  String get f3kTaskNameI => 'Drei längste Flüge';
-
-  @override
-  String get f3kTaskNameJ => 'Letzte drei Flüge';
-
-  @override
-  String get f3kTaskNameK => 'Große Leiter';
-
-  @override
-  String get f3kTaskNameL => 'Ein Flug';
-
-  @override
-  String get f3kTaskNameM => 'Riesenleiter';
-
-  @override
-  String get f3kTaskNameN => 'Bester Flug';
-
-  @override
-  String sheetTargetTime(String time) {
-    return 'Zielzeit $time';
-  }
-
-  @override
   String get aboutHeading => 'Über';
 
   @override
@@ -1843,6 +1735,109 @@ class AppLocalizationsDe extends AppLocalizations {
   String exportSaved(String name) {
     return 'Gespeichert $name';
   }
+
+  @override
+  String f3kTaskDescriptionA(String time) {
+    return 'Beliebig viele Starts in $time. Nur der letzte Versuch zählt, bis 5:00. Jeder neue Start verwirft die Zeit davor.';
+  }
+
+  @override
+  String f3kTaskDescriptionB(String time, String max) {
+    return 'Beliebig viele Starts in $time. Nur die letzten zwei Versuche zählen, jeweils bis $max.';
+  }
+
+  @override
+  String f3kTaskDescriptionC(String launches) {
+    return 'Die ganze Gruppe startet gemeinsam, $launches-mal. Jeder Start muss innerhalb von 3 Sekunden nach Beginn des Signals erfolgen; ein zu früher oder zu später Start zählt null. Jeder Versuch zählt, bis 3:00.';
+  }
+
+  @override
+  String get f3kTaskDescriptionD =>
+      'Zwei Starts in 10:00. Beide Versuche zählen, jeweils bis 5:00.';
+
+  @override
+  String f3kTaskDescriptionE(String time) {
+    return 'Vor dem Start wird eine Zielzeit angesagt. Wird sie erreicht, zählt die Zielzeit, und die nächste kann angesagt werden; eine verfehlte Zielzeit muss erneut versucht werden und kann nicht geändert werden. Bis zu drei Zielzeiten zählen in $time. Die letzte Ansage darf „Ende der Rahmenzeit“ sein: nur ein Start, der die geflogene Zeit zählt, wenn das Modell am Ende noch fliegt.';
+  }
+
+  @override
+  String get f3kTaskDescriptionF =>
+      'Bis zu sechs Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:00.';
+
+  @override
+  String get f3kTaskDescriptionG =>
+      'Beliebig viele Starts in 10:00. Die fünf längsten Versuche zählen, jeweils bis 2:00.';
+
+  @override
+  String get f3kTaskDescriptionH =>
+      'Beliebig viele Starts in 10:00, in beliebiger Reihenfolge. Die vier längsten Versuche zählen: der längste bis 4:00, der nächste bis 3:00, dann 2:00 und 1:00.';
+
+  @override
+  String get f3kTaskDescriptionI =>
+      'Beliebig viele Starts in 10:00. Die drei längsten Versuche zählen, jeweils bis 3:20.';
+
+  @override
+  String get f3kTaskDescriptionJ =>
+      'Beliebig viele Starts in 10:00. Nur die letzten drei Versuche zählen, jeweils bis 3:00.';
+
+  @override
+  String get f3kTaskDescriptionK =>
+      'Fünf Starts in 10:00, mit Zielzeiten von 1:00, 1:30, 2:00, 2:30 und 3:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.';
+
+  @override
+  String f3kTaskDescriptionL(String time, String max) {
+    return 'Ein Start in $time. Er zählt bis $max.';
+  }
+
+  @override
+  String get f3kTaskDescriptionM =>
+      'Drei Starts in 15:00, mit Zielzeiten von 3:00, 5:00 und 7:00 in dieser Reihenfolge. Jeder Versuch zählt die geflogene Zeit bis zu seiner Zielzeit. Die Zielzeit muss nicht erreicht werden.';
+
+  @override
+  String get f3kTaskDescriptionN =>
+      'Beliebig viele Starts in 10:00. Nur der längste Versuch zählt, bis 9:59.';
+
+  @override
+  String get f3kTaskNameA => 'Letzter Flug';
+
+  @override
+  String get f3kTaskNameB => 'Letzte zwei Flüge';
+
+  @override
+  String get f3kTaskNameC => 'All up, last down';
+
+  @override
+  String get f3kTaskNameD => 'Zwei Flüge';
+
+  @override
+  String get f3kTaskNameE => 'Poker';
+
+  @override
+  String get f3kTaskNameF => 'Drei längste von sechs';
+
+  @override
+  String get f3kTaskNameG => 'Fünf längste Flüge';
+
+  @override
+  String get f3kTaskNameH => 'Eins, zwei, drei, vier';
+
+  @override
+  String get f3kTaskNameI => 'Drei längste Flüge';
+
+  @override
+  String get f3kTaskNameJ => 'Letzte drei Flüge';
+
+  @override
+  String get f3kTaskNameK => 'Große Leiter';
+
+  @override
+  String get f3kTaskNameL => 'Ein Flug';
+
+  @override
+  String get f3kTaskNameM => 'Riesenleiter';
+
+  @override
+  String get f3kTaskNameN => 'Bester Flug';
 
   @override
   String get fileOperationRetryHint =>
@@ -7953,6 +7948,160 @@ class AppLocalizationsDe extends AppLocalizations {
       'Markierung als offiziell ist in der Warteschlange';
 
   @override
+  String get scoreAttemptAnyOrder => 'beliebige Reihenfolge';
+
+  @override
+  String scoreAttemptCounts(String time) {
+    return 'zählt $time';
+  }
+
+  @override
+  String scoreAttemptCredited(int number) {
+    return 'Angerechnete Zeit $number';
+  }
+
+  @override
+  String get scoreAttemptFormat => 'm:ss.t';
+
+  @override
+  String get scoreAttemptFormatWhole => 'm:ss';
+
+  @override
+  String get scoreAttemptGap =>
+      'Leer vor einem späteren Versuch. Schiebe die Zeiten nach links.';
+
+  @override
+  String scoreAttemptLabel(int number) {
+    return 'Versuch $number';
+  }
+
+  @override
+  String scoreAttemptMatched(String target) {
+    return 'Zugeordnet zu $target';
+  }
+
+  @override
+  String scoreAttemptMatchedCounts(String target, String counted) {
+    return 'Zugeordnet zu $target · zählt $counted';
+  }
+
+  @override
+  String scoreAttemptNotFlownAsk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Versuche',
+      one: '$count Versuch',
+    );
+    return 'Nicht geflogen? Erneutes Enter speichert $_temp0.';
+  }
+
+  @override
+  String scoreAttemptReads(String time) {
+    return 'Gelesen als $time';
+  }
+
+  @override
+  String scoreAttemptReadsCounts(String time, String counted) {
+    return 'Gelesen als $time, zählt $counted';
+  }
+
+  @override
+  String get scoreAttemptScoredZero => 'Null Punkte';
+
+  @override
+  String get scoreAttemptSecondsTooHigh =>
+      'Sekunden können nicht über 59 liegen.';
+
+  @override
+  String get scoreAttemptSemEmpty => 'nicht geflogen';
+
+  @override
+  String get scoreAttemptSemZero => 'null Punkte';
+
+  @override
+  String scoreAttemptSemantics(String attempt, String pilot, String state) {
+    return '$attempt, $pilot, $state';
+  }
+
+  @override
+  String scoreAttemptTarget(String time) {
+    return 'Ziel $time';
+  }
+
+  @override
+  String scoreAttemptTooLong(String time) {
+    return 'Länger als die $time Arbeitszeit.';
+  }
+
+  @override
+  String scoreAttemptTooLongWindow(String time) {
+    return 'Länger als $time, vom Startsignal bis zum Ende des Landefensters.';
+  }
+
+  @override
+  String scoreAttemptTooPrecise(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dezimalstellen',
+      one: '$count Dezimalstelle',
+    );
+    return 'Höchstens $_temp0.';
+  }
+
+  @override
+  String get scoreAttemptUnreadable =>
+      'Gib Minuten und Sekunden ein, z. B. 158.2 für 1:58.2.';
+
+  @override
+  String get scoreAttemptWholeSeconds =>
+      'Dieser Wettbewerb verwendet ganze Sekunden.';
+
+  @override
+  String get scoreAttemptZeroRefused =>
+      'Poker akzeptiert keine 0. Lass ein nicht erreichtes Ziel leer.';
+
+  @override
+  String get scoreAttemptsEnterHint =>
+      'Enter wechselt zum nächsten Versuch und speichert nach dem letzten. Bei einem leeren Versuch speichert Enter zweimal die bisherigen Versuche.';
+
+  @override
+  String get scoreAttemptsEnterHintOne =>
+      'Enter speichert und öffnet den nächsten Piloten.';
+
+  @override
+  String scoreAttemptsEntered(int count, int total) {
+    return '$count von $total Versuchen';
+  }
+
+  @override
+  String get scoreAttemptsHeading => 'Versuche';
+
+  @override
+  String get scoreAttemptsHeadingNoTask => 'durch die Aufgabe festgelegt';
+
+  @override
+  String scoreAttemptsTotalTooLong(String total, String limit) {
+    return 'Die Versuche ergeben zusammen $total, mehr als die $limit Arbeitszeit. Prüfe den Zettel.';
+  }
+
+  @override
+  String scoreAttemptsZeroAll(String pilot) {
+    return '0 Punkte für $pilot speichern? Jeder Versuch ist eine Null. Enter bestätigt.';
+  }
+
+  @override
+  String scoreAttemptsZeroCredited(String pilot) {
+    return '0 Punkte für $pilot speichern? Es ist keine angerechnete Zeit eingegeben. Enter bestätigt.';
+  }
+
+  @override
+  String scoreAttemptsZeroNone(String pilot) {
+    return '0 Punkte für $pilot speichern? Es sind keine Versuche eingegeben. Enter bestätigt.';
+  }
+
+  @override
   String get scoreAutomaticLocked =>
       'Offiziell (auto). Dieser Punktwert ist gesperrt.';
 
@@ -7974,9 +8123,36 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String scoreCheckFewerAttempts(int count, int total) {
+    return '$count von $total Versuchen eingegeben';
+  }
+
+  @override
   String scoreCheckFindings(int findings, int pilots, int checked) {
     return '$findings zu prüfen für $pilots von $checked Piloten.';
   }
+
+  @override
+  String get scoreCheckInformation => 'Information';
+
+  @override
+  String get scoreCheckInformationNote =>
+      'Informationen blockieren Speichern, Als offiziell markieren und Sperren nie.';
+
+  @override
+  String get scoreCheckNoCredited => 'Keine angerechnete Zeit';
+
+  @override
+  String scoreCheckSummary(int resolve, int information) {
+    return 'Punktprüfung · $resolve zu klären, $information zur Information';
+  }
+
+  @override
+  String get scoreCheckZeroNoAttempts =>
+      'Null Punkte, keine Versuche eingegeben';
+
+  @override
+  String get scoreClearAttempts => 'Versuche löschen';
 
   @override
   String get scoreConfirm => 'Bestätigen';
@@ -8027,6 +8203,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreConflictTooltip =>
       'Ein Pilot oder Helfer hat für diesen Flug eine andere Wertung eingegeben. Ihre bleibt bestehen. Prüfen Sie sie unter Eingabekonflikte.';
+
+  @override
+  String scoreCrumbRound(int round) {
+    return 'Lauf $round';
+  }
 
   @override
   String scoreCumulativePenalty(int count) {
@@ -8621,6 +8802,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreNoApiClient => 'Kein API-Client verfügbar.';
 
   @override
+  String get scoreNoAttempts => 'Null Punkte, keine Versuche';
+
+  @override
   String get scoreNoLandingBonus => 'Kein Landebonus';
 
   @override
@@ -8649,12 +8833,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreNoPilotsTitle => 'Keine Piloten in dieser Gruppe.';
 
   @override
+  String get scoreNoTaskAction => 'Aufgabe auf der Matrix-Seite wählen';
+
+  @override
+  String get scoreNoTaskBody =>
+      'Die Aufgabe legt fest, welche Versuche eingegeben werden und wie sie gewertet werden. Dieser Lauf kann daher noch keine Ergebnisse annehmen. Die Piloten sind unten aufgeführt und für die Eingabe gesperrt.';
+
+  @override
+  String scoreNoTaskRow(int round) {
+    return 'Gesperrt für die Eingabe, bis Lauf $round eine Aufgabe hat';
+  }
+
+  @override
+  String scoreNoTaskTitle(int round) {
+    return 'Lauf $round hat keine Aufgabe';
+  }
+
+  @override
   String get scoreNoTeam => 'Kein Team';
 
   @override
   String scoreNotCountedSemantic(String score) {
     return '$score, zählt nicht für die Runde';
   }
+
+  @override
+  String get scoreNotSavedNote => 'nicht gespeichert';
 
   @override
   String get scoreOffLateLanding => 'Aus, solange „Späte Landung“ aktiv ist';
@@ -8734,6 +8938,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scorePenaltyCumulativeNone => 'Keine kumulierte Strafe.';
 
   @override
+  String get scorePenaltyCumulativeOnly =>
+      'Vom Endergebnis abgezogen. Bleibt bestehen, wenn dieser Lauf gestrichen wird. Diese Disziplin hat keine Flugstrafe.';
+
+  @override
   String get scorePenaltyCumulativeRemoved =>
       'Entfernt. Das Entfernen wird als offizielle Korrektur aufgezeichnet.';
 
@@ -8751,6 +8959,38 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scorePenaltyFlightThisFlight => 'dieser Flug';
+
+  @override
+  String get scorePenaltyGuidance =>
+      'Hinweise zu Strafen (nur zur Orientierung)';
+
+  @override
+  String get scorePenaltyGuideLastLaunch =>
+      'Landung nach dem Fenster des letzten Starts von Aufgabe C';
+
+  @override
+  String get scorePenaltyGuideNote =>
+      'Für einen Versuch zählt nur die höchste Sicherheitsstrafe. Bodenkontakt in einer Sicherheitszone ist keine Null: Der Versuch behält seine Zeit.';
+
+  @override
+  String get scorePenaltyGuideObject =>
+      'Modell berührt einen Gegenstand oder den Boden innerhalb einer Sicherheitszone';
+
+  @override
+  String get scorePenaltyGuideOutside =>
+      'Flugmodell berührt außerhalb einer Sicherheitszone eine andere Person als seinen Piloten';
+
+  @override
+  String get scorePenaltyGuidePerson =>
+      'Flugmodell berührt eine Person innerhalb einer Sicherheitszone';
+
+  @override
+  String get scorePenaltyGuideRetrieve =>
+      'Start außerhalb des Feldes beim Bergen eines Modells';
+
+  @override
+  String get scorePenaltyGuideTime =>
+      'Flug außerhalb der Prüfzeit, Arbeitszeit oder des Landefensters';
 
   @override
   String get scorePenaltyNone => 'Keine';
@@ -8779,7 +9019,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scorePenaltyRemoved => 'Entfernt';
 
   @override
+  String get scorePickerCanChange => 'Aufgabe kann noch geändert werden';
+
+  @override
   String get scorePickerGoTo => 'Gehe zu…';
+
+  @override
+  String get scorePickerNoTask => 'Keine Aufgabe';
+
+  @override
+  String get scorePickerNoTaskNote =>
+      'Keine Aufgabe festgelegt: kann keine Ergebnisse annehmen';
 
   @override
   String get scorePilotEntryChip => 'Piloteneingabe';
@@ -8803,6 +9053,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorschau. Wird gespeichert, wenn Sie die Zeile speichern.';
 
   @override
+  String scoreRawFrom(String sum) {
+    return 'aus $sum';
+  }
+
+  @override
   String get scoreRawLabel => 'Rohpunktwert';
 
   @override
@@ -8810,6 +9065,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreReFlightGranted => 'Wiederflug für Piloten gewährt';
+
+  @override
+  String scoreReenterForTask(String task) {
+    return 'Für Aufgabe $task neu eingeben';
+  }
 
   @override
   String get scoreRefresh => 'Aktualisieren';
@@ -9043,6 +9303,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreSemUnsaved => 'ungespeicherte Änderungen';
 
   @override
+  String get scoreStaleAnyOrder =>
+      'Die Zeiten werden vom längsten zum kürzesten verglichen, da diese Aufgabe sie in beliebiger Reihenfolge annimmt.';
+
+  @override
+  String get scoreStaleAttempt => 'Versuch';
+
+  @override
+  String scoreStaleDiffers(String value) {
+    return '$value · unterschiedlich';
+  }
+
+  @override
+  String get scoreStaleKeep => 'Meine behalten und speichern';
+
+  @override
+  String get scoreStalePenalty => 'Kumulative Strafe';
+
+  @override
+  String get scoreStaleTake => 'Gespeicherte Versuche verwenden';
+
+  @override
+  String get scoreStaleTheirs => 'Auf dem anderen Gerät gespeichert';
+
+  @override
+  String scoreStaleTime(int number) {
+    return 'Zeit $number';
+  }
+
+  @override
+  String get scoreStaleTitle =>
+      'Diese Zeile wurde während der Eingabe auf einem anderen Gerät gespeichert.';
+
+  @override
+  String get scoreStaleYours => 'Deine (nicht gespeichert)';
+
+  @override
   String get scoreStatusLocked => 'Gesperrt';
 
   @override
@@ -9059,6 +9355,175 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreStatusUnsaved => 'Ungespeichert';
+
+  @override
+  String get scoreSumAttempt => 'Versuch';
+
+  @override
+  String get scoreSumCounts => 'Zählt';
+
+  @override
+  String scoreSumLimited(String time, int count) {
+    return 'Begrenzt auf die Arbeitszeit minus 1 s für jeden gewerteten Versuch: $time − $count s';
+  }
+
+  @override
+  String scoreSumMatched(String time) {
+    return '$time (zugeordnet)';
+  }
+
+  @override
+  String get scoreSumMost => 'Höchstwert';
+
+  @override
+  String get scoreSumNotFlown => 'Nicht geflogen';
+
+  @override
+  String scoreSumPoints(String points) {
+    return '$points Punkte';
+  }
+
+  @override
+  String get scoreSumRaw => 'Rohpunktzahl';
+
+  @override
+  String scoreSumTarget(String time) {
+    return '$time (Ziel)';
+  }
+
+  @override
+  String get scoreSumTitlePreview =>
+      'So setzt sich die Punktzahl zusammen · Vorschau, nicht gespeichert';
+
+  @override
+  String get scoreSumTitleSaved =>
+      'So setzt sich die Punktzahl zusammen · gespeichert';
+
+  @override
+  String get scoreSumTotal => 'Gesamt, gewertet';
+
+  @override
+  String get scoreSumTyped => 'Wie eingegeben';
+
+  @override
+  String get scoreSumZero => '0 (null Punkte)';
+
+  @override
+  String get scoreTaskChange => 'Aufgabe auf der Matrix-Seite ändern';
+
+  @override
+  String scoreTaskChanged(int round, String now, String was) {
+    return 'Die Aufgabe von Lauf $round wurde auf einem anderen Gerät geändert: jetzt Aufgabe $now (zuvor Aufgabe $was).';
+  }
+
+  @override
+  String get scoreTaskChangedCleared =>
+      'Diese nicht gespeicherten Zeiten wurden für die alte Aufgabe eingegeben und gelöscht. Gib sie anhand der Zettel erneut ein:';
+
+  @override
+  String scoreTaskChangedEnter(String pilot) {
+    return 'Zeiten von $pilot eingeben';
+  }
+
+  @override
+  String scoreTaskChangedFromNone(int round, String now) {
+    return 'Lauf $round hat jetzt eine Aufgabe: Aufgabe $now.';
+  }
+
+  @override
+  String scoreTaskChangedRow(String pilot, String times) {
+    return '$pilot: $times';
+  }
+
+  @override
+  String scoreTaskChangedToNone(int round, String was) {
+    return 'Die Aufgabe von Lauf $round wurde auf einem anderen Gerät entfernt (zuvor Aufgabe $was). Er kann erst wieder Ergebnisse annehmen, wenn eine Aufgabe gewählt wird.';
+  }
+
+  @override
+  String scoreTaskEnterAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gib alle $count Versuche ein, in der Reihenfolge des Fliegens',
+      one: 'Gib den Versuch ein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreTaskEnterLast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Gib die letzten $count Versuche ein, in der Reihenfolge des Fliegens',
+      one: 'Gib den letzten Versuch ein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreTaskEnterLongest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gib die $count längsten Versuche ein, in beliebiger Reihenfolge',
+      one: 'Gib den längsten Versuch ein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scoreTaskEnterOnly => 'Gib den einen Versuch ein';
+
+  @override
+  String get scoreTaskEnterTargets =>
+      'Gib für jedes erreichte Ziel eine angerechnete Zeit ein';
+
+  @override
+  String scoreTaskEyebrow(int round, String task) {
+    return 'Aufgabe von Lauf $round · Aufgabe $task';
+  }
+
+  @override
+  String get scoreTaskFixed => 'Festgelegt: Dieser Lauf hat Ergebnisse';
+
+  @override
+  String get scoreTaskLongest => 'Längste akzeptierte Zeit';
+
+  @override
+  String get scoreTaskMost => 'Höchstwert pro Versuch';
+
+  @override
+  String scoreTaskMostRising(String first, String last) {
+    return '$first bis $last';
+  }
+
+  @override
+  String get scoreTaskMostTarget => 'Das Ziel';
+
+  @override
+  String get scoreTaskPokerHint =>
+      'Gib die angerechnete Zeit ein: das vom Piloten gerufene und erreichte Ziel, nicht die geflogene Zeit. Bei einem letzten Aufruf von „Ende der Arbeitszeit“ gib die bis zum Ende geflogene Zeit ein. Ein nicht erreichtes Ziel bleibt leer; 0 wird nicht akzeptiert.';
+
+  @override
+  String get scoreTaskTotal => 'Gesamt';
+
+  @override
+  String scoreTaskTotalLimit(String time) {
+    return 'höchstens $time − 1 s pro gewertetem Versuch';
+  }
+
+  @override
+  String get scoreTaskTotalNone => 'keine Begrenzung';
+
+  @override
+  String get scoreTaskWorking => 'Arbeitszeit';
+
+  @override
+  String get scoreTaskWorkingNone =>
+      'Keine · jeder Start hat sein eigenes Fenster';
 
   @override
   String get scoreTimeLabel => 'Flugzeit (m:ss)';
@@ -9283,6 +9748,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreZeroOverThirty => 'Ergibt 0: mehr als 30 Sekunden zu spät';
 
   @override
+  String get scoreZeroStatusConfirmed => '0 Punkte · bestätigt';
+
+  @override
+  String get scoreZeroStatusCredited => '0 Punkte · keine angerechnete Zeit';
+
+  @override
   String get scoreZeroWhy =>
       'Beim Speichern wird für diesen Piloten mit 0 bewertet.';
 
@@ -9464,6 +9935,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String sheetTablePrefilled(String label) {
     return '$label. Bereits eingegebene Punkte werden in den Punktezellen gedruckt; die anderen Punktezellen sind leer, damit die Offiziellen sie ausfüllen können.';
+  }
+
+  @override
+  String sheetTargetTime(String time) {
+    return 'Zielzeit $time';
   }
 
   @override

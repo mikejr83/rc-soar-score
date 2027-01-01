@@ -1911,7 +1911,6 @@
       }
     }
   },
-  "f3kTaskDescriptionA": "Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.",
   "@f3kTaskDescriptionA": {
     "description": "What F3K task A asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "placeholders": {
@@ -1926,7 +1925,6 @@
       "it": "Numero di lanci libero in {time}. Conta solo l’ultimo tentativo, fino a 5:00. Ogni nuovo lancio annulla il tempo precedente."
     }
   },
-  "f3kTaskDescriptionB": "Any number of launches in {time}. Only the last two attempts count, up to {max} each.",
   "@f3kTaskDescriptionB": {
     "description": "What F3K task B asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "placeholders": {
@@ -1944,7 +1942,6 @@
       "it": "Numero di lanci libero in {time}. Contano solo gli ultimi due tentativi, fino a {max} ciascuno."
     }
   },
-  "f3kTaskDescriptionC": "The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.",
   "@f3kTaskDescriptionC": {
     "description": "What F3K task C asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "placeholders": {
@@ -1959,7 +1956,6 @@
       "it": "Tutto il gruppo lancia insieme, {launches} volte. Ogni lancio deve avvenire entro 3 secondi dall’inizio del segnale; un lancio anticipato o in ritardo vale zero. Contano tutti i tentativi, fino a 3:00."
     }
   },
-  "f3kTaskDescriptionD": "Two launches in 10:00. Both attempts count, up to 5:00 each.",
   "@f3kTaskDescriptionD": {
     "description": "What F3K task D asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -1969,7 +1965,6 @@
       "it": "Due lanci in 10:00. Contano entrambi i tentativi, fino a 5:00 ciascuno."
     }
   },
-  "f3kTaskDescriptionE": "Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.",
   "@f3kTaskDescriptionE": {
     "description": "What F3K task E asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "placeholders": {
@@ -1984,7 +1979,6 @@
       "it": "Prima del lancio si dichiara un tempo obiettivo. Se viene raggiunto, vale il tempo obiettivo e si può dichiarare il successivo; un obiettivo mancato va ritentato e non si può cambiare. Contano fino a tre obiettivi in {time}. L’ultima dichiarazione può essere «fine del tempo di lavoro»: un solo lancio, che vale il tempo volato se il modello è ancora in volo alla fine."
     }
   },
-  "f3kTaskDescriptionF": "Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.",
   "@f3kTaskDescriptionF": {
     "description": "What F3K task F asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -1994,7 +1988,6 @@
       "it": "Fino a sei lanci in 10:00. Contano i tre tentativi più lunghi, fino a 3:00 ciascuno."
     }
   },
-  "f3kTaskDescriptionG": "Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.",
   "@f3kTaskDescriptionG": {
     "description": "What F3K task G asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2004,7 +1997,6 @@
       "it": "Numero di lanci libero in 10:00. Contano i cinque tentativi più lunghi, fino a 2:00 ciascuno."
     }
   },
-  "f3kTaskDescriptionH": "Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.",
   "@f3kTaskDescriptionH": {
     "description": "What F3K task H asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2014,7 +2006,6 @@
       "it": "Numero di lanci libero in 10:00, in qualsiasi ordine. Contano i quattro tentativi più lunghi: il più lungo fino a 4:00, il successivo fino a 3:00, poi 2:00 e 1:00."
     }
   },
-  "f3kTaskDescriptionI": "Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.",
   "@f3kTaskDescriptionI": {
     "description": "What F3K task I asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2024,7 +2015,6 @@
       "it": "Numero di lanci libero in 10:00. Contano i tre tentativi più lunghi, fino a 3:20 ciascuno."
     }
   },
-  "f3kTaskDescriptionJ": "Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.",
   "@f3kTaskDescriptionJ": {
     "description": "What F3K task J asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2034,7 +2024,6 @@
       "it": "Numero di lanci libero in 10:00. Contano solo gli ultimi tre tentativi, fino a 3:00 ciascuno."
     }
   },
-  "f3kTaskDescriptionK": "Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
   "@f3kTaskDescriptionK": {
     "description": "What F3K task K asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2044,7 +2033,6 @@
       "it": "Cinque lanci in 10:00, con obiettivi di 1:00, 1:30, 2:00, 2:30 e 3:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo."
     }
   },
-  "f3kTaskDescriptionL": "One launch in {time}. It counts up to {max}.",
   "@f3kTaskDescriptionL": {
     "description": "What F3K task L asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "placeholders": {
@@ -2062,7 +2050,6 @@
       "it": "Un lancio in {time}. Conta fino a {max}."
     }
   },
-  "f3kTaskDescriptionM": "Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
   "@f3kTaskDescriptionM": {
     "description": "What F3K task M asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2072,7 +2059,6 @@
       "it": "Tre lanci in 15:00, con obiettivi di 3:00, 5:00 e 7:00 in quest’ordine. Ogni tentativo vale il tempo volato, fino al suo obiettivo. Non è necessario raggiungere l’obiettivo."
     }
   },
-  "f3kTaskDescriptionN": "Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.",
   "@f3kTaskDescriptionN": {
     "description": "What F3K task N asks of a pilot. Written for pilots, helpers and spectators: no \"you\" or \"the pilot\".",
     "x-translations": {
@@ -2082,7 +2068,6 @@
       "it": "Numero di lanci libero in 10:00. Conta solo il tentativo più lungo, fino a 9:59."
     }
   },
-  "f3kTaskNameA": "Last flight",
   "@f3kTaskNameA": {
     "description": "Name of F3K task A. The letter is added by the app.",
     "x-translations": {
@@ -2092,7 +2077,6 @@
       "it": "Ultimo volo"
     }
   },
-  "f3kTaskNameB": "Last two flights",
   "@f3kTaskNameB": {
     "description": "Name of F3K task B. The letter is added by the app.",
     "x-translations": {
@@ -2102,7 +2086,6 @@
       "it": "Ultimi due voli"
     }
   },
-  "f3kTaskNameC": "All up, last down",
   "@f3kTaskNameC": {
     "description": "Name of F3K task C. The letter is added by the app.",
     "x-translations": {
@@ -2112,7 +2095,6 @@
       "it": "All up, last down"
     }
   },
-  "f3kTaskNameD": "Two flights",
   "@f3kTaskNameD": {
     "description": "Name of F3K task D. The letter is added by the app.",
     "x-translations": {
@@ -2122,7 +2104,6 @@
       "it": "Due voli"
     }
   },
-  "f3kTaskNameE": "Poker",
   "@f3kTaskNameE": {
     "description": "Name of F3K task E. The letter is added by the app.",
     "x-translations": {
@@ -2132,7 +2113,6 @@
       "it": "Poker"
     }
   },
-  "f3kTaskNameF": "Three longest of six",
   "@f3kTaskNameF": {
     "description": "Name of F3K task F. The letter is added by the app.",
     "x-translations": {
@@ -2142,7 +2122,6 @@
       "it": "I tre più lunghi su sei"
     }
   },
-  "f3kTaskNameG": "Five longest flights",
   "@f3kTaskNameG": {
     "description": "Name of F3K task G. The letter is added by the app.",
     "x-translations": {
@@ -2152,7 +2131,6 @@
       "it": "I cinque voli più lunghi"
     }
   },
-  "f3kTaskNameH": "One, two, three, four",
   "@f3kTaskNameH": {
     "description": "Name of F3K task H. The letter is added by the app.",
     "x-translations": {
@@ -2162,7 +2140,6 @@
       "it": "Uno, due, tre, quattro"
     }
   },
-  "f3kTaskNameI": "Three longest flights",
   "@f3kTaskNameI": {
     "description": "Name of F3K task I. The letter is added by the app.",
     "x-translations": {
@@ -2172,7 +2149,6 @@
       "it": "I tre voli più lunghi"
     }
   },
-  "f3kTaskNameJ": "Last three flights",
   "@f3kTaskNameJ": {
     "description": "Name of F3K task J. The letter is added by the app.",
     "x-translations": {
@@ -2182,7 +2158,6 @@
       "it": "Ultimi tre voli"
     }
   },
-  "f3kTaskNameK": "Big Ladder",
   "@f3kTaskNameK": {
     "description": "Name of F3K task K. The letter is added by the app.",
     "x-translations": {
@@ -2192,7 +2167,6 @@
       "it": "Scala grande"
     }
   },
-  "f3kTaskNameL": "One flight",
   "@f3kTaskNameL": {
     "description": "Name of F3K task L. The letter is added by the app.",
     "x-translations": {
@@ -2202,7 +2176,6 @@
       "it": "Un volo"
     }
   },
-  "f3kTaskNameM": "Huge Ladder",
   "@f3kTaskNameM": {
     "description": "Name of F3K task M. The letter is added by the app.",
     "x-translations": {
@@ -2212,7 +2185,6 @@
       "it": "Scala enorme"
     }
   },
-  "f3kTaskNameN": "Best flight",
   "@f3kTaskNameN": {
     "description": "Name of F3K task N. The letter is added by the app.",
     "x-translations": {
@@ -7824,6 +7796,24 @@
   "@publicationPublishedDone": {
     "description": "Snackbar after a successful publish."
   },
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
+      "es": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
+      "fr": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
+      "it": "Risultati pubblicati, ma non è stato possibile confermare l’elenco pubblico. Controlla la visibilità e usa «Rendi pubblico» se è ancora Non elencato."
+    }
+  },
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht und öffentlich gelistet.",
+      "es": "Resultados publicados y listados públicamente.",
+      "fr": "Résultats publiés et répertoriés publiquement.",
+      "it": "Risultati pubblicati ed elencati pubblicamente."
+    }
+  },
   "@publicationScopePublished": {
     "description": "Publication card: when the results were last published.",
     "placeholders": {
@@ -7900,6 +7890,24 @@
   },
   "@publishDialogConfirm": {
     "description": "Confirm button of the publish dialog."
+  },
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public.",
+    "@x-translations": {
+      "de": "Auf der öffentlichen Website listen",
+      "es": "Listar en el sitio público",
+      "fr": "Répertorier sur le site public",
+      "it": "Elenca sul sito pubblico"
+    }
+  },
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does.",
+    "@x-translations": {
+      "de": "Jeder kann die Ergebnisse finden.",
+      "es": "Cualquiera puede encontrar los resultados.",
+      "fr": "Tout le monde peut trouver les résultats.",
+      "it": "Chiunque può trovare i risultati."
+    }
   },
   "@publishDialogRevision": {
     "description": "Publish dialog: the contest revision that will be published.",
@@ -10153,6 +10161,263 @@
   "@scoreAdoptionWaiting": {
     "description": "Line under the status chip of a row whose Mark official is queued until the service decides it."
   },
+  "@scoreAttemptAnyOrder": {
+    "description": "Under an attempt's heading: the times may be entered in any order."
+  },
+  "@scoreAttemptCounts": {
+    "description": "Under a time over the most an attempt can score: the time that scores.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "zählt {time}"
+    }
+  },
+  "@scoreAttemptCredited": {
+    "description": "Name of one field of the poker task, which holds the time credited for a target that was met.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "@scoreAttemptFormat": {
+    "description": "Under an attempt's heading: how a time is shown, minutes, seconds and tenths."
+  },
+  "@scoreAttemptFormatWhole": {
+    "description": "Under an attempt's heading: how a time is shown, minutes and seconds."
+  },
+  "@scoreAttemptGap": {
+    "description": "Error under an empty attempt that has a filled one after it.",
+    "x-translations": {
+      "fr": "Vide avant un essai ultérieur. Déplacez les temps vers la gauche."
+    }
+  },
+  "@scoreAttemptLabel": {
+    "description": "Name of one attempt field in score entry. An attempt is one launch and landing.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "@scoreAttemptMatched": {
+    "description": "Task H: the target an attempt was matched to by its length.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Zugeordnet zu {target}",
+      "es": "Asignado a {target}",
+      "fr": "Associé à {target}",
+      "it": "Associato a {target}"
+    }
+  },
+  "@scoreAttemptMatchedCounts": {
+    "description": "Task H: the target an attempt was matched to, and the lower time that scores.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "2:00"
+      },
+      "counted": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Zugeordnet zu {target} · zählt {counted}",
+      "es": "Asignado a {target} · cuenta {counted}",
+      "fr": "Associé à {target} · retenu {counted}",
+      "it": "Associato a {target} · conta {counted}"
+    }
+  },
+  "@scoreAttemptNotFlownAsk": {
+    "description": "Shown under an empty attempt after the first Enter: pressing Enter again saves the row with the attempts entered so far.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreAttemptReads": {
+    "description": "Under a field while typing: how the typed digits are read as a time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "Gelesen als {time}",
+      "fr": "Lu comme {time}"
+    }
+  },
+  "@scoreAttemptReadsCounts": {
+    "description": "Under a field while typing: how the digits are read, and the lower time that scores.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      },
+      "counted": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Gelesen als {time}, zählt {counted}",
+      "fr": "Lu comme {time}, retenu {counted}"
+    }
+  },
+  "@scoreAttemptScoredZero": {
+    "description": "Under an attempt of 0: it was flown and scores nothing."
+  },
+  "@scoreAttemptSecondsTooHigh": {
+    "description": "Error under a field: the typed digits read as more than 59 seconds."
+  },
+  "@scoreAttemptSemEmpty": {
+    "description": "Screen reader: an empty attempt."
+  },
+  "@scoreAttemptSemZero": {
+    "description": "Screen reader: an attempt of 0."
+  },
+  "@scoreAttemptSemantics": {
+    "description": "What a screen reader says for an attempt field: its name, the pilot and its state.",
+    "placeholders": {
+      "attempt": {
+        "type": "String",
+        "example": "Attempt 3"
+      },
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      },
+      "state": {
+        "type": "String",
+        "example": "not flown"
+      }
+    }
+  },
+  "@scoreAttemptTarget": {
+    "description": "Under an attempt's heading: the time the attempt is measured against.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreAttemptTooLong": {
+    "description": "Error under a time that is longer than the working time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreAttemptTooLongWindow": {
+    "description": "Error under a time of Task C that is longer than an attempt can last.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreAttemptTooPrecise": {
+    "description": "Error under a field whose time has more decimals than the contest records.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreAttemptUnreadable": {
+    "description": "Error under a field whose text is not a time."
+  },
+  "@scoreAttemptWholeSeconds": {
+    "description": "Error under a field whose time has a decimal the contest does not record."
+  },
+  "@scoreAttemptZeroRefused": {
+    "description": "Error under a 0 in the poker task."
+  },
+  "@scoreAttemptsEnterHint": {
+    "description": "How the keyboard works in a round with several attempts."
+  },
+  "@scoreAttemptsEnterHintOne": {
+    "description": "How the keyboard works in a round with one attempt."
+  },
+  "@scoreAttemptsEntered": {
+    "description": "Under a pilot's status: fewer attempts are entered than the task allows.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "@scoreAttemptsHeading": {
+    "description": "Heading over the attempts of a round whose task is not chosen."
+  },
+  "@scoreAttemptsHeadingNoTask": {
+    "description": "Under the heading Attempts: the round's task decides which attempts there are."
+  },
+  "@scoreAttemptsTotalTooLong": {
+    "description": "Error on a pilot's row: all times together are longer than the working time. The slip is the timekeeper's paper record.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "5"
+      },
+      "limit": {
+        "type": "String",
+        "example": "10:00"
+      }
+    }
+  },
+  "@scoreAttemptsZeroAll": {
+    "description": "Question before saving a score whose attempts are all zeros.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "@scoreAttemptsZeroCredited": {
+    "description": "Question before saving a poker score without a credited time.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "@scoreAttemptsZeroNone": {
+    "description": "Question before saving a zero without attempts.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
   "@scoreAutomaticLocked": {
     "description": "Note on a scoring row whose automatically accepted score is locked, so review and Confirm no longer apply."
   },
@@ -10178,6 +10443,19 @@
       }
     }
   },
+  "@scoreCheckFewerAttempts": {
+    "description": "Score check: a pilot has fewer attempts than the task allows, which may be right.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "@scoreCheckFindings": {
     "description": "Header of the Score check panel when the check found problems.",
     "placeholders": {
@@ -10191,6 +10469,34 @@
         "type": "int"
       }
     }
+  },
+  "@scoreCheckInformation": {
+    "description": "Label of a Score check finding that needs no action."
+  },
+  "@scoreCheckInformationNote": {
+    "description": "Note in the Score check result."
+  },
+  "@scoreCheckNoCredited": {
+    "description": "Score check: a pilot has no credited time in the poker task."
+  },
+  "@scoreCheckSummary": {
+    "description": "Heading of the Score check result when some findings only inform.",
+    "placeholders": {
+      "resolve": {
+        "type": "int",
+        "example": "1"
+      },
+      "information": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreCheckZeroNoAttempts": {
+    "description": "Score check: a pilot has a confirmed zero without attempts."
+  },
+  "@scoreClearAttempts": {
+    "description": "Button that empties all attempts of a pilot."
   },
   "@scoreConfirm": {
     "description": "Button on a scoring row that confirms a score the contest accepted automatically."
@@ -10256,6 +10562,15 @@
       "es": "Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.",
       "fr": "Un pilote ou un assistant a saisi un autre score pour ce vol. Le vôtre prévaut. Vérifiez-le dans Conflits de saisies.",
       "it": "Un pilota o un aiutante ha inserito un punteggio diverso per questo volo. Il suo prevale. Controllalo in Conflitti di inserimento."
+    }
+  },
+  "@scoreCrumbRound": {
+    "description": "Breadcrumb of the round being scored.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
     }
   },
   "@scoreCumulativePenalty": {
@@ -10948,6 +11263,9 @@
   "@scoreNoApiClient": {
     "description": "Page state when there is no API client."
   },
+  "@scoreNoAttempts": {
+    "description": "A score of zero the contest director confirmed without any attempt, in history and comparisons."
+  },
   "@scoreNoLandingBonus": {
     "description": "Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts.",
     "x-translations": {
@@ -10984,6 +11302,33 @@
   "@scoreNoPilotsTitle": {
     "description": "Empty-state title when the group has no pilots."
   },
+  "@scoreNoTaskAction": {
+    "description": "Button to the page where the round's task is chosen.",
+    "x-translations": {
+      "es": "Elegir una tarea en la página de la Matriz"
+    }
+  },
+  "@scoreNoTaskBody": {
+    "description": "Why a round without a task can't take scores."
+  },
+  "@scoreNoTaskRow": {
+    "description": "On each pilot's row of a round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@scoreNoTaskTitle": {
+    "description": "Title over a round that can't take scores because its task is not chosen.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "@scoreNoTeam": {
     "description": "Tooltip of the team badge when the pilot has no team."
   },
@@ -10994,6 +11339,9 @@
         "type": "String"
       }
     }
+  },
+  "@scoreNotSavedNote": {
+    "description": "Under a raw score worked out from values that are not saved yet."
   },
   "@scoreOffLateLanding": {
     "description": "Why the No landing bonus toggle cannot be turned on while Late landing is on.",
@@ -11108,6 +11456,12 @@
   "@scorePenaltyCumulativeNone": {
     "description": "State of the cumulative penalty field while it is empty."
   },
+  "@scorePenaltyCumulativeOnly": {
+    "description": "Help under the cumulative penalty in a discipline that has no flight penalty.",
+    "x-translations": {
+      "fr": "Déduite du score final. Conservée si ce tour est éliminé. Cette discipline n'a pas de pénalité de vol."
+    }
+  },
   "@scorePenaltyCumulativeRemoved": {
     "description": "State of the cumulative penalty field when it was set to 0."
   },
@@ -11125,6 +11479,33 @@
   },
   "@scorePenaltyFlightThisFlight": {
     "description": "Bold word in the flight penalty help line."
+  },
+  "@scorePenaltyGuidance": {
+    "description": "Heading that opens a list of penalties in the rules. The app never applies one by itself."
+  },
+  "@scorePenaltyGuideLastLaunch": {
+    "description": "An offence in the penalty guidance."
+  },
+  "@scorePenaltyGuideNote": {
+    "description": "Note under the penalty guidance."
+  },
+  "@scorePenaltyGuideObject": {
+    "description": "An offence in the penalty guidance."
+  },
+  "@scorePenaltyGuideOutside": {
+    "description": "An offence in the penalty guidance."
+  },
+  "@scorePenaltyGuidePerson": {
+    "description": "An offence in the penalty guidance."
+  },
+  "@scorePenaltyGuideRetrieve": {
+    "description": "An offence in the penalty guidance.",
+    "x-translations": {
+      "fr": "Lancement hors du terrain pendant la récupération d'un modèle"
+    }
+  },
+  "@scorePenaltyGuideTime": {
+    "description": "An offence in the penalty guidance."
   },
   "@scorePenaltyNone": {
     "description": "Penalty cell when there is no penalty."
@@ -11157,8 +11538,17 @@
   "@scorePenaltyRemoved": {
     "description": "Penalty cell when an applied cumulative penalty was removed."
   },
+  "@scorePickerCanChange": {
+    "description": "In the round picker: the round has no scores, so its task can change."
+  },
   "@scorePickerGoTo": {
     "description": "Tooltip of the round or group picker button."
+  },
+  "@scorePickerNoTask": {
+    "description": "In the round picker: the round has no task."
+  },
+  "@scorePickerNoTaskNote": {
+    "description": "In the round picker: why a round can't be scored."
   },
   "@scorePilotEntryChip": {
     "description": "Indicator chip on a score row whose values a pilot or helper entered, whether or not the director has made them official."
@@ -11185,6 +11575,15 @@
   "@scorePreviewTooltip": {
     "description": "Tooltip of a Raw or Group score that is a preview of typed values not yet saved."
   },
+  "@scoreRawFrom": {
+    "description": "Under a raw score that the limit on the total made lower: what the attempts add up to.",
+    "placeholders": {
+      "sum": {
+        "type": "String",
+        "example": "598.5"
+      }
+    }
+  },
   "@scoreRawLabel": {
     "description": "Label of the raw score cell."
   },
@@ -11193,6 +11592,15 @@
   },
   "@scoreReFlightGranted": {
     "description": "Shown in place of the score of a flight whose pilot was awarded a re-flight of it."
+  },
+  "@scoreReenterForTask": {
+    "description": "Under a pilot's status: the times were cleared because the round's task changed.",
+    "placeholders": {
+      "task": {
+        "type": "String",
+        "example": "G: Five longest flights"
+      }
+    }
   },
   "@scoreRefresh": {
     "description": "Button on the recalculation-warning banner that re-reads the page."
@@ -11529,6 +11937,48 @@
   "@scoreSemUnsaved": {
     "description": "Accessibility status word for a row with unsaved changes."
   },
+  "@scoreStaleAnyOrder": {
+    "description": "Explains the comparison of two versions of a score."
+  },
+  "@scoreStaleAttempt": {
+    "description": "Column heading in the comparison."
+  },
+  "@scoreStaleDiffers": {
+    "description": "A value that is not the same in both versions.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreStaleKeep": {
+    "description": "Button that saves the typed attempts over the other version."
+  },
+  "@scoreStalePenalty": {
+    "description": "Row of the comparison."
+  },
+  "@scoreStaleTake": {
+    "description": "Button that drops the typed attempts for the saved ones."
+  },
+  "@scoreStaleTheirs": {
+    "description": "Column heading: the values saved on another device."
+  },
+  "@scoreStaleTime": {
+    "description": "Row of the comparison: the longest time, the second longest and so on.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "@scoreStaleTitle": {
+    "description": "Title over the comparison of two versions of a score."
+  },
+  "@scoreStaleYours": {
+    "description": "Column heading: the values typed here."
+  },
   "@scoreStatusLocked": {
     "description": "Status chip of a scoring row that is locked."
   },
@@ -11546,6 +11996,268 @@
   },
   "@scoreStatusUnsaved": {
     "description": "Status chip of a scoring row with typed values that are not saved yet."
+  },
+  "@scoreSumAttempt": {
+    "description": "Column heading: the number of the attempt."
+  },
+  "@scoreSumCounts": {
+    "description": "Column heading: the time that scores.",
+    "x-translations": {
+      "de": "Zählt"
+    }
+  },
+  "@scoreSumLimited": {
+    "description": "In the table of attempts: why the raw score is lower than the total.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreSumMatched": {
+    "description": "In the table of attempts: the target a time was matched to by its length.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "{time} (zugeordnet)",
+      "es": "{time} (asignado)",
+      "fr": "{time} (associé)",
+      "it": "{time} (associato)"
+    }
+  },
+  "@scoreSumMost": {
+    "description": "Column heading: the most an attempt can score."
+  },
+  "@scoreSumNotFlown": {
+    "description": "In the table of attempts: an empty attempt."
+  },
+  "@scoreSumPoints": {
+    "description": "A raw score in points.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "594.7"
+      }
+    }
+  },
+  "@scoreSumRaw": {
+    "description": "In the table of attempts: the raw score in points."
+  },
+  "@scoreSumTarget": {
+    "description": "In the table of attempts: the target of this attempt.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreSumTitlePreview": {
+    "description": "Heading of the table that adds up unsaved attempts.",
+    "x-translations": {
+      "de": "So setzt sich die Punktzahl zusammen · Vorschau, nicht gespeichert",
+      "fr": "Calcul du score · aperçu, non enregistré"
+    }
+  },
+  "@scoreSumTitleSaved": {
+    "description": "Heading of the table that adds up the saved attempts.",
+    "x-translations": {
+      "de": "So setzt sich die Punktzahl zusammen · gespeichert",
+      "fr": "Calcul du score · enregistré"
+    }
+  },
+  "@scoreSumTotal": {
+    "description": "In the table of attempts: the counted times added up."
+  },
+  "@scoreSumTyped": {
+    "description": "Column heading: the time as it was typed."
+  },
+  "@scoreSumZero": {
+    "description": "In the table of attempts: an attempt of 0."
+  },
+  "@scoreTaskChange": {
+    "description": "Link to the page where the round's task is changed."
+  },
+  "@scoreTaskChanged": {
+    "description": "Banner after the round's task changed while its scores were being entered.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "now": {
+        "type": "String",
+        "example": "I: Three longest flights"
+      },
+      "was": {
+        "type": "String",
+        "example": "H: One, two, three, four"
+      }
+    }
+  },
+  "@scoreTaskChangedCleared": {
+    "description": "Over the list of times that were cleared."
+  },
+  "@scoreTaskChangedEnter": {
+    "description": "Button that opens the first pilot whose times were cleared.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "@scoreTaskChangedFromNone": {
+    "description": "Banner after a task was chosen for a round that had none.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "now": {
+        "type": "String",
+        "example": "I: Three longest flights"
+      }
+    }
+  },
+  "@scoreTaskChangedRow": {
+    "description": "One pilot's cleared times.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      },
+      "times": {
+        "type": "String",
+        "example": "1:58.2, 1:44.5"
+      }
+    }
+  },
+  "@scoreTaskChangedToNone": {
+    "description": "Banner after the round's task was removed while its scores were being entered.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "was": {
+        "type": "String",
+        "example": "H: One, two, three, four"
+      }
+    }
+  },
+  "@scoreTaskEnterAll": {
+    "description": "What to enter for a task where every attempt counts.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreTaskEnterLast": {
+    "description": "What to enter for a task where the last attempts count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreTaskEnterLongest": {
+    "description": "What to enter for a task where the longest attempts count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@scoreTaskEnterOnly": {
+    "description": "What to enter for a task with a single attempt.",
+    "x-translations": {
+      "es": "Introduzca el único intento"
+    }
+  },
+  "@scoreTaskEnterTargets": {
+    "description": "What to enter for the poker task."
+  },
+  "@scoreTaskEyebrow": {
+    "description": "The line over the instruction for the attempts to enter: the round and its task, such as Task G: Five longest flights.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "task": {
+        "type": "String",
+        "example": "G: Five longest flights"
+      }
+    }
+  },
+  "@scoreTaskFixed": {
+    "description": "The round's task can't change any more, because the round has a score."
+  },
+  "@scoreTaskLongest": {
+    "description": "Label of the longest time an attempt of Task C can have.",
+    "x-translations": {
+      "de": "Längste akzeptierte Zeit",
+      "es": "Tiempo máximo aceptado",
+      "fr": "Temps le plus long accepté",
+      "it": "Tempo massimo accettato"
+    }
+  },
+  "@scoreTaskMost": {
+    "description": "Label of the most one attempt can score."
+  },
+  "@scoreTaskMostRising": {
+    "description": "The most each attempt can score in a ladder task, from the first to the last.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "1:00"
+      },
+      "last": {
+        "type": "String",
+        "example": "3:00"
+      }
+    }
+  },
+  "@scoreTaskMostTarget": {
+    "description": "The most a poker attempt can score: the target the pilot called."
+  },
+  "@scoreTaskPokerHint": {
+    "description": "Hint for entering the poker task."
+  },
+  "@scoreTaskTotal": {
+    "description": "Label of the limit on the attempts together."
+  },
+  "@scoreTaskTotalLimit": {
+    "description": "The limit on the attempts together: the working time less one second for each attempt with a time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "@scoreTaskTotalNone": {
+    "description": "Task C has no limit on the attempts together."
+  },
+  "@scoreTaskWorking": {
+    "description": "Label of the working time of a round."
+  },
+  "@scoreTaskWorkingNone": {
+    "description": "Task C has no working time."
   },
   "@scoreTimeLabel": {
     "description": "Label of the time field."
@@ -11808,6 +12520,12 @@
       "it": "Punteggio 0: oltre 30 secondi di ritardo"
     }
   },
+  "@scoreZeroStatusConfirmed": {
+    "description": "Under a pilot's status: a zero the contest director confirmed."
+  },
+  "@scoreZeroStatusCredited": {
+    "description": "Under a pilot's status: a zero in the poker task."
+  },
   "@scoreZeroWhy": {
     "description": "Zero-confirmation note when the row scores 0."
   },
@@ -11989,21 +12707,6 @@
       }
     }
   },
-  "sheetTargetTime": "Target Time {time}",
-  "@sheetTargetTime": {
-    "description": "Target time of the discipline on a round row.",
-    "x-translations": {
-      "de": "Zielzeit {time}",
-      "es": "Tiempo objetivo {time}",
-      "fr": "Temps cible {time}",
-      "it": "Tempo obiettivo {time}"
-    },
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "@sheetTableBlank": {
     "description": "Accessible label of a blank sheet table.",
     "placeholders": {
@@ -12016,6 +12719,20 @@
     "description": "Accessible label of a sheet table with pre-filled scores.",
     "placeholders": {
       "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetTargetTime": {
+    "description": "Target time of the discipline on a round row.",
+    "x-translations": {
+      "de": "Zielzeit {time}",
+      "es": "Tiempo objetivo {time}",
+      "fr": "Temps cible {time}",
+      "it": "Tempo obiettivo {time}"
+    },
+    "placeholders": {
+      "time": {
         "type": "String"
       }
     }
@@ -16711,6 +17428,34 @@
   "exportRedactionTitle": "Remove email addresses",
   "exportSaveButton": "Save file…",
   "exportSaved": "Saved {name}",
+  "f3kTaskDescriptionA": "Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.",
+  "f3kTaskDescriptionB": "Any number of launches in {time}. Only the last two attempts count, up to {max} each.",
+  "f3kTaskDescriptionC": "The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.",
+  "f3kTaskDescriptionD": "Two launches in 10:00. Both attempts count, up to 5:00 each.",
+  "f3kTaskDescriptionE": "Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.",
+  "f3kTaskDescriptionF": "Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.",
+  "f3kTaskDescriptionG": "Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.",
+  "f3kTaskDescriptionH": "Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.",
+  "f3kTaskDescriptionI": "Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.",
+  "f3kTaskDescriptionJ": "Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.",
+  "f3kTaskDescriptionK": "Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "f3kTaskDescriptionL": "One launch in {time}. It counts up to {max}.",
+  "f3kTaskDescriptionM": "Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.",
+  "f3kTaskDescriptionN": "Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.",
+  "f3kTaskNameA": "Last flight",
+  "f3kTaskNameB": "Last two flights",
+  "f3kTaskNameC": "All up, last down",
+  "f3kTaskNameD": "Two flights",
+  "f3kTaskNameE": "Poker",
+  "f3kTaskNameF": "Three longest of six",
+  "f3kTaskNameG": "Five longest flights",
+  "f3kTaskNameH": "One, two, three, four",
+  "f3kTaskNameI": "Three longest flights",
+  "f3kTaskNameJ": "Last three flights",
+  "f3kTaskNameK": "Big Ladder",
+  "f3kTaskNameL": "One flight",
+  "f3kTaskNameM": "Huge Ladder",
+  "f3kTaskNameN": "Best flight",
   "fileOperationRetryHint": "Choose another place and try again.",
   "importButton": "Import contest…",
   "importConfirmButton": "Import",
@@ -17828,25 +18573,7 @@
   "publicationPolicyUnreadable": "Public updates: the policy could not be read.",
   "publicationPublishedDone": "Results published.",
   "publicationPublishedListingUnconfirmed": "Results published, but the app couldn't confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.",
-  "@publicationPublishedListingUnconfirmed": {
-    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
-    "@x-translations": {
-      "de": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
-      "es": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
-      "fr": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
-      "it": "Risultati pubblicati, ma non è stato possibile confermare l’elenco pubblico. Controlla la visibilità e usa «Rendi pubblico» se è ancora Non elencato."
-    }
-  },
   "publicationPublishedPublicDone": "Results published and listed publicly.",
-  "@publicationPublishedPublicDone": {
-    "description": "Snackbar after publishing and making the publication Public.",
-    "@x-translations": {
-      "de": "Ergebnisse veröffentlicht und öffentlich gelistet.",
-      "es": "Resultados publicados y listados públicamente.",
-      "fr": "Résultats publiés et répertoriés publiquement.",
-      "it": "Risultati pubblicati ed elencati pubblicamente."
-    }
-  },
   "publicationScopePublished": "Last published {time}.",
   "publicationScopeUnpublished": "Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.",
   "publicationSignInReason": "Sign in to publish. Publishing goes through the hosted server.",
@@ -17865,25 +18592,7 @@
   "publishDialogBody": "This copies the contest as it is now to the public site.",
   "publishDialogConfirm": "Publish",
   "publishDialogListPublicly": "List publicly on the public site",
-  "@publishDialogListPublicly": {
-    "description": "Publish dialog: checkbox that also makes the publication Public.",
-    "@x-translations": {
-      "de": "Auf der öffentlichen Website listen",
-      "es": "Listar en el sitio público",
-      "fr": "Répertorier sur le site public",
-      "it": "Elenca sul sito pubblico"
-    }
-  },
   "publishDialogListPubliclyHint": "Anyone can find the results.",
-  "@publishDialogListPubliclyHint": {
-    "description": "Publish dialog: what the list publicly checkbox does.",
-    "@x-translations": {
-      "de": "Jeder kann die Ergebnisse finden.",
-      "es": "Cualquiera puede encontrar los resultados.",
-      "fr": "Tout le monde peut trouver les résultats.",
-      "it": "Chiunque può trovare i risultati."
-    }
-  },
   "publishDialogRevision": "Contest revision: {revision}",
   "publishDialogTitle": "Publish results?",
   "publishDialogVisibility": "Visibility: {visibility}",
@@ -18228,12 +18937,52 @@
   "roundTaskRefused": "The contest changed since this page opened, for example because a score came in. The page now shows the latest version.",
   "scoreAcceptedAutomatically": "Official · auto",
   "scoreAdoptionWaiting": "Mark official is queued",
+  "scoreAttemptAnyOrder": "any order",
+  "scoreAttemptCounts": "counts {time}",
+  "scoreAttemptCredited": "Credited time {number}",
+  "scoreAttemptFormat": "m:ss.t",
+  "scoreAttemptFormatWhole": "m:ss",
+  "scoreAttemptGap": "Empty before a later attempt. Move the times left.",
+  "scoreAttemptLabel": "Attempt {number}",
+  "scoreAttemptMatched": "Matched to {target}",
+  "scoreAttemptMatchedCounts": "Matched to {target} · counts {counted}",
+  "scoreAttemptNotFlownAsk": "Not flown? Enter again saves {count, plural, one{{count} attempt} other{{count} attempts}}.",
+  "scoreAttemptReads": "Reads {time}",
+  "scoreAttemptReadsCounts": "Reads {time}, counts {counted}",
+  "scoreAttemptScoredZero": "Scored zero",
+  "scoreAttemptSecondsTooHigh": "Seconds can’t be above 59.",
+  "scoreAttemptSemEmpty": "not flown",
+  "scoreAttemptSemZero": "scored zero",
+  "scoreAttemptSemantics": "{attempt}, {pilot}, {state}",
+  "scoreAttemptTarget": "target {time}",
+  "scoreAttemptTooLong": "Longer than the {time} working time.",
+  "scoreAttemptTooLongWindow": "Longer than {time}, launch signal to the end of the landing window.",
+  "scoreAttemptTooPrecise": "At most {count, plural, one{{count} decimal} other{{count} decimals}}.",
+  "scoreAttemptUnreadable": "Type minutes and seconds, such as 158.2 for 1:58.2.",
+  "scoreAttemptWholeSeconds": "This contest uses whole seconds.",
+  "scoreAttemptZeroRefused": "Poker doesn’t take 0. Leave a target that wasn’t met empty.",
+  "scoreAttemptsEnterHint": "Enter moves to the next attempt and saves after the last. On an empty attempt, Enter twice saves the attempts so far.",
+  "scoreAttemptsEnterHintOne": "Enter saves and opens the next pilot.",
+  "scoreAttemptsEntered": "{count} of {total} attempts",
+  "scoreAttemptsHeading": "Attempts",
+  "scoreAttemptsHeadingNoTask": "set by the task",
+  "scoreAttemptsTotalTooLong": "The attempts add up to {total}, more than the {limit} working time. Check the slip.",
+  "scoreAttemptsZeroAll": "Save a score of 0 for {pilot}? Every attempt is a zero. Enter confirms.",
+  "scoreAttemptsZeroCredited": "Save a score of 0 for {pilot}? No credited time is entered. Enter confirms.",
+  "scoreAttemptsZeroNone": "Save a score of 0 for {pilot}? No attempts are entered. Enter confirms.",
   "scoreAutomaticLocked": "Official (auto). This score is locked.",
   "scoreAutomaticNote": "Confirm it to close it to review.",
   "scoreCheckClean": "All {count} pilots entered, nothing out of range.",
   "scoreCheckClose": "Close",
   "scoreCheckCount": "Check: {count}",
+  "scoreCheckFewerAttempts": "{count} of {total} attempts entered",
   "scoreCheckFindings": "{findings} to look at for {pilots} of {checked} pilots.",
+  "scoreCheckInformation": "Information",
+  "scoreCheckInformationNote": "Information never blocks saving, marking official or locking.",
+  "scoreCheckNoCredited": "No credited time",
+  "scoreCheckSummary": "Score check · {resolve} to resolve, {information} for information",
+  "scoreCheckZeroNoAttempts": "Scored zero, no attempts entered",
+  "scoreClearAttempts": "Clear attempts",
   "scoreConfirm": "Confirm",
   "scoreConfirmChanged": "Not confirmed: the score changed since you opened this row. Check the values shown and confirm again.",
   "scoreConfirmQueued": "Confirm for {pilot} is queued and will be decided when this device syncs.",
@@ -18247,6 +18996,7 @@
   "scoreConfirming": "Confirming…",
   "scoreConflictChip": "Conflict",
   "scoreConflictTooltip": "A pilot or helper entered a different score for this flight. Yours stands. Review it in Submission conflicts.",
+  "scoreCrumbRound": "Round {round}",
   "scoreCumulativePenalty": "{count} total",
   "scoreCumulativePenaltyTitle": "Cumulative penalty",
   "scoreDiscardAuditReason": "Discarded by the contest director.",
@@ -18379,6 +19129,7 @@
   "scoreNoAltitude": "No altitude recorded",
   "scoreNoAltitudeNote": "Scores 0.",
   "scoreNoApiClient": "No API client is available.",
+  "scoreNoAttempts": "Scored zero, no attempts",
   "scoreNoLandingBonus": "No landing bonus",
   "scoreNoLandingBonusNote": "The rules give this landing no bonus. The flight time counts.",
   "scoreNoLandingTable": "No landing table",
@@ -18387,8 +19138,13 @@
   "scoreNoMatrixTitle": "This contest has no matrix yet.",
   "scoreNoPilotsBody": "Every pilot assigned here is absent or retired.",
   "scoreNoPilotsTitle": "No pilots in this group.",
+  "scoreNoTaskAction": "Choose a task on the Matrix page",
+  "scoreNoTaskBody": "The task decides which attempts are entered and how they score, so this round can’t take scores yet. The pilots are listed below, closed for entry.",
+  "scoreNoTaskRow": "Closed for entry until round {round} has a task",
+  "scoreNoTaskTitle": "Round {round} has no task",
   "scoreNoTeam": "No team",
   "scoreNotCountedSemantic": "{score}, does not count for the round",
+  "scoreNotSavedNote": "not saved",
   "scoreOffLateLanding": "Off while late landing is on",
   "scoreOffLimiterInvalid": "Off while launch limiter invalid is on",
   "scoreOffOverThirty": "Off while over 30 seconds late is on",
@@ -18411,12 +19167,21 @@
   "scorePenaltyCumulativeInvalid": "A whole number of points, 0 or more.",
   "scorePenaltyCumulativeNeverDropped": "Never dropped",
   "scorePenaltyCumulativeNone": "No cumulative penalty.",
+  "scorePenaltyCumulativeOnly": "Deducted from the final score. Stays if this round is dropped. This discipline has no flight penalty.",
   "scorePenaltyCumulativeRemoved": "Removed. Removing is recorded as an official correction.",
   "scorePenaltyFlightDropped": "Dropped",
   "scorePenaltyFlightHelp1": "Deducted from ",
   "scorePenaltyFlightHelp2": " (never below 0). ",
   "scorePenaltyFlightHelp3": " if this round is dropped.",
   "scorePenaltyFlightThisFlight": "this flight",
+  "scorePenaltyGuidance": "Penalty guidance (reference only)",
+  "scorePenaltyGuideLastLaunch": "Landing after the window of the last launch of Task C",
+  "scorePenaltyGuideNote": "Only the highest safety penalty counts for one attempt. Touching the ground in a safety area is not a zero: the attempt keeps its time.",
+  "scorePenaltyGuideObject": "Model touches an object or the ground inside a safety area",
+  "scorePenaltyGuideOutside": "Airborne model touches a person, other than its pilot, outside a safety area",
+  "scorePenaltyGuidePerson": "Airborne model touches a person inside a safety area",
+  "scorePenaltyGuideRetrieve": "Launching outside the field while retrieving a model",
+  "scorePenaltyGuideTime": "Flying outside the testing time, working time or landing window",
   "scorePenaltyNone": "None",
   "scorePenaltyRemoveBody": "Removal is an official score correction. Enter the reason to record it.",
   "scorePenaltyRemoveButton": "Remove penalty",
@@ -18424,15 +19189,20 @@
   "scorePenaltyRemoveTitleMany": "Remove {count} penalties?",
   "scorePenaltyRemoveTitleOne": "Remove {pilot}'s penalty?",
   "scorePenaltyRemoved": "Removed",
+  "scorePickerCanChange": "task can still change",
   "scorePickerGoTo": "Go to…",
+  "scorePickerNoTask": "No task",
+  "scorePickerNoTaskNote": "No task set: can’t take scores",
   "scorePilotEntryChip": "Pilot entry",
   "scorePilotEntryTooltip": "Entered by a pilot or helper.",
   "scorePilotNo": "No. {number}",
   "scorePointsNote": "{points} pts",
   "scorePreviewTooltip": "Preview. Saved when you save the row.",
+  "scoreRawFrom": "from {sum}",
   "scoreRawLabel": "Raw score",
   "scoreReFlightDetailsMenu": "Re-flight details",
   "scoreReFlightGranted": "Re-Flight granted to pilot",
+  "scoreReenterForTask": "Re-enter for Task {task}",
   "scoreRefresh": "Refresh",
   "scoreReinstateBody": "{pilot} will fly again from round {round} on. Their unscored flights count as missing again.",
   "scoreReinstateButton": "Reinstate pilot",
@@ -18485,12 +19255,60 @@
   "scoreSemRetired": "retired",
   "scoreSemSubmitted": "submitted by a participant",
   "scoreSemUnsaved": "unsaved changes",
+  "scoreStaleAnyOrder": "The times are compared from longest to shortest, because this task takes them in any order.",
+  "scoreStaleAttempt": "Attempt",
+  "scoreStaleDiffers": "{value} · differs",
+  "scoreStaleKeep": "Keep mine and save",
+  "scoreStalePenalty": "Cumulative penalty",
+  "scoreStaleTake": "Use the saved attempts",
+  "scoreStaleTheirs": "Saved on the other device",
+  "scoreStaleTime": "Time {number}",
+  "scoreStaleTitle": "This row was saved on another device while you were typing.",
+  "scoreStaleYours": "Yours (not saved)",
   "scoreStatusLocked": "Locked",
   "scoreStatusNotEntered": "Not entered",
   "scoreStatusOfficial": "Official",
   "scoreStatusRetired": "Retired",
   "scoreStatusSubmitted": "Submitted",
   "scoreStatusUnsaved": "Unsaved",
+  "scoreSumAttempt": "Attempt",
+  "scoreSumCounts": "Counts",
+  "scoreSumLimited": "Limited to the working time minus 1 s for each scoring attempt: {time} − {count} s",
+  "scoreSumMatched": "{time} (matched)",
+  "scoreSumMost": "Most",
+  "scoreSumNotFlown": "Not flown",
+  "scoreSumPoints": "{points} points",
+  "scoreSumRaw": "Raw score",
+  "scoreSumTarget": "{time} (target)",
+  "scoreSumTitlePreview": "How the score adds up · preview, not saved",
+  "scoreSumTitleSaved": "How the score adds up · saved",
+  "scoreSumTotal": "Total counted",
+  "scoreSumTyped": "As typed",
+  "scoreSumZero": "0 (scored zero)",
+  "scoreTaskChange": "Change task on the Matrix page",
+  "scoreTaskChanged": "Round {round}’s task changed on another device: now Task {now} (it was Task {was}).",
+  "scoreTaskChangedCleared": "These unsaved times were typed for the old task and were cleared. Enter them again from the slips:",
+  "scoreTaskChangedEnter": "Enter {pilot}’s times",
+  "scoreTaskChangedFromNone": "Round {round} now has a task: Task {now}.",
+  "scoreTaskChangedRow": "{pilot}: {times}",
+  "scoreTaskChangedToNone": "Round {round}’s task was removed on another device (it was Task {was}). It can’t take scores until a task is chosen.",
+  "scoreTaskEnterAll": "{count, plural, one{Enter the attempt} other{Enter all {count} attempts, in the order flown}}",
+  "scoreTaskEnterLast": "{count, plural, one{Enter the last attempt} other{Enter the last {count} attempts, in the order flown}}",
+  "scoreTaskEnterLongest": "{count, plural, one{Enter the longest attempt} other{Enter the {count} longest attempts, in any order}}",
+  "scoreTaskEnterOnly": "Enter the one attempt",
+  "scoreTaskEnterTargets": "Enter one credited time for each target met",
+  "scoreTaskEyebrow": "Round {round} task · Task {task}",
+  "scoreTaskFixed": "Fixed: this round has scores",
+  "scoreTaskLongest": "Longest accepted",
+  "scoreTaskMost": "Most per attempt",
+  "scoreTaskMostRising": "{first} rising to {last}",
+  "scoreTaskMostTarget": "The target",
+  "scoreTaskPokerHint": "Type the credited time: the target the pilot called and met, not the time flown. For a last call of “end of working time”, type the time flown to the end. A target not met stays empty; 0 isn’t accepted.",
+  "scoreTaskTotal": "Total",
+  "scoreTaskTotalLimit": "at most {time} − 1 s per scoring attempt",
+  "scoreTaskTotalNone": "no limit",
+  "scoreTaskWorking": "Working time",
+  "scoreTaskWorkingNone": "None · each launch has its own window",
   "scoreTimeLabel": "Time flown (m:ss)",
   "scoreToolbarFirstGroup": "First group",
   "scoreToolbarFirstRound": "First round",
@@ -18541,6 +19359,8 @@
   "scoreZeroHeight": "0 m is not a launch height. Saving it as No altitude recorded scores 0.",
   "scoreZeroLimiterInvalid": "Scores 0: launch limiter invalid",
   "scoreZeroOverThirty": "Scores 0: over 30 seconds late",
+  "scoreZeroStatusConfirmed": "Scored 0 · confirmed",
+  "scoreZeroStatusCredited": "Scored 0 · no credited time",
   "scoreZeroWhy": "Saving scores 0 for this pilot.",
   "scoreZeroWhyBlank": "Nothing is entered. Saving records No flight, a zero.",
   "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero.",
@@ -18585,6 +19405,7 @@
   "sheetRetiredLeftOut": "{count} retired {count, plural, =1{pilot is}other{pilots are}} left out of the rounds after they retired.",
   "sheetTableBlank": "{label}. Score cells are blank for officials to write in.",
   "sheetTablePrefilled": "{label}. Scores already entered are printed in the score cells; the other score cells are blank for officials to write in.",
+  "sheetTargetTime": "Target Time {time}",
   "sheetValidated": "Validated",
   "sheetValidatedHelp": "A blank spot for officials’ initials or notes.",
   "sheetWorkingTime": "Working Time {time}",

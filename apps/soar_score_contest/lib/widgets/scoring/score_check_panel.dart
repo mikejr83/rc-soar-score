@@ -24,6 +24,10 @@ class ScoreCheckPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = MatrixColors.of(context);
     final clean = result.isClean;
+    // Information asks for nothing, so it doesn't look like a warning.
+    final informs = result.information > 0;
+    final quiet = !clean && result.toResolve == 0;
+    final outline = theme.colorScheme.outline;
     final byPilot = <String, List<ScoreFinding>>{};
     for (final finding in result.findings) {
       byPilot.putIfAbsent(finding.pilot, () => []).add(finding);
@@ -34,7 +38,11 @@ class ScoreCheckPanel extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         border: Border.all(
-          color: clean ? colors.success : colors.warn,
+          color: clean
+              ? colors.success
+              : quiet
+              ? outline
+              : colors.warn,
           width: 1.5,
         ),
         borderRadius: BorderRadius.circular(12),
@@ -45,14 +53,27 @@ class ScoreCheckPanel extends StatelessWidget {
           Row(
             children: [
               Icon(
-                clean ? Icons.check_circle : Icons.fact_check_outlined,
-                color: clean ? colors.success : colors.warn,
+                clean
+                    ? Icons.check_circle
+                    : quiet
+                    ? Icons.info_outline
+                    : Icons.fact_check_outlined,
+                color: clean
+                    ? colors.success
+                    : quiet
+                    ? theme.colorScheme.onSurfaceVariant
+                    : colors.warn,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   clean
                       ? l10n.scoreCheckClean(result.checked)
+                      : informs
+                      ? l10n.scoreCheckSummary(
+                          result.toResolve,
+                          result.information,
+                        )
                       : l10n.scoreCheckFindings(
                           result.findings.length,
                           byPilot.length,
@@ -64,6 +85,11 @@ class ScoreCheckPanel extends StatelessWidget {
               TextButton(onPressed: onClose, child: Text(l10n.scoreCheckClose)),
             ],
           ),
+          if (informs)
+            Text(
+              l10n.scoreCheckInformationNote,
+              style: theme.textTheme.bodySmall,
+            ),
           for (final entry in byPilot.entries) ...[
             const SizedBox(height: 8),
             Text(entry.key, style: theme.textTheme.labelLarge),
@@ -72,8 +98,17 @@ class ScoreCheckPanel extends StatelessWidget {
                 key: ValueKey('finding-${finding.rowKey}-${finding.field}'),
                 dense: true,
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.arrow_forward),
-                title: Text(finding.message),
+                leading: Icon(
+                  finding.isInformation
+                      ? Icons.info_outline
+                      : Icons.arrow_forward,
+                ),
+                title: Text(
+                  finding.isInformation
+                      ? '${l10n.scoreCheckInformation}: '
+                            '${finding.textIn(l10n)}'
+                      : finding.message,
+                ),
                 onTap: () => onJump(finding),
               ),
           ],

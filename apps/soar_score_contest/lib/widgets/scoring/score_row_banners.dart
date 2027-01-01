@@ -66,8 +66,10 @@ class _RowBanner extends StatelessWidget {
     required this.text,
     this.bannerKey,
     this.actions = const [],
+    this.child,
   });
 
+  final Widget? child;
   final PageBannerKind kind;
   final IconData icon;
   final String text;
@@ -84,6 +86,7 @@ class _RowBanner extends StatelessWidget {
       icon: icon,
       text: text,
       actions: actions,
+      child: child,
     ),
   );
 }
@@ -100,7 +103,12 @@ class ScoreSaveBanner extends StatelessWidget {
     required this.onRefresh,
     required this.onKeepMine,
     required this.onTakeTheirs,
+    this.comparison,
   });
+
+  /// Both versions of a stale row side by side. Without it the banner's text
+  /// lists them.
+  final Widget? comparison;
 
   final RowSave save;
   final Map<String, Object?> mine;
@@ -125,24 +133,31 @@ class ScoreSaveBanner extends StatelessWidget {
           bannerKey: const ValueKey('score-stale'),
           kind: PageBannerKind.status,
           icon: Icons.sync_problem,
-          text: words.scoreSaveStaleText(
-            _summary(words, mine),
-            _summary(words, theirs),
-          ),
+          text: comparison != null
+              ? words.scoreStaleTitle
+              : words.scoreSaveStaleText(
+                  _summary(words, mine),
+                  _summary(words, theirs),
+                ),
           actions: [
             PageBannerAction(
-              words.scoreSaveKeepMine,
+              comparison != null
+                  ? words.scoreStaleKeep
+                  : words.scoreSaveKeepMine,
               onKeepMine,
               emphasis: PageBannerEmphasis.filled,
               key: const ValueKey('score-keep-mine'),
             ),
             PageBannerAction(
-              words.scoreSaveTakeNewer,
+              comparison != null
+                  ? words.scoreStaleTake
+                  : words.scoreSaveTakeNewer,
               onTakeTheirs,
               emphasis: PageBannerEmphasis.outlined,
               key: const ValueKey('score-take-theirs'),
             ),
           ],
+          child: comparison,
         );
       case RowSaveKind.failed:
         return _RowBanner(

@@ -77,6 +77,10 @@ GoRouter buildShellTestRouter({String initialLocation = homePath}) {
             builder: (context, state) =>
                 const Text('Contest workspace content'),
           ),
+          GoRoute(
+            path: '$contestsPath/:contestId/scoring',
+            builder: (context, state) => const Text('Contest scoring content'),
+          ),
         ],
       ),
     ],

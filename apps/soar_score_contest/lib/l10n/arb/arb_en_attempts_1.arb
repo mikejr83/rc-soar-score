@@ -1,0 +1,824 @@
+{
+  "@@locale": "en",
+  "scoreAttemptLabel": "Attempt {number}",
+  "@scoreAttemptLabel": {
+    "description": "Name of one attempt field in score entry. An attempt is one launch and landing.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "scoreAttemptCredited": "Credited time {number}",
+  "@scoreAttemptCredited": {
+    "description": "Name of one field of the poker task, which holds the time credited for a target that was met.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "scoreAttemptTarget": "target {time}",
+  "@scoreAttemptTarget": {
+    "description": "Under an attempt's heading: the time the attempt is measured against.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreAttemptAnyOrder": "any order",
+  "@scoreAttemptAnyOrder": {
+    "description": "Under an attempt's heading: the times may be entered in any order."
+  },
+  "scoreAttemptFormat": "m:ss.t",
+  "@scoreAttemptFormat": {
+    "description": "Under an attempt's heading: how a time is shown, minutes, seconds and tenths."
+  },
+  "scoreAttemptFormatWhole": "m:ss",
+  "@scoreAttemptFormatWhole": {
+    "description": "Under an attempt's heading: how a time is shown, minutes and seconds."
+  },
+  "scoreAttemptsHeading": "Attempts",
+  "@scoreAttemptsHeading": {
+    "description": "Heading over the attempts of a round whose task is not chosen."
+  },
+  "scoreAttemptsHeadingNoTask": "set by the task",
+  "@scoreAttemptsHeadingNoTask": {
+    "description": "Under the heading Attempts: the round's task decides which attempts there are."
+  },
+  "scoreAttemptReads": "Reads {time}",
+  "@scoreAttemptReads": {
+    "description": "Under a field while typing: how the typed digits are read as a time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "Gelesen als {time}",
+      "fr": "Lu comme {time}"
+    }
+  },
+  "scoreAttemptReadsCounts": "Reads {time}, counts {counted}",
+  "@scoreAttemptReadsCounts": {
+    "description": "Under a field while typing: how the digits are read, and the lower time that scores.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      },
+      "counted": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Gelesen als {time}, zählt {counted}",
+      "fr": "Lu comme {time}, retenu {counted}"
+    }
+  },
+  "scoreAttemptCounts": "counts {time}",
+  "@scoreAttemptCounts": {
+    "description": "Under a time over the most an attempt can score: the time that scores.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "zählt {time}"
+    }
+  },
+  "scoreAttemptMatched": "Matched to {target}",
+  "@scoreAttemptMatched": {
+    "description": "Task H: the target an attempt was matched to by its length.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Zugeordnet zu {target}",
+      "es": "Asignado a {target}",
+      "fr": "Associé à {target}",
+      "it": "Associato a {target}"
+    }
+  },
+  "scoreAttemptMatchedCounts": "Matched to {target} · counts {counted}",
+  "@scoreAttemptMatchedCounts": {
+    "description": "Task H: the target an attempt was matched to, and the lower time that scores.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "2:00"
+      },
+      "counted": {
+        "type": "String",
+        "example": "2:00"
+      }
+    },
+    "x-translations": {
+      "de": "Zugeordnet zu {target} · zählt {counted}",
+      "es": "Asignado a {target} · cuenta {counted}",
+      "fr": "Associé à {target} · retenu {counted}",
+      "it": "Associato a {target} · conta {counted}"
+    }
+  },
+  "scoreAttemptScoredZero": "Scored zero",
+  "@scoreAttemptScoredZero": {
+    "description": "Under an attempt of 0: it was flown and scores nothing."
+  },
+  "scoreAttemptNotFlownAsk": "Not flown? Enter again saves {count, plural, one{{count} attempt} other{{count} attempts}}.",
+  "@scoreAttemptNotFlownAsk": {
+    "description": "Shown under an empty attempt after the first Enter: pressing Enter again saves the row with the attempts entered so far.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreAttemptUnreadable": "Type minutes and seconds, such as 158.2 for 1:58.2.",
+  "@scoreAttemptUnreadable": {
+    "description": "Error under a field whose text is not a time."
+  },
+  "scoreAttemptSecondsTooHigh": "Seconds can’t be above 59.",
+  "@scoreAttemptSecondsTooHigh": {
+    "description": "Error under a field: the typed digits read as more than 59 seconds."
+  },
+  "scoreAttemptWholeSeconds": "This contest uses whole seconds.",
+  "@scoreAttemptWholeSeconds": {
+    "description": "Error under a field whose time has a decimal the contest does not record."
+  },
+  "scoreAttemptTooPrecise": "At most {count, plural, one{{count} decimal} other{{count} decimals}}.",
+  "@scoreAttemptTooPrecise": {
+    "description": "Error under a field whose time has more decimals than the contest records.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreAttemptZeroRefused": "Poker doesn’t take 0. Leave a target that wasn’t met empty.",
+  "@scoreAttemptZeroRefused": {
+    "description": "Error under a 0 in the poker task."
+  },
+  "scoreAttemptTooLongWindow": "Longer than {time}, launch signal to the end of the landing window.",
+  "@scoreAttemptTooLongWindow": {
+    "description": "Error under a time of Task C that is longer than an attempt can last.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreAttemptTooLong": "Longer than the {time} working time.",
+  "@scoreAttemptTooLong": {
+    "description": "Error under a time that is longer than the working time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreAttemptGap": "Empty before a later attempt. Move the times left.",
+  "@scoreAttemptGap": {
+    "description": "Error under an empty attempt that has a filled one after it.",
+    "x-translations": {
+      "fr": "Vide avant un essai ultérieur. Déplacez les temps vers la gauche."
+    }
+  },
+  "scoreAttemptsTotalTooLong": "The attempts add up to {total}, more than the {limit} working time. Check the slip.",
+  "@scoreAttemptsTotalTooLong": {
+    "description": "Error on a pilot's row: all times together are longer than the working time. The slip is the timekeeper's paper record.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "5"
+      },
+      "limit": {
+        "type": "String",
+        "example": "10:00"
+      }
+    }
+  },
+  "scoreAttemptSemantics": "{attempt}, {pilot}, {state}",
+  "@scoreAttemptSemantics": {
+    "description": "What a screen reader says for an attempt field: its name, the pilot and its state.",
+    "placeholders": {
+      "attempt": {
+        "type": "String",
+        "example": "Attempt 3"
+      },
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      },
+      "state": {
+        "type": "String",
+        "example": "not flown"
+      }
+    }
+  },
+  "scoreAttemptSemEmpty": "not flown",
+  "@scoreAttemptSemEmpty": {
+    "description": "Screen reader: an empty attempt."
+  },
+  "scoreAttemptSemZero": "scored zero",
+  "@scoreAttemptSemZero": {
+    "description": "Screen reader: an attempt of 0."
+  },
+  "scoreNoAttempts": "Scored zero, no attempts",
+  "@scoreNoAttempts": {
+    "description": "A score of zero the contest director confirmed without any attempt, in history and comparisons."
+  },
+  "scoreAttemptsEntered": "{count} of {total} attempts",
+  "@scoreAttemptsEntered": {
+    "description": "Under a pilot's status: fewer attempts are entered than the task allows.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "scoreZeroStatusConfirmed": "Scored 0 · confirmed",
+  "@scoreZeroStatusConfirmed": {
+    "description": "Under a pilot's status: a zero the contest director confirmed."
+  },
+  "scoreZeroStatusCredited": "Scored 0 · no credited time",
+  "@scoreZeroStatusCredited": {
+    "description": "Under a pilot's status: a zero in the poker task."
+  },
+  "scoreReenterForTask": "Re-enter for Task {task}",
+  "@scoreReenterForTask": {
+    "description": "Under a pilot's status: the times were cleared because the round's task changed.",
+    "placeholders": {
+      "task": {
+        "type": "String",
+        "example": "G: Five longest flights"
+      }
+    }
+  },
+  "scoreRawFrom": "from {sum}",
+  "@scoreRawFrom": {
+    "description": "Under a raw score that the limit on the total made lower: what the attempts add up to.",
+    "placeholders": {
+      "sum": {
+        "type": "String",
+        "example": "598.5"
+      }
+    }
+  },
+  "scoreNotSavedNote": "not saved",
+  "@scoreNotSavedNote": {
+    "description": "Under a raw score worked out from values that are not saved yet."
+  },
+  "scoreSumTitlePreview": "How the score adds up · preview, not saved",
+  "@scoreSumTitlePreview": {
+    "description": "Heading of the table that adds up unsaved attempts.",
+    "x-translations": {
+      "de": "So setzt sich die Punktzahl zusammen · Vorschau, nicht gespeichert",
+      "fr": "Calcul du score · aperçu, non enregistré"
+    }
+  },
+  "scoreSumTitleSaved": "How the score adds up · saved",
+  "@scoreSumTitleSaved": {
+    "description": "Heading of the table that adds up the saved attempts.",
+    "x-translations": {
+      "de": "So setzt sich die Punktzahl zusammen · gespeichert",
+      "fr": "Calcul du score · enregistré"
+    }
+  },
+  "scoreSumAttempt": "Attempt",
+  "@scoreSumAttempt": {
+    "description": "Column heading: the number of the attempt."
+  },
+  "scoreSumTyped": "As typed",
+  "@scoreSumTyped": {
+    "description": "Column heading: the time as it was typed."
+  },
+  "scoreSumMost": "Most",
+  "@scoreSumMost": {
+    "description": "Column heading: the most an attempt can score."
+  },
+  "scoreSumCounts": "Counts",
+  "@scoreSumCounts": {
+    "description": "Column heading: the time that scores.",
+    "x-translations": {
+      "de": "Zählt"
+    }
+  },
+  "scoreSumNotFlown": "Not flown",
+  "@scoreSumNotFlown": {
+    "description": "In the table of attempts: an empty attempt."
+  },
+  "scoreSumZero": "0 (scored zero)",
+  "@scoreSumZero": {
+    "description": "In the table of attempts: an attempt of 0."
+  },
+  "scoreSumMatched": "{time} (matched)",
+  "@scoreSumMatched": {
+    "description": "In the table of attempts: the target a time was matched to by its length.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    },
+    "x-translations": {
+      "de": "{time} (zugeordnet)",
+      "es": "{time} (asignado)",
+      "fr": "{time} (associé)",
+      "it": "{time} (associato)"
+    }
+  },
+  "scoreSumTarget": "{time} (target)",
+  "@scoreSumTarget": {
+    "description": "In the table of attempts: the target of this attempt.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreSumTotal": "Total counted",
+  "@scoreSumTotal": {
+    "description": "In the table of attempts: the counted times added up."
+  },
+  "scoreSumLimited": "Limited to the working time minus 1 s for each scoring attempt: {time} − {count} s",
+  "@scoreSumLimited": {
+    "description": "In the table of attempts: why the raw score is lower than the total.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreSumRaw": "Raw score",
+  "@scoreSumRaw": {
+    "description": "In the table of attempts: the raw score in points."
+  },
+  "scoreSumPoints": "{points} points",
+  "@scoreSumPoints": {
+    "description": "A raw score in points.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "594.7"
+      }
+    }
+  },
+  "scoreClearAttempts": "Clear attempts",
+  "@scoreClearAttempts": {
+    "description": "Button that empties all attempts of a pilot."
+  },
+  "scoreAttemptsEnterHint": "Enter moves to the next attempt and saves after the last. On an empty attempt, Enter twice saves the attempts so far.",
+  "@scoreAttemptsEnterHint": {
+    "description": "How the keyboard works in a round with several attempts."
+  },
+  "scoreAttemptsEnterHintOne": "Enter saves and opens the next pilot.",
+  "@scoreAttemptsEnterHintOne": {
+    "description": "How the keyboard works in a round with one attempt."
+  },
+  "scoreAttemptsZeroNone": "Save a score of 0 for {pilot}? No attempts are entered. Enter confirms.",
+  "@scoreAttemptsZeroNone": {
+    "description": "Question before saving a zero without attempts.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "scoreAttemptsZeroAll": "Save a score of 0 for {pilot}? Every attempt is a zero. Enter confirms.",
+  "@scoreAttemptsZeroAll": {
+    "description": "Question before saving a score whose attempts are all zeros.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "scoreAttemptsZeroCredited": "Save a score of 0 for {pilot}? No credited time is entered. Enter confirms.",
+  "@scoreAttemptsZeroCredited": {
+    "description": "Question before saving a poker score without a credited time.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  },
+  "scorePenaltyCumulativeOnly": "Deducted from the final score. Stays if this round is dropped. This discipline has no flight penalty.",
+  "@scorePenaltyCumulativeOnly": {
+    "description": "Help under the cumulative penalty in a discipline that has no flight penalty.",
+    "x-translations": {
+      "fr": "Déduite du score final. Conservée si ce tour est éliminé. Cette discipline n'a pas de pénalité de vol."
+    }
+  },
+  "scorePenaltyGuidance": "Penalty guidance (reference only)",
+  "@scorePenaltyGuidance": {
+    "description": "Heading that opens a list of penalties in the rules. The app never applies one by itself."
+  },
+  "scorePenaltyGuidePerson": "Airborne model touches a person inside a safety area",
+  "@scorePenaltyGuidePerson": {
+    "description": "An offence in the penalty guidance."
+  },
+  "scorePenaltyGuideObject": "Model touches an object or the ground inside a safety area",
+  "@scorePenaltyGuideObject": {
+    "description": "An offence in the penalty guidance."
+  },
+  "scorePenaltyGuideOutside": "Airborne model touches a person, other than its pilot, outside a safety area",
+  "@scorePenaltyGuideOutside": {
+    "description": "An offence in the penalty guidance."
+  },
+  "scorePenaltyGuideRetrieve": "Launching outside the field while retrieving a model",
+  "@scorePenaltyGuideRetrieve": {
+    "description": "An offence in the penalty guidance.",
+    "x-translations": {
+      "fr": "Lancement hors du terrain pendant la récupération d'un modèle"
+    }
+  },
+  "scorePenaltyGuideTime": "Flying outside the testing time, working time or landing window",
+  "@scorePenaltyGuideTime": {
+    "description": "An offence in the penalty guidance."
+  },
+  "scorePenaltyGuideLastLaunch": "Landing after the window of the last launch of Task C",
+  "@scorePenaltyGuideLastLaunch": {
+    "description": "An offence in the penalty guidance."
+  },
+  "scorePenaltyGuideNote": "Only the highest safety penalty counts for one attempt. Touching the ground in a safety area is not a zero: the attempt keeps its time.",
+  "@scorePenaltyGuideNote": {
+    "description": "Note under the penalty guidance."
+  },
+  "scoreCheckFewerAttempts": "{count} of {total} attempts entered",
+  "@scoreCheckFewerAttempts": {
+    "description": "Score check: a pilot has fewer attempts than the task allows, which may be right.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "scoreCheckZeroNoAttempts": "Scored zero, no attempts entered",
+  "@scoreCheckZeroNoAttempts": {
+    "description": "Score check: a pilot has a confirmed zero without attempts."
+  },
+  "scoreCheckNoCredited": "No credited time",
+  "@scoreCheckNoCredited": {
+    "description": "Score check: a pilot has no credited time in the poker task."
+  },
+  "scoreCheckInformation": "Information",
+  "@scoreCheckInformation": {
+    "description": "Label of a Score check finding that needs no action."
+  },
+  "scoreCheckSummary": "Score check · {resolve} to resolve, {information} for information",
+  "@scoreCheckSummary": {
+    "description": "Heading of the Score check result when some findings only inform.",
+    "placeholders": {
+      "resolve": {
+        "type": "int",
+        "example": "1"
+      },
+      "information": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreCheckInformationNote": "Information never blocks saving, marking official or locking.",
+  "@scoreCheckInformationNote": {
+    "description": "Note in the Score check result."
+  },
+  "scoreTaskEyebrow": "Round {round} task · Task {task}",
+  "@scoreTaskEyebrow": {
+    "description": "The line over the instruction for the attempts to enter: the round and its task, such as Task G: Five longest flights.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "task": {
+        "type": "String",
+        "example": "G: Five longest flights"
+      }
+    }
+  },
+  "scoreTaskEnterOnly": "Enter the one attempt",
+  "@scoreTaskEnterOnly": {
+    "description": "What to enter for a task with a single attempt.",
+    "x-translations": {
+      "es": "Introduzca el único intento"
+    }
+  },
+  "scoreTaskEnterLast": "{count, plural, one{Enter the last attempt} other{Enter the last {count} attempts, in the order flown}}",
+  "@scoreTaskEnterLast": {
+    "description": "What to enter for a task where the last attempts count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreTaskEnterLongest": "{count, plural, one{Enter the longest attempt} other{Enter the {count} longest attempts, in any order}}",
+  "@scoreTaskEnterLongest": {
+    "description": "What to enter for a task where the longest attempts count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreTaskEnterAll": "{count, plural, one{Enter the attempt} other{Enter all {count} attempts, in the order flown}}",
+  "@scoreTaskEnterAll": {
+    "description": "What to enter for a task where every attempt counts.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scoreTaskEnterTargets": "Enter one credited time for each target met",
+  "@scoreTaskEnterTargets": {
+    "description": "What to enter for the poker task."
+  },
+  "scoreTaskMost": "Most per attempt",
+  "@scoreTaskMost": {
+    "description": "Label of the most one attempt can score."
+  },
+  "scoreTaskMostTarget": "The target",
+  "@scoreTaskMostTarget": {
+    "description": "The most a poker attempt can score: the target the pilot called."
+  },
+  "scoreTaskMostRising": "{first} rising to {last}",
+  "@scoreTaskMostRising": {
+    "description": "The most each attempt can score in a ladder task, from the first to the last.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "1:00"
+      },
+      "last": {
+        "type": "String",
+        "example": "3:00"
+      }
+    }
+  },
+  "scoreTaskWorking": "Working time",
+  "@scoreTaskWorking": {
+    "description": "Label of the working time of a round."
+  },
+  "scoreTaskWorkingNone": "None · each launch has its own window",
+  "@scoreTaskWorkingNone": {
+    "description": "Task C has no working time."
+  },
+  "scoreTaskLongest": "Longest accepted",
+  "@scoreTaskLongest": {
+    "description": "Label of the longest time an attempt of Task C can have.",
+    "x-translations": {
+      "de": "Längste akzeptierte Zeit",
+      "es": "Tiempo máximo aceptado",
+      "fr": "Temps le plus long accepté",
+      "it": "Tempo massimo accettato"
+    }
+  },
+  "scoreTaskTotal": "Total",
+  "@scoreTaskTotal": {
+    "description": "Label of the limit on the attempts together."
+  },
+  "scoreTaskTotalLimit": "at most {time} − 1 s per scoring attempt",
+  "@scoreTaskTotalLimit": {
+    "description": "The limit on the attempts together: the working time less one second for each attempt with a time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreTaskTotalNone": "no limit",
+  "@scoreTaskTotalNone": {
+    "description": "Task C has no limit on the attempts together."
+  },
+  "scoreTaskFixed": "Fixed: this round has scores",
+  "@scoreTaskFixed": {
+    "description": "The round's task can't change any more, because the round has a score."
+  },
+  "scoreTaskChange": "Change task on the Matrix page",
+  "@scoreTaskChange": {
+    "description": "Link to the page where the round's task is changed."
+  },
+  "scoreTaskPokerHint": "Type the credited time: the target the pilot called and met, not the time flown. For a last call of “end of working time”, type the time flown to the end. A target not met stays empty; 0 isn’t accepted.",
+  "@scoreTaskPokerHint": {
+    "description": "Hint for entering the poker task."
+  },
+  "scoreNoTaskTitle": "Round {round} has no task",
+  "@scoreNoTaskTitle": {
+    "description": "Title over a round that can't take scores because its task is not chosen.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scoreNoTaskBody": "The task decides which attempts are entered and how they score, so this round can’t take scores yet. The pilots are listed below, closed for entry.",
+  "@scoreNoTaskBody": {
+    "description": "Why a round without a task can't take scores."
+  },
+  "scoreNoTaskAction": "Choose a task on the Matrix page",
+  "@scoreNoTaskAction": {
+    "description": "Button to the page where the round's task is chosen.",
+    "x-translations": {
+      "es": "Elegir una tarea en la página de la Matriz"
+    }
+  },
+  "scoreNoTaskRow": "Closed for entry until round {round} has a task",
+  "@scoreNoTaskRow": {
+    "description": "On each pilot's row of a round without a task.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scorePickerCanChange": "task can still change",
+  "@scorePickerCanChange": {
+    "description": "In the round picker: the round has no scores, so its task can change."
+  },
+  "scorePickerNoTask": "No task",
+  "@scorePickerNoTask": {
+    "description": "In the round picker: the round has no task."
+  },
+  "scorePickerNoTaskNote": "No task set: can’t take scores",
+  "@scorePickerNoTaskNote": {
+    "description": "In the round picker: why a round can't be scored."
+  },
+  "scoreCrumbRound": "Round {round}",
+  "@scoreCrumbRound": {
+    "description": "Breadcrumb of the round being scored.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scoreStaleTitle": "This row was saved on another device while you were typing.",
+  "@scoreStaleTitle": {
+    "description": "Title over the comparison of two versions of a score."
+  },
+  "scoreStaleAnyOrder": "The times are compared from longest to shortest, because this task takes them in any order.",
+  "@scoreStaleAnyOrder": {
+    "description": "Explains the comparison of two versions of a score."
+  },
+  "scoreStaleAttempt": "Attempt",
+  "@scoreStaleAttempt": {
+    "description": "Column heading in the comparison."
+  },
+  "scoreStaleYours": "Yours (not saved)",
+  "@scoreStaleYours": {
+    "description": "Column heading: the values typed here."
+  },
+  "scoreStaleTheirs": "Saved on the other device",
+  "@scoreStaleTheirs": {
+    "description": "Column heading: the values saved on another device."
+  },
+  "scoreStaleTime": "Time {number}",
+  "@scoreStaleTime": {
+    "description": "Row of the comparison: the longest time, the second longest and so on.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "scoreStaleDiffers": "{value} · differs",
+  "@scoreStaleDiffers": {
+    "description": "A value that is not the same in both versions.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "1:58.2"
+      }
+    }
+  },
+  "scoreStalePenalty": "Cumulative penalty",
+  "@scoreStalePenalty": {
+    "description": "Row of the comparison."
+  },
+  "scoreStaleKeep": "Keep mine and save",
+  "@scoreStaleKeep": {
+    "description": "Button that saves the typed attempts over the other version."
+  },
+  "scoreStaleTake": "Use the saved attempts",
+  "@scoreStaleTake": {
+    "description": "Button that drops the typed attempts for the saved ones."
+  },
+  "scoreTaskChanged": "Round {round}’s task changed on another device: now Task {now} (it was Task {was}).",
+  "@scoreTaskChanged": {
+    "description": "Banner after the round's task changed while its scores were being entered.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "now": {
+        "type": "String",
+        "example": "I: Three longest flights"
+      },
+      "was": {
+        "type": "String",
+        "example": "H: One, two, three, four"
+      }
+    }
+  },
+  "scoreTaskChangedToNone": "Round {round}’s task was removed on another device (it was Task {was}). It can’t take scores until a task is chosen.",
+  "@scoreTaskChangedToNone": {
+    "description": "Banner after the round's task was removed while its scores were being entered.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "was": {
+        "type": "String",
+        "example": "H: One, two, three, four"
+      }
+    }
+  },
+  "scoreTaskChangedFromNone": "Round {round} now has a task: Task {now}.",
+  "@scoreTaskChangedFromNone": {
+    "description": "Banner after a task was chosen for a round that had none.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "3"
+      },
+      "now": {
+        "type": "String",
+        "example": "I: Three longest flights"
+      }
+    }
+  },
+  "scoreTaskChangedCleared": "These unsaved times were typed for the old task and were cleared. Enter them again from the slips:",
+  "@scoreTaskChangedCleared": {
+    "description": "Over the list of times that were cleared."
+  },
+  "scoreTaskChangedRow": "{pilot}: {times}",
+  "@scoreTaskChangedRow": {
+    "description": "One pilot's cleared times.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      },
+      "times": {
+        "type": "String",
+        "example": "1:58.2, 1:44.5"
+      }
+    }
+  },
+  "scoreTaskChangedEnter": "Enter {pilot}’s times",
+  "@scoreTaskChangedEnter": {
+    "description": "Button that opens the first pilot whose times were cleared.",
+    "placeholders": {
+      "pilot": {
+        "type": "String",
+        "example": "Sam Reed"
+      }
+    }
+  }
+}

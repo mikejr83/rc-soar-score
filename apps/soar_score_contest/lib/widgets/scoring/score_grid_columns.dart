@@ -23,8 +23,12 @@ enum ScoreGridMode {
   static const double mediumMin = 660;
   static const double mediumDesign = 700;
 
-  static ScoreGridMode of(double width) {
-    if (width >= wideMin) return wide;
+  /// Where the wide layout starts for fields on a line of their own: the row
+  /// above them has no entry columns.
+  static const double ownLineWideMin = 862;
+
+  static ScoreGridMode of(double width, {bool ownLine = false}) {
+    if (width >= (ownLine ? ownLineWideMin : wideMin)) return wide;
     if (width >= mediumMin) return medium;
     return compact;
   }
@@ -119,9 +123,17 @@ class ScoreGridHeader extends StatelessWidget {
     this.medium = MediumColumns.design,
     required this.entries,
     this.options = const ScoreGridOptions(),
+    this.ownLine,
+    this.flightPenalty = true,
   });
 
   final ScoreGridMode mode;
+
+  /// The heading of fields on a line of their own, under the others.
+  final Widget? ownLine;
+
+  /// Whether a flight can have a penalty of its own.
+  final bool flightPenalty;
 
   /// The medium table's right block, for the width the page has.
   final MediumColumns medium;
@@ -181,58 +193,77 @@ class ScoreGridHeader extends StatelessWidget {
         border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (options.showId) ...[
-            cell(
-              options.idLabel!,
-              '',
-              mode == ScoreGridMode.medium
-                  ? MediumColumns.lane
-                  : ScoreGridColumns.lane,
-              align: TextAlign.center,
-            ),
+      child: _withOwnLine(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (options.showId) ...[
+              cell(
+                options.idLabel!,
+                '',
+                mode == ScoreGridMode.medium
+                    ? MediumColumns.lane
+                    : ScoreGridColumns.lane,
+                align: TextAlign.center,
+              ),
+              gap,
+            ],
+            cell(options.showTeams ? 'Pilot · team' : 'Pilot', '', null),
             gap,
+            for (final entry in entries) ...[
+              cell(entry.title, entry.unit, entry.width),
+              gap,
+            ],
+            if (mode == ScoreGridMode.medium)
+              const SizedBox(width: MediumColumns.menu)
+            else ...[
+              cell(
+                'Raw score',
+                'points',
+                ScoreGridColumns.raw,
+                align: TextAlign.end,
+              ),
+              gap,
+              cell(
+                'Group score',
+                'of 1000',
+                ScoreGridColumns.group,
+                align: TextAlign.end,
+              ),
+              gap,
+              cell(
+                'Penalties',
+                flightPenalty ? 'flight · cumulative' : 'cumulative',
+                ScoreGridColumns.pen,
+                align: TextAlign.center,
+              ),
+              gap,
+              cell('Indicators', 'source · review', ScoreGridColumns.ind),
+              gap,
+              cell('Status', 'official · lock', ScoreGridColumns.stat),
+              gap,
+              const SizedBox(width: ScoreGridColumns.menu),
+            ],
           ],
-          cell(options.showTeams ? 'Pilot · team' : 'Pilot', '', null),
-          gap,
-          for (final entry in entries) ...[
-            cell(entry.title, entry.unit, entry.width),
-            gap,
-          ],
-          if (mode == ScoreGridMode.medium)
-            const SizedBox(width: MediumColumns.menu)
-          else ...[
-            cell(
-              'Raw score',
-              'points',
-              ScoreGridColumns.raw,
-              align: TextAlign.end,
-            ),
-            gap,
-            cell(
-              'Group score',
-              'of 1000',
-              ScoreGridColumns.group,
-              align: TextAlign.end,
-            ),
-            gap,
-            cell(
-              'Penalties',
-              'flight · cumulative',
-              ScoreGridColumns.pen,
-              align: TextAlign.center,
-            ),
-            gap,
-            cell('Indicators', 'source · review', ScoreGridColumns.ind),
-            gap,
-            cell('Status', 'official · lock', ScoreGridColumns.stat),
-            gap,
-            const SizedBox(width: ScoreGridColumns.menu),
-          ],
-        ],
+        ),
       ),
     );
   }
+
+  Widget _withOwnLine(Widget row) => ownLine == null
+      ? row
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            row,
+            Padding(
+              padding: EdgeInsets.only(
+                left: options.showId
+                    ? ScoreGridColumns.lane + ScoreGridColumns.gap
+                    : 0,
+              ),
+              child: ownLine,
+            ),
+          ],
+        );
 }

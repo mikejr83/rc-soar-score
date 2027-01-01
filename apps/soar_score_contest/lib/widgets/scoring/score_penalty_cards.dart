@@ -21,7 +21,16 @@ class ScorePenaltyCards extends StatelessWidget {
     required this.cumulativeOnChanged,
     this.cumulativeErrorText,
     this.focusOrder = false,
+    this.showFlight = true,
+    this.guidance,
   });
+
+  /// Whether a flight can have a penalty of its own. Without one only the
+  /// cumulative penalty shows.
+  final bool showFlight;
+
+  /// A reference list of penalties under the cumulative one.
+  final Widget? guidance;
 
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -212,27 +221,32 @@ class ScorePenaltyCards extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: words.scorePenaltyCumulativeHelp1),
-                    TextSpan(
-                      text: words.scorePenaltyCumulativeContestTotal,
-                      style: helpBold,
-                    ),
-                    TextSpan(text: words.scorePenaltyCumulativeHelp2),
-                    TextSpan(
-                      text: words.scorePenaltyCumulativeNeverDropped,
-                      style: helpBold,
-                    ),
-                    TextSpan(text: words.scorePenaltyCumulativeHelp3),
-                  ],
+              if (!showFlight)
+                Text(words.scorePenaltyCumulativeOnly, style: helpStyle)
+              else
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: words.scorePenaltyCumulativeHelp1),
+                      TextSpan(
+                        text: words.scorePenaltyCumulativeContestTotal,
+                        style: helpBold,
+                      ),
+                      TextSpan(text: words.scorePenaltyCumulativeHelp2),
+                      TextSpan(
+                        text: words.scorePenaltyCumulativeNeverDropped,
+                        style: helpBold,
+                      ),
+                      TextSpan(text: words.scorePenaltyCumulativeHelp3),
+                    ],
+                  ),
+                  style: helpStyle,
                 ),
-                style: helpStyle,
-              ),
+              ?guidance,
             ],
           ),
         );
+        if (!showFlight) return cumulative;
         return two
             ? IntrinsicHeight(
                 child: Row(

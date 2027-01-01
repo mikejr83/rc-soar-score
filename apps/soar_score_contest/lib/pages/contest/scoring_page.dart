@@ -14,10 +14,13 @@ import '../../services/scoring/pilot_history.dart';
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
 import '../../services/scoring/score_lock_target.dart';
+import '../../services/scoring/score_entry_area.dart';
 import '../../services/scoring/scoring_controller.dart';
+import '../../services/scoring/scoring_place.dart';
 import '../../services/preferences/director_time.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/scoring/submission_review_controller.dart';
+import '../../services/scoring/task_change.dart';
 import '../../services/sync/app_sync.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
 import '../../widgets/contest_scope.dart';
@@ -33,7 +36,10 @@ import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
 import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
 import '../../services/scoring/re_flight_row.dart';
+import '../../widgets/scoring/entry/attempts_entry_fields.dart';
 import '../../widgets/scoring/entry/score_entry_fields.dart';
+import '../../widgets/scoring/entry/task_change_banner.dart';
+import '../../widgets/scoring/entry/task_entry_header.dart';
 import '../../widgets/scoring/score_grid_columns.dart';
 import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
@@ -177,8 +183,28 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     await c.open(round, group);
   }
 
+  /// The round, task and group the header's breadcrumb names for this page.
+  ScoringPlace? _place;
+
+  /// Tells the header where the page is, once the frame is built.
+  void _showPlace(ScoringPlace? place) {
+    if (place == _place) return;
+    _place = place;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ScoringPlace.current.value = _place;
+    });
+  }
+
   @override
   void dispose() {
+    if (_place case final place?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Another scoring page may have taken over meanwhile.
+        if (identical(ScoringPlace.current.value, place)) {
+          ScoringPlace.current.value = null;
+        }
+      });
+    }
     unawaited(_syncSubscription?.cancel());
     widget.guard?.detach(_confirmLeave);
     _controller?.dispose();
@@ -435,11 +461,37 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final ok = await c.save(row);
     // The results load before this: a row opened meanwhile stays open.
     if (!ok || !mounted || c.activeId != row.id) return;
+    if (c.data!.entryOf(row.assignment).opensNextUnentered) {
+      final next = _nextUnentered(row);
+      if (next != null) c.activate(next.id);
+      return;
+    }
+    _openNextRow(row);
+  }
+
+  void _openNextRow(ScoringRow row) {
+    final c = _controller!;
     final rows = c.rows;
     final at = rows.indexWhere((r) => r.id == row.id);
     if (at >= 0 && at < rows.length - 1) {
       c.activate(rows[at + 1].id);
     }
+  }
+
+  /// The next pilot after [row] who has no score yet, starting over at the
+  /// top of the group.
+  ScoringRow? _nextUnentered(ScoringRow row) {
+    final rows = _controller!.rows;
+    final at = rows.indexWhere((r) => r.id == row.id);
+    return [...rows.skip(at + 1), ...rows.take(at < 0 ? 0 : at)]
+        .where((r) => !r.isEntered && !r.retired && !r.isClaimedOriginal)
+        .firstOrNull;
+  }
+
+  /// Enter on a row with nothing to save.
+  void _moveOn(ScoringRow row) {
+    final next = _nextUnentered(row);
+    next == null ? _openNextRow(row) : _controller!.activate(next.id);
   }
 
   /// Saves every dirty row in one bulk request, first recording a reason for
@@ -574,6 +626,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         landings: c.data!.landings,
         zoneId: c.data!.contest.timezone,
         latePenaltyPoints: c.data!.settings.latePenaltyPoints,
+        attempts: c.data!.usesTasks,
       ),
     );
   }
@@ -631,6 +684,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       groupLocked: row.locked,
       retired: row.retired,
       latePenaltyPoints: data.settings.latePenaltyPoints,
+      attempts: data.usesTasks,
     );
     if (outcome == null || !mounted) return;
     // The official score and the standings moved; the list too.
@@ -855,6 +909,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         landings: c.data!.landings,
         zoneId: c.data!.contest.timezone,
         latePenaltyPoints: c.data!.settings.latePenaltyPoints,
+        attempts: c.data!.usesTasks,
       ),
     );
   }
@@ -897,10 +952,16 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         .map((r) => r.id)
         .firstOrNull;
     if (id == null) return;
+    _focusOn(id, finding.field);
+  }
+
+  /// Opens the row [id] and puts the cursor in [field], also when the row is
+  /// open already.
+  void _focusOn(Id id, String field) {
     _controller!.activate(id);
     setState(() {
-      _focusRow = finding.rowKey;
-      _focusField = finding.field;
+      _focusRow = id.value;
+      _focusField = field;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -961,6 +1022,16 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     }
     final rows = c.rows;
     final check = c.check;
+    final round = c.currentRound;
+    _showPlace(
+      round == null || !data.usesTasks
+          ? null
+          : ScoringPlace(
+              round: round.ordinal,
+              task: data.taskOfRound(data.taskRoundOf(round, c.group)),
+              groupName: scoringGroupName(words, data, round, c.group),
+            ),
+    );
     return LayoutBuilder(
       builder: (context, constraints) => Column(
         children: [
@@ -987,6 +1058,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                       controller: submissions,
                       landings: c.data!.landings,
                       latePenaltyPoints: c.data!.settings.latePenaltyPoints,
+                      attempts: c.data!.usesTasks,
                       groupName: (round, group) {
                         final target = c.data!.roundByOrdinal(round);
                         return target == null
@@ -1004,6 +1076,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  ?_taskHeader(c, constraints.biggest),
                   if (c.recalculationWarning != null)
                     MaterialBanner(
                       key: const ValueKey('scoring-recalculation-warning'),
@@ -1050,7 +1123,12 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                           )
                         : LayoutBuilder(
                             builder: (context, box) {
-                              final mode = ScoreGridMode.of(box.maxWidth);
+                              final mode = ScoreGridMode.of(
+                                box.maxWidth,
+                                ownLine: data
+                                    .entryOfGroup(c.currentRound!, c.group)
+                                    .hasOwnLine,
+                              );
                               return _table(
                                 c,
                                 rows,
@@ -1069,6 +1147,48 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     );
   }
 
+  /// The task of the round in view and, after it changed under the page, what
+  /// happened. It stays over the table while the scores scroll, and scrolls
+  /// itself where large text would leave them no room. Null for a discipline
+  /// without tasks.
+  Widget? _taskHeader(ScoringController c, Size room) {
+    final height = room.height;
+    final data = c.data!;
+    final round = c.currentRound;
+    if (round == null) return null;
+    final ordinal = data.taskRoundOf(round, c.group);
+    final header = TaskEntryHeader.of(
+      data.entryOfGroup(round, c.group),
+      round: ordinal,
+      fixed: data.isTaskFixed(ordinal),
+      onChangeTask: data.canChangeTask(ordinal)
+          ? () => context.go(contestMatrixPath(widget.contestId))
+          : null,
+      dense: height < 760 || room.width < ScoreGridMode.mediumMin,
+    );
+    if (header == null) return null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: height * .35),
+        child: SingleChildScrollView(
+          key: const ValueKey('task-header-scroll'),
+          child: Column(
+            children: [
+              if (c.taskChange case final change?)
+                TaskChangeBanner(
+                  change: change,
+                  onEnter: (cleared) => _focusOn(cleared.id, attemptField(1)),
+                  onClose: c.dismissTaskChange,
+                ),
+              header,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   /// One rounded table: the heading (wide and medium) and a row per pilot.
   Widget _table(
     ScoringController c,
@@ -1077,6 +1197,10 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     MediumColumns medium,
   ) {
     final scheme = Theme.of(context).colorScheme;
+    final entry = c.data!.entryOfGroup(c.currentRound!, c.group);
+    final headings = mode == ScoreGridMode.wide
+        ? AttemptsHeadingLine.of(AppLocalizations.of(context), entry)
+        : const <(String, String)>[];
     return Container(
       key: const ValueKey('score-table'),
       clipBehavior: Clip.antiAlias,
@@ -1091,15 +1215,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
             ScoreGridHeader(
               mode: mode,
               medium: medium,
-              entries: scoreEntryHeadings(
-                c.data!.entryOfGroup(c.currentRound!, c.group),
-                mode,
-                medium,
-              ),
+              entries: scoreEntryHeadings(entry, mode, medium),
+              ownLine: headings.isEmpty
+                  ? null
+                  : AttemptsHeadingLine(headings: headings),
+              flightPenalty: entry.hasFlightPenalty,
               options: c.data!.gridOptions,
             ),
           Expanded(
             child: ListView(
+              // Saving opens the next pilot not entered, who can be far away:
+              // only a row that is built can take the cursor.
+              scrollCacheExtent: entry.opensNextUnentered
+                  ? const ScrollCacheExtent.viewport(50)
+                  : null,
               children: [for (final row in rows) _tile(c, row, mode, medium)],
             ),
           ),
@@ -1136,6 +1265,14 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       key: ValueKey('tile-${row.id.value}'),
       row: row,
       entry: entry,
+      taskRound: data.creditedRoundOf(row.assignment) ?? c.round,
+      labelEntry: entry != data.entryOfGroup(c.currentRound!, c.group),
+      reenterFor: switch (c.taskChange) {
+        TaskChange(now: AttemptsEntryArea(:final task), :final cleared)
+            when cleared.any((p) => p.id == row.id) =>
+          task.letter,
+        _ => null,
+      },
       draft: draft,
       save: save,
       active: c.activeId == row.id,
@@ -1144,7 +1281,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       medium: medium,
       grid: data.gridOptions,
       focusOrder: c.showFocusOrder,
-      preview: draft.isDirty ? entry.preview(draft.components) : null,
+      preview: draft.isDirty ? entry.previewOf(draft) : null,
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,
@@ -1205,6 +1342,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
             ? null
             : () => _showReFlightDetails(row),
         onOpenReview: row.hasOpenReview ? () => _openReview(row) : null,
+        onNext: () => _moveOn(row),
       ),
     );
   }

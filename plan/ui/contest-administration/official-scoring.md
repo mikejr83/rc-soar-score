@@ -33,6 +33,37 @@ The limit is the working time. In F3L and F5L a time over the maximum flight tim
 
 In F3L and F5L, out of bounds, over 30 seconds late and launch limiter invalid exclude each other. Turning one on clears time, landing and late landing, and the zero must be confirmed before the row can be saved. Out of bounds is described as "outside the landing zone set by the contest director", not as 75 m.
 
+### Rounds with a task (F3K)
+
+The fields come from the round's task, not from the contest. A re-flight group uses the task of the round its score is credited to. Rules: [f3k.md](../../business-requirements/disciplines/f3k.md).
+
+**Task header.** It stays visible while the rows scroll: the task's letter and name, which attempts to enter and in what order, the most each attempt can score, the working time and the limit on the total. Task C shows the longest accepted time instead, and poker explains credited times. While the round has no score the header links to the Matrix page, the only place a task is changed. After that it says "Fixed: this round has scores".
+
+**No task.** The header says why the round can't take scores and links to the Matrix page. The pilots stay listed, closed for entry. The round picker and the breadcrumb name each round's task, or say that it has none.
+
+**Row.** Pilot, scores and status are on the first line, and one field for each attempt the task allows on the second. On a narrow screen the attempts form a grid under the pilot. There is no landing, launch height, zero reason or `Flight Penalty`.
+
+**Attempts.** An empty field is not flown, and `0` is a scored zero. A time over the most an attempt can score is kept as typed, and the field says what it counts for. Task H says which target each time was matched to, without moving it. These can't be saved:
+
+- An invalid time, or one longer than the task makes possible. A time equal to the working time is accepted.
+- An empty attempt before a filled one.
+- A total over the working time. This is shown on the row, because no single attempt is wrong. Task C has no such limit.
+- A `0` in poker.
+
+Fewer attempts than the task allows is valid.
+
+**Entry panel.** It shows how the score adds up, including the limit on the total, and has Clear attempts, the `Cumulative Penalty` and a reference list of penalties. The app never applies a penalty itself.
+
+**Keyboard.** Enter goes through the attempts, then saves and opens the next pilot who is not entered. On an empty attempt after a filled one, the first Enter asks and the second saves. On an empty row, the first Enter asks to confirm the zero and the second saves it. The penalty and Clear attempts are reached with Tab.
+
+**Zero.** A raw score of 0 must be confirmed in the row, without a reason. Its status then says so, unlike a pilot who is not entered.
+
+**Score check.** Fewer attempts than allowed and a zero without attempts are listed as information. They are not counted as something to resolve. For poker only a score with no credited time is listed.
+
+**Saved on another device.** The row compares the attempts. In a task whose attempts are entered in any order (F, G, H, I and N), the same times in another order are the same score, and nothing is shown. A different penalty always is.
+
+**Task changed during entry.** A save names the task its times were typed for, and the service refuses it with `task_changed` if the round now has another. Then, or when the change arrives by sync or refresh, the page clears the unsaved times, lists them in a banner and asks for them again. An unsaved penalty is kept.
+
 ## Score actions
 
 The director or local operator can enter or correct raw components only when lifecycle, administration lock, score lock, and assignment rules permit it. Save creates an auditable official revision; it does not overwrite the original participant submission. Derived scores recalculate from the stored raw values.

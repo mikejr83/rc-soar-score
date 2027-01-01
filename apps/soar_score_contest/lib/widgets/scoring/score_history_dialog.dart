@@ -22,7 +22,11 @@ class ScoreHistoryDialog extends StatelessWidget {
     required this.zoneId,
     this.byPilot = false,
     this.latePenaltyPoints = 0,
+    this.attempts = false,
   });
+
+  /// Whether the contest scores attempts, where no values are a zero.
+  final bool attempts;
 
   final String title;
   final Future<List<PilotHistory>> Function() load;
@@ -83,6 +87,7 @@ class ScoreHistoryDialog extends StatelessWidget {
                       landings: landings,
                       zoneId: zoneId,
                       latePenaltyPoints: latePenaltyPoints,
+                      attempts: attempts,
                     ),
                 ],
                 Padding(
@@ -114,7 +119,10 @@ class _EntryTile extends StatelessWidget {
     required this.landings,
     required this.zoneId,
     this.latePenaltyPoints = 0,
+    this.attempts = false,
   });
+
+  final bool attempts;
 
   final ScoreHistoryEntry entry;
   final List<LandingResult> landings;
@@ -205,6 +213,7 @@ class _EntryTile extends StatelessWidget {
                 entry.components,
                 landings: landings,
                 latePenaltyPoints: latePenaltyPoints,
+                attempts: attempts,
                 words: words,
               ),
             ),

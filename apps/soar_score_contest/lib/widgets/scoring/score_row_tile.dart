@@ -39,7 +39,11 @@ class ScoreRowActions {
     this.onReFlightDetails,
     this.onLock,
     this.onOpenReview,
+    this.onNext,
   });
+
+  /// Moves on from a row with nothing to save, or null to stay.
+  final VoidCallback? onNext;
 
   final VoidCallback onActivate;
   final VoidCallback onSave;
@@ -113,7 +117,21 @@ class ScoreRowTile extends StatefulWidget {
     this.markSkip,
     this.enteredBy,
     this.hasConflict = false,
+    this.taskRound = 0,
+    this.labelEntry = false,
+    this.reenterFor,
   });
+
+  /// The number of the round the score counts for.
+  final int taskRound;
+
+  /// Names each field of the entry area in the row, because the table's
+  /// heading is for other fields.
+  final bool labelEntry;
+
+  /// The task the pilot's times have to be entered again for, after the
+  /// round's task changed, or null.
+  final String? reenterFor;
 
   final ScoringRow row;
 
@@ -195,7 +213,22 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
   @override
   bool get isEntered => widget.row.isEntered;
   @override
+  bool get isSavedAsTyped => widget.row.isOfficial && !widget.draft.isDirty;
+  @override
+  String get pilotName => widget.row.pilot.name;
+  @override
+  int get taskRound => widget.taskRound;
+  @override
   void activateRow() => widget.actions.onActivate();
+  @override
+  void submit() {
+    if (_readOnly || widget.save.isBusy) return;
+    if (isSavedAsTyped) return widget.actions.onNext?.call();
+    final problem = widget.draft.problems.firstOrNull;
+    if (problem != null) return _focusField(problem.field);
+    widget.actions.onSave();
+  }
+
   @override
   void rebuild() {
     if (mounted) setState(() {});
@@ -281,6 +314,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
 
   bool get _readOnly =>
       widget.block != null ||
+      !widget.entry.takesScores ||
       widget.row.isLocked ||
       widget.row.retired ||
       widget.row.isClaimedOriginal ||
@@ -585,12 +619,18 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
       // has left: the open row lists its problems in the entry band.
       if (dirty && !widget.active && widget.draft.problems.isNotEmpty)
         (Icons.error, words.scoreFixToSave, scheme.error),
-      if (widget.findings.isNotEmpty)
-        (
-          Icons.help_outline,
-          words.scoreCheckCount(widget.findings.length),
-          colors.warn,
-        ),
+      if (widget.findings.where((f) => !f.isInformation).length case final n
+          when n > 0)
+        (Icons.help_outline, words.scoreCheckCount(n), colors.warn)
+      else if (widget.findings.isNotEmpty)
+        (Icons.info_outline, words.scoreCheckInformation, null),
+      if (widget.reenterFor case final task? when widget.draft.fieldsAreBlank)
+        (Icons.sync_problem, words.scoreReenterForTask(task), colors.warn),
+      for (final (icon, text) in _fields.statusNotes(
+        words,
+        saved: isSavedAsTyped,
+      ))
+        (icon, text, null),
       if (widget.row.isAdoptionPending)
         (
           Icons.cloud_upload_outlined,
@@ -1069,14 +1109,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
     switch (widget.mode) {
       case ScoreGridMode.wide:
         final values =
-            ScoreGridColumns.time +
-            ScoreGridColumns.height +
-            ScoreGridColumns.land +
+            (_fields.hasOwnLine
+                ? 0
+                : ScoreGridColumns.time +
+                      ScoreGridColumns.height +
+                      ScoreGridColumns.land +
+                      3 * ScoreGridColumns.gap) +
             ScoreGridColumns.raw +
             ScoreGridColumns.group +
             ScoreGridColumns.pen +
             ScoreGridColumns.ind +
-            6 * ScoreGridColumns.gap;
+            3 * ScoreGridColumns.gap;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1161,7 +1204,14 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
       labels: fieldLabels,
       editable: editable,
     );
-    final leading = inputs.take(inputs.length - 1);
+    final leading = inputs.isEmpty ? inputs : inputs.take(inputs.length - 1);
+    final ownLine = _fields.hasOwnLine
+        ? _fields.line(
+            context,
+            labels: labels || widget.labelEntry,
+            editable: editable,
+          )
+        : null;
     final raw = _numberCell(
       context,
       words.scoreRawLabel,
@@ -1171,7 +1221,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
       // A partly typed row has no raw score yet.
       caption: dirty && rawValue == null && !d.isBlank && !_readOnly
           ? words.scoreIncomplete
-          : null,
+          : _fields.rawNote(words, dirty: dirty),
       struckThrough: notCounted,
     );
     final grp = _numberCell(
@@ -1248,42 +1298,62 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
             ],
           ),
           const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (widget.grid.showId) ...[
-                const SizedBox(width: MediumColumns.lane),
+          if (ownLine != null)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.grid.showId) ...[
+                  const SizedBox(width: MediumColumns.lane),
+                  gap,
+                ],
+                Expanded(flex: 4, child: raw),
                 gap,
+                Expanded(flex: 4, child: grp),
+                gap,
+                Expanded(flex: 5, child: pen),
+                gap,
+                Expanded(flex: 5, child: ind),
+                gap,
+                Expanded(flex: 7, child: stat),
               ],
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: raw),
-                    gap,
-                    Expanded(child: grp),
-                    gap,
-                    Expanded(child: pen),
-                  ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.grid.showId) ...[
+                  const SizedBox(width: MediumColumns.lane),
+                  gap,
+                ],
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: raw),
+                      gap,
+                      Expanded(child: grp),
+                      gap,
+                      Expanded(child: pen),
+                    ],
+                  ),
                 ),
-              ),
-              gap,
-              SizedBox(
-                width:
-                    leading.fold(0.0, (sum, input) => sum + input.width) +
-                    ScoreGridColumns.gap * (leading.length - 1),
-                child: ind,
-              ),
-              gap,
-              SizedBox(
-                width:
-                    inputs.last.width +
-                    ScoreGridColumns.gap +
-                    MediumColumns.menu,
-                child: stat,
-              ),
-            ],
-          ),
+                gap,
+                SizedBox(
+                  width:
+                      leading.fold(0.0, (sum, input) => sum + input.width) +
+                      ScoreGridColumns.gap * (leading.length - 1),
+                  child: ind,
+                ),
+                gap,
+                SizedBox(
+                  width:
+                      inputs.last.width +
+                      ScoreGridColumns.gap +
+                      MediumColumns.menu,
+                  child: stat,
+                ),
+              ],
+            ),
         ],
       ),
       ScoreGridMode.compact => Column(
@@ -1302,16 +1372,21 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
           ),
           stat,
           vgap,
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, input) in leading.indexed) ...[
-                if (i > 0) gap,
-                Expanded(child: input.child),
+          if (ownLine != null) ...[
+            ownLine,
+            vgap,
+          ] else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, input) in leading.indexed) ...[
+                  if (i > 0) gap,
+                  Expanded(child: input.child),
+                ],
               ],
-            ],
-          ),
-          inputs.last.child,
+            ),
+            inputs.last.child,
+          ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1339,6 +1414,25 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
             box: _claimBox(context),
             status: widget.row.countsAsScored ? stat : null,
             menu: menu,
+          )
+        : ownLine != null && widget.mode != ScoreGridMode.compact
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              values,
+              const SizedBox(height: 6),
+              Padding(
+                padding: EdgeInsets.only(
+                  left: !widget.grid.showId
+                      ? 0
+                      : ScoreGridColumns.gap +
+                            (widget.mode == ScoreGridMode.wide
+                                ? ScoreGridColumns.lane
+                                : MediumColumns.lane),
+                ),
+                child: ownLine,
+              ),
+            ],
           )
         : values;
 
@@ -1393,8 +1487,9 @@ class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
                     : grid,
                 if (active && view != null)
                   ReFlightBand(view: view, rowKey: keyOf),
-                if (active)
+                if (active && widget.entry.takesScores)
                   ScoreEntryPanel(
+                    flightPenalty: widget.entry.hasFlightPenalty,
                     row: widget.row,
                     draft: d,
                     save: widget.save,

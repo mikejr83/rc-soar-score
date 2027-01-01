@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations_en.dart';
 import 'time_entry.dart';
 
 /// One thing the score check found for a pilot.
@@ -16,6 +18,59 @@ class ScoreFinding {
   /// The F5J field to jump to, such as `time_flown`.
   final String field;
   final String message;
+
+  /// Whether it only informs: it may be right, and nothing has to be done.
+  bool get isInformation => false;
+
+  /// The message in the language of [words], where it is translated.
+  String textIn(AppLocalizations words) => message;
+}
+
+/// What the check says about a flight of attempts.
+enum AttemptsFindingKind {
+  /// Fewer attempts than the task allows.
+  fewer,
+
+  /// A zero with no attempt entered.
+  zeroNoAttempts,
+
+  /// A poker score without a credited time.
+  noCredited,
+}
+
+/// Information about the attempts of a pilot. It never blocks anything.
+class AttemptsFinding extends ScoreFinding {
+  AttemptsFinding({
+    required this.kind,
+    required this.entered,
+    required this.of,
+    required super.rowKey,
+    required super.pilot,
+    required super.field,
+  }) : super(message: _text(AppLocalizationsEn(), kind, entered, of));
+
+  final AttemptsFindingKind kind;
+
+  /// How many attempts are entered, [of] the ones the task allows.
+  final int entered;
+  final int of;
+
+  @override
+  bool get isInformation => true;
+
+  @override
+  String textIn(AppLocalizations words) => _text(words, kind, entered, of);
+
+  static String _text(
+    AppLocalizations words,
+    AttemptsFindingKind kind,
+    int entered,
+    int of,
+  ) => switch (kind) {
+    AttemptsFindingKind.fewer => words.scoreCheckFewerAttempts(entered, of),
+    AttemptsFindingKind.zeroNoAttempts => words.scoreCheckZeroNoAttempts,
+    AttemptsFindingKind.noCredited => words.scoreCheckNoCredited,
+  };
 }
 
 /// The result of a Score check. Reads the values only; nothing is changed.
@@ -27,6 +82,10 @@ class ScoreCheckResult {
   final List<ScoreFinding> findings;
 
   bool get isClean => findings.isEmpty;
+
+  /// How many findings only inform, and how many ask for something.
+  int get information => findings.where((f) => f.isInformation).length;
+  int get toResolve => findings.length - information;
 
   /// The findings of [rowKey], for the row's marker.
   Iterable<ScoreFinding> of(String rowKey) =>

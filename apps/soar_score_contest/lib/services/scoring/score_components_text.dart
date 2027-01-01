@@ -9,6 +9,9 @@ import 'time_entry.dart';
 abstract final class ScoreComponentsText {
   static final AppLocalizations _english = AppLocalizationsEn();
 
+  /// With [attempts] the contest scores attempts, so a score with no values
+  /// is a zero the director confirmed and not an empty one.
+  ///
   /// The F3L and F5L statuses are named in the language of [words],
   /// English when it is left out.
   static String describe(
@@ -16,9 +19,22 @@ abstract final class ScoreComponentsText {
     List<LandingResult> landings = const [],
     double latePenaltyPoints = 0,
     AppLocalizations? words,
+    bool attempts = false,
   }) {
     final texts = words ?? _english;
     final parts = <String>[];
+    final times = [
+      for (var i = 1; i <= 5; i++)
+        if (components['attempt_${i}_time'] case final num seconds) seconds,
+    ];
+    if (times.isNotEmpty) {
+      parts.add(
+        [for (final time in times) time == 0 ? '0' : TimeEntry.clock(time)]
+            .join(' · '),
+      );
+    } else if (attempts) {
+      parts.add(texts.scoreNoAttempts);
+    }
     final time = components['time_flown'];
     if (time is num) parts.add(TimeEntry.clock(time));
     final height = components['launch_height'];

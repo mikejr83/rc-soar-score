@@ -19,7 +19,11 @@ class SubmissionConflictsPanel extends StatelessWidget {
     required this.groupName,
     this.landings = const [],
     this.latePenaltyPoints = 0,
+    this.attempts = false,
   });
+
+  /// Whether the contest scores attempts, where no values are a zero.
+  final bool attempts;
 
   final SubmissionReviewController controller;
 
@@ -110,6 +114,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
       theirs.components ?? const {},
       landings: landings,
       latePenaltyPoints: latePenaltyPoints,
+      attempts: attempts && theirs.components != null,
       words: words,
     );
     final at = theirs.at ?? conflict.createdAt;
@@ -144,6 +149,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
                         yours,
                         landings: landings,
                         latePenaltyPoints: latePenaltyPoints,
+                        attempts: attempts,
                         words: words,
                       ),
                     ),
