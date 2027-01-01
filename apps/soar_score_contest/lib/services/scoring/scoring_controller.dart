@@ -9,6 +9,7 @@ import 'pilot_history.dart';
 import 'row_save.dart';
 import 'score_check.dart';
 import 'score_lock_target.dart';
+import 'score_entry_draft.dart';
 import 'score_row_draft.dart';
 import 'scoring_page_data.dart';
 import 'scoring_row.dart';
@@ -51,7 +52,7 @@ class ScoringController extends ChangeNotifier {
   /// before they are read or when they cannot be.
   RoundResults? roundResults;
 
-  final Map<Id, ScoreRowDraft> _drafts = {};
+  final Map<Id, ScoreEntryDraft> _drafts = {};
   final Map<Id, RowSave> _saves = {};
   final Map<Id, Map<String, Object?>> _theirs = {};
   final Map<Id, String> _mutationIds = {};
@@ -378,17 +379,22 @@ class ScoringController extends ChangeNotifier {
     return loaded.block(current, group);
   }
 
-  ScoreRowDraft draftOf(ScoringRow row) {
+  /// The form of [row], for the fields its round is scored with.
+  ScoreEntryDraft formOf(ScoringRow row) {
     final existing = _drafts[row.id];
     if (existing != null) return existing;
     // The page header counts unsaved rows, so it listens to every draft.
-    final draft = ScoreRowDraft(
-      settings: data!.settings,
-      saved: row.savedComponents,
-      shown: _shown(row),
-    )..addListener(notifyListeners);
+    final draft =
+        data!
+            .entryOf(row.assignment)
+            .newDraft(saved: row.savedComponents, shown: _shown(row))
+          ..addListener(notifyListeners);
     return _drafts[row.id] = draft;
   }
+
+  /// [formOf] for a flight of a duration discipline.
+  @visibleForTesting
+  ScoreRowDraft draftOf(ScoringRow row) => formOf(row) as ScoreRowDraft;
 
   /// What [row]'s form starts with: the saved score, else the pilot's
   /// waiting submission. Revert and discard return to this, the state the
@@ -446,7 +452,7 @@ class ScoringController extends ChangeNotifier {
             RowSaveKind.stale,
             RowSaveKind.saving,
           }.contains(saveOf(row.id).kind) &&
-          draftOf(row).problems.isEmpty &&
+          formOf(row).problems.isEmpty &&
           // saveAll leaves these for the director to retry on the row.
           !(_removal(row, _drafts[row.id]) &&
               const {
@@ -526,7 +532,7 @@ class ScoringController extends ChangeNotifier {
       if (_removal(row, _drafts[row.id])) row,
   ];
 
-  static bool _removal(ScoringRow row, ScoreRowDraft? draft) {
+  static bool _removal(ScoringRow row, ScoreEntryDraft? draft) {
     if (draft == null || !draft.isDirty) return false;
     final saved = row.savedComponents['cumulative_penalty'];
     if (saved is! num || saved <= 0) return false;
@@ -614,7 +620,7 @@ class ScoringController extends ChangeNotifier {
   /// "Keep mine" after a failure or conflict re-records it instead of
   /// asking again or falling back to a generic reason.
   Future<bool> save(ScoringRow row, {String? reason}) async {
-    final draft = draftOf(row);
+    final draft = formOf(row);
     if (saveOf(row.id).isBusy || draft.problems.isNotEmpty) return false;
     // The server takes a director's change through score, group and round
     // locks, so the app has to hold it back.
@@ -706,8 +712,7 @@ class ScoringController extends ChangeNotifier {
   /// confirmed yet (a motor restart, out of bounds or no altitude).
   List<ScoringRow> unconfirmedZeroRows({bool editedOnly = false}) => [
     for (final row in saveCandidates(editedOnly: editedOnly))
-      if (draftOf(row).needsZeroConfirmation && !draftOf(row).zeroConfirmed)
-        row,
+      if (formOf(row).needsZeroConfirmation && !formOf(row).zeroConfirmed) row,
   ];
 
   /// Saves every dirty row, each as its own revision, in ONE bulk request
@@ -742,7 +747,7 @@ class ScoringController extends ChangeNotifier {
     for (final row in saveCandidates(editedOnly: editedOnly)) {
       if (isPenaltyRemoval(row) && removalReason(row.id) == null) continue;
       if (_refuseLocked(row)) continue;
-      final draft = draftOf(row);
+      final draft = formOf(row);
       if (draft.needsZeroConfirmation) draft.confirmZero();
       batch.add(row);
     }
@@ -784,7 +789,7 @@ class ScoringController extends ChangeNotifier {
             () => Id.create().value,
           ),
           baseScoreRevision: row.baseRevision,
-          components: draftOf(row).components,
+          components: formOf(row).components,
           reason: reason,
         ),
       );
@@ -1845,6 +1850,8 @@ class ScoringController extends ChangeNotifier {
   // Score check.
 
   void runCheck() {
+    final current = currentRound;
+    if (current == null) return;
     final inputs = <CheckInput>[];
     for (final row in rows.where((r) => r.isCounted)) {
       final draft = _drafts[row.id];
@@ -1862,7 +1869,7 @@ class ScoringController extends ChangeNotifier {
         ),
       );
     }
-    check = runScoreCheck(inputs);
+    check = data!.entryOfGroup(current, group).check(inputs);
     notifyListeners();
   }
 

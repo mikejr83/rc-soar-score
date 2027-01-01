@@ -2,42 +2,19 @@ import 'package:flutter/foundation.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/app_localizations_en.dart';
+import 'score_entry_draft.dart';
 import 'score_entry_settings.dart';
 import 'time_entry.dart';
 
-/// A problem that keeps a row from saving, tied to the field it belongs to.
-class RowProblem {
-  const RowProblem(this.field, this.message);
+export 'score_entry_draft.dart' show RowProblem;
 
-  /// The F5J field id, such as `time_flown`.
-  final String field;
-  final String message;
-}
-
-/// What the director has typed for one pilot's flight, and the rules that
-/// follow from it (`plan/ui/contest-administration/briefs/scoring.md`).
-///
-/// Holds the raw text of each field, so a rejected value stays on screen
-/// until it is corrected. [components] gives the request body of the save.
-class ScoreRowDraft extends ChangeNotifier {
-  /// [saved] is what the draft is compared to; [shown] (default [saved]) is
-  /// what the fields start with. They differ for a waiting pilot submission,
-  /// which fills the form without being saved.
-  ScoreRowDraft({
-    required this.settings,
-    Map<String, Object?> saved = const {},
-    Map<String, Object?>? shown,
-  }) : _baseline = Map.of(saved) {
-    _load(shown ?? saved);
-    _markPrefill(saved, shown);
-  }
+/// What the director has typed for one flight of a duration discipline (time,
+/// launch height, landing and the statuses), and the rules that follow from it
+/// (`plan/ui/contest-administration/briefs/scoring.md`).
+class ScoreRowDraft extends ScoreEntryDraft {
+  ScoreRowDraft({required this.settings, super.saved, super.shown});
 
   final ScoreEntrySettings settings;
-  Map<String, Object?> _baseline;
-
-  /// What the fields held right after they were filled from a waiting pilot
-  /// submission (differing from the saved score), or null when they were not.
-  Map<String, Object?>? _prefill;
 
   String timeText = '';
   String heightText = '';
@@ -61,13 +38,9 @@ class ScoreRowDraft extends ChangeNotifier {
 
   /// Launch limiter invalid (F5L).
   bool limiterInvalid = false;
-  String penaltyText = '';
-  String cumulativePenaltyText = '';
 
-  /// True once the director confirmed that an empty or zeroing row is a zero.
-  bool zeroConfirmed = false;
-
-  void _load(Map<String, Object?> saved) {
+  @override
+  void loadFields(Map<String, Object?> saved) {
     final time = saved['time_flown'];
     timeText = time is num ? TimeEntry.clock(time) : '';
     final height = saved['launch_height'];
@@ -82,16 +55,10 @@ class ScoreRowDraft extends ChangeNotifier {
     overflight = saved['overflight_gt_one_min'] == true;
     overThirty = saved['overflight_gt_30s'] == true;
     limiterInvalid = saved['limiter_invalid'] == true;
-    final penalty = saved['flight_penalty'];
-    penaltyText = penalty is num && penalty > 0 ? '${penalty.toInt()}' : '';
-    final cumulative = saved['cumulative_penalty'];
-    cumulativePenaltyText = cumulative is num ? '${cumulative.toInt()}' : '';
-    zeroConfirmed = false;
-    _loadedFields = _fields;
   }
 
-  /// Everything the fields hold, as text, to tell whether they were edited.
-  String get _fields => [
+  @override
+  List<Object?> get fieldValues => [
     timeText,
     heightText,
     landing,
@@ -104,72 +71,10 @@ class ScoreRowDraft extends ChangeNotifier {
     overflight,
     overThirty,
     limiterInvalid,
-    penaltyText,
-    cumulativePenaltyText,
-  ].join('\u0000');
+  ];
 
-  late String _loadedFields;
-
-  /// Whether anything was typed or toggled since the fields were last filled
-  /// from a score. Unlike [isDirty] this sees invalid text too, which parses
-  /// to nothing and so compares equal to an empty row.
-  bool get editedSinceLoad => _fields != _loadedFields;
-
-  /// Whether Revert has anything to undo: the fields differ from the values
-  /// the form started with (the saved score or the pilot's submission), or a
-  /// zero was confirmed since. [isDirty] compares with the saved score only,
-  /// so it stays true for an untouched pilot prefill.
-  bool get canRevert => editedSinceLoad || zeroConfirmed;
-
-  /// Replaces the draft with [saved], after a save or a reload. [shown]
-  /// fills the fields instead when it is given (see the constructor).
-  void resetTo(Map<String, Object?> saved, {Map<String, Object?>? shown}) {
-    _baseline = Map.of(saved);
-    _load(shown ?? saved);
-    _markPrefill(saved, shown);
-    notifyListeners();
-  }
-
-  void _markPrefill(Map<String, Object?> saved, Map<String, Object?>? shown) {
-    _prefill = shown != null && !_same(shown, saved) ? components : null;
-  }
-
-  /// Whether the fields still hold exactly what a pilot submission filled
-  /// in: the director has not changed anything since. Such a form can be
-  /// replaced by a newer submission; once edited it is never overwritten.
-  bool get isUntouchedPrefill =>
-      _prefill != null && _same(components, _prefill!);
-
-  /// Keeps what was typed and makes [saved] the baseline it is compared to.
-  ///
-  /// [shown] is what Revert would restore now (see [resetTo]). It becomes the
-  /// starting values [editedSinceLoad] and [canRevert] compare to, while the
-  /// typed fields and a zero confirmation stay as they are.
-  void rebase(Map<String, Object?> saved, {Map<String, Object?>? shown}) {
-    _baseline = Map.of(saved);
-    _prefill = null;
-    _retarget(saved, shown);
-    notifyListeners();
-  }
-
-  /// Makes [shown] what Revert restores and compares to, keeping the typed
-  /// fields, the saved baseline and a zero confirmation. For a row whose
-  /// saved score moved on and is resolved with Keep mine or Take theirs.
-  void retarget(Map<String, Object?> shown) {
-    _retarget(_baseline, shown);
-    notifyListeners();
-  }
-
-  void _retarget(Map<String, Object?> saved, Map<String, Object?>? shown) {
-    final typed = _TypedFields(this);
-    _load(shown ?? saved);
-    // A refreshed pilot submission stays recognizable, so typing exactly its
-    // values leaves the row as an untouched prefill, not a director entry.
-    _markPrefill(saved, shown);
-    final starting = _loadedFields;
-    typed.restore(this);
-    _loadedFields = starting;
-  }
+  @override
+  VoidCallback keepFields() => _TypedFields(this).restoreTo(this);
 
   // Parsed values.
 
@@ -189,21 +94,6 @@ class ScoreRowDraft extends ChangeNotifier {
 
   bool get heightMalformed =>
       heightText.trim().isNotEmpty && int.tryParse(heightText.trim()) == null;
-
-  int? get penalty => int.tryParse(penaltyText.trim());
-
-  bool get penaltyMalformed =>
-      penaltyText.trim().isNotEmpty && (penalty == null || penalty! < 0);
-
-  /// The cumulative penalty: `null` when the field is empty (never applied),
-  /// or the whole number typed, including `0` (a removal).
-  int? get cumulativePenalty => cumulativePenaltyText.trim().isEmpty
-      ? null
-      : int.tryParse(cumulativePenaltyText.trim());
-
-  bool get cumulativePenaltyMalformed =>
-      cumulativePenaltyText.trim().isNotEmpty &&
-      (cumulativePenalty == null || cumulativePenalty! < 0);
 
   // Rules.
 
@@ -325,19 +215,14 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // Changes.
 
-  void _changed() {
-    zeroConfirmed = false;
-    notifyListeners();
-  }
-
   void setTime(String value) {
     timeText = value;
-    _changed();
+    changed();
   }
 
   void setHeight(String value) {
     heightText = value;
-    _changed();
+    changed();
   }
 
   /// Sets the landing from the keypad or a chip: [text] is what the field
@@ -345,23 +230,13 @@ class ScoreRowDraft extends ChangeNotifier {
   void setLandingEntry(String text, String? key) {
     landingText = text;
     landing = key;
-    _changed();
+    changed();
   }
 
   void setLanding(String? key) {
     landing = key;
     landingText = '';
-    _changed();
-  }
-
-  void setPenalty(String value) {
-    penaltyText = value;
-    _changed();
-  }
-
-  void setCumulativePenalty(String value) {
-    cumulativePenaltyText = value;
-    _changed();
+    changed();
   }
 
   void setLateLanding(bool on) {
@@ -371,7 +246,7 @@ class ScoreRowDraft extends ChangeNotifier {
       landingText = '';
       noLandingBonus = false;
     }
-    _changed();
+    changed();
   }
 
   void setNoLandingBonus(bool on) {
@@ -380,48 +255,43 @@ class ScoreRowDraft extends ChangeNotifier {
       landing = null;
       landingText = '';
     }
-    _changed();
+    changed();
   }
 
   void setMotorRestart(bool on) {
     motorRestart = on;
     if (on) _zeroMeasurements();
-    _changed();
+    changed();
   }
 
   void setOutOfBounds(bool on) {
     outOfBounds = on;
     if (on) _zeroMeasurements();
-    _changed();
+    changed();
   }
 
   void setNoAltitude(bool on) {
     noAltitude = on;
     if (on) _zeroMeasurements();
-    _changed();
+    changed();
   }
 
   void setOverflight(bool on) {
     overflight = on;
     if (on) _zeroMeasurements();
-    _changed();
+    changed();
   }
 
   void setOverThirty(bool on) {
     overThirty = on;
     if (on) _zeroMeasurements();
-    _changed();
+    changed();
   }
 
   void setLimiterInvalid(bool on) {
     limiterInvalid = on;
     if (on) _zeroMeasurements();
-    _changed();
-  }
-
-  void confirmZero() {
-    zeroConfirmed = true;
-    notifyListeners();
+    changed();
   }
 
   void _zeroMeasurements() {
@@ -435,21 +305,20 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // State.
 
-  /// Nothing entered at all: no values, no status, no penalty.
-  bool get isBlank =>
+  @override
+  bool get fieldsBlank =>
       timeText.trim().isEmpty &&
       heightText.trim().isEmpty &&
       landing == null &&
       !lateLanding &&
       !noLandingBonus &&
-      !zeroing &&
-      penaltyText.trim().isEmpty &&
-      cumulativePenaltyText.trim().isEmpty;
+      !zeroing;
 
   /// Whether saving would record a zero that the director must acknowledge:
   /// nothing entered, a zeroing status, or a Late landing, No landing bonus or
   /// selected landing points without a flight time. Every duration profile
   /// scores such a flight zero before the landing counts.
+  @override
   bool get needsZeroConfirmation =>
       isBlank ||
       zeroing ||
@@ -462,8 +331,8 @@ class ScoreRowDraft extends ChangeNotifier {
       !zeroing &&
       (timeText.trim().isEmpty || (height == null && !heightMalformed));
 
-  /// What the save would send. Fields that are off or empty are left out.
-  Map<String, Object?> get components {
+  @override
+  Map<String, Object?> get fieldComponents {
     final out = <String, Object?>{};
     if (noAltitude) {
       out['no_altitude_recorded'] = true;
@@ -496,26 +365,16 @@ class ScoreRowDraft extends ChangeNotifier {
         out['landing'] = landing;
       }
     }
-    final points = penalty;
-    if (points != null && points > 0) out['flight_penalty'] = points;
-    final cumulative = cumulativePenalty;
-    if (cumulative != null) {
-      // Unlike the flight penalty, 0 is a real value: an applied penalty
-      // that was removed. It is stored, not dropped.
-      out['cumulative_penalty'] = cumulative;
-    }
     return out;
   }
-
-  /// Whether the typed values differ from what is saved.
-  bool get isDirty => !_same(components, _asEntered(_baseline));
 
   /// [saved] as this form would send it: a zeroing flight keeps no time,
   /// height or landing, and a late landing or one without a bonus keeps no
   /// landing, because the form leaves those off. A score saved with both (seed
   /// data, an import) then compares equal to the untouched form instead of
   /// showing as unsaved.
-  static Map<String, Object?> _asEntered(Map<String, Object?> saved) {
+  @override
+  Map<String, Object?> asEntered(Map<String, Object?> saved) {
     const flags = [
       'no_altitude_recorded',
       'motor_restart',
@@ -543,23 +402,6 @@ class ScoreRowDraft extends ChangeNotifier {
     return out;
   }
 
-  static bool _same(Map<String, Object?> a, Map<String, Object?> b) {
-    Map<String, Object?> clean(Map<String, Object?> m) => {
-      for (final e in m.entries)
-        if (e.value != null &&
-            e.value != false &&
-            (e.value != 0 || e.key == 'cumulative_penalty'))
-          e.key: e.value is num ? (e.value! as num).toDouble() : e.value,
-    };
-    final x = clean(a);
-    final y = clean(b);
-    if (x.length != y.length) return false;
-    for (final key in x.keys) {
-      if (x[key] != y[key]) return false;
-    }
-    return true;
-  }
-
   /// Whether points were typed in the landing field that no table entry has.
   bool get landingBad =>
       !zeroing &&
@@ -568,8 +410,8 @@ class ScoreRowDraft extends ChangeNotifier {
       landingText.trim().isNotEmpty &&
       landing == null;
 
-  /// Why this row cannot be saved yet. Empty when it can.
-  List<RowProblem> get problems {
+  @override
+  List<RowProblem> get fieldProblems {
     final out = <RowProblem>[];
     if (landingBad) {
       out.add(
@@ -620,22 +462,6 @@ class ScoreRowDraft extends ChangeNotifier {
         }
       }
     }
-    if (penaltyMalformed) {
-      out.add(
-        const RowProblem(
-          'flight_penalty',
-          'A whole number of points, 0 or more.',
-        ),
-      );
-    }
-    if (cumulativePenaltyMalformed) {
-      out.add(
-        const RowProblem(
-          'cumulative_penalty',
-          'A whole number of points, 0 or more.',
-        ),
-      );
-    }
     return out;
   }
 
@@ -647,7 +473,7 @@ class ScoreRowDraft extends ChangeNotifier {
 }
 
 /// The fields of a [ScoreRowDraft] as typed, kept while the draft's starting
-/// values are replaced (see [ScoreRowDraft.rebase]).
+/// values are replaced (see [ScoreEntryDraft.rebase]).
 class _TypedFields {
   _TypedFields(ScoreRowDraft d)
     : timeText = d.timeText,
@@ -661,10 +487,7 @@ class _TypedFields {
       noAltitude = d.noAltitude,
       overflight = d.overflight,
       overThirty = d.overThirty,
-      limiterInvalid = d.limiterInvalid,
-      penaltyText = d.penaltyText,
-      cumulativePenaltyText = d.cumulativePenaltyText,
-      zeroConfirmed = d.zeroConfirmed;
+      limiterInvalid = d.limiterInvalid;
 
   final String timeText;
   final String heightText;
@@ -678,11 +501,8 @@ class _TypedFields {
   final bool overflight;
   final bool overThirty;
   final bool limiterInvalid;
-  final String penaltyText;
-  final String cumulativePenaltyText;
-  final bool zeroConfirmed;
 
-  void restore(ScoreRowDraft d) {
+  VoidCallback restoreTo(ScoreRowDraft d) => () {
     d.timeText = timeText;
     d.heightText = heightText;
     d.landing = landing;
@@ -695,8 +515,5 @@ class _TypedFields {
     d.overflight = overflight;
     d.overThirty = overThirty;
     d.limiterInvalid = limiterInvalid;
-    d.penaltyText = penaltyText;
-    d.cumulativePenaltyText = cumulativePenaltyText;
-    d.zeroConfirmed = zeroConfirmed;
-  }
+  };
 }

@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
-import '../../services/scoring/score_row_draft.dart';
+import '../../services/scoring/score_entry_area.dart';
+import '../../services/scoring/score_entry_draft.dart';
 import '../../services/scoring/scoring_controller.dart' show MarkOfficialSkip;
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
-import '../../services/scoring/time_entry.dart';
 import '../matrix/matrix_colors.dart';
 import '../matrix/team_badge.dart';
 import 'menu_label.dart';
+import 'entry/score_entry_fields.dart';
 import 'score_entry_panel.dart';
 import 'focus_step.dart';
 import '../../services/scoring/score_grid_options.dart';
@@ -80,26 +80,27 @@ class ScoreRowActions {
   final VoidCallback? onOpenReview;
 }
 
-/// One pilot of the group: a grid row under the table heading. Time and
-/// height stay in the row so the quick path never leaves the line; the
-/// active row opens a band below with the landing, toggles and penalties.
+/// One pilot of the group: a grid row under the table heading. What is typed
+/// stays in the row so the quick path never leaves the line; the active row
+/// opens a band below with the rest of the entry area and the penalties.
+///
+/// The row is a frame around the fields of [entry]: it draws the pilot, the
+/// results, the penalties and the status, and asks [ScoreEntryFields] for the
+/// rest.
 class ScoreRowTile extends StatefulWidget {
   const ScoreRowTile({
     super.key,
     required this.row,
+    required this.entry,
     required this.draft,
     required this.save,
     required this.active,
     required this.block,
-    required this.landings,
-    required this.landingTableName,
     required this.preview,
-    required this.heightPenalty,
     required this.findings,
     required this.actions,
     required this.mode,
     this.medium = MediumColumns.design,
-    this.showHeight = true,
     required this.grid,
     this.focusOrder = false,
     this.theirs,
@@ -115,28 +116,23 @@ class ScoreRowTile extends StatefulWidget {
   });
 
   final ScoringRow row;
-  final ScoreRowDraft draft;
+
+  /// The fields of the round in view.
+  final ScoreEntryArea entry;
+  final ScoreEntryDraft draft;
   final RowSave save;
   final bool active;
   final EntryBlock? block;
-  final List<LandingResult> landings;
-  final String? landingTableName;
 
   /// The raw score of the typed values, or null.
   final double? preview;
 
-  /// The height penalty of the typed launch height, or null.
-  final double? heightPenalty;
   final List<ScoreFinding> findings;
   final ScoreRowActions actions;
   final ScoreGridMode mode;
 
   /// The medium table's right block for the width the page has.
   final MediumColumns medium;
-
-  /// Whether the row shows the launch height field. Only F5J records a launch
-  /// height, so the other disciplines' rows leave it out.
-  final bool showHeight;
 
   /// Whether the grid shows a lane or number column and teams.
   final ScoreGridOptions grid;
@@ -184,37 +180,35 @@ class ScoreRowTile extends StatefulWidget {
   State<ScoreRowTile> createState() => _ScoreRowTileState();
 }
 
-class _ScoreRowTileState extends State<ScoreRowTile> {
-  late final TextEditingController _time;
-  late final TextEditingController _height;
+class _ScoreRowTileState extends State<ScoreRowTile> implements ScoreEntryHost {
+  late ScoreEntryFields _fields;
   late final TextEditingController _penalty;
   late final TextEditingController _cumulative;
-  late final TextEditingController _landing;
-  final _timeNode = FocusNode();
-  final _heightNode = FocusNode();
-  final _landingNode = FocusNode();
-  final _penaltyNode = FocusNode();
+  @override
+  final FocusNode penaltyNode = FocusNode();
   final _cumulativeNode = FocusNode();
 
-  /// The launch height is checked only once the director has touched it.
-  bool _heightTouched = false;
-
-  /// True while the Landing field has focus; the chip strip follows it.
-  bool _landingFocused = false;
+  @override
+  ScoreGridMode get mode => widget.mode;
+  @override
+  bool get focusOrder => widget.focusOrder;
+  @override
+  bool get isEntered => widget.row.isEntered;
+  @override
+  void activateRow() => widget.actions.onActivate();
+  @override
+  void rebuild() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
     final draft = widget.draft;
-    _time = TextEditingController(text: draft.timeText);
-    _height = TextEditingController(text: draft.heightText);
+    _fields = ScoreEntryFields.of(widget.entry, draft, this);
     _penalty = TextEditingController(text: draft.penaltyText);
     _cumulative = TextEditingController(text: draft.cumulativePenaltyText);
-    _landing = TextEditingController(text: _landingDisplay(draft));
     draft.addListener(_onDraft);
-    _timeNode.addListener(_onTimeFocus);
-    _heightNode.addListener(_onHeightFocus);
-    _landingNode.addListener(_onLandingFocus);
     if (widget.active) _focusFirst();
   }
 
@@ -224,8 +218,12 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     if (old.draft != widget.draft) {
       old.draft.removeListener(_onDraft);
       widget.draft.addListener(_onDraft);
-      _sync();
     }
+    if (!_fields.update(widget.entry, widget.draft)) {
+      _fields.dispose();
+      _fields = ScoreEntryFields.of(widget.entry, widget.draft, this);
+    }
+    if (old.draft != widget.draft) _sync();
     if (!old.active && widget.active) _focusFirst();
     if (widget.focusField != null && widget.focusField != old.focusField) {
       _focusField(widget.focusField!);
@@ -235,56 +233,12 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
   @override
   void dispose() {
     widget.draft.removeListener(_onDraft);
-    for (final c in [_time, _height, _penalty, _cumulative, _landing]) {
-      c.dispose();
-    }
-    _timeNode.removeListener(_onTimeFocus);
-    _heightNode.removeListener(_onHeightFocus);
-    _landingNode.removeListener(_onLandingFocus);
-    for (final n in [
-      _timeNode,
-      _heightNode,
-      _landingNode,
-      _penaltyNode,
-      _cumulativeNode,
-    ]) {
-      n.dispose();
-    }
+    _fields.dispose();
+    _penalty.dispose();
+    _cumulative.dispose();
+    penaltyNode.dispose();
+    _cumulativeNode.dispose();
     super.dispose();
-  }
-
-  /// Leaving the time field shows a valid time as m:ss.
-  void _onTimeFocus() {
-    if (_timeNode.hasFocus) return;
-    final t = widget.draft.time;
-    if (t.isValid && t.display != null && t.display != widget.draft.timeText) {
-      widget.draft.setTime(t.display!);
-    }
-  }
-
-  void _onHeightFocus() {
-    if (!_heightNode.hasFocus && !_heightTouched && mounted) {
-      setState(() => _heightTouched = true);
-    }
-  }
-
-  void _onLandingFocus() {
-    if (mounted && _landingFocused != _landingNode.hasFocus) {
-      setState(() => _landingFocused = _landingNode.hasFocus);
-    }
-  }
-
-  /// What the Landing field shows: the points typed, else the points of the
-  /// chosen band; 0 when the flight scores 0, and nothing for a late landing
-  /// or one without a bonus.
-  String _landingDisplay(ScoreRowDraft d) {
-    if (d.measurementsOffReason != null) return '0';
-    if (d.lateLanding || d.noLandingBonus) return '';
-    if (d.landingText.isNotEmpty) return d.landingText;
-    for (final l in widget.landings) {
-      if (l.entryKey == d.landing) return '${l.pointValue}';
-    }
-    return '';
   }
 
   void _onDraft() {
@@ -294,24 +248,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
 
   void _sync() {
     final d = widget.draft;
-    if (_time.text != d.timeText) _time.text = d.timeText;
-    if (_height.text != d.heightText) _height.text = d.heightText;
+    _fields.sync();
     if (_penalty.text != d.penaltyText) _penalty.text = d.penaltyText;
     if (_cumulative.text != d.cumulativePenaltyText) {
       _cumulative.text = d.cumulativePenaltyText;
     }
-    final shown = _landingDisplay(d);
-    if (_landing.text != shown) _landing.text = shown;
   }
 
   void _focusFirst() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || widget.block != null) return;
-      if (widget.draft.measurementsOffReason == null) {
-        _timeNode.requestFocus();
-      } else {
-        _penaltyNode.requestFocus();
-      }
+      _fields.focusFirst();
     });
   }
 
@@ -319,19 +266,18 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       switch (field) {
-        case 'launch_height':
-          _heightNode.requestFocus();
         case 'flight_penalty':
-          _penaltyNode.requestFocus();
+          penaltyNode.requestFocus();
         case 'cumulative_penalty':
           _cumulativeNode.requestFocus();
         default:
-          _timeNode.requestFocus();
+          _fields.focusField(field);
       }
     });
   }
 
-  String _k(String name) => 'score-$name-${widget.row.id.value}';
+  @override
+  String keyOf(String name) => 'score-$name-${widget.row.id.value}';
 
   bool get _readOnly =>
       widget.block != null ||
@@ -347,424 +293,6 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
   /// every cell at the top of its line (`cellTop` and `menuTop` in the design).
   double get _cellTop => widget.mode == ScoreGridMode.wide ? 12 : 0;
   double get _menuTop => widget.mode == ScoreGridMode.wide ? 6 : 0;
-
-  /// The entry fields are 44 px tall with 17 px text in the medium table, 48
-  /// px with 18 px text elsewhere.
-  bool get _mediumFields => widget.mode == ScoreGridMode.medium;
-  double get _fieldFont => _mediumFields ? 17 : 18;
-  double get _fieldHeight => _mediumFields ? 44 : 48;
-
-  Widget _label(
-    BuildContext context,
-    String text,
-    bool on, [
-    TextAlign align = TextAlign.start,
-  ]) => on
-      ? Padding(
-          padding: const EdgeInsets.only(bottom: 3),
-          child: Text(
-            text,
-            textAlign: align,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-        )
-      : const SizedBox.shrink();
-
-  OutlineInputBorder _border(Color color, [double width = 1]) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(color: color, width: width),
-      );
-
-  Widget _caption(
-    BuildContext context,
-    String? text, {
-    bool error = false,
-    IconData? icon,
-    Color? color,
-    bool bold = false,
-  }) {
-    final theme = Theme.of(context);
-    final tint =
-        color ??
-        (error ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant);
-    final lead = icon ?? (error ? Icons.error : null);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 32),
-      child: text == null
-          ? null
-          : Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (lead != null)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 4),
-                      child: Icon(lead, size: 14, color: tint),
-                    ),
-                  Expanded(
-                    child: Text(
-                      text,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: tint,
-                        height: 1.2,
-                        fontWeight: bold ? FontWeight.w500 : null,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-    );
-  }
-
-  Widget _field(
-    BuildContext context, {
-    required Key key,
-    required TextEditingController controller,
-    required FocusNode node,
-    required bool enabled,
-    required TextInputType type,
-    required List<TextInputFormatter> formatters,
-    required ValueChanged<String> onChanged,
-    required ValueChanged<String> onSubmitted,
-    required bool invalid,
-    String? suffix,
-    required double order,
-    required String badge,
-    KeyEventResult Function(KeyEvent event)? onKey,
-  }) {
-    final scheme = Theme.of(context).colorScheme;
-    final input = TextField(
-      key: key,
-      controller: controller,
-      focusNode: node,
-      enabled: enabled,
-      keyboardType: type,
-      textInputAction: TextInputAction.next,
-      inputFormatters: formatters,
-      onTap: widget.actions.onActivate,
-      onChanged: onChanged,
-      onSubmitted: onSubmitted,
-      // The design's field is 44 px (medium) or 48 px tall with 17 or 18 px
-      // text. The line is pinned to the font size and the rest is padding, so
-      // the border is drawn at that height whatever the font's own metrics
-      // (a decoration's `constraints` reserve the room but leave the border
-      // at the height of the text).
-      style: TextStyle(fontSize: _fieldFont, height: 1),
-      strutStyle: StrutStyle(
-        fontSize: _fieldFont,
-        height: 1,
-        forceStrutHeight: true,
-      ),
-      decoration: InputDecoration(
-        isDense: true,
-        filled: !enabled,
-        fillColor: scheme.onSurface.withValues(alpha: 0.06),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: (_fieldHeight - _fieldFont) / 2,
-        ),
-        suffixText: suffix,
-        suffixStyle: TextStyle(
-          fontSize: 14,
-          height: 1,
-          color: scheme.onSurfaceVariant,
-        ),
-        border: _border(invalid ? scheme.error : scheme.outline),
-        enabledBorder: _border(
-          invalid ? scheme.error : scheme.outline,
-          invalid ? 2 : 1,
-        ),
-        disabledBorder: _border(Colors.transparent),
-        focusedBorder: _border(scheme.primary, 3),
-      ),
-    );
-    // Desktop themes use compact density, which takes 8 px off a field's
-    // height. The design's heights are the standard ones.
-    final sized = Theme(
-      data: Theme.of(context).copyWith(visualDensity: VisualDensity.standard),
-      child: input,
-    );
-    final field = onKey == null
-        ? sized
-        : Focus(
-            canRequestFocus: false,
-            skipTraversal: true,
-            onKeyEvent: (node, event) => onKey(event),
-            child: sized,
-          );
-    return FocusStep(
-      order: order,
-      badge: widget.focusOrder ? badge : null,
-      enterPath: true,
-      child: field,
-    );
-  }
-
-  Widget _timeCell(BuildContext context, bool labels, bool editable) {
-    final d = widget.draft;
-    final off = d.measurementsOffReason;
-    final t = d.time;
-    final words = AppLocalizations.of(context);
-    // A disabled field (retired, locked, queued) shows no entry hints.
-    final missing = !editable
-        ? null
-        : d.problems
-              .where((p) => p.field == 'time_flown' && t.error == null)
-              .map((p) => p.message)
-              .firstOrNull;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _label(context, words.scoreTimeLabel, labels),
-        _field(
-          context,
-          key: ValueKey(_k('time')),
-          controller: _time,
-          node: _timeNode,
-          enabled: editable && off == null,
-          type: const TextInputType.numberWithOptions(decimal: true),
-          formatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,:]'))],
-          onChanged: d.setTime,
-          // Time goes on to Height where the row has one. Without a height it
-          // goes where Height would have gone: Landing, or Flight penalty
-          // when the landing is off (a late landing).
-          onSubmitted: (_) =>
-              (widget.showHeight
-                      ? _heightNode
-                      : d.landingOffReason == null
-                      ? _landingNode
-                      : _penaltyNode)
-                  .requestFocus(),
-          invalid: t.error != null || missing != null,
-          order: 1,
-          badge: '1↵',
-        ),
-        _caption(
-          context,
-          off != null
-              ? 'Scores 0'
-              : (t.error != null
-                    ? TimeEntry.outOfRange
-                    : (missing ?? t.display)),
-          error: (t.error != null || missing != null) && off == null,
-        ),
-      ],
-    );
-  }
-
-  Widget _heightCell(BuildContext context, bool labels, bool editable) {
-    final d = widget.draft;
-    final off = d.measurementsOffReason;
-    final words = AppLocalizations.of(context);
-    final problem = d.problems
-        .where((p) => p.field == 'launch_height')
-        .map((p) => p.message)
-        .firstOrNull;
-    // Nothing is checked until the field has been touched. Then an empty
-    // field is Required, and a typed value is checked.
-    final touched = _heightTouched || d.heightText.trim().isNotEmpty;
-    final String? shown;
-    // A saved score (a zero entered without a height) has nothing missing,
-    // but typed input is still checked.
-    final saved = widget.row.isEntered && !d.editedSinceLoad;
-    if (!editable || !touched || d.zeroing) {
-      shown = null;
-    } else if (d.heightText.trim().isEmpty) {
-      shown = saved ? null : 'Required';
-    } else if (problem != null && !d.heightZero) {
-      shown = problem;
-    } else {
-      shown = null;
-    }
-    final penalty = widget.heightPenalty;
-    final note = shown == null && penalty != null && problem == null
-        ? words.scorePointsNote(_points(penalty))
-        : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _label(context, words.scoreHeightLabel, labels),
-        _field(
-          context,
-          key: ValueKey(_k('height')),
-          controller: _height,
-          node: _heightNode,
-          enabled: editable && off == null,
-          type: TextInputType.number,
-          formatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: d.setHeight,
-          onSubmitted: (_) =>
-              (d.landingOffReason == null ? _landingNode : _penaltyNode)
-                  .requestFocus(),
-          invalid: shown != null,
-          suffix: 'm',
-          order: 2,
-          badge: '2↵',
-        ),
-        _caption(
-          context,
-          off != null ? 'Scores 0' : (shown ?? note),
-          error: shown != null && off == null,
-        ),
-      ],
-    );
-  }
-
-  /// 250 as "250", 62.5 as "62.5".
-  static String _points(double value) => value == value.roundToDouble()
-      ? value.toStringAsFixed(0)
-      : value.toStringAsFixed(1);
-
-  /// The landing band whose points are [text], or null.
-  LandingResult? _bandFor(String text) {
-    final points = int.tryParse(text.trim());
-    if (points == null) return null;
-    for (final l in widget.landings) {
-      if (l.pointValue == points) return l;
-    }
-    return null;
-  }
-
-  /// Up and Down step one band through the table; the first press picks the
-  /// best band (Up) or the last (Down).
-  KeyEventResult _landingKey(KeyEvent event) {
-    if (event is! KeyDownEvent || widget.landings.isEmpty) {
-      return KeyEventResult.ignored;
-    }
-    final up = event.logicalKey == LogicalKeyboardKey.arrowUp;
-    final down = event.logicalKey == LogicalKeyboardKey.arrowDown;
-    if (!up && !down) return KeyEventResult.ignored;
-    final d = widget.draft;
-    if (d.landingOffReason != null) return KeyEventResult.handled;
-    final last = widget.landings.length - 1;
-    var at = -1;
-    for (var i = 0; i <= last; i++) {
-      if (widget.landings[i].entryKey == d.landing) at = i;
-    }
-    final next = at < 0
-        ? (up ? 0 : last)
-        : (up ? at - 1 : at + 1).clamp(0, last);
-    final band = widget.landings[next];
-    d.setLandingEntry('${band.pointValue}', band.entryKey);
-    return KeyEventResult.handled;
-  }
-
-  /// The Landing field: table points typed on the keypad, with a live caption
-  /// naming the band they select.
-  Widget _landingCell(BuildContext context, bool labels, bool editable) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final words = AppLocalizations.of(context);
-    final d = widget.draft;
-    final off = d.landingOffReason;
-    final focused = _landingFocused && off == null;
-    final points = widget.landings.map((l) => l.pointValue).toList();
-    final hint = points.length < 2
-        ? points.join(', ')
-        : '${points[0]}, ${points[1]} … ${points.last}';
-    String? text;
-    IconData? icon;
-    Color? color;
-    var error = false;
-    LandingResult? chosen;
-    for (final l in widget.landings) {
-      if (l.entryKey == d.landing) chosen = l;
-    }
-    if (d.measurementsOffReason != null) {
-      text = '0';
-      icon = Icons.block;
-    } else if (d.lateLanding) {
-      text = words.scoreLandingLate;
-      icon = Icons.timer_off;
-    } else if (d.noLandingBonus) {
-      text = words.scoreLandingNoBonus;
-      icon = Icons.block;
-    } else if (widget.landings.isEmpty) {
-      text = words.scoreNoLandingTable;
-      icon = Icons.block;
-    } else if (d.landingBad) {
-      text = words.scoreLandingBad(d.landingText.trim(), hint);
-      icon = Icons.error;
-      error = true;
-    } else if (focused && chosen == null) {
-      text = words.scoreLandingTypeHint(hint);
-      icon = Icons.keyboard;
-      color = scheme.primary;
-    } else if (focused && chosen != null) {
-      text = words.scoreLandingSelected(chosen.displayValue, chosen.pointValue);
-      icon = Icons.arrow_right_alt;
-      color = scheme.primary;
-    } else if (chosen != null) {
-      text = words.scoreLandingBand(chosen.displayValue, chosen.pointValue);
-    } else {
-      text = '—';
-    }
-    final flags = <(IconData, String)>[
-      if (d.lateLanding) (Icons.timer_off, words.scoreFlagLateLanding),
-      if (d.noLandingBonus) (Icons.block, words.scoreFlagNoLandingBonus),
-      if (d.motorRestart) (Icons.settings, words.scoreFlagMotorRestart),
-      if (d.outOfBounds) (Icons.wrong_location, words.scoreFlagOutOfBounds),
-      if (d.noAltitude) (Icons.height, words.scoreFlagNoAltitude),
-      if (d.overflight) (Icons.flight, words.scoreFlagOverflight),
-      if (d.overThirty) (Icons.alarm_off, words.scoreFlagOverThirty),
-      if (d.limiterInvalid) (Icons.power_off, words.scoreFlagLimiterInvalid),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (labels)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 3),
-            child: Text(
-              words.scoreLandingLabel,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: focused ? scheme.primary : scheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        _field(
-          context,
-          key: ValueKey(_k('landing')),
-          controller: _landing,
-          node: _landingNode,
-          enabled: editable && off == null && widget.landings.isNotEmpty,
-          type: TextInputType.number,
-          formatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: (value) {
-            final band = _bandFor(value);
-            d.setLandingEntry(value, band?.entryKey);
-          },
-          onSubmitted: (_) => _penaltyNode.requestFocus(),
-          invalid: d.landingBad,
-          suffix: 'pts',
-          order: 3,
-          badge: '3↵',
-          onKey: _landingKey,
-        ),
-        _caption(
-          context,
-          text,
-          error: error,
-          icon: icon,
-          color: color,
-          bold: true,
-        ),
-        for (final (flagIcon, flagText) in flags)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: StatusChip(icon: flagIcon, label: flagText, dense: true),
-          ),
-      ],
-    );
-  }
 
   /// A score column. While the row's values are not saved the number is a
   /// preview: muted and italic, so it does not rest on colour alone, with a
@@ -820,7 +348,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             message: meaning,
             child: Icon(
               Icons.check_circle,
-              key: ValueKey(_k('counts')),
+              key: ValueKey(keyOf('counts')),
               size: 16,
               color: theme.colorScheme.primary,
               semanticLabel: meaning,
@@ -842,7 +370,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.center,
         children: [
-          _label(
+          scoreCellLabel(
             context,
             label,
             labels,
@@ -882,7 +410,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             ? CrossAxisAlignment.start
             : CrossAxisAlignment.center,
         children: [
-          _label(
+          scoreCellLabel(
             context,
             words.scorePenaltiesLabel,
             labels,
@@ -969,7 +497,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
         Tooltip(
           message: words.scorePilotEntryTooltip,
           child: StatusChip(
-            key: ValueKey(_k('indicator-pilot-entry')),
+            key: ValueKey(keyOf('indicator-pilot-entry')),
             icon: Icons.smartphone,
             label: words.scorePilotEntryChip,
             background: scheme.surfaceContainerHigh,
@@ -981,7 +509,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
         Tooltip(
           message: words.scoreConflictTooltip,
           child: StatusChip(
-            key: ValueKey(_k('indicator-conflict')),
+            key: ValueKey(keyOf('indicator-conflict')),
             icon: Icons.compare_arrows,
             label: words.scoreConflictChip,
             background: scheme.errorContainer,
@@ -995,11 +523,11 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               ? words.reviewChipTooltipLocked
               : words.reviewChipTooltip,
           child: InkWell(
-            key: ValueKey(_k('indicator-review-open')),
+            key: ValueKey(keyOf('indicator-review-open')),
             borderRadius: BorderRadius.circular(11),
             onTap: widget.actions.onOpenReview,
             child: StatusChip(
-              key: ValueKey(_k('indicator-review')),
+              key: ValueKey(keyOf('indicator-review')),
               icon: Icons.rate_review,
               label: row.isLocked
                   ? words.scoreReviewChipLocked
@@ -1016,7 +544,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _label(context, words.scoreIndicatorsLabel, labels),
+          scoreCellLabel(context, words.scoreIndicatorsLabel, labels),
           if (chips.isEmpty)
             Text(
               '–',
@@ -1035,7 +563,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 enteredBy,
-                key: ValueKey(_k('entered-by')),
+                key: ValueKey(keyOf('entered-by')),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -1142,7 +670,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       child: Tooltip(
         message: why ?? words.scoreMarkOfficialTooltip(row.pilot.name),
         child: TextButton.icon(
-          key: ValueKey(_k('mark-official')),
+          key: ValueKey(keyOf('mark-official')),
           onPressed: skip == null ? widget.actions.onMarkOfficial : null,
           icon: _quickIcon(busy),
           label: Text(
@@ -1208,14 +736,14 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
         children: [
           Text(
             words.scoreAutomaticNote,
-            key: ValueKey(_k('automatic-note')),
+            key: ValueKey(keyOf('automatic-note')),
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 2),
           Tooltip(
             message: why ?? words.scoreConfirmTooltip(row.pilot.name),
             child: TextButton.icon(
-              key: ValueKey(_k('confirm-automatic')),
+              key: ValueKey(keyOf('confirm-automatic')),
               onPressed: skip == null ? widget.actions.onMarkOfficial : null,
               icon: _quickIcon(busy),
               label: Text(busy ? words.scoreConfirming : words.scoreConfirm),
@@ -1440,7 +968,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   :final markIcon?,
                 ))
                   Row(
-                    key: ValueKey(_k('refly-mark')),
+                    key: ValueKey(keyOf('refly-mark')),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(
@@ -1456,7 +984,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   ),
                 if (widget.movedFrom case final from?)
                   Row(
-                    key: ValueKey(_k('moved-from')),
+                    key: ValueKey(keyOf('moved-from')),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(
@@ -1489,7 +1017,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     return Padding(
       padding: EdgeInsets.only(top: _cellTop == 0 ? 0 : 4),
       child: Container(
-        key: ValueKey(_k('claimed')),
+        key: ValueKey(keyOf('claimed')),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: scheme.surfaceContainerHigh,
@@ -1627,9 +1155,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     final words = AppLocalizations.of(context);
     final lane = _laneCell(context);
     final pilot = _pilotCell(context);
-    final time = _timeCell(context, fieldLabels, editable);
-    final height = _heightCell(context, fieldLabels, editable);
-    final land = _landingCell(context, fieldLabels, editable);
+    final inputs = _fields.cells(
+      context,
+      widget.medium,
+      labels: fieldLabels,
+      editable: editable,
+    );
+    final leading = inputs.take(inputs.length - 1);
     final raw = _numberCell(
       context,
       words.scoreRawLabel,
@@ -1674,14 +1206,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           ],
           Expanded(child: pilot),
           gap,
-          SizedBox(width: ScoreGridColumns.time, child: time),
-          gap,
-          if (widget.showHeight) ...[
-            SizedBox(width: ScoreGridColumns.height, child: height),
+          for (final input in inputs) ...[
+            SizedBox(width: input.width, child: input.child),
             gap,
           ],
-          SizedBox(width: ScoreGridColumns.land, child: land),
-          gap,
           SizedBox(width: ScoreGridColumns.raw, child: raw),
           gap,
           SizedBox(width: ScoreGridColumns.group, child: grp),
@@ -1695,11 +1223,12 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           SizedBox(width: ScoreGridColumns.menu, child: menu),
         ],
       ),
-      // Two lines per pilot (the design's medium sheet): the pilot, time,
-      // height and landing on the first; the score, penalty, indicator and
-      // status cells on the second. The right block has the same width on
-      // both lines, so the second line's three score cells share the pilot's
-      // width equally.
+      // Two lines per pilot (the design's medium sheet): the pilot and the
+      // input cells on the first; the score, penalty, indicator and status
+      // cells on the second. The right block has the same width on both lines:
+      // the indicators are under all input cells but the last, the status is
+      // under the last one and the menu. So the second line's three score
+      // cells share the pilot's width equally.
       ScoreGridMode.medium => Column(
         children: [
           Row(
@@ -1711,14 +1240,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               ],
               Expanded(child: pilot),
               gap,
-              SizedBox(width: widget.medium.time, child: time),
-              gap,
-              if (widget.showHeight) ...[
-                SizedBox(width: widget.medium.height, child: height),
+              for (final input in inputs) ...[
+                SizedBox(width: input.width, child: input.child),
                 gap,
               ],
-              SizedBox(width: widget.medium.land, child: land),
-              gap,
               SizedBox(width: MediumColumns.menu, child: menu),
             ],
           ),
@@ -1744,17 +1269,15 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               ),
               gap,
               SizedBox(
-                width: widget.showHeight
-                    ? widget.medium.time +
-                          ScoreGridColumns.gap +
-                          widget.medium.height
-                    : widget.medium.time,
+                width:
+                    leading.fold(0.0, (sum, input) => sum + input.width) +
+                    ScoreGridColumns.gap * (leading.length - 1),
                 child: ind,
               ),
               gap,
               SizedBox(
                 width:
-                    widget.medium.land +
+                    inputs.last.width +
                     ScoreGridColumns.gap +
                     MediumColumns.menu,
                 child: stat,
@@ -1782,11 +1305,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: time),
-              if (widget.showHeight) ...[gap, Expanded(child: height)],
+              for (final (i, input) in leading.indexed) ...[
+                if (i > 0) gap,
+                Expanded(child: input.child),
+              ],
             ],
           ),
-          land,
+          inputs.last.child,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1867,25 +1392,23 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                       )
                     : grid,
                 if (active && view != null)
-                  ReFlightBand(view: view, rowKey: _k),
+                  ReFlightBand(view: view, rowKey: keyOf),
                 if (active)
                   ScoreEntryPanel(
                     row: widget.row,
                     draft: d,
                     save: widget.save,
                     block: widget.block,
-                    landings: widget.landings,
-                    landingTableName: widget.landingTableName,
+                    fields: _fields,
                     theirs: widget.theirs,
                     findings: widget.findings,
                     actions: widget.actions,
                     penaltyController: _penalty,
-                    penaltyNode: _penaltyNode,
-                    landingFocused: _landingFocused,
+                    penaltyNode: penaltyNode,
                     cumulativePenaltyController: _cumulative,
                     cumulativePenaltyNode: _cumulativeNode,
                     readOnly: _readOnly,
-                    keyOf: _k,
+                    keyOf: keyOf,
                     focusOrder: widget.focusOrder,
                   ),
               ],
