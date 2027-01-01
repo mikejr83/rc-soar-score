@@ -1350,6 +1350,12 @@ abstract class AppLocalizations {
   /// **'Discard and leave'**
   String get configDiscardAndLeave;
 
+  /// Line under the Draw options title on the configuration page of an F3K contest.
+  ///
+  /// In en, this message translates to:
+  /// **'How the Matrix page puts pilots into groups, and the task of each round.'**
+  String get configDrawPurposeTasks;
+
   /// Fix action to turn off team protection.
   ///
   /// In en, this message translates to:
@@ -1786,6 +1792,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary only'**
   String get configSummaryOnly;
+
+  /// Link from the read-only list of round tasks to the Matrix page.
+  ///
+  /// In en, this message translates to:
+  /// **'Change on the Matrix page'**
+  String get configTasksChange;
+
+  /// Help under the heading of the read-only list of round tasks on the configuration page.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round is flown for one task. Tasks are chosen on the Matrix page.'**
+  String get configTasksHelp;
+
+  /// Shown when an F3K contest has no round tasks at all, on the configuration page and as a setup checklist row.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks chosen yet'**
+  String get configTasksNone;
+
+  /// Heading of the read-only list of round tasks on the configuration page (F3K).
+  ///
+  /// In en, this message translates to:
+  /// **'Round tasks'**
+  String get configTasksTitle;
 
   /// Body when another device saved a revision.
   ///
@@ -7143,6 +7173,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From the saved tasks: {count, plural, =1{1 round} other{{count} rounds}}'**
   String matrixTasksRoundsFromTasks(int count);
+
+  /// Error in the Add rounds form of an F3K contest.
+  ///
+  /// In en, this message translates to:
+  /// **'This contest already has {max} rounds, the most it can have.'**
+  String matrixTasksRoundsFull(int max);
 
   /// Button that saves the task of each round without drawing the matrix.
   ///
@@ -18574,6 +18610,12 @@ abstract class AppLocalizations {
   /// **'Complete contest'**
   String get workspaceCompleteButton;
 
+  /// Warning in the Complete contest dialog when fewer than five F3K rounds have a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No round has been flown} =1{Only 1 round has been flown} other{Only {count} rounds have been flown}}'**
+  String workspaceCompleteFewRounds(int count);
+
   /// Lifecycle line in the complete-contest dialog.
   ///
   /// In en, this message translates to:
@@ -18909,6 +18951,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
+
+  /// Title and button of the workspace's next step when an F3K round has no task.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tasks'**
+  String get workspaceTasksChoose;
+
+  /// Text of the Choose tasks next step while administration is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration is locked, so tasks can’t change until you unlock it.'**
+  String get workspaceTasksLocked;
+
+  /// Text of the Choose tasks next step and checklist row before the draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Every round needs a task before the matrix can be drawn. Choose them on the Matrix page.'**
+  String get workspaceTasksNeeded;
+
+  /// Sentence in the Draw the matrix next step of an F3K contest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round, with a task.} other{{count} rounds, all with a task.}}'**
+  String workspaceTasksReady(int count);
+
+  /// Detail of the setup checklist row when every round has a task.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String workspaceTasksRounds(int count);
+
+  /// Note beside Unlock administration when the next step is choosing tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Then choose tasks.'**
+  String get workspaceTasksThen;
 }
 
 class _AppLocalizationsDelegate

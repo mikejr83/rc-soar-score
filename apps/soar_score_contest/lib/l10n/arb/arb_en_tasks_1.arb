@@ -1254,5 +1254,155 @@
       "de": "Eine Runde ohne Aufgabe kann keine Wertungen annehmen. Die Wahl einer Aufgabe lässt die Gruppen unverändert.",
       "fr": "Une manche sans tâche ne peut pas recevoir de scores. Choisir une tâche laisse les groupes tels quels."
     }
+  },
+  "configTasksTitle": "Round tasks",
+  "@configTasksTitle": {
+    "description": "Heading of the read-only list of round tasks on the configuration page (F3K).",
+    "x-translations": {
+      "de": "Aufgaben der Runden",
+      "es": "Tareas de las rondas",
+      "fr": "Tâches des manches",
+      "it": "Compiti dei round"
+    }
+  },
+  "configTasksHelp": "Each round is flown for one task. Tasks are chosen on the Matrix page.",
+  "@configTasksHelp": {
+    "description": "Help under the heading of the read-only list of round tasks on the configuration page.",
+    "x-translations": {
+      "de": "Jede Runde wird nach einer Aufgabe geflogen. Die Aufgaben werden auf der Matrix-Seite gewählt.",
+      "es": "Cada ronda se vuela con una tarea. Las tareas se eligen en la página Matriz.",
+      "fr": "Chaque manche se vole selon une tâche. Les tâches se choisissent sur la page Matrice.",
+      "it": "Ogni round si vola con un compito. I compiti si scelgono nella pagina Matrice."
+    }
+  },
+  "configTasksNone": "No tasks chosen yet",
+  "@configTasksNone": {
+    "description": "Shown when an F3K contest has no round tasks at all, on the configuration page and as a setup checklist row.",
+    "x-translations": {
+      "de": "Noch keine Aufgaben gewählt",
+      "es": "Aún no hay tareas elegidas",
+      "fr": "Aucune tâche choisie pour l’instant",
+      "it": "Nessun compito ancora scelto"
+    }
+  },
+  "configTasksChange": "Change on the Matrix page",
+  "@configTasksChange": {
+    "description": "Link from the read-only list of round tasks to the Matrix page.",
+    "x-translations": {
+      "de": "Auf der Matrix-Seite ändern",
+      "es": "Cambiar en la página Matriz",
+      "fr": "Modifier sur la page Matrice",
+      "it": "Modifica nella pagina Matrice"
+    }
+  },
+  "configDrawPurposeTasks": "How the Matrix page puts pilots into groups, and the task of each round.",
+  "@configDrawPurposeTasks": {
+    "description": "Line under the Draw options title on the configuration page of an F3K contest.",
+    "x-translations": {
+      "de": "Wie die Matrix-Seite die Piloten in Gruppen einteilt, und die Aufgabe jeder Runde.",
+      "es": "Cómo la página Matriz reparte a los pilotos en grupos, y la tarea de cada ronda.",
+      "fr": "Comment la page Matrice répartit les pilotes en groupes, et la tâche de chaque manche.",
+      "it": "Come la pagina Matrice divide i piloti in gruppi, e il compito di ogni round."
+    }
+  },
+  "workspaceTasksChoose": "Choose tasks",
+  "@workspaceTasksChoose": {
+    "description": "Title and button of the workspace's next step when an F3K round has no task.",
+    "x-translations": {
+      "de": "Aufgaben wählen",
+      "es": "Elegir tareas",
+      "fr": "Choisir les tâches",
+      "it": "Scegli i compiti"
+    }
+  },
+  "workspaceTasksNeeded": "Every round needs a task before the matrix can be drawn. Choose them on the Matrix page.",
+  "@workspaceTasksNeeded": {
+    "description": "Text of the Choose tasks next step and checklist row before the draw.",
+    "x-translations": {
+      "de": "Jede Runde braucht eine Aufgabe, bevor die Matrix ausgelost werden kann. Wählen Sie die Aufgaben auf der Matrix-Seite.",
+      "es": "Cada ronda necesita una tarea antes de poder sortear la matriz. Elígelas en la página Matriz.",
+      "fr": "Chaque manche a besoin d’une tâche avant le tirage de la matrice. Choisissez-les sur la page Matrice.",
+      "it": "Ogni round ha bisogno di un compito prima di poter sorteggiare la matrice. Sceglili nella pagina Matrice."
+    }
+  },
+  "workspaceTasksLocked": "Administration is locked, so tasks can’t change until you unlock it.",
+  "@workspaceTasksLocked": {
+    "description": "Text of the Choose tasks next step while administration is locked.",
+    "x-translations": {
+      "de": "Die Verwaltung ist gesperrt. Die Aufgaben können erst geändert werden, wenn Sie sie entsperren.",
+      "es": "La administración está bloqueada, así que las tareas no pueden cambiar hasta que la desbloquees.",
+      "fr": "L’administration est verrouillée : les tâches ne peuvent pas changer tant que vous ne la déverrouillez pas.",
+      "it": "L’amministrazione è bloccata, quindi i compiti non possono cambiare finché non la sblocchi."
+    }
+  },
+  "workspaceTasksThen": "Then choose tasks.",
+  "@workspaceTasksThen": {
+    "description": "Note beside Unlock administration when the next step is choosing tasks.",
+    "x-translations": {
+      "de": "Wählen Sie dann die Aufgaben.",
+      "es": "Después, elige las tareas.",
+      "fr": "Choisissez ensuite les tâches.",
+      "it": "Poi scegli i compiti."
+    }
+  },
+  "workspaceTasksReady": "{count, plural, =1{1 round, with a task.} other{{count} rounds, all with a task.}}",
+  "@workspaceTasksReady": {
+    "description": "Sentence in the Draw the matrix next step of an F3K contest.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{1 Runde, mit Aufgabe.} other{{count} Runden, alle mit Aufgabe.}}",
+      "es": "{count, plural, =1{1 ronda, con tarea.} other{{count} rondas, todas con tarea.}}",
+      "fr": "{count, plural, =1{1 manche, avec une tâche.} other{{count} manches, toutes avec une tâche.}}",
+      "it": "{count, plural, =1{1 round, con un compito.} other{{count} round, tutti con un compito.}}"
+    }
+  },
+  "workspaceTasksRounds": "{count, plural, =1{1 round} other{{count} rounds}}",
+  "@workspaceTasksRounds": {
+    "description": "Detail of the setup checklist row when every round has a task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{1 Runde} other{{count} Runden}}",
+      "es": "{count, plural, =1{1 ronda} other{{count} rondas}}",
+      "fr": "{count, plural, =1{1 manche} other{{count} manches}}",
+      "it": "{count, plural, =1{1 round} other{{count} round}}"
+    }
+  },
+  "workspaceCompleteFewRounds": "{count, plural, =0{No round has been flown} =1{Only 1 round has been flown} other{Only {count} rounds have been flown}}",
+  "@workspaceCompleteFewRounds": {
+    "description": "Warning in the Complete contest dialog when fewer than five F3K rounds have a score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =0{Es wurde keine Runde geflogen} =1{Es wurde nur 1 Runde geflogen} other{Es wurden nur {count} Runden geflogen}}",
+      "es": "{count, plural, =0{No se ha volado ninguna ronda} =1{Solo se ha volado 1 ronda} other{Solo se han volado {count} rondas}}",
+      "fr": "{count, plural, =0{Aucune manche n’a été volée} =1{Seulement 1 manche a été volée} other{Seulement {count} manches ont été volées}}",
+      "it": "{count, plural, =0{Nessun round è stato volato} =1{È stato volato solo 1 round} other{Sono stati volati solo {count} round}}"
+    }
+  },
+  "matrixTasksRoundsFull": "This contest already has {max} rounds, the most it can have.",
+  "@matrixTasksRoundsFull": {
+    "description": "Error in the Add rounds form of an F3K contest.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Dieser Wettbewerb hat bereits {max} Runden, mehr sind nicht möglich.",
+      "es": "Este concurso ya tiene {max} rondas, el máximo posible.",
+      "fr": "Ce concours a déjà {max} manches, le maximum possible.",
+      "it": "Questa gara ha già {max} round, il massimo possibile."
+    }
   }
 }

@@ -17297,5 +17297,77 @@
         "type": "String"
       }
     }
+  },
+  "configTasksTitle": "Tareas de las rondas",
+  "@configTasksTitle": {
+    "description": "Heading of the read-only list of round tasks on the configuration page (F3K)."
+  },
+  "configTasksHelp": "Cada ronda se vuela con una tarea. Las tareas se eligen en la página Matriz.",
+  "@configTasksHelp": {
+    "description": "Help under the heading of the read-only list of round tasks on the configuration page."
+  },
+  "configTasksNone": "Aún no hay tareas elegidas",
+  "@configTasksNone": {
+    "description": "Shown when an F3K contest has no round tasks at all, on the configuration page and as a setup checklist row."
+  },
+  "configTasksChange": "Cambiar en la página Matriz",
+  "@configTasksChange": {
+    "description": "Link from the read-only list of round tasks to the Matrix page."
+  },
+  "configDrawPurposeTasks": "Cómo la página Matriz reparte a los pilotos en grupos, y la tarea de cada ronda.",
+  "@configDrawPurposeTasks": {
+    "description": "Line under the Draw options title on the configuration page of an F3K contest."
+  },
+  "workspaceTasksChoose": "Elegir tareas",
+  "@workspaceTasksChoose": {
+    "description": "Title and button of the workspace's next step when an F3K round has no task."
+  },
+  "workspaceTasksNeeded": "Cada ronda necesita una tarea antes de poder sortear la matriz. Elígelas en la página Matriz.",
+  "@workspaceTasksNeeded": {
+    "description": "Text of the Choose tasks next step and checklist row before the draw."
+  },
+  "workspaceTasksLocked": "La administración está bloqueada, así que las tareas no pueden cambiar hasta que la desbloquees.",
+  "@workspaceTasksLocked": {
+    "description": "Text of the Choose tasks next step while administration is locked."
+  },
+  "workspaceTasksThen": "Después, elige las tareas.",
+  "@workspaceTasksThen": {
+    "description": "Note beside Unlock administration when the next step is choosing tasks."
+  },
+  "workspaceTasksReady": "{count, plural, =1{1 ronda, con tarea.} other{{count} rondas, todas con tarea.}}",
+  "@workspaceTasksReady": {
+    "description": "Sentence in the Draw the matrix next step of an F3K contest.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceTasksRounds": "{count, plural, =1{1 ronda} other{{count} rondas}}",
+  "@workspaceTasksRounds": {
+    "description": "Detail of the setup checklist row when every round has a task.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workspaceCompleteFewRounds": "{count, plural, =0{No se ha volado ninguna ronda} =1{Solo se ha volado 1 ronda} other{Solo se han volado {count} rondas}}",
+  "@workspaceCompleteFewRounds": {
+    "description": "Warning in the Complete contest dialog when fewer than five F3K rounds have a score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixTasksRoundsFull": "Este concurso ya tiene {max} rondas, el máximo posible.",
+  "@matrixTasksRoundsFull": {
+    "description": "Error in the Add rounds form of an F3K contest.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -947,6 +947,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configDiscardAndLeave => 'Discard and leave';
 
   @override
+  String get configDrawPurposeTasks =>
+      'How the Matrix page puts pilots into groups, and the task of each round.';
+
+  @override
   String get configFixTurnOffTeamProtection => 'Turn off team protection';
 
   @override
@@ -1230,6 +1234,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configSummaryOnly => 'Summary only';
+
+  @override
+  String get configTasksChange => 'Change on the Matrix page';
+
+  @override
+  String get configTasksHelp =>
+      'Each round is flown for one task. Tasks are chosen on the Matrix page.';
+
+  @override
+  String get configTasksNone => 'No tasks chosen yet';
+
+  @override
+  String get configTasksTitle => 'Round tasks';
 
   @override
   String configUpdatedRevision(int revision) {
@@ -5011,6 +5028,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 round',
     );
     return 'From the saved tasks: $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'This contest already has $max rounds, the most it can have.';
   }
 
   @override
@@ -12512,6 +12534,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceCompleteButton => 'Complete contest';
 
   @override
+  String workspaceCompleteFewRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Only $count rounds have been flown',
+      one: 'Only 1 round has been flown',
+      zero: 'No round has been flown',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workspaceCompleteLifecycle => 'Lifecycle: Running → Completed';
 
   @override
@@ -12698,4 +12732,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion dismissed. It returns if another 48 hours pass without scores.';
+
+  @override
+  String get workspaceTasksChoose => 'Choose tasks';
+
+  @override
+  String get workspaceTasksLocked =>
+      'Administration is locked, so tasks can’t change until you unlock it.';
+
+  @override
+  String get workspaceTasksNeeded =>
+      'Every round needs a task before the matrix can be drawn. Choose them on the Matrix page.';
+
+  @override
+  String workspaceTasksReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds, all with a task.',
+      one: '1 round, with a task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workspaceTasksRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceTasksThen => 'Then choose tasks.';
 }

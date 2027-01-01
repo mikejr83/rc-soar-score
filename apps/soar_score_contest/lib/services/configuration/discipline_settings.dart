@@ -6,6 +6,12 @@ import 'setting_def.dart';
 import 'setting_keys.dart';
 import 'setting_kind.dart';
 
+/// Whether a discipline is scored with a landing table.
+extension LandingTableUse on DisciplineProfileWithRules {
+  bool get usesLandingTable =>
+      configFields.any((f) => f.fieldType == ConfigFieldType.landing);
+}
+
 /// The settings a discipline profile defines, as page settings.
 abstract final class DisciplineSettings {
   /// The profile's configuration fields in display order. The landing table

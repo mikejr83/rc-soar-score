@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -115,6 +116,17 @@ class DrawFormController extends ChangeNotifier {
 
   bool get roundsEdited => isEdited(rounds.text, configuredRounds);
   bool get groupsEdited => isEdited(groups.text, configuredGroups);
+
+  /// Whether the form still holds only what it was filled in with, given that
+  /// [saved] are the stored tasks. Clearing a filled-in field is a change.
+  bool untouched(Map<int, F3kTask> saved) =>
+      rounds.text.trim() == '${configuredRounds ?? ''}' &&
+      groups.text.trim() == '${configuredGroups ?? ''}' &&
+      seed.text.trim().isEmpty &&
+      attempts.text.trim() == '$defaultAttempts' &&
+      seedCount.text.trim() == '$defaultSeedCount' &&
+      reason.text.trim().isEmpty &&
+      mapEquals(_tasks, saved);
 
   /// The optional advanced number in [controller], or `null` when blank or
   /// not a whole number (the server then uses its default).

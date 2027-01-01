@@ -2,7 +2,7 @@
 
 This document describes the FAI class F3K: hand-launched gliders flying a different task in each round. It is the official profile when F3K is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: scoring, the New Contest wizard and the tasks on the Matrix page are implemented; the other screens are not yet.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
+**Status: scoring, the New Contest wizard, and the tasks on the Matrix, Workspace and Configuration pages are implemented. Score entry, printed cards and the public site are not yet.** Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3K. F3K is an official class; the next rule changes can apply from January 2028. See the [research findings](../../research/f3k/findings.md) for the gaps and open questions, and [ADR 0009](../../../docs/adr/0009-f3k-tasks-and-attempts.md) for the design. Paragraph numbers below refer to that volume.
 
 ## Terms
 
@@ -271,7 +271,7 @@ The rules set an order of preference, which matches the platform's three methods
 2. A new group of at least 4 re-flyers, filled by random draw (Random Draw).
 3. The original group again at the end of the round (Re-Fly Entire Group). In a fly-off, only this one.
 
-The recommended size of a drawn re-flight group is 4. The re-flight stands for the pilot who was granted it, and the better result stands for the others. This is the platform's rule already. A re-flight uses the task of its round.
+The recommended size of a drawn re-flight group is 4. It is also the size the draw starts with, unless the round's groups are smaller. A smaller group needs the director's confirmation. The re-flight stands for the pilot who was granted it, and the better result stands for the others. This is the platform's rule already. A re-flight uses the task of its round.
 
 An extra launch within the working time is not a re-flight.
 

@@ -25,6 +25,8 @@ class SettingCatalog {
     AppLocalizations? l10n,
   }) {
     final text = l10n ?? AppLocalizationsEn();
+    final hasTasks =
+        profile != null && taskDefinitionsFor(profile.profile.type).isNotEmpty;
     final defaults = {
       ..._platformDefaults,
       ...?profile?.profile.defaultOptions,
@@ -227,54 +229,57 @@ class SettingCatalog {
             'draw; this only shows or hides them.',
         type: SettingType.toggle,
       ),
-      SettingDef(
-        key: SettingKeys.drawMode,
-        section: SectionId.draw,
-        kind: SettingKind.structural,
-        label: 'Draw mode',
-        help: 'How pilots are put into groups each round.',
-        type: SettingType.radio,
-        options: [
-          option(
-            SettingKeys.standard,
-            'Man on Man',
-            'Maximises the variety of opponents across rounds.',
-            SettingKeys.drawMode,
-          ),
-          option(
-            SettingKeys.seeded,
-            'Seeded Man on Man',
-            'After the preliminary rounds, each new round groups pilots with '
-                'similar scores.',
-            SettingKeys.drawMode,
-          ),
-        ],
-      ),
-      const SettingDef(
-        key: SettingKeys.preliminaryRounds,
-        section: SectionId.draw,
-        kind: SettingKind.structural,
-        label: 'Preliminary rounds',
-        help: 'Man on Man rounds flown before seeding starts.',
-        type: SettingType.integer,
-        unit: 'rounds',
-        min: 1,
-        max: 20,
-      ),
-      const SettingDef(
-        key: SettingKeys.intendedTotalRounds,
-        section: SectionId.draw,
-        kind: SettingKind.present,
-        label: 'Intended total rounds',
-        help:
-            'Display only. Shown as “Round 4 of 8” on score cards and the '
-            'public site. It doesn’t affect the draw.',
-        type: SettingType.integer,
-        unit: 'rounds',
-        min: 1,
-        max: 99,
-        placeholder: 'Not set',
-      ),
+      // A contest with round tasks is always Man on Man, without lanes.
+      if (!hasTasks) ...[
+        SettingDef(
+          key: SettingKeys.drawMode,
+          section: SectionId.draw,
+          kind: SettingKind.structural,
+          label: 'Draw mode',
+          help: 'How pilots are put into groups each round.',
+          type: SettingType.radio,
+          options: [
+            option(
+              SettingKeys.standard,
+              'Man on Man',
+              'Maximises the variety of opponents across rounds.',
+              SettingKeys.drawMode,
+            ),
+            option(
+              SettingKeys.seeded,
+              'Seeded Man on Man',
+              'After the preliminary rounds, each new round groups pilots with '
+                  'similar scores.',
+              SettingKeys.drawMode,
+            ),
+          ],
+        ),
+        const SettingDef(
+          key: SettingKeys.preliminaryRounds,
+          section: SectionId.draw,
+          kind: SettingKind.structural,
+          label: 'Preliminary rounds',
+          help: 'Man on Man rounds flown before seeding starts.',
+          type: SettingType.integer,
+          unit: 'rounds',
+          min: 1,
+          max: 20,
+        ),
+        const SettingDef(
+          key: SettingKeys.intendedTotalRounds,
+          section: SectionId.draw,
+          kind: SettingKind.present,
+          label: 'Intended total rounds',
+          help:
+              'Display only. Shown as “Round 4 of 8” on score cards and the '
+              'public site. It doesn’t affect the draw.',
+          type: SettingType.integer,
+          unit: 'rounds',
+          min: 1,
+          max: 99,
+          placeholder: 'Not set',
+        ),
+      ],
       const SettingDef(
         key: SettingKeys.teamProtection,
         section: SectionId.draw,
@@ -294,18 +299,20 @@ class SettingCatalog {
             'fairness decreases because fewer draws are possible.',
         type: SettingType.toggle,
       ),
-      const SettingDef(
-        key: SettingKeys.laneMode,
-        section: SectionId.draw,
-        kind: SettingKind.structural,
-        label: 'Lanes',
-        help: 'Random gives each pilot a random lane (peg) within their group.',
-        type: SettingType.segmented,
-        options: [
-          SettingOption('None', 'None'),
-          SettingOption('Random', 'Random'),
-        ],
-      ),
+      if (!hasTasks)
+        const SettingDef(
+          key: SettingKeys.laneMode,
+          section: SectionId.draw,
+          kind: SettingKind.structural,
+          label: 'Lanes',
+          help:
+              'Random gives each pilot a random lane (peg) within their group.',
+          type: SettingType.segmented,
+          options: [
+            SettingOption('None', 'None'),
+            SettingOption('Random', 'Random'),
+          ],
+        ),
       SettingDef(
         key: SettingKeys.scoresBecomeOfficial,
         section: SectionId.publicUpdates,

@@ -144,7 +144,8 @@ extension ReFlightRandomDraw on ReFlightService {
   /// from the pool of the pilots of the round. Returns the draw.
   ///
   /// The group size [requestedGroupSize] defaults to the median group size of
-  /// the round (at least the number of claimants). More than the achievable
+  /// the round, or for F3K to 4 or the achievable maximum when that is smaller
+  /// (at least the number of claimants). More than the achievable
   /// maximum, the largest group the contest allows, needs
   /// [sizeExceptionConfirmed]. [seed] makes the draw reproducible; a fresh
   /// one is made when it is null. [deviationAcknowledged] records that the
@@ -207,9 +208,14 @@ extension ReFlightRandomDraw on ReFlightService {
     await _requireClaimants(context, round, sources);
     await _requireNoPendingDraw(context, awardedParticipationIds);
 
-    final recommended = _recommendedSize(round, live);
+    final fixed = context.fixedReFlightSize;
+    final recommended = _recommendedSize(round, live, fixed: fixed);
     final maximum = _rules.groupCapacity(round, rows);
-    final size = requestedGroupSize ?? max(recommended, sources.length);
+    // Only a size from the rules is lowered to what the round allows. The
+    // median of an uneven round can be above it too, but the director confirms
+    // that one.
+    final usual = fixed == null ? recommended : min(fixed, maximum);
+    final size = requestedGroupSize ?? max(usual, sources.length);
     _requireSize(size, claimants: sources.length);
     if (size > maximum && !sizeExceptionConfirmed) {
       throw ContestStateError(
@@ -836,10 +842,15 @@ extension ReFlightRandomDraw on ReFlightService {
     }
   }
 
-  /// The median size of the groups the draw made in [round];
-  /// the upper one of the two middle sizes for an even count. The discipline's
-  /// size, until the discipline profile carries it.
-  int _recommendedSize(Round round, List<MatrixAssignment> live) {
+  /// The size the discipline's rules recommend ([fixed]), else the median size
+  /// of the groups the draw made in [round]; the upper one of the two middle
+  /// sizes for an even count.
+  int _recommendedSize(
+    Round round,
+    List<MatrixAssignment> live, {
+    required int? fixed,
+  }) {
+    if (fixed != null) return fixed;
     final sizes = <int, int>{};
     for (final a in live) {
       if (a.assignmentType == AssignmentType.original &&
@@ -854,7 +865,11 @@ extension ReFlightRandomDraw on ReFlightService {
 
   Future<int> _recommendedFor(_Context context, Round round) async {
     final rows = await _rules.assignmentsOfRound(round);
-    return _recommendedSize(round, context.counting(rows));
+    return _recommendedSize(
+      round,
+      context.counting(rows),
+      fixed: context.fixedReFlightSize,
+    );
   }
 
   Future<ReFlightDrawState> _drawState(ReFlight reFlight) async {
@@ -869,7 +884,14 @@ extension ReFlightRandomDraw on ReFlightService {
     var recommended = ReFlightService.minimumGroupSize;
     if (round != null) {
       final rows = await _rules.assignmentsOfRound(round);
-      recommended = _recommendedSize(round, _rules.live(rows));
+      final configuration = await repository
+          .contestConfigurationRevisionRepository
+          .latestForContest(round.contestId);
+      recommended = _recommendedSize(
+        round,
+        _rules.live(rows),
+        fixed: await _fixedSize(configuration?.disciplineProfileId),
+      );
     }
     return _stateOf(reFlight, participants, recommended);
   }

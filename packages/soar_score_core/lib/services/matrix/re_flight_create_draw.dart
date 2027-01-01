@@ -276,7 +276,11 @@ extension ReFlightWholeDraw on ReFlightService {
     final pilots = await _drawPilots(context, round, context.counting(rows));
     return ReFlightDrawContext(
       roundId: round.id,
-      recommendedSize: _recommendedSize(round, context.counting(rows)),
+      recommendedSize: _recommendedSize(
+        round,
+        context.counting(rows),
+        fixed: context.fixedReFlightSize,
+      ),
       maximumSize: _rules.groupCapacity(round, rows),
       pilots: [
         for (final entry in pilots.values)
@@ -384,7 +388,11 @@ extension ReFlightWholeDraw on ReFlightService {
             '${ReFlightService.minimumGroupSize} pilots',
       );
     }
-    final recommended = _recommendedSize(round, live);
+    final recommended = _recommendedSize(
+      round,
+      live,
+      fixed: context.fixedReFlightSize,
+    );
     _requireSize(requestedGroupSize, claimants: flying.length);
     if (requestedGroupSize > maximum) {
       throw ArgumentError.value(

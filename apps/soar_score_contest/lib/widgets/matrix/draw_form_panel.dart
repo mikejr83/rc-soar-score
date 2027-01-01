@@ -9,7 +9,6 @@ import '../../services/matrix/draw_form_tasks.dart';
 import '../../services/matrix/matrix_tasks.dart';
 import '../../services/new_contest/draw_settings.dart';
 import '../../services/new_contest/small_group_text.dart';
-import '../../services/tasks/round_task_rules.dart';
 import '../../services/tasks/round_task_text.dart';
 import '../new_contest/setting_row.dart';
 import '../tasks/task_list_editor.dart';
@@ -119,26 +118,28 @@ class DrawFormPanel extends StatelessWidget {
     final protection = options?.teamProtection ?? false;
     final minimum = protection ? data.largestTeam : 0;
     final usesTasks = data.usesTasks;
+    final plan = this.plan;
+    final firstRound = plan == null ? 1 : plan.firstRound(intent!);
     final check = DrawFormCheck.evaluate(
       roundsText: controller.rounds.text,
       groupsText: controller.groups.text,
       pilots: data.scoringPilots,
       minimumGroups: minimum,
       submitted: controller.submitted,
-      maxRounds: usesTasks ? f3kMaximumRounds : null,
+      maxRounds: data.roundsLeftFrom(firstRound),
     );
     final l10n = AppLocalizations.of(context);
-    final plan = this.plan;
     final adding = intent == MatrixIntent.addRounds;
     final rounding = plan != null;
-    final firstRound = plan == null ? 1 : plan.firstRound(intent!);
     final count = check.rounds ?? 0;
     final preliminary = seeded ? options?.preliminaryRounds : null;
     // Seeded rounds come from the standings, so they are drawn one at a time.
     final roundsError =
         check.roundsError ??
         (check.tooManyRounds
-            ? l10n.wizardValidationRoundsMax(f3kMaximumRounds)
+            ? check.maxRounds == 0
+                  ? l10n.matrixTasksRoundsFull(f3kMaximumRounds)
+                  : l10n.wizardValidationRoundsMax(check.maxRounds!)
             : null) ??
         (rounding &&
                 preliminary != null &&

@@ -13,9 +13,6 @@ const String f3kFlyOffLetter = 'M';
 /// The fewest rounds in a valid preliminary contest (F3K.10).
 const int f3kMinimumRounds = 5;
 
-/// The most rounds the app plans tasks for.
-const int f3kMaximumRounds = 50;
-
 /// The fewest different tasks in a valid preliminary contest (F3K.10).
 const int f3kMinimumDifferentTasks = 5;
 

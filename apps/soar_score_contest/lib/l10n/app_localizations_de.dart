@@ -953,6 +953,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get configDiscardAndLeave => 'Verwerfen und verlassen';
 
   @override
+  String get configDrawPurposeTasks =>
+      'Wie die Matrix-Seite die Piloten in Gruppen einteilt, und die Aufgabe jeder Runde.';
+
+  @override
   String get configFixTurnOffTeamProtection => 'Team-Schutz deaktivieren';
 
   @override
@@ -1240,6 +1244,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configSummaryOnly => 'Nur Zusammenfassung';
+
+  @override
+  String get configTasksChange => 'Auf der Matrix-Seite ändern';
+
+  @override
+  String get configTasksHelp =>
+      'Jede Runde wird nach einer Aufgabe geflogen. Die Aufgaben werden auf der Matrix-Seite gewählt.';
+
+  @override
+  String get configTasksNone => 'Noch keine Aufgaben gewählt';
+
+  @override
+  String get configTasksTitle => 'Aufgaben der Runden';
 
   @override
   String configUpdatedRevision(int revision) {
@@ -5070,6 +5087,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Runde',
     );
     return 'Aus den gespeicherten Aufgaben: $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'Dieser Wettbewerb hat bereits $max Runden, mehr sind nicht möglich.';
   }
 
   @override
@@ -12673,6 +12695,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceCompleteButton => 'Wettkampf abschließen';
 
   @override
+  String workspaceCompleteFewRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Es wurden nur $count Runden geflogen',
+      one: 'Es wurde nur 1 Runde geflogen',
+      zero: 'Es wurde keine Runde geflogen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workspaceCompleteLifecycle =>
       'Lebenszyklus: Laufend → Abgeschlossen';
 
@@ -12861,4 +12895,40 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.';
+
+  @override
+  String get workspaceTasksChoose => 'Aufgaben wählen';
+
+  @override
+  String get workspaceTasksLocked =>
+      'Die Verwaltung ist gesperrt. Die Aufgaben können erst geändert werden, wenn Sie sie entsperren.';
+
+  @override
+  String get workspaceTasksNeeded =>
+      'Jede Runde braucht eine Aufgabe, bevor die Matrix ausgelost werden kann. Wählen Sie die Aufgaben auf der Matrix-Seite.';
+
+  @override
+  String workspaceTasksReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Runden, alle mit Aufgabe.',
+      one: '1 Runde, mit Aufgabe.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workspaceTasksRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Runden',
+      one: '1 Runde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceTasksThen => 'Wählen Sie dann die Aufgaben.';
 }

@@ -74,6 +74,7 @@ class _NextStepSectionState extends State<NextStepSection> {
     final step = resolveNextStep(
       facts,
       now: widget.clock(),
+      l10n: AppLocalizations.of(context),
       completionSuggestionDismissed: widget.dismissals.isDismissed(
         facts.contest.id.value,
         latestScoreAt: facts.latestScore?.setAt,

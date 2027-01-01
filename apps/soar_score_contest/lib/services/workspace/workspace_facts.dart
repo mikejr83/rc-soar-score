@@ -4,6 +4,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../configuration/configuration_problem.dart';
 import '../configuration/discipline_label.dart';
+import '../configuration/discipline_settings.dart';
 import '../configuration/draw_readiness.dart';
 import '../configuration/house_rules.dart';
 import '../matrix/config_drift.dart';
@@ -15,6 +16,7 @@ import 'latest_score.dart';
 import 'open_review_fact.dart';
 import 'participant_number_range.dart';
 import 'publication_facts.dart';
+import 'round_task_facts.dart';
 import 'transition_facts.dart';
 import 'workspace_fact_source.dart';
 import 'workspace_round_fact.dart';
@@ -35,7 +37,9 @@ class WorkspaceFacts extends Equatable {
     required this.teamCount,
     required this.onlyPilotName,
     required this.disciplineLabel,
+    required this.usesLandingTable,
     required this.landingTableName,
+    required this.roundTasks,
     required this.houseRuleCount,
     required this.participantNumbers,
     required this.matrix,
@@ -186,6 +190,8 @@ class WorkspaceFacts extends Equatable {
       disciplineLabel: profile == null
           ? null
           : DisciplineLabel.of(profile.profile),
+      usesLandingTable: profile?.usesLandingTable ?? true,
+      roundTasks: RoundTaskFacts.of(data),
       landingTableName: _landingTableName(
         data.configuration?.landingTableId,
         landingTables,
@@ -275,7 +281,9 @@ class WorkspaceFacts extends Equatable {
           teamCount: teamCount,
           onlyPilotName: onlyPilotName,
           disciplineLabel: disciplineLabel,
+          usesLandingTable: usesLandingTable,
           landingTableName: landingTableName,
+          roundTasks: roundTasks,
           houseRuleCount: houseRuleCount,
           participantNumbers: participantNumbers,
           matrix: matrix,
@@ -473,9 +481,15 @@ class WorkspaceFacts extends Equatable {
   /// configuration or for a profile that is not a system one.
   final String? disciplineLabel;
 
+  /// Whether the discipline is scored with a landing table.
+  final bool usesLandingTable;
+
   /// The saved configuration's landing table; `null` without a configuration
   /// or table, or when the landing tables could not be read.
   final String? landingTableName;
+
+  /// How far the round tasks are chosen; `null` when the discipline has none.
+  final RoundTaskFacts? roundTasks;
 
   /// Discipline options that differ from the profile's official values.
   final int houseRuleCount;
@@ -531,6 +545,12 @@ class WorkspaceFacts extends Equatable {
       unavailable.contains(WorkspaceFactSource.scores) ||
       unavailable.contains(WorkspaceFactSource.publication);
 
+  /// Whether a round still needs a task, or none is chosen yet.
+  bool get needsTasks => roundTasks?.complete == false;
+
+  /// The uncancelled rounds with at least one score.
+  int get flownRounds => rounds.where((round) => round.scored > 0).length;
+
   DrawMode? get drawMode => options?.drawMode;
   int? get intendedTotalRounds => options?.intendedTotalRounds;
 
@@ -549,7 +569,9 @@ class WorkspaceFacts extends Equatable {
     teamCount,
     onlyPilotName,
     disciplineLabel,
+    usesLandingTable,
     landingTableName,
+    roundTasks,
     houseRuleCount,
     participantNumbers,
     matrix,

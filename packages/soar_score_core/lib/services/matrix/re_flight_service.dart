@@ -5,6 +5,7 @@ import '../../enums/admin_lock.dart';
 import '../../enums/assignment_type.dart';
 import '../../enums/audit_action.dart';
 import '../../enums/audit_outcome.dart';
+import '../../enums/discipline_type.dart';
 import '../../enums/excluded_reason.dart';
 import '../../enums/lifecycle_state.dart';
 import '../../enums/lane_mode.dart';
@@ -33,6 +34,7 @@ import '../../repositories/finalized_re_flight.dart';
 import '../../repositories/re_flight_draw_step.dart';
 import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
+import '../../scoring/f3k/f3k_task_catalogue.dart';
 import '../results_service.dart';
 import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
@@ -749,6 +751,7 @@ class ReFlightService {
       rounds: rounds,
       reFlights: reFlights,
       configurationRevisionId: configuration?.id,
+      fixedReFlightSize: await _fixedSize(configuration?.disciplineProfileId),
     );
     final byId = {for (final r in reFlights) r.id: r};
     for (final revisionId in {
@@ -767,6 +770,19 @@ class ReFlightService {
       }
     }
     return context;
+  }
+
+  /// The re-flight group size the rules of the discipline [profileId]
+  /// recommend, or `null` when they leave it to the round's groups.
+  Future<int?> _fixedSize(Id? profileId) async {
+    if (profileId == null) return null;
+    final profile = await repository.disciplineProfileRepository.findHeadById(
+      profileId,
+    );
+    return switch (profile?.type) {
+      DisciplineType.f3k => f3kReFlightGroupSize,
+      _ => null,
+    };
   }
 
   Future<Map<Id, ContestParticipation>> _participations(Id contestId) async => {
@@ -1311,6 +1327,7 @@ class _Context {
     required this.rounds,
     required this.reFlights,
     required this.configurationRevisionId,
+    required this.fixedReFlightSize,
   }) : cancelledIds = {
          for (final r in reFlights)
            if (r.isCancelled) r.id,
@@ -1320,6 +1337,10 @@ class _Context {
   final Map<Id, Round> rounds;
   final List<ReFlight> reFlights;
   final Id? configurationRevisionId;
+
+  /// The re-flight group size the discipline's rules recommend; `null` when
+  /// it is the median group size of the round.
+  final int? fixedReFlightSize;
   final Set<Id> cancelledIds;
 
   /// The live re-flight that re-flies each assignment, by the re-flown

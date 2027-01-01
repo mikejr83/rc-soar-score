@@ -4,6 +4,9 @@ enum NextStepKind {
   viewReports,
   finishConfiguration,
   addPilots,
+
+  /// A round has no task yet (F3K).
+  chooseTasks,
   drawMatrix,
   redrawMatrix,
   startScoring,

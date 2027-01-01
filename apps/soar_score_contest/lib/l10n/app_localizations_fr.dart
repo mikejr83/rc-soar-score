@@ -954,6 +954,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get configDiscardAndLeave => 'Abandonner et quitter';
 
   @override
+  String get configDrawPurposeTasks =>
+      'Comment la page Matrice répartit les pilotes en groupes, et la tâche de chaque manche.';
+
+  @override
   String get configFixTurnOffTeamProtection =>
       'Désactiver la protection d\'équipe';
 
@@ -1241,6 +1245,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get configSummaryOnly => 'Résumé uniquement';
+
+  @override
+  String get configTasksChange => 'Modifier sur la page Matrice';
+
+  @override
+  String get configTasksHelp =>
+      'Chaque manche se vole selon une tâche. Les tâches se choisissent sur la page Matrice.';
+
+  @override
+  String get configTasksNone => 'Aucune tâche choisie pour l’instant';
+
+  @override
+  String get configTasksTitle => 'Tâches des manches';
 
   @override
   String configUpdatedRevision(int revision) {
@@ -5071,6 +5088,11 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 manche',
     );
     return 'À partir des tâches enregistrées : $_temp0';
+  }
+
+  @override
+  String matrixTasksRoundsFull(int max) {
+    return 'Ce concours a déjà $max manches, le maximum possible.';
   }
 
   @override
@@ -12684,6 +12706,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get workspaceCompleteButton => 'Finaliser la compétition';
 
   @override
+  String workspaceCompleteFewRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seulement $count manches ont été volées',
+      one: 'Seulement 1 manche a été volée',
+      zero: 'Aucune manche n’a été volée',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workspaceCompleteLifecycle => 'Cycle de vie : En cours → Finalisé';
 
   @override
@@ -12872,4 +12906,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.';
+
+  @override
+  String get workspaceTasksChoose => 'Choisir les tâches';
+
+  @override
+  String get workspaceTasksLocked =>
+      'L’administration est verrouillée : les tâches ne peuvent pas changer tant que vous ne la déverrouillez pas.';
+
+  @override
+  String get workspaceTasksNeeded =>
+      'Chaque manche a besoin d’une tâche avant le tirage de la matrice. Choisissez-les sur la page Matrice.';
+
+  @override
+  String workspaceTasksReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count manches, toutes avec une tâche.',
+      one: '1 manche, avec une tâche.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workspaceTasksRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count manches',
+      one: '1 manche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceTasksThen => 'Choisissez ensuite les tâches.';
 }

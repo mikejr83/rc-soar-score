@@ -11,12 +11,16 @@ class ConfigSectionCard extends StatelessWidget {
   const ConfigSectionCard({
     super.key,
     required this.id,
+    required this.purpose,
     required this.notices,
     required this.children,
     this.extraChips = const [],
   });
 
   final SectionId id;
+
+  /// The line under the title.
+  final String purpose;
   final List<SectionNotice> notices;
   final List<Widget> children;
 
@@ -72,7 +76,7 @@ class ConfigSectionCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                id.purpose,
+                purpose,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),

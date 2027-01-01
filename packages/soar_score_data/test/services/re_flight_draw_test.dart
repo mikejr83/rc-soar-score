@@ -177,6 +177,106 @@ void _tests(Backend backend) {
     });
     tearDown(() => inst.close());
 
+    group('the recommended size', () {
+      /// Two groups of [size] pilots each, flown for F3K, one pilot of each
+      /// scored.
+      Future<void> drawF3k(int size) async {
+        contestId = await drawnContest(
+          repository,
+          actor,
+          pilots: size * 2,
+          groupsPerRound: 2,
+          mutationPrefix: 'f3k-$size',
+          disciplineProfileId: core.SystemDisciplineProfiles.f3kId,
+          disciplineOptions: const {},
+          coreOptions: const {
+            'round_tasks': [
+              {'round': 1, 'task': 'A10'},
+              {'round': 2, 'task': 'G'},
+            ],
+          },
+        );
+        round = (await MatrixService(repository).current(contestId)).rounds
+            .firstWhere((r) => r.ordinal == 1);
+        for (final group in [1, 2]) {
+          await ScoresService(repository).enterOfficialScore(
+            contestId,
+            (await groupOf(group)).last.id,
+            clientMutationId: 'flown-${mutations++}',
+            baseScoreRevision: 0,
+            components: const {'attempt_1_time': 200.0},
+            actorId: actor,
+            metadata: meta(),
+          );
+        }
+      }
+
+      test('is 4 for F3K, whatever the groups of the round', () async {
+        await drawF3k(7);
+
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 4);
+        expect(context.maximumSize, 7);
+
+        final id = core.Id.create();
+        final proposed = await propose(id: id);
+        expect(proposed.recommendedSize, 4);
+        expect(proposed.reFlight.requestedGroupSize, 4);
+        final stored = await service.drawState(contestId, id);
+        expect(stored.recommendedSize, 4);
+      });
+
+      test('an F3K group below 4 needs a confirmation', () async {
+        await drawF3k(7);
+        final id = core.Id.create();
+        await propose(id: id, size: 3);
+        for (var i = 0; i < 2; i++) {
+          final drawn = (await drawNext(id)).participant;
+          await respond(id, drawn.contestParticipationId, accepted: true);
+        }
+
+        await expectRefused(finalize(id), 'size_exception_required');
+        final reFlight = await finalize(id, confirm: true);
+        expect(reFlight.status, core.ReFlightStatus.readyToFly);
+      });
+
+      test('the F3K draw asks for no more than the round allows', () async {
+        await drawF3k(3);
+
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 4);
+        expect(context.maximumSize, 3);
+        final proposed = await propose();
+        expect(proposed.reFlight.requestedGroupSize, 3);
+      });
+
+      test('stays the median group size for another discipline', () async {
+        await draw(pilots: 14, prefix: 'seven');
+
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 7);
+        final proposed = await propose();
+        expect(proposed.reFlight.requestedGroupSize, 7);
+      });
+
+      test('above the maximum still asks for another discipline', () async {
+        await draw(prefix: 'uneven-round');
+        // Three groups, one of them empty: the usual group of 4 is now more
+        // than the round allows.
+        await inst.db.customUpdate(
+          'UPDATE rounds SET group_count = 3 WHERE ordinal = 1',
+        );
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 4);
+        expect(context.maximumSize, 3);
+
+        await expectRefused(propose(), 'size_exceeds_maximum');
+        final proposed = await propose(confirm: true);
+        expect(proposed.reFlight.requestedGroupSize, 4);
+        expect(proposed.reFlight.sizeExceptionConfirmed, isTrue);
+      });
+    });
+
     group('created in one step', () {
       Future<core.ReFlightDrawPilot> pilotIn(int group, [int index = 0]) async {
         final flown = await groupOf(group);

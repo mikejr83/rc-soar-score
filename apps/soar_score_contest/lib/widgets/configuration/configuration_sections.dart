@@ -15,14 +15,16 @@ import 'field_registry.dart';
 import 'landing_section_body.dart';
 import 'matrix_readiness_panel.dart';
 import 'participants_section_body.dart';
+import 'round_tasks_summary.dart';
 import 'setting_field.dart';
 
-/// The section cards of the page, one per [SectionId], each with its own key
+/// The section cards of the page, one per [sections], each with its own key
 /// so the section list can scroll to it and follow the scroll.
 class ConfigurationSections extends StatelessWidget {
   const ConfigurationSections({
     super.key,
     required this.data,
+    required this.sections,
     required this.draft,
     required this.registry,
     required this.sectionKeys,
@@ -37,6 +39,9 @@ class ConfigurationSections extends StatelessWidget {
   });
 
   final ConfigurationData data;
+
+  /// The sections this contest has, in page order.
+  final List<SectionId> sections;
   final ConfigurationDraft draft;
   final FieldRegistry registry;
   final Map<SectionId, GlobalKey> sectionKeys;
@@ -57,7 +62,7 @@ class ConfigurationSections extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final id in SectionId.values) ...[
+      for (final id in sections) ...[
         KeyedSubtree(key: sectionKeys[id], child: _section(context, id)),
         const SizedBox(height: 20),
       ],
@@ -103,10 +108,12 @@ class ConfigurationSections extends StatelessWidget {
               editable: editable,
               onChanged: onChanged,
             ),
+        if (id == SectionId.draw && data.usesTasks)
+          RoundTasksSummary(data: data, onGoToMatrix: onGoToMatrix),
         if (id == SectionId.draw && inlineReadiness)
           MatrixReadinessPanel(
             inline: true,
-            summary: ReadinessSummary.of(data, draft),
+            summary: ReadinessSummary.of(data, draft, l10n),
             onFix: onFix,
             onGoToMatrix: onGoToMatrix,
           ),
@@ -114,6 +121,9 @@ class ConfigurationSections extends StatelessWidget {
     };
     return ConfigSectionCard(
       id: id,
+      purpose: id == SectionId.draw && data.usesTasks
+          ? l10n.configDrawPurposeTasks
+          : id.purpose,
       notices: SectionNotice.of(id, data.phase, readOnly: readOnly),
       extraChips: [
         // The roster is counted from participation records, which have

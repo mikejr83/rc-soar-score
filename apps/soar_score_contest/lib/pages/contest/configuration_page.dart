@@ -71,6 +71,13 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
   };
   SectionId _current = SectionId.details;
 
+  /// The sections of this contest: a discipline scored without landings has
+  /// no landing table section.
+  List<SectionId> get _sections => [
+    for (final id in SectionId.values)
+      if (id != SectionId.landing || (_data?.usesLandingTable ?? true)) id,
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -378,8 +385,8 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
       return;
     }
     final top = viewport.localToGlobal(Offset.zero).dy;
-    var current = SectionId.values.first;
-    for (final id in SectionId.values) {
+    var current = _sections.first;
+    for (final id in _sections) {
       final box = _sectionKeys[id]?.currentContext?.findRenderObject();
       if (box is RenderBox &&
           box.attached &&
@@ -388,7 +395,7 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
       }
     }
     if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 4) {
-      current = SectionId.values.last;
+      current = _sections.last;
     }
     if (current != _current) {
       setState(() => _current = current);
@@ -482,7 +489,7 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
   ) {
     final completed = data.phase == ConfigPhase.completed;
     return {
-      for (final id in SectionId.values)
+      for (final id in _sections)
         id: SectionStatus.of(
           id,
           draft,
@@ -517,7 +524,7 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
                   child: SingleChildScrollView(
                     child: SectionNav(
                       layout: SectionNavLayout.list,
-                      sections: SectionId.values,
+                      sections: _sections,
                       statuses: _statuses(data, draft),
                       current: _current,
                       onSelect: _jump,
@@ -525,7 +532,11 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
                   ),
                 ),
               MatrixReadinessPanel(
-                summary: ReadinessSummary.of(data, draft),
+                summary: ReadinessSummary.of(
+                  data,
+                  draft,
+                  AppLocalizations.of(context),
+                ),
                 onFix: _fix,
                 onGoToMatrix: _goToMatrix,
               ),
@@ -556,7 +567,7 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
           ),
           child: SectionNav(
             layout: SectionNavLayout.chips,
-            sections: SectionId.values,
+            sections: _sections,
             statuses: _statuses(data, draft),
             current: _current,
             onSelect: _jump,
@@ -596,6 +607,7 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
                     ignoring: _saving,
                     child: ConfigurationSections(
                       data: data,
+                      sections: _sections,
                       draft: draft,
                       registry: _registry,
                       sectionKeys: _sectionKeys,
@@ -614,7 +626,11 @@ class _ContestConfigurationPageState extends State<ContestConfigurationPage> {
                 )
               else if (inline)
                 MatrixReadinessPanel(
-                  summary: ReadinessSummary.of(data, null),
+                  summary: ReadinessSummary.of(
+                    data,
+                    null,
+                    AppLocalizations.of(context),
+                  ),
                   onFix: _fix,
                   onGoToMatrix: _goToMatrix,
                 ),

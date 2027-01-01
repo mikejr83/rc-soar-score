@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -40,10 +42,18 @@ extension MatrixTasks on MatrixPageData {
     return rounds.isEmpty ? null : rounds.reduce((a, b) => a > b ? a : b);
   }
 
-  /// The stored tasks by round number, planned rounds included.
+  /// How many rounds can still be drawn from [firstRound] on, or `null`
+  /// without a limit.
+  int? roundsLeftFrom(int firstRound) =>
+      usesTasks ? max(0, f3kMaximumRounds - firstRound + 1) : null;
+
+  /// The stored tasks by round number, planned rounds included. A task beyond
+  /// the last round that can have one is left out: the Configuration page
+  /// offers to remove it.
   Map<int, F3kTask> get tasks => {
     for (final entry in options?.roundTasks ?? const <RoundTask>[])
-      entry.round: ?f3kTaskForCode(entry.task),
+      if (entry.round <= f3kMaximumRounds)
+        entry.round: ?f3kTaskForCode(entry.task),
   };
 
   /// The rounds whose task is fixed, because they have a score.

@@ -1,5 +1,7 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/app_localizations_en.dart';
 import '../workspace_facts.dart';
 import '../../matrix/matrix_rounds_plan.dart';
 import 'completion_reminder.dart';
@@ -19,22 +21,31 @@ import 'next_step_text.dart';
 /// The first matching rule wins; the rules and copy are in the next-step
 /// resolver ticket (#343). When administration is locked a step that needs a
 /// rejected change becomes an "unlock" step. A completion suggestion the
-/// director dismissed becomes `continueScoringAfterDismissal`.
+/// director dismissed becomes `continueScoringAfterDismissal`, or the task a
+/// round still needs.
+///
+/// The texts of the steps that are localized come from [l10n] (English when
+/// it is not given).
 NextStep resolveNextStep(
   WorkspaceFacts facts, {
   required DateTime now,
   bool completionSuggestionDismissed = false,
+  AppLocalizations? l10n,
 }) {
-  final kind = _kindOf(facts, now);
+  final text = l10n ?? AppLocalizationsEn();
+  var kind = _kindOf(facts, now);
   if (completionSuggestionDismissed &&
       (kind == NextStepKind.completeAllScores ||
           kind == NextStepKind.completeIdle)) {
-    return _afterDismissal;
+    if (!facts.needsTasks) {
+      return _afterDismissal;
+    }
+    kind = NextStepKind.chooseTasks;
   }
-  final step = _build(kind, facts);
+  final step = _build(kind, facts, text);
   if (facts.contest.adminLock == AdminLock.locked &&
       NextStepCopy.blockedByLock(kind)) {
-    return NextStepCopy.unlockStep(step, facts, facts.roundCount + 1);
+    return NextStepCopy.unlockStep(step, facts, facts.roundCount + 1, text);
   }
   return step;
 }
@@ -74,7 +85,9 @@ NextStepKind _kindOf(WorkspaceFacts f, DateTime now) {
     if (complete && f.drawMode == DrawMode.seededManOnMan) {
       return NextStepKind.drawNextSeededRound;
     }
-    return NextStepKind.continueScoring;
+    return f.needsTasks
+        ? NextStepKind.chooseTasks
+        : NextStepKind.continueScoring;
   }
   if (lifecycle == LifecycleState.created) {
     return NextStepKind.finishConfiguration;
@@ -85,10 +98,15 @@ NextStepKind _kindOf(WorkspaceFacts f, DateTime now) {
     }
     return f.scoringPilots < 2
         ? NextStepKind.addPilots
+        : f.needsTasks
+        ? NextStepKind.chooseTasks
         : NextStepKind.drawMatrix;
   }
   if (f.configDrift.isNotEmpty) {
     return NextStepKind.redrawMatrix;
+  }
+  if (f.needsTasks) {
+    return NextStepKind.chooseTasks;
   }
   // A Configuring contest that has a matrix and no drift is ready to score.
   return f.contest.scoringAccess == ScoringAccess.open
@@ -106,7 +124,45 @@ const _afterDismissal = NextStep(
   ),
 );
 
-NextStep _build(NextStepKind kind, WorkspaceFacts f) {
+String _place(int round, int group) =>
+    'round $round, group ${NextStepText.group(group)}';
+
+NextStepAction _openScoringAt(int round, int group) => NextStepActions.scoring(
+  'Open Scoring at ${_place(round, group)}',
+  round: round,
+  group: group,
+);
+
+/// Where to go on scoring: where the last score was entered, or, when that
+/// round has no task and so can't take scores, the next round that has one.
+/// `null` when no round has a task, or nothing is scored in a contest without
+/// tasks.
+({int round, int group})? _scoringPlace(WorkspaceFacts f) {
+  final current = f.currentGroup;
+  final withTask = f.roundTasks?.withTask;
+  if (current != null &&
+      (withTask == null || withTask.contains(current.roundOrdinal))) {
+    return (round: current.roundOrdinal, group: current.groupNumber);
+  }
+  if (withTask == null || withTask.isEmpty) {
+    return null;
+  }
+  final round = withTask.firstWhere(
+    (round) => round > (current?.roundOrdinal ?? 0),
+    orElse: () => withTask.first,
+  );
+  return (round: round, group: 1);
+}
+
+/// Opens scoring while other rounds still need a task. `null` when no round
+/// can take scores.
+NextStepAction? _scoringMeanwhile(WorkspaceFacts f) =>
+    switch (_scoringPlace(f)) {
+      (:final round, :final group) => _openScoringAt(round, group),
+      null => null,
+    };
+
+NextStep _build(NextStepKind kind, WorkspaceFacts f, AppLocalizations l10n) {
   switch (kind) {
     case NextStepKind.publishResults:
       return NextStep(
@@ -144,11 +200,24 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f) {
         body: NextStepCopy.addPilotsBody(f),
         primary: NextStepActions.openParticipants,
       );
+    case NextStepKind.chooseTasks:
+      return NextStep(
+        kind: kind,
+        title: NextStepCopy.chooseTasksTitle(f, l10n),
+        body: NextStepCopy.chooseTasksBody(f, l10n),
+        primary: NextStepAction(
+          label: l10n.workspaceTasksChoose,
+          target: NextStepTarget.matrix,
+        ),
+        secondary: f.contest.lifecycleState == LifecycleState.running
+            ? _scoringMeanwhile(f)
+            : null,
+      );
     case NextStepKind.drawMatrix:
       return NextStep(
         kind: kind,
         title: 'Draw the matrix',
-        body: NextStepCopy.drawMatrixBody(f),
+        body: NextStepCopy.drawMatrixBody(f, l10n),
         primary: NextStepActions.goToMatrix,
       );
     case NextStepKind.redrawMatrix:
@@ -187,18 +256,18 @@ NextStep _build(NextStepKind kind, WorkspaceFacts f) {
         ),
       );
     case NextStepKind.continueScoring:
-      final round = f.currentGroup?.roundOrdinal ?? 1;
-      final group = f.currentGroup?.groupNumber ?? 1;
-      final where = 'round $round, group ${NextStepText.group(group)}';
+      final current = f.currentGroup;
+      final place = _scoringPlace(f);
+      final round = place?.round ?? current?.roundOrdinal ?? 1;
+      final group = place?.group ?? current?.groupNumber ?? 1;
       return NextStep(
         kind: kind,
-        title: 'Continue scoring: $where',
-        body: NextStepCopy.continueScoringBody(f),
-        primary: NextStepActions.scoring(
-          'Open Scoring at $where',
-          round: round,
-          group: group,
-        ),
+        title: 'Continue scoring: ${_place(round, group)}',
+        // The progress in the text is that of the current group.
+        body: round == current?.roundOrdinal
+            ? NextStepCopy.continueScoringBody(f)
+            : NextStepCopy.openScoringBody,
+        primary: _openScoringAt(round, group),
       );
     case NextStepKind.drawNextSeededRound:
       final round = f.roundCount + 1;

@@ -42,11 +42,14 @@ enum ChecklistTarget {
   scoringControl,
 }
 
-/// The seven items, in the order the card lists them.
+/// The items, in the order the card lists them.
 enum ChecklistItemId {
   configuration,
   discipline,
   pilots,
+
+  /// Only when the discipline has round tasks (F3K).
+  tasks,
   matrix,
   participantNumbers,
   publication,
