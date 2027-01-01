@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/semantics.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/new_contest/scoring_settings.dart';
 import 'package:soar_score_contest/services/participants/participant_option.dart';
@@ -161,8 +162,8 @@ void main() {
     await next(tester);
 
     for (final (name, time) in [
-      ('F3L', '6:00 Maximum flight time · 9:00 Working time'),
-      ('F5L', '6:30 Maximum flight time · 9:00 Working time'),
+      ('F3L', '6:00 target flight time · 9:00 Working time'),
+      ('F5L', '6:30 target flight time · 9:00 Working time'),
     ]) {
       final card = find.byKey(ValueKey('discipline-$name'));
       expect(
@@ -297,6 +298,74 @@ void main() {
     await next(tester);
     expect(stepTitle(tester), l10n.wizardStepParticipants);
     expect(find.text(l10n.wizardMinPilotsBanner), findsOneWidget);
+  });
+
+  testWidgets('a discipline card opens its additional info', (tester) async {
+    final l10n = AppLocalizationsEn();
+    await pumpWizard(tester, respond: emptyApi);
+    await fillDetails(tester);
+    await next(tester);
+
+    // Only the supported disciplines carry additional info.
+    final without = WizardDiscipline.values
+        .where((d) => d.additionalInfo.isEmpty)
+        .map((d) => d.name);
+    for (final name in without) {
+      expect(
+        find.byKey(ValueKey('discipline-info-$name')),
+        findsNothing,
+        reason: '$name has no additional info',
+      );
+    }
+
+    final discipline = WizardDiscipline.f5j;
+    final info = find.byKey(ValueKey('discipline-info-F5J'));
+    await tester.ensureVisible(info);
+    await tester.pumpAndSettle();
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(l10n.wizardDisciplineAdditionalInfoTitle('F5J')),
+      findsOneWidget,
+    );
+    final dialog = find.byKey(
+      const ValueKey('discipline-additional-info-dialog'),
+    );
+    for (final section in discipline.additionalInfo) {
+      expect(
+        find.descendant(of: dialog, matching: find.text(section.header)),
+        findsOneWidget,
+      );
+      for (final item in section.items) {
+        expect(
+          find.descendant(of: dialog, matching: find.text(item)),
+          findsOneWidget,
+        );
+      }
+    }
+
+    await tester.tap(find.text(l10n.commonClose));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('the discipline card exposes its info button as its own '
+      'semantics node', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpWizard(tester, respond: emptyApi);
+    await fillDetails(tester);
+    await next(tester);
+
+    final info = tester.getSemantics(
+      find.byKey(ValueKey('discipline-info-F5J')),
+    );
+    expect(info.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+
+    // The card node keeps its consolidated selection semantics.
+    final card = tester.getSemantics(find.byKey(ValueKey('discipline-F5J')));
+    expect(card.label, contains('F5J'));
+    handle.dispose();
   });
 
   testWidgets('narrow windows show the dot stepper and reflow the fields', (

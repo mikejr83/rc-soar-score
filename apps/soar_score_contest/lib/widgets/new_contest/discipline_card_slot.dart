@@ -43,6 +43,9 @@ class DisciplineCardSlot extends StatelessWidget {
           discipline: discipline,
           selected: selected,
           onSelect: onSelect,
+          // The hidden measuring copies sit on top in the stack, so the real
+          // card lifts itself above them to stay tappable.
+          lift: true,
         ),
       ),
     ],

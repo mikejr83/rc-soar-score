@@ -10723,6 +10723,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardDiscardDraftButton => 'Entwurf verwerfen';
 
   @override
+  String get wizardDisciplineAdditionalInfo => 'Zusätzliche Informationen';
+
+  @override
+  String wizardDisciplineAdditionalInfoTitle(String discipline) {
+    return '$discipline – zusätzliche Informationen';
+  }
+
+  @override
   String wizardDisciplineChanged(String discipline) {
     return 'Disziplin auf $discipline geändert. Inkompatible Werte wurden geleert.';
   }

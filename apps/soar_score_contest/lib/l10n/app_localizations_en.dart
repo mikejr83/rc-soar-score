@@ -10580,6 +10580,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardDiscardDraftButton => 'Discard draft';
 
   @override
+  String get wizardDisciplineAdditionalInfo => 'Additional info';
+
+  @override
+  String wizardDisciplineAdditionalInfoTitle(String discipline) {
+    return '$discipline additional info';
+  }
+
+  @override
   String wizardDisciplineChanged(String discipline) {
     return 'Discipline changed to $discipline. Incompatible values were cleared.';
   }

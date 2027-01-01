@@ -10692,6 +10692,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardDiscardDraftButton => 'Scarta bozza';
 
   @override
+  String get wizardDisciplineAdditionalInfo => 'Informazioni aggiuntive';
+
+  @override
+  String wizardDisciplineAdditionalInfoTitle(String discipline) {
+    return '$discipline informazioni aggiuntive';
+  }
+
+  @override
   String wizardDisciplineChanged(String discipline) {
     return 'Disciplina cambiata in $discipline. I valori incompatibili sono stati svuotati.';
   }

@@ -7219,6 +7219,24 @@
   "@publicationPublishedDone": {
     "description": "Snackbar after a successful publish."
   },
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
+      "es": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
+      "fr": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
+      "it": "Risultati pubblicati, ma non è stato possibile confermare l’elenco pubblico. Controlla la visibilità e usa «Rendi pubblico» se è ancora Non elencato."
+    }
+  },
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht und öffentlich gelistet.",
+      "es": "Resultados publicados y listados públicamente.",
+      "fr": "Résultats publiés et répertoriés publiquement.",
+      "it": "Risultati pubblicati ed elencati pubblicamente."
+    }
+  },
   "@publicationScopePublished": {
     "description": "Publication card: when the results were last published.",
     "placeholders": {
@@ -7295,6 +7313,24 @@
   },
   "@publishDialogConfirm": {
     "description": "Confirm button of the publish dialog."
+  },
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public.",
+    "@x-translations": {
+      "de": "Auf der öffentlichen Website listen",
+      "es": "Listar en el sitio público",
+      "fr": "Répertorier sur le site public",
+      "it": "Elenca sul sito pubblico"
+    }
+  },
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does.",
+    "@x-translations": {
+      "de": "Jeder kann die Ergebnisse finden.",
+      "es": "Cualquiera puede encontrar los resultados.",
+      "fr": "Tout le monde peut trouver les résultats.",
+      "it": "Chiunque può trovare i risultati."
+    }
   },
   "@publishDialogRevision": {
     "description": "Publish dialog: the contest revision that will be published.",
@@ -13257,6 +13293,17 @@
   "@wizardDiscardDraftButton": {
     "description": "Button in the discard-draft dialog."
   },
+  "@wizardDisciplineAdditionalInfo": {
+    "description": "Tooltip of the button that opens a discipline's additional info."
+  },
+  "@wizardDisciplineAdditionalInfoTitle": {
+    "description": "Title of the dialog with a discipline's additional info.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
   "@wizardDisciplineChanged": {
     "description": "Message after changing the discipline.",
     "placeholders": {
@@ -16166,25 +16213,7 @@
   "publicationPolicyUnreadable": "Public updates: the policy could not be read.",
   "publicationPublishedDone": "Results published.",
   "publicationPublishedListingUnconfirmed": "Results published, but the app couldn't confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.",
-  "@publicationPublishedListingUnconfirmed": {
-    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
-    "@x-translations": {
-      "de": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
-      "es": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
-      "fr": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
-      "it": "Risultati pubblicati, ma non è stato possibile confermare l’elenco pubblico. Controlla la visibilità e usa «Rendi pubblico» se è ancora Non elencato."
-    }
-  },
   "publicationPublishedPublicDone": "Results published and listed publicly.",
-  "@publicationPublishedPublicDone": {
-    "description": "Snackbar after publishing and making the publication Public.",
-    "@x-translations": {
-      "de": "Ergebnisse veröffentlicht und öffentlich gelistet.",
-      "es": "Resultados publicados y listados públicamente.",
-      "fr": "Résultats publiés et répertoriés publiquement.",
-      "it": "Risultati pubblicati ed elencati pubblicamente."
-    }
-  },
   "publicationScopePublished": "Last published {time}.",
   "publicationScopeUnpublished": "Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.",
   "publicationSignInReason": "Sign in to publish. Publishing goes through the hosted server.",
@@ -16203,25 +16232,7 @@
   "publishDialogBody": "This copies the contest as it is now to the public site.",
   "publishDialogConfirm": "Publish",
   "publishDialogListPublicly": "List publicly on the public site",
-  "@publishDialogListPublicly": {
-    "description": "Publish dialog: checkbox that also makes the publication Public.",
-    "@x-translations": {
-      "de": "Auf der öffentlichen Website listen",
-      "es": "Listar en el sitio público",
-      "fr": "Répertorier sur le site public",
-      "it": "Elenca sul sito pubblico"
-    }
-  },
   "publishDialogListPubliclyHint": "Anyone can find the results.",
-  "@publishDialogListPubliclyHint": {
-    "description": "Publish dialog: what the list publicly checkbox does.",
-    "@x-translations": {
-      "de": "Jeder kann die Ergebnisse finden.",
-      "es": "Cualquiera puede encontrar los resultados.",
-      "fr": "Tout le monde peut trouver les résultats.",
-      "it": "Chiunque può trovare i risultati."
-    }
-  },
   "publishDialogRevision": "Contest revision: {revision}",
   "publishDialogTitle": "Publish results?",
   "publishDialogVisibility": "Visibility: {visibility}",
@@ -17344,6 +17355,8 @@
   "wizardDiscardDraft": "Discard your draft?",
   "wizardDiscardDraftBody": "A draft saved{when} can’t be opened by this version of the app. Discard it to start a new contest.",
   "wizardDiscardDraftButton": "Discard draft",
+  "wizardDisciplineAdditionalInfo": "Additional info",
+  "wizardDisciplineAdditionalInfoTitle": "{discipline} additional info",
   "wizardDisciplineChanged": "Discipline changed to {discipline}. Incompatible values were cleared.",
   "wizardDisciplineDefault": "default",
   "wizardDisciplineNote": "These are starting defaults. You can override task times, landing bonuses and rules after the contest is created, on the contest configuration page.",
