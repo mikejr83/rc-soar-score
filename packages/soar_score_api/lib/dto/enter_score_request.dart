@@ -25,6 +25,7 @@ class EnterScoreRequest {
     required this.components,
     this.reason,
     this.correctLocked = false,
+    this.taskCode,
   });
 
   factory EnterScoreRequest.fromJson(Map<String, dynamic> json) =>
@@ -40,6 +41,13 @@ class EnterScoreRequest {
   /// place. A reason is then required; the contest's administration lock
   /// still refuses.
   final bool correctLocked;
+
+  /// The code of the task the score was entered for, in a discipline with
+  /// tasks. When the round has another task by now the request is refused with
+  /// 409 `task_changed` and the current task, and nothing is stored. Left out,
+  /// the score counts for the task the round has now.
+  @JsonKey(includeIfNull: false)
+  final String? taskCode;
 
   Map<String, dynamic> toJson() => _$EnterScoreRequestToJson(this);
 }

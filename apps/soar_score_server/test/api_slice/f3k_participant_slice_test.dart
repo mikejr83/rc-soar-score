@@ -410,6 +410,44 @@ void _tests(SliceBackend backend) {
     expect((entry['submitted_score']! as Map)['attempts'], hasLength(3));
   });
 
+  test('a director\'s score for another task is not stored', () async {
+    await contest(['G']);
+    await configure(['I']);
+    final slot = assignmentOf(1, 1);
+    Map<String, Object?> body(String id) => {
+      'client_mutation_id': id,
+      'base_score_revision': 0,
+      'components': {'attempt_1_time': 60.0},
+      'task_code': 'G',
+    };
+
+    final single = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/$slot/scores',
+      status: 409,
+      body: body('single'),
+    );
+    final bulk = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/scores/bulk',
+      status: 200,
+      body: {
+        'entries': [
+          {...body('bulk'), 'assignment_id': slot},
+        ],
+      },
+    );
+
+    for (final error in [
+      single['error']! as Map,
+      (list(bulk['results']).single['error']! as Map),
+    ]) {
+      expect(error['code'], 'task_changed');
+      expect(error['current_task_code'], 'I');
+    }
+    expect((await read('/rounds/1/entry'))['state'], 'not_entered');
+  });
+
   test('a zero and a director\'s correction read back', () async {
     await contest(['K', 'H']);
     final (status, body) = await submit(1, const {}, task: 'K');

@@ -46,6 +46,7 @@ class EnterScoresEntry {
     required this.baseScoreRevision,
     required this.components,
     this.reason,
+    this.taskCode,
   });
 
   factory EnterScoresEntry.fromJson(Map<String, dynamic> json) =>
@@ -56,6 +57,10 @@ class EnterScoresEntry {
   final int baseScoreRevision;
   final Map<String, Object?> components;
   final String? reason;
+
+  /// As [EnterScoreRequest.taskCode]; a mismatch refuses this entry alone.
+  @JsonKey(includeIfNull: false)
+  final String? taskCode;
 
   Map<String, dynamic> toJson() => _$EnterScoresEntryToJson(this);
 }

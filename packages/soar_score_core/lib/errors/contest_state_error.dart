@@ -16,3 +16,15 @@ class ContestStateError extends Error {
   @override
   String toString() => 'ContestStateError($code): $message';
 }
+
+/// A score was entered for another task than its round has now
+/// (`task_changed`). Nothing of it is stored.
+class TaskChangedError extends ContestStateError {
+  TaskChangedError({required this.currentTaskCode})
+    : super(errorCode, 'The task of this round changed.');
+
+  static const String errorCode = 'task_changed';
+
+  /// The code of the task the round has now.
+  final String currentTaskCode;
+}

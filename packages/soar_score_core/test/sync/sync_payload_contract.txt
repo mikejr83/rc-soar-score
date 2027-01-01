@@ -6,7 +6,7 @@ packages/soar_score_api/lib/dto/add_model_link_request.dart da0e833c1501d17c
 packages/soar_score_api/lib/dto/add_participation_request.dart 3c9a6257d4d82ef5
 packages/soar_score_api/lib/dto/add_profile_model_request.dart a3dd42a9b07f14b2
 packages/soar_score_api/lib/dto/add_team_member_request.dart a1d3a20b94564e37
-packages/soar_score_api/lib/dto/api_error_dto.dart 41cfd96a10389dd3
+packages/soar_score_api/lib/dto/api_error_dto.dart d41ac43b7de85b37
 packages/soar_score_api/lib/dto/audit_event_dto.dart 528271d57c235016
 packages/soar_score_api/lib/dto/cancel_re_flight_request.dart 34693952f5af71ab
 packages/soar_score_api/lib/dto/claim_local_account_request.dart 08495b15dcbf48af
@@ -24,8 +24,8 @@ packages/soar_score_api/lib/dto/directory_entry_dto.dart aadd9fdbe353890b
 packages/soar_score_api/lib/dto/directory_lookup_dto.dart 89e4f7f4e4e19fac
 packages/soar_score_api/lib/dto/draw_matrix_request.dart dc80c6a109a0f26b
 packages/soar_score_api/lib/dto/draw_status_dto.dart 232f7129ee784c2f
-packages/soar_score_api/lib/dto/enter_score_request.dart dca497477d4b977e
-packages/soar_score_api/lib/dto/enter_scores_request.dart 447144c8f6793fa3
+packages/soar_score_api/lib/dto/enter_score_request.dart 5ab365ced7433042
+packages/soar_score_api/lib/dto/enter_scores_request.dart 7344f0c0748193a5
 packages/soar_score_api/lib/dto/health_dto.dart 6558d66105f7c9f0
 packages/soar_score_api/lib/dto/import_gliderscore_request.dart 860d39a4d334dde0
 packages/soar_score_api/lib/dto/import_pilots_request.dart 29d7920a26e06122

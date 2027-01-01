@@ -12,6 +12,7 @@ class BulkScoreEntry extends Equatable {
     required this.baseScoreRevision,
     required this.components,
     this.reason,
+    this.taskCode,
   });
 
   final Id assignmentId;
@@ -20,6 +21,9 @@ class BulkScoreEntry extends Equatable {
   final Map<String, Object?> components;
   final String? reason;
 
+  /// The task the score was entered for, or null when the caller names none.
+  final String? taskCode;
+
   @override
   List<Object?> get props => [
     assignmentId,
@@ -27,6 +31,7 @@ class BulkScoreEntry extends Equatable {
     baseScoreRevision,
     components,
     reason,
+    taskCode,
   ];
 }
 
@@ -37,12 +42,14 @@ class BulkScoreOutcome extends Equatable {
   const BulkScoreOutcome.saved(ScoreEntryResult this.result)
     : statusCode = 201,
       code = null,
-      message = null;
+      message = null,
+      currentTaskCode = null;
 
   const BulkScoreOutcome.refused({
     required int this.statusCode,
     required String this.code,
     required String this.message,
+    this.currentTaskCode,
   }) : result = null;
 
   factory BulkScoreOutcome.fromJson(Map<String, Object?> json) {
@@ -57,6 +64,7 @@ class BulkScoreOutcome extends Equatable {
       statusCode: error['status']! as int,
       code: error['code']! as String,
       message: error['message']! as String,
+      currentTaskCode: error['current_task_code'] as String?,
     );
   }
 
@@ -66,14 +74,29 @@ class BulkScoreOutcome extends Equatable {
   final String? code;
   final String? message;
 
+  /// The task the round has now, when the entry was refused with
+  /// `task_changed`.
+  final String? currentTaskCode;
+
   bool get isSaved => result != null;
 
   Map<String, Object?> toJson() => result != null
       ? {'result': result!.toJson()}
       : {
-          'error': {'status': statusCode, 'code': code, 'message': message},
+          'error': {
+            'status': statusCode,
+            'code': code,
+            'message': message,
+            'current_task_code': ?currentTaskCode,
+          },
         };
 
   @override
-  List<Object?> get props => [result, statusCode, code, message];
+  List<Object?> get props => [
+    result,
+    statusCode,
+    code,
+    message,
+    currentTaskCode,
+  ];
 }
