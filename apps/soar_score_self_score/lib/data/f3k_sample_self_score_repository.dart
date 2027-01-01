@@ -1,7 +1,8 @@
 import 'dart:math';
 
 import 'package:soar_score_api/soar_score_api.dart' show ParticipantErrorCodes;
-import 'package:soar_score_core/soar_score_core.dart' show f3kTaskForCode;
+import 'package:soar_score_core/soar_score_core.dart'
+    show F3kAttempts, f3kTaskForCode;
 
 import '../models/entry_context.dart';
 import '../models/group_result_row.dart';
@@ -81,25 +82,18 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
   };
 
   /// Each attempt as it counts, under its own number: an attempt keeps its
-  /// maximum when an earlier one is absent. Task H matches its maximums to
-  /// the attempts from longest to shortest.
+  /// maximum when an earlier one is absent.
   static List<AttemptResult> _attempts(RoundTask task, Map<int, double> times) {
-    final maxima = task.attemptMaxSeconds;
-    final longestFirst = times.keys.toList();
-    if (task.letter == 'H') {
-      longestFirst.sort((a, b) => times[b]!.compareTo(times[a]!));
-    }
-    int position(int number) =>
-        task.letter == 'H' ? longestFirst.indexOf(number) : number - 1;
+    final breakdown = F3kAttempts(f3kTaskForCode(task.code)!)
+        .breakdown([for (var i = 1; i <= task.attemptCount; i++) times[i]]);
     return [
-      for (final MapEntry(key: number, value: time) in times.entries)
-        AttemptResult(
-          number: number,
-          enteredSeconds: time,
-          countedSeconds: maxima == null
-              ? time
-              : min(time, maxima[position(number)]),
-        ),
+      for (final line in breakdown.lines)
+        if (line.time case final time?)
+          AttemptResult(
+            number: line.number,
+            enteredSeconds: time,
+            countedSeconds: line.counted,
+          ),
     ];
   }
 

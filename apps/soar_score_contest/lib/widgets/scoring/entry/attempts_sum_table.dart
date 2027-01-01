@@ -1,3 +1,4 @@
+import 'package:soar_score_core/soar_score_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
