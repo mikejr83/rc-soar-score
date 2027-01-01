@@ -10,16 +10,22 @@ import 'request_limits.dart';
 final _logger = Logger('Errors');
 
 /// Builds the standard JSON error response:
-/// `{"error": {"code", "message", "requestId"}}`.
+/// `{"error": {"code", "message", "requestId"}}`, with [details] beside them.
 Response errorResponse(
   int statusCode,
   String code,
   String message, {
   String? requestId,
+  Map<String, Object?> details = const {},
 }) => Response(
   statusCode,
   body: jsonEncode({
-    'error': {'code': code, 'message': message, 'requestId': requestId},
+    'error': {
+      'code': code,
+      'message': message,
+      'requestId': requestId,
+      ...details,
+    },
   }),
   headers: {'content-type': 'application/json; charset=utf-8'},
 );
@@ -46,14 +52,21 @@ Response handledError(
   Request request,
   int statusCode,
   String code,
-  String message,
-) {
+  String message, {
+  Map<String, Object?> details = const {},
+}) {
   final requestId = requestIdOf(request);
   _logger.warning(
     '$statusCode on ${request.method} /${request.url.path} '
     'code=$code request=$requestId message=${_oneLine(message)}',
   );
-  return errorResponse(statusCode, code, message, requestId: requestId);
+  return errorResponse(
+    statusCode,
+    code,
+    message,
+    requestId: requestId,
+    details: details,
+  );
 }
 
 /// [wait] in whole seconds for `retry-after`, rounded up, at least one.
@@ -72,6 +85,7 @@ int _retrySeconds(Duration wait) {
 /// - `PilotImportReviewChangedError`: 409 `import_review_changed`
 /// - `StaleRevisionError`, `AlreadyStoredError`, `AlreadySupersededError`,
 ///   `ContestStateError`, `BackendOnlyError` (code `backend_only`): 409
+/// - `TaskChangedError`: 409 `task_changed` with the `current_task_code`
 /// - `InvitationAccessError`: 404 for a link, 401 for a guest session
 /// - `ForbiddenError`: 403
 /// - `EntityNotFoundError`: 404
@@ -143,6 +157,14 @@ Middleware errorMappingMiddleware() =>
         return handledError(request, e.statusCode, e.code, e.message);
       } on BackendOnlyError catch (e) {
         return handledError(request, 409, 'backend_only', '$e');
+      } on TaskChangedError catch (e) {
+        return handledError(
+          request,
+          409,
+          e.code,
+          e.message,
+          details: {'current_task_code': e.currentTaskCode},
+        );
       } on ContestStateError catch (e) {
         return handledError(request, 409, e.code, e.message);
       } on PilotImportReviewChangedError {

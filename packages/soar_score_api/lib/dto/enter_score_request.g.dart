@@ -29,6 +29,7 @@ EnterScoreRequest _$EnterScoreRequestFromJson(Map<String, dynamic> json) =>
             'correct_locked',
             (v) => v as bool? ?? false,
           ),
+          taskCode: $checkedConvert('task_code', (v) => v as String?),
         );
         return val;
       },
@@ -36,6 +37,7 @@ EnterScoreRequest _$EnterScoreRequestFromJson(Map<String, dynamic> json) =>
         'clientMutationId': 'client_mutation_id',
         'baseScoreRevision': 'base_score_revision',
         'correctLocked': 'correct_locked',
+        'taskCode': 'task_code',
       },
     );
 
@@ -46,4 +48,5 @@ Map<String, dynamic> _$EnterScoreRequestToJson(EnterScoreRequest instance) =>
       'components': instance.components,
       'reason': instance.reason,
       'correct_locked': instance.correctLocked,
+      'task_code': ?instance.taskCode,
     };

@@ -337,6 +337,11 @@ class ScoresService {
   /// correction needs a [reason]; a first entry defaults to
   /// [defaultReason].
   ///
+  /// [taskCode] is the task the caller entered the score for, in a discipline
+  /// with tasks. When the round the flight is credited to has another task
+  /// now, the entry is refused with a [TaskChangedError] before anything is
+  /// stored. Without it the score counts for the task the round has now.
+  ///
   /// Throws an [EntityNotFoundError] for an unknown contest or slot, a
   /// [ScoringValidationError] for components the discipline refuses, and a
   /// [ContestStateError] when the contest or slot cannot take a score.
@@ -348,6 +353,7 @@ class ScoresService {
     required Map<String, Object?> components,
     String? reason,
     bool correctLocked = false,
+    String? taskCode,
     required Id actorId,
     required MutationMetadata metadata,
   }) => repository.officialScoreRepository.withContestGate(
@@ -360,6 +366,7 @@ class ScoresService {
       components: components,
       reason: reason,
       correctLocked: correctLocked,
+      taskCode: taskCode,
       actorId: actorId,
       metadata: metadata,
     ),
@@ -373,6 +380,7 @@ class ScoresService {
     required Map<String, Object?> components,
     String? reason,
     required bool correctLocked,
+    required String? taskCode,
     required Id actorId,
     required MutationMetadata metadata,
   }) async {
@@ -390,6 +398,7 @@ class ScoresService {
       metadata: metadata,
       moveContest: true,
       correctLocked: correctLocked,
+      taskCode: taskCode,
     );
     final replay = prepared.replay;
     if (replay != null) {
@@ -425,6 +434,7 @@ class ScoresService {
     required MutationMetadata metadata,
     required bool moveContest,
     bool correctLocked = false,
+    String? taskCode,
     Authority authority = Authority.director,
     Id? invitationId,
     String? sourceDevice,
@@ -467,6 +477,9 @@ class ScoresService {
         (placeholder.isLocked ||
             slot.lockedAbove ||
             contest.lifecycleState == LifecycleState.completed);
+    if (taskCode != null) {
+      await _requireTask(context.revision, assignmentId, taskCode);
+    }
     if (placeholder.scoreRevision != baseScoreRevision) {
       throw StaleRevisionError(
         entityType: 'ScorePlaceholder',
@@ -613,8 +626,42 @@ class ScoresService {
       officialScore: official,
       placeholder: placeholder,
       contest: contest,
-      calculated: await _calculate(context, official.components, assignmentId),
+      calculated: await _calculate(
+        await _enteredUnder(context, earlier, assignmentId),
+        official.components,
+        assignmentId,
+      ),
     );
+  }
+
+  /// The configuration [earlier] is answered under when it is replayed. In a
+  /// discipline with tasks that is the one it was entered under: the round's
+  /// task can have changed since, once the score was discarded.
+  Future<_Configuration> _enteredUnder(
+    _Configuration context,
+    ScoreAttempt earlier,
+    Id assignmentId,
+  ) async {
+    final task = await _roundTask(context.revision, assignmentId);
+    if (!task.hasTasks) return context;
+    final revision = await repository.contestConfigurationRevisionRepository
+        .findById(earlier.configRevisionId);
+    return revision == null ? context : _Configuration(revision);
+  }
+
+  /// Refuses a score entered for the task [taskCode] when the round the
+  /// flight is credited to has another one under [revision]. A round without
+  /// a task is left to [_taskFor], and a discipline without tasks has nothing
+  /// to compare.
+  Future<void> _requireTask(
+    ContestConfigurationRevision revision,
+    Id assignmentId,
+    String taskCode,
+  ) async {
+    final current = (await _roundTask(revision, assignmentId)).code;
+    if (current != null && current != taskCode) {
+      throw TaskChangedError(currentTaskCode: current);
+    }
   }
 
   ContestStateError _promotionPending() => ContestStateError(

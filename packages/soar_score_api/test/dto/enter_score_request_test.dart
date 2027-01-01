@@ -36,6 +36,19 @@ void main() {
     );
   });
 
+  test('names the task only when it is given', () {
+    const named = EnterScoreRequest(
+      clientMutationId: 'entry-1',
+      baseScoreRevision: 0,
+      components: {'attempt_1_time': 60.0},
+      taskCode: 'G',
+    );
+
+    expect(named.toJson()['task_code'], 'G');
+    expect(EnterScoreRequest.fromJson(named.toJson()).taskCode, 'G');
+    expect(EnterScoreRequest.fromJson(request.toJson()).taskCode, isNull);
+  });
+
   test('a missing client mutation id fails to decode', () {
     expect(
       () => EnterScoreRequest.fromJson({
