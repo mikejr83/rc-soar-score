@@ -9,6 +9,7 @@ import 'package:soar_score_self_score/l10n/app_localization_delegates.dart';
 import 'package:soar_score_self_score/models/entry_context.dart';
 import 'package:soar_score_self_score/models/pilot_overview.dart';
 import 'package:soar_score_self_score/models/pilot_round.dart';
+import 'package:soar_score_self_score/models/score_review.dart';
 import 'package:soar_score_self_score/models/score_submission.dart';
 import 'package:soar_score_self_score/pages/group_results_page.dart';
 import 'package:soar_score_self_score/pages/pilot_overview_page.dart';
@@ -22,6 +23,20 @@ import 'package:soar_score_self_score/session/score_draft_store.dart';
 class _Repository extends SampleSelfScoreRepository {
   bool accepted = false;
   int overviewLoads = 0;
+
+  /// How long the review card takes to load.
+  Duration reviewDelay = Duration.zero;
+
+  @override
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) async {
+    if (reviewDelay > Duration.zero) await Future<void>.delayed(reviewDelay);
+    return const ScoreReview(scoreRevision: 1, components: {}, available: true);
+  }
 
   @override
   Future<SubmitResult> submitScore(ScoreSubmission submission) async {
@@ -116,7 +131,8 @@ GoRouter _router() => GoRouter(
   ],
 );
 
-Future<_Repository> _submitRoundFour(WidgetTester tester) async {
+/// Opens round 4 and fills it in.
+Future<_Repository> _fillRoundFour(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -144,6 +160,11 @@ Future<_Repository> _submitRoundFour(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text('Good'));
   await tester.pumpAndSettle();
+  return repository;
+}
+
+Future<_Repository> _submitRoundFour(WidgetTester tester) async {
+  final repository = await _fillRoundFour(tester);
   await tester.tap(find.text('Submit score'));
   await tester.pumpAndSettle();
   expect(find.text('See group results'), findsOneWidget);
@@ -198,5 +219,49 @@ void main() {
 
     expect(find.text('Enter'), findsNothing);
     expect(repository.overviewLoads, 2);
+  });
+
+  group('on a phone, when the review card loads late', () {
+    final page = find.byType(Scrollable).first;
+    Future<void> submit(WidgetTester tester) async {
+      final repository = await _fillRoundFour(tester);
+      repository.reviewDelay = const Duration(seconds: 2);
+      tester.view.physicalSize = const Size(390, 700);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Submit score'),
+        100,
+        scrollable: page,
+      );
+      await tester.ensureVisible(find.text('Submit score'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Submit score'));
+      // The page moves to the button while the card is still loading.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('See group results').hitTestable(), findsOneWidget);
+      expect(find.text('Request review'), findsNothing);
+    }
+
+    testWidgets('See group results stays in view', (tester) async {
+      await submit(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('Request review'), findsOneWidget);
+      expect(find.text('See group results').hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('the page stays where the pilot scrolled to', (tester) async {
+      await submit(tester);
+      double offset() => tester.state<ScrollableState>(page).position.pixels;
+      await tester.drag(page, const Offset(0, 60));
+      await tester.pump();
+      final before = offset();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('Request review'), findsOneWidget);
+      expect(offset(), before);
+    });
   });
 }
