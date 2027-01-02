@@ -692,6 +692,114 @@ abstract class AppLocalizations {
   /// **'A score under review is held: it stays as entered and is not made official until the review is decided.'**
   String get preliminaryNoteReviewHold;
 
+  /// On the group results of a round with a task, what the numbers are.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw is the points from the attempts. Score is the round score that counts. A dash means no value yet.'**
+  String get groupTaskExplained;
+
+  /// Column heading of the group results of a round with a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot and attempts'**
+  String get groupPilotAndAttempts;
+
+  /// Column heading for the raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw'**
+  String get groupRawColumn;
+
+  /// Column heading for the round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get groupScoreColumn;
+
+  /// After the reader's own name in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'(you)'**
+  String get groupYou;
+
+  /// Under a raw score the working time limits: what the attempts add up to.
+  ///
+  /// In en, this message translates to:
+  /// **'from {sum}'**
+  String groupRawFrom(String sum);
+
+  /// Screen reader text of a raw score in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw score {points} points'**
+  String groupRawSays(String points);
+
+  /// Screen reader text of a round score in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score}'**
+  String groupScoreSays(String score);
+
+  /// Screen reader text of a missing raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'No raw score yet'**
+  String get groupNoRaw;
+
+  /// Chip of a pilot without a score in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'No score yet'**
+  String get groupNoScoreYet;
+
+  /// Beside the No score yet chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the standings for this round.'**
+  String get groupNoScoreNote;
+
+  /// Beside the Retired chip in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'No flight expected after retirement.'**
+  String get groupRetiredNote;
+
+  /// Chip of a pilot whose score is under review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get groupReviewPending;
+
+  /// Beside the Pending review chip.
+  ///
+  /// In en, this message translates to:
+  /// **'The review keeps the original entry.'**
+  String get groupReviewNote;
+
+  /// Key of the group results: a time over the most.
+  ///
+  /// In en, this message translates to:
+  /// **'The time was over the most an attempt can score, so this is what counts'**
+  String get groupKeyCapped;
+
+  /// Key of the group results: a zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Flown, scored zero'**
+  String get groupKeyZero;
+
+  /// Key of the group results: a dash.
+  ///
+  /// In en, this message translates to:
+  /// **'Not flown'**
+  String get groupKeyNotFlown;
+
+  /// Screen reader label of a pilot in the team overview, whose button opens the pilot's rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{details}. Open rounds.'**
+  String teamPilotOpens(String details);
+
   /// Chip on a group results row whose flight scored zero with no reason code.
   ///
   /// In en, this message translates to:
@@ -1610,6 +1718,36 @@ abstract class AppLocalizations {
   /// **'Change a value to send a request.'**
   String get reviewNoChangeHint;
 
+  /// Under Send in a review request, when the attempts were only put in another order and the task takes them in any order.
+  ///
+  /// In en, this message translates to:
+  /// **'The same times in a different order are not a change in this task. Change a value to send a request.'**
+  String get reviewReorderedHint;
+
+  /// In a review request, what was entered where the value is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted: {value}'**
+  String reviewSubmittedValue(String value);
+
+  /// In a review request, before the raw score of the score as entered.
+  ///
+  /// In en, this message translates to:
+  /// **'As submitted'**
+  String get reviewAsSubmitted;
+
+  /// In a review request, before the raw score of the values asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'As requested'**
+  String get reviewAsRequested;
+
+  /// Screen reader label of the Check button above the keyboard, in a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the raw score and Send'**
+  String get reviewCheckSays;
+
   /// Heading when a review request could not reach the server.
   ///
   /// In en, this message translates to:
@@ -2323,6 +2461,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'matched to {most}'**
   String attemptSaysMatched(String most);
+
+  /// Screen reader text of a changed attempt in a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'changed, submitted as {value}'**
+  String attemptSaysChanged(String value);
 
   /// Under the attempts on the score entry form.
   ///

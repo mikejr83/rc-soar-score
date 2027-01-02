@@ -16,6 +16,8 @@ class GroupResults {
     this.reFlightNumber,
     this.sourceGroup,
     this.task,
+    this.timeDecimals,
+    this.scoreDecimals,
   });
 
   final String contestName;
@@ -42,6 +44,11 @@ class GroupResults {
 
   /// The round's task; null when it has none.
   final RoundTask? task;
+
+  /// For a round with a task: the decimals the contest gives times and raw
+  /// scores, and round scores. Null when not known.
+  final int? timeDecimals;
+  final int? scoreDecimals;
 
   /// True when the group is headed with its re-flight number.
   bool get isReFlightGroup => reFlightNumber != null && sourceGroup != null;

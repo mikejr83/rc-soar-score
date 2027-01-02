@@ -7,11 +7,13 @@ import '../l10n/app_localizations.dart';
 import '../l10n/re_flight_labels.dart';
 import '../models/pilot_round.dart';
 import '../router.dart';
+import '../widgets/attempts_result_table.dart';
 import '../widgets/group_result_tile.dart';
 import '../widgets/loadable_scaffold.dart';
 import '../widgets/preliminary_note.dart';
 import '../widgets/self_score_app_bar.dart';
 import '../widgets/status_chip.dart';
+import '../widgets/tasks/task_name_button.dart';
 
 /// Preliminary results for the group a pilot flew in, shown after a score is
 /// entered. Participant submissions show as they arrive.
@@ -99,12 +101,19 @@ class GroupResultsPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    'Time, height and landing are the values entered for each '
-                    'flight. Raw is the score before normalising; Score is the '
-                    'flight score that counts. A dash means no value yet.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                  ),
+                  if (data.task case final task?) ...[
+                    TaskNameButton(task: task),
+                    Text(
+                      AppLocalizations.of(context).groupTaskExplained,
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                    ),
+                  ] else
+                    Text(
+                      'Time, height and landing are the values entered for each '
+                      'flight. Raw is the score before normalising; Score is the '
+                      'flight score that counts. A dash means no value yet.',
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                    ),
                 ],
               ),
             ),
@@ -133,43 +142,50 @@ class GroupResultsPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          // The table scrolls sideways on a narrow screen so the columns stay
-          // aligned; it sits still on a wide one.
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    SizedBox(
-                      width: GroupResultColumns.name,
-                      child: Text('Pilot and flight', style: labelStyle),
-                    ),
-                    const SizedBox(width: GroupResultColumns.gap),
-                    _heading('Time', GroupResultColumns.time, labelStyle),
-                    _heading('Height', GroupResultColumns.height, labelStyle),
-                    _heading('Landing', GroupResultColumns.landing, labelStyle),
-                    if (data.hasNoLandingBonus)
+          if (data.task case final task?)
+            AttemptsResultTable(results: data, task: task)
+          else
+            // The table scrolls sideways on a narrow screen so the columns stay
+            // aligned; it sits still on a wide one.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: GroupResultColumns.name,
+                        child: Text('Pilot and flight', style: labelStyle),
+                      ),
+                      const SizedBox(width: GroupResultColumns.gap),
+                      _heading('Time', GroupResultColumns.time, labelStyle),
+                      _heading('Height', GroupResultColumns.height, labelStyle),
                       _heading(
-                        AppLocalizations.of(context).groupNoBonusColumn,
-                        GroupResultColumns.noBonus,
+                        'Landing',
+                        GroupResultColumns.landing,
                         labelStyle,
                       ),
-                    _heading('Raw', GroupResultColumns.raw, labelStyle),
-                    _heading('Score', GroupResultColumns.score, labelStyle),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                for (final row in data.rows)
-                  GroupResultTile(
-                    row: row,
-                    noBonusColumn: data.hasNoLandingBonus,
+                      if (data.hasNoLandingBonus)
+                        _heading(
+                          AppLocalizations.of(context).groupNoBonusColumn,
+                          GroupResultColumns.noBonus,
+                          labelStyle,
+                        ),
+                      _heading('Raw', GroupResultColumns.raw, labelStyle),
+                      _heading('Score', GroupResultColumns.score, labelStyle),
+                    ],
                   ),
-              ],
+                  const SizedBox(height: 6),
+                  for (final row in data.rows)
+                    GroupResultTile(
+                      row: row,
+                      noBonusColumn: data.hasNoLandingBonus,
+                    ),
+                ],
+              ),
             ),
-          ),
           if (data.hasIndicators) ...[
             const SizedBox(height: 16),
             for (final indicator in RoundIndicator.values)

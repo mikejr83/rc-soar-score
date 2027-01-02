@@ -22,12 +22,16 @@ class StatusChip extends StatelessWidget {
     required this.label,
     required this.icon,
     this.style = StatusChipStyle.outlined,
+    this.isSmall = false,
     super.key,
   });
 
   final String label;
   final IconData icon;
   final StatusChipStyle style;
+
+  /// For beside a field's name, where a chip of the usual size does not fit.
+  final bool isSmall;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +55,8 @@ class StatusChip extends StatelessWidget {
       ),
     };
     return Container(
-      constraints: const BoxConstraints(minHeight: 32),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      constraints: BoxConstraints(minHeight: isSmall ? 26 : 32),
+      padding: EdgeInsets.symmetric(horizontal: isSmall ? 8 : 10),
       decoration: ShapeDecoration(
         color: fill,
         shape: StadiumBorder(side: border ?? BorderSide.none),
@@ -60,15 +64,18 @@ class StatusChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: text),
+          Icon(icon, size: isSmall ? 16 : 18, color: text),
           const SizedBox(width: 4),
           // Flexible so a width-constrained chip (the group-results name
           // column) wraps the label instead of overflowing.
           Flexible(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.labelLarge
-                  ?.copyWith(color: text, fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: text,
+                fontSize: isSmall ? 13 : null,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

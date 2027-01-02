@@ -18,6 +18,7 @@ class ReviewSection extends StatefulWidget {
     required this.pilotId,
     required this.round,
     required this.flight,
+    this.onLoaded,
     super.key,
   });
 
@@ -25,6 +26,10 @@ class ReviewSection extends StatefulWidget {
   final String pilotId;
   final int round;
   final int flight;
+
+  /// Called when a load ends, well or not: the card may now have another
+  /// height.
+  final VoidCallback? onLoaded;
 
   @override
   State<ReviewSection> createState() => _ReviewSectionState();
@@ -41,12 +46,18 @@ class _ReviewSectionState extends State<ReviewSection> {
 
   // async, so a repository that throws before returning a future still lands
   // in the error state.
-  Future<ScoreReview> _load() async => context.repository.scoreReview(
-    widget.contestId,
-    widget.pilotId,
-    widget.round,
-    flight: widget.flight,
-  );
+  Future<ScoreReview> _load() async {
+    try {
+      return await context.repository.scoreReview(
+        widget.contestId,
+        widget.pilotId,
+        widget.round,
+        flight: widget.flight,
+      );
+    } finally {
+      if (mounted) widget.onLoaded?.call();
+    }
+  }
 
   void _retry() {
     final next = _load();

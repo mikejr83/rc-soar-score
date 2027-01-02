@@ -108,8 +108,6 @@ void main() {
           for (var i = 1; i <= task.attemptCount; i++) 'attempt_${i}_time',
         ]);
         expect(context.formSupported, isTrue, reason: task.code);
-        // The review form does not show attempts yet.
-        expect(context.reviewSupported, isFalse, reason: task.code);
       }
     });
 

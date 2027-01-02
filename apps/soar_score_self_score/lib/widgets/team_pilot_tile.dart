@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../models/team_pilot.dart';
 import 'status_chip.dart';
+import 'tasks/task_name_button.dart';
 
 /// One pilot on the team overview: name, flight slot and what is needed.
 class TeamPilotTile extends StatelessWidget {
@@ -86,74 +87,168 @@ class TeamPilotTile extends StatelessWidget {
           ),
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: retired ? muted : null,
-                            ),
+        child:
+            !retired && (flight?.task != null || (flight?.taskNotSet ?? false))
+            ? _withTask(context, chips, flightLine!)
+            : InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _header(context, chips),
+                      const SizedBox(height: 6),
+                      if (retired)
+                        Text(
+                          l10n.teamRetiredNote,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: muted,
                           ),
-                          if (pilotNumber != null)
-                            Text(
-                              l10n.teamPilotNumber(pilotNumber!),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: muted,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    Wrap(spacing: 6, runSpacing: 4, children: chips),
-                    if (onTap != null) Icon(Icons.chevron_right, color: muted),
-                  ],
+                        )
+                      else if (flightLine != null)
+                        Text(flightLine, style: theme.textTheme.bodyMedium),
+                      if (onEnterScore != null && scoreFlight != null) ...[
+                        const SizedBox(height: 6),
+                        ..._scorePrompt(context),
+                      ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 6),
-                if (retired)
-                  Text(
-                    l10n.teamRetiredNote,
-                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                  )
-                else if (flightLine != null)
-                  Text(flightLine, style: theme.textTheme.bodyMedium),
-                if (onEnterScore != null && scoreFlight != null) ...[
+              ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context, List<Widget> chips) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final retired = state == TeamPilotState.retired;
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: retired ? muted : null,
+                ),
+              ),
+              if (pilotNumber != null)
+                Text(
+                  l10n.teamPilotNumber(pilotNumber!),
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                ),
+            ],
+          ),
+        ),
+        Wrap(spacing: 6, runSpacing: 4, children: chips),
+        if (onTap != null) Icon(Icons.chevron_right, color: muted),
+      ],
+    );
+  }
+
+  /// Says which flight has no score and opens its form.
+  List<Widget> _scorePrompt(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final muted = scheme.onSurfaceVariant;
+    return [
+      Text(
+        l10n.teamNoScoreYetFor(teamFlightLabel(l10n, scoreFlight!)),
+        style: theme.textTheme.bodySmall?.copyWith(color: muted),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          side: BorderSide(color: scheme.onSurface, width: 1.5),
+        ),
+        onPressed: onEnterScore,
+        icon: const Icon(Icons.edit_outlined, size: 20),
+        label: Text(
+          l10n.teamEnterScoreFor(teamFlightLabel(l10n, scoreFlight!)),
+        ),
+      ),
+    ];
+  }
+
+  /// The card of a flight with a task. Opening the pilot, what the task asks
+  /// for and the score form are buttons beside each other, none inside
+  /// another.
+  Widget _withTask(BuildContext context, List<StatusChip> chips, String line) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final notSet = flight!.taskNotSet ? l10n.taskNotSetTitle : null;
+    final details = [
+      [
+        name,
+        if (pilotNumber case final number?) l10n.teamPilotNumber(number),
+        for (final chip in chips) chip.label,
+      ].join(', '),
+      line,
+      ?notSet,
+    ].join('. ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          container: true,
+          button: onTap != null,
+          label: onTap == null ? details : l10n.teamPilotOpens(details),
+          onTap: onTap,
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _header(context, chips),
                   const SizedBox(height: 6),
-                  Text(
-                    l10n.teamNoScoreYetFor(teamFlightLabel(l10n, scoreFlight!)),
-                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(0, 44),
-                      side: BorderSide(color: scheme.onSurface, width: 1.5),
-                    ),
-                    onPressed: onEnterScore,
-                    icon: const Icon(Icons.edit_outlined, size: 20),
-                    label: Text(
-                      l10n.teamEnterScoreFor(
-                        teamFlightLabel(l10n, scoreFlight!),
+                  Text(line, style: theme.textTheme.bodyMedium),
+                  if (notSet != null)
+                    Text(
+                      notSet,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                  ),
                 ],
-              ],
+              ),
             ),
           ),
         ),
-      ),
+        if (flight!.task case final task?) ...[
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TaskNameButton(task: task),
+            ),
+          ),
+        ],
+        if (onEnterScore != null && scoreFlight != null) ...[
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _scorePrompt(context),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

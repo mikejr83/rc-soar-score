@@ -383,6 +383,70 @@ class AppLocalizationsEn extends AppLocalizations {
       'A score under review is held: it stays as entered and is not made official until the review is decided.';
 
   @override
+  String get groupTaskExplained =>
+      'Raw is the points from the attempts. Score is the round score that counts. A dash means no value yet.';
+
+  @override
+  String get groupPilotAndAttempts => 'Pilot and attempts';
+
+  @override
+  String get groupRawColumn => 'Raw';
+
+  @override
+  String get groupScoreColumn => 'Score';
+
+  @override
+  String get groupYou => '(you)';
+
+  @override
+  String groupRawFrom(String sum) {
+    return 'from $sum';
+  }
+
+  @override
+  String groupRawSays(String points) {
+    return 'Raw score $points points';
+  }
+
+  @override
+  String groupScoreSays(String score) {
+    return 'Score $score';
+  }
+
+  @override
+  String get groupNoRaw => 'No raw score yet';
+
+  @override
+  String get groupNoScoreYet => 'No score yet';
+
+  @override
+  String get groupNoScoreNote => 'Not in the standings for this round.';
+
+  @override
+  String get groupRetiredNote => 'No flight expected after retirement.';
+
+  @override
+  String get groupReviewPending => 'Pending review';
+
+  @override
+  String get groupReviewNote => 'The review keeps the original entry.';
+
+  @override
+  String get groupKeyCapped =>
+      'The time was over the most an attempt can score, so this is what counts';
+
+  @override
+  String get groupKeyZero => 'Flown, scored zero';
+
+  @override
+  String get groupKeyNotFlown => 'Not flown';
+
+  @override
+  String teamPilotOpens(String details) {
+    return '$details. Open rounds.';
+  }
+
+  @override
   String get groupZeroRecorded => 'Zero recorded';
 
   @override
@@ -922,6 +986,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewNoChangeHint => 'Change a value to send a request.';
 
   @override
+  String get reviewReorderedHint =>
+      'The same times in a different order are not a change in this task. Change a value to send a request.';
+
+  @override
+  String reviewSubmittedValue(String value) {
+    return 'Submitted: $value';
+  }
+
+  @override
+  String get reviewAsSubmitted => 'As submitted';
+
+  @override
+  String get reviewAsRequested => 'As requested';
+
+  @override
+  String get reviewCheckSays => 'Go to the raw score and Send';
+
+  @override
   String get reviewQueuedTitle => 'Not sent yet';
 
   @override
@@ -1405,6 +1487,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String attemptSaysMatched(String most) {
     return 'matched to $most';
+  }
+
+  @override
+  String attemptSaysChanged(String value) {
+    return 'changed, submitted as $value';
   }
 
   @override

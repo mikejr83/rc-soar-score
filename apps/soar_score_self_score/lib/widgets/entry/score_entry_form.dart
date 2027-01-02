@@ -117,6 +117,11 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
   final _summaryKey = GlobalKey();
   final _zeroKey = GlobalKey();
 
+  /// A score was just accepted and the page went to the group results button.
+  /// The review card above it loads after that and pushes it down, so the page
+  /// follows once more, unless the pilot has scrolled.
+  bool _followsResults = false;
+
   bool get _submitted => _phase == _Phase.accepted;
 
   @override
@@ -494,6 +499,13 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
       _replaced = null;
     });
     scoreChanges.value++;
+    _followsResults = true;
+    _scrollTo(bottom: true, key: _groupResultsKey);
+  }
+
+  void _reviewLoaded() {
+    if (!_followsResults) return;
+    _followsResults = false;
     _scrollTo(bottom: true, key: _groupResultsKey);
   }
 
@@ -615,161 +627,167 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
         _alreadyThere ||
         (details?.official ?? false) ||
         details?.roundScore == null;
-    return ListView(
-      controller: _scroll,
-      // Submit goes to the first attempt that is wrong, so those fields have to
-      // exist while Submit is on screen.
-      scrollCacheExtent: _data.task == null
-          ? null
-          : const ScrollCacheExtent.pixels(3000),
-      padding: const EdgeInsets.all(16),
-      children: [
-        TextButton.icon(
-          style: TextButton.styleFrom(
-            minimumSize: const Size(0, 44),
-            alignment: Alignment.centerLeft,
-            foregroundColor: scheme.primary,
+    return NotificationListener<UserScrollNotification>(
+      onNotification: (_) {
+        _followsResults = false;
+        return false;
+      },
+      child: ListView(
+        controller: _scroll,
+        // Submit goes to the first attempt that is wrong, so those fields have to
+        // exist while Submit is on screen.
+        scrollCacheExtent: _data.task == null
+            ? null
+            : const ScrollCacheExtent.pixels(3000),
+        padding: const EdgeInsets.all(16),
+        children: [
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, 44),
+              alignment: Alignment.centerLeft,
+              foregroundColor: scheme.primary,
+            ),
+            onPressed: () =>
+                context.go(pilotPath(widget.contestId, widget.pilotId)),
+            icon: const Icon(Icons.format_list_bulleted, size: 20),
+            label: Text('All rounds for ${widget.data.pilotName}'),
           ),
-          onPressed: () =>
-              context.go(pilotPath(widget.contestId, widget.pilotId)),
-          icon: const Icon(Icons.format_list_bulleted, size: 20),
-          label: Text('All rounds for ${widget.data.pilotName}'),
-        ),
-        Text(
-          'Rounds you have scored show View. Submitted scores are '
-          'read-only. Review requests are made from View.',
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 16),
-        if (widget.data.reFlight != null) ...[
-          Row(
-            children: [
-              StatusChip(
-                label: l10n.reFlightChip,
-                icon: Icons.replay,
-                style: StatusChipStyle.filled,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.reFlightGroup(widget.data.reFlight!),
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
           Text(
-            l10n.reFlightEntryNotice,
-            style: theme.textTheme.bodyMedium?.copyWith(
+            'Rounds you have scored show View. Submitted scores are '
+            'read-only. Review requests are made from View.',
+            style: theme.textTheme.bodySmall?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 16),
-        ],
-        if (_submitted) ...[
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: StatusChip(
-              label: 'Submitted',
-              icon: Icons.check_circle_outline,
-              style: StatusChipStyle.tonal,
+          if (widget.data.reFlight != null) ...[
+            Row(
+              children: [
+                StatusChip(
+                  label: l10n.reFlightChip,
+                  icon: Icons.replay,
+                  style: StatusChipStyle.filled,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.reFlightGroup(widget.data.reFlight!),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 16),
-        ],
-        if (_rejection case final message?) ...[
-          Semantics(
-            key: _bannerKey,
-            liveRegion: true,
-            child: Card(
-              color: scheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.error_outline, color: scheme.onErrorContainer),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        message,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: scheme.onErrorContainer,
+            const SizedBox(height: 4),
+            Text(
+              l10n.reFlightEntryNotice,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+          if (_submitted) ...[
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: StatusChip(
+                label: 'Submitted',
+                icon: Icons.check_circle_outline,
+                style: StatusChipStyle.tonal,
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+          if (_rejection case final message?) ...[
+            Semantics(
+              key: _bannerKey,
+              liveRegion: true,
+              child: Card(
+                color: scheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.error_outline, color: scheme.onErrorContainer),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          message,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onErrorContainer,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-        ],
-        if (_phase == _Phase.queued) ...[
-          Semantics(
-            key: _queuedKey,
-            liveRegion: true,
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.scoreQueuedTitle,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+            const SizedBox(height: 16),
+          ],
+          if (_phase == _Phase.queued) ...[
+            Semantics(
+              key: _queuedKey,
+              liveRegion: true,
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.scoreQueuedTitle,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.scoreQueuedBody,
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.scoreQueuedBody,
+                        style: theme.textTheme.bodyMedium,
                       ),
-                      onPressed: () {
-                        _update(() => _phase = _Phase.sending);
-                        _send();
-                      },
-                      child: Text(l10n.scoreRetryNow),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () {
+                          _update(() => _phase = _Phase.sending);
+                          _send();
+                        },
+                        child: Text(l10n.scoreRetryNow),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
+          if (_replaced case final replaced? when !_submitted) ...[
+            TaskChangedBanner(
+              key: _rejection == null ? _bannerKey : null,
+              replaced: replaced,
+              round: _data.round,
+              current: _data.task,
+              timeDecimals: _data.timeDecimalPlaces,
+              pilotName: context.guestSessions.read()?.role == 'helper'
+                  ? _data.pilotName
+                  : null,
+            ),
+            const SizedBox(height: 16),
+          ],
+          ..._area.buildFields(context),
+          if (_area.takesScore)
+            ..._buildSubmit(
+              context,
+              theme,
+              scheme,
+              l10n,
+              showsAccepted: showsAccepted,
+            ),
         ],
-        if (_replaced case final replaced? when !_submitted) ...[
-          TaskChangedBanner(
-            key: _rejection == null ? _bannerKey : null,
-            replaced: replaced,
-            round: _data.round,
-            current: _data.task,
-            timeDecimals: _data.timeDecimalPlaces,
-            pilotName: context.guestSessions.read()?.role == 'helper'
-                ? _data.pilotName
-                : null,
-          ),
-          const SizedBox(height: 16),
-        ],
-        ..._area.buildFields(context),
-        if (_area.takesScore)
-          ..._buildSubmit(
-            context,
-            theme,
-            scheme,
-            l10n,
-            showsAccepted: showsAccepted,
-          ),
-      ],
+      ),
     );
   }
 
@@ -840,6 +858,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
         pilotId: widget.pilotId,
         round: widget.data.round,
         flight: widget.data.flight,
+        onLoaded: _reviewLoaded,
       ),
     if (!_submitted) ...[
       const SizedBox(height: 16),

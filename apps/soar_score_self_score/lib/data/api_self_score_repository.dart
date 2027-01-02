@@ -954,11 +954,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           if (field.key == RoundTask.attemptKey(1)) field.max?.toDouble(),
       ].firstOrNull,
       fieldKeys: [for (final field in entry.fields) field.key],
-      timeDecimals: [
-        for (final field in entry.fields)
-          if (field.key == 'time_flown' || field.key == RoundTask.attemptKey(1))
-            field.precision,
-      ].firstOrNull,
+      timeDecimals: _timeDecimals(entry),
       targetTime: entry.targetTime,
       workingTime: entry.workingTime,
       landingTable: [
@@ -1026,7 +1022,12 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       flight: flight,
       pilotId: _subject(pilotId),
     );
+    final decimals = group.task == null
+        ? null
+        : await _decimalsOf(round, flight: flight, pilotId: pilotId);
     return GroupResults(
+      timeDecimals: decimals?.time,
+      scoreDecimals: decimals?.score,
       flight: group.flight,
       reFlightNumber: group.reFlightNumber,
       sourceGroup: group.sourceGroup,
@@ -1040,6 +1041,32 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       preliminary: group.preliminary,
     );
   });
+
+  /// How many decimals the contest's times have; null when it does not say.
+  static int? _timeDecimals(ParticipantEntryContextDto entry) => [
+    for (final field in entry.fields)
+      if (field.key == 'time_flown' || field.key == RoundTask.attemptKey(1))
+        field.precision,
+  ].firstOrNull;
+
+  /// How precise a round's times and scores are. The group answer does not say,
+  /// the entry answer does. Results are worth showing without it.
+  Future<({int? time, int? score})?> _decimalsOf(
+    int round, {
+    required int? flight,
+    required String pilotId,
+  }) async {
+    try {
+      final entry = await _client.participantEntryContext(
+        round,
+        flight: flight,
+        pilotId: _subject(pilotId),
+      );
+      return (time: _timeDecimals(entry), score: entry.decimalPlaces);
+    } on Exception {
+      return null;
+    }
+  }
 
   GroupResultRow _groupRow(ParticipantGroupRowDto row) {
     final kind = switch (row.state) {
@@ -1061,6 +1088,8 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       landing: row.landingPoints,
       noLandingBonus: row.noLandingBonus,
       rawScore: row.rawScore == null ? null : ScoreFormat.score(row.rawScore!),
+      rawValue: row.rawScore,
+      scoreValue: kind == GroupRowKind.noScore ? null : score,
       // A missing score is not in the standings yet, so it gets no value even
       // when the server carries an estimate.
       score: kind == GroupRowKind.noScore || score == null

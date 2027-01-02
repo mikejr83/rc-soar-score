@@ -29,7 +29,9 @@ class GroupResultRow {
     this.landing,
     this.noLandingBonus = false,
     this.rawScore,
+    this.rawValue,
     this.score,
+    this.scoreValue,
     this.zeroReason,
     this.isYou = false,
     this.reviewPending = false,
@@ -60,6 +62,11 @@ class GroupResultRow {
 
   /// The calculated flight score, formatted; null when there is none.
   final String? score;
+
+  /// The numbers behind [rawScore] and [score], for a page that shows them
+  /// with the contest's own decimals.
+  final num? rawValue;
+  final num? scoreValue;
   final String? zeroReason;
 
   final bool isYou;

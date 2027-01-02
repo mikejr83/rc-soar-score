@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../status_chip.dart';
+
 /// How an [AttemptRow] shows its value.
 enum AttemptRowState { empty, typing, filled, zero }
 
@@ -29,6 +32,9 @@ class AttemptRow extends StatelessWidget {
     this.captionIcon,
     this.strongCaption = false,
     this.errorText,
+    this.isChanged = false,
+    this.submitted,
+    this.readOnlyValue,
     super.key,
   });
 
@@ -54,6 +60,14 @@ class AttemptRow extends StatelessWidget {
   final IconData? captionIcon;
   final bool strongCaption;
   final String? errorText;
+
+  /// In a review request: whether the value differs from the score as entered,
+  /// and what was entered.
+  final bool isChanged;
+  final String? submitted;
+
+  /// The value to show as text in place of the field.
+  final String? readOnlyValue;
 
   static const _height = 56.0;
 
@@ -81,7 +95,9 @@ class AttemptRow extends StatelessWidget {
                 child: ExcludeSemantics(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: enabled ? focusNode.requestFocus : null,
+                    onTap: enabled && readOnlyValue == null
+                        ? focusNode.requestFocus
+                        : null,
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: _height),
                       child: Column(
@@ -107,8 +123,18 @@ class AttemptRow extends StatelessWidget {
                                     color: scheme.onSurfaceVariant,
                                   ),
                                 ),
+                              if (isChanged)
+                                StatusChip(
+                                  label: AppLocalizations.of(context)
+                                      .reviewChangedMarker,
+                                  icon: Icons.edit_outlined,
+                                  style: StatusChipStyle.tonal,
+                                  isSmall: true,
+                                ),
                             ],
                           ),
+                          if (submitted case final submitted?)
+                            Text(submitted, style: small),
                           if (caption case final caption?)
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +158,12 @@ class AttemptRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              SizedBox(width: 172, child: _field(context)),
+              SizedBox(
+                width: 172,
+                child: readOnlyValue == null
+                    ? _field(context)
+                    : _value(context),
+              ),
             ],
           ),
         ),
@@ -162,6 +193,30 @@ class AttemptRow extends StatelessWidget {
       ],
     );
   }
+
+  TextStyle _valueStyle(BuildContext context) =>
+      BrandTypography.numbers.copyWith(
+        fontSize: 24,
+        height: 1.3,
+        fontWeight: state == AttemptRowState.zero
+            ? FontWeight.w700
+            : FontWeight.w500,
+        color: Theme.of(context).colorScheme.onSurface,
+      );
+
+  Widget _value(BuildContext context) => Semantics(
+    container: true,
+    label: semanticsLabel,
+    excludeSemantics: true,
+    child: Padding(
+      padding: const EdgeInsets.only(right: 14),
+      child: Text(
+        readOnlyValue!,
+        textAlign: TextAlign.right,
+        style: _valueStyle(context),
+      ),
+    ),
+  );
 
   Widget _field(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -200,12 +255,7 @@ class AttemptRow extends StatelessWidget {
         inputFormatters: [LengthLimitingTextInputFormatter(8)],
         // Room for the next attempt under the one being typed.
         scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 96),
-        style: BrandTypography.numbers.copyWith(
-          fontSize: 24,
-          height: 1.3,
-          fontWeight: isZero ? FontWeight.w700 : FontWeight.w500,
-          color: scheme.onSurface,
-        ),
+        style: _valueStyle(context),
         decoration: InputDecoration(
           filled: true,
           fillColor: isZero

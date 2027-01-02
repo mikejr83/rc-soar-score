@@ -126,7 +126,6 @@ void main() {
     expect(entry.timeDecimals, 1);
     expect(entry.decimalPlaces, 1);
     expect(entry.formSupported, isTrue);
-    expect(entry.reviewSupported, isFalse);
 
     final result = await repository.submitScore(
       const ScoreSubmission(
@@ -715,6 +714,29 @@ void main() {
     final group = await _repository((_) => _json(jsonEncode(body)))
         .groupResults('c', 'p', 1);
     expect(group.rows[1].zeroReason, 'out_of_bounds');
+  });
+
+  test('group results with a task take the decimals from the entry', () async {
+    final group = (jsonDecode(_fixture('group_results')) as Map)
+      ..['task'] = (jsonDecode(_fixture('entry_context_task')) as Map)['task'];
+    for (final entry in [
+      _json(_fixture('entry_context_task')),
+      _json('{}', 500),
+    ]) {
+      final known = entry.statusCode == 200;
+      final results = await _repository(
+        (request) => request.url.path.endsWith('/entry')
+            ? entry
+            : _json(jsonEncode(group)),
+      ).groupResults('c', 'p', 1);
+      // Without them the results still show.
+      expect(results.task?.code, 'G');
+      expect(results.timeDecimals, known ? 1 : null);
+      expect(results.scoreDecimals, known ? 1 : null);
+      expect(results.rows.first.rawValue, 975);
+      expect(results.rows.first.scoreValue, 962.5);
+      expect(results.rows[2].scoreValue, isNull);
+    }
   });
 
   test(
