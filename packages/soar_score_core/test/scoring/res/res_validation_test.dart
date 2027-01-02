@@ -114,6 +114,30 @@ void main() {
         expect(options(541, 540), ['invalid_option']);
       });
 
+      test('simultaneous option issues keep the parse order', () {
+        expect(
+          issues(
+            () => profile.options({
+              'target_time': 601,
+              'working_time': 600,
+              'points_per_second': 0,
+            }),
+          ),
+          [
+            ScoringIssue(
+              code: 'invalid_option',
+              fieldId: 'target_time',
+              message: '"target_time" must not be above "working_time".',
+            ),
+            ScoringIssue(
+              code: 'invalid_option',
+              fieldId: 'points_per_second',
+              message: '"points_per_second" must be above 0.',
+            ),
+          ],
+        );
+      });
+
       test('bad option values are refused', () {
         for (final overrides in <Map<String, Object?>>[
           {'target_time': 0},

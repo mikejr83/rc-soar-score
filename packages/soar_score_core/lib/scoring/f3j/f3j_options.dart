@@ -2,10 +2,9 @@ import 'package:equatable/equatable.dart';
 
 import '../../enums/group_score_mode.dart';
 import '../../enums/rounding_mode.dart';
-import '../../errors/scoring_validation_error.dart';
 import '../duration/duration_rules.dart';
 import '../group/group_score_options.dart';
-import '../profile/scoring_issue.dart';
+import '../profile/option_parsing.dart';
 
 /// The resolved F3J contest options, parsed and checked.
 ///
@@ -16,62 +15,40 @@ class F3jOptions extends Equatable {
 
   /// Parses [options]; throws [ScoringValidationError] for bad values.
   factory F3jOptions.fromMap(Map<String, Object?> options) {
-    final issues = <ScoringIssue>[];
+    final parsing = OptionParsing(options);
 
-    void bad(String key, String message) => issues.add(
-      ScoringIssue(code: 'invalid_option', fieldId: key, message: message),
-    );
-
-    num? number(String key, bool Function(num) ok, String rule) {
-      final value = options[key];
-      if (value is num && value.isFinite && ok(value)) return value;
-      bad(key, '"$key" must be $rule.');
-      return null;
-    }
-
-    int? whole(String key, bool Function(int) ok, String rule) {
-      final value = options[key];
-      if (value is int && ok(value)) return value;
-      bad(key, '"$key" must be $rule.');
-      return null;
-    }
-
-    T? choice<T>(String key, List<T> values, String Function(T) text) {
-      for (final value in values) {
-        if (text(value) == options[key]) return value;
-      }
-      bad(key, '"$key" has a value that is not allowed.');
-      return null;
-    }
-
-    final workingTime = number(
+    final workingTime = parsing.number(
       'working_time',
       (v) => v > 0 && v < 3600,
       'above 0 and below 3600',
     );
-    final pointsPerSecond = number(
+    final pointsPerSecond = parsing.number(
       'points_per_second',
       (v) => v > 0,
       'above 0',
     );
-    final fractionalSeconds = whole(
+    final fractionalSeconds = parsing.whole(
       'fractional_seconds',
       (v) => v >= 0 && v <= 3,
       '0 to 3',
     );
-    final mode = choice(
+    final mode = parsing.choice(
       'group_score_mode',
       GroupScoreMode.values,
       (m) => m.json,
     );
-    final rounding = choice(
+    final rounding = parsing.choice(
       'rounding_mode',
       RoundingMode.values,
       (m) => m.json,
     );
-    final decimals = whole('decimal_places', (v) => v >= 0 && v <= 3, '0 to 3');
+    final decimals = parsing.whole(
+      'decimal_places',
+      (v) => v >= 0 && v <= 3,
+      '0 to 3',
+    );
 
-    if (issues.isNotEmpty) throw ScoringValidationError(issues);
+    parsing.throwIfInvalid();
     return F3jOptions._(
       duration: DurationRules(
         pointsPerSecond: pointsPerSecond!.toDouble(),
