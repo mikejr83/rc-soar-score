@@ -1957,6 +1957,707 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The launch limiter was not set as the rules require. The flight scores zero.'**
   String get entryLimiterInvalidHint;
+
+  /// The name of F3K Task A, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last flight'**
+  String get f3kTaskNameA;
+
+  /// The name of F3K Task B, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last two flights'**
+  String get f3kTaskNameB;
+
+  /// The name of F3K Task C, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'All up, last down'**
+  String get f3kTaskNameC;
+
+  /// The name of F3K Task D, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Two flights'**
+  String get f3kTaskNameD;
+
+  /// The name of F3K Task E, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Poker'**
+  String get f3kTaskNameE;
+
+  /// The name of F3K Task F, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Three longest of six'**
+  String get f3kTaskNameF;
+
+  /// The name of F3K Task G, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Five longest flights'**
+  String get f3kTaskNameG;
+
+  /// The name of F3K Task H, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'One, two, three, four'**
+  String get f3kTaskNameH;
+
+  /// The name of F3K Task I, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Three longest flights'**
+  String get f3kTaskNameI;
+
+  /// The name of F3K Task J, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last three flights'**
+  String get f3kTaskNameJ;
+
+  /// The name of F3K Task K, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Big Ladder'**
+  String get f3kTaskNameK;
+
+  /// The name of F3K Task L, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'One flight'**
+  String get f3kTaskNameL;
+
+  /// The name of F3K Task M, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Huge Ladder'**
+  String get f3kTaskNameM;
+
+  /// The name of F3K Task N, without its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Best flight'**
+  String get f3kTaskNameN;
+
+  /// What F3K Task A asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in {time}. Only the last attempt counts, up to 5:00. Each new launch cancels the time before it.'**
+  String f3kTaskDescriptionA(String time);
+
+  /// What F3K Task B asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in {time}. Only the last two attempts count, up to {max} each.'**
+  String f3kTaskDescriptionB(String time, String max);
+
+  /// What F3K Task C asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole group launches together, {launches} times. Each launch must be within 3 seconds after the signal starts; an early or late launch scores zero. Every attempt counts, up to 3:00.'**
+  String f3kTaskDescriptionC(String launches);
+
+  /// What F3K Task D asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Two launches in 10:00. Both attempts count, up to 5:00 each.'**
+  String get f3kTaskDescriptionD;
+
+  /// What F3K Task E asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Call a target time before launching. Reaching it scores the target time, and the next target can be called; a missed target must be tried again and cannot be changed. Up to three targets count in {time}. The last call may be \"end of working time\": one launch only, which scores the time flown if the model is still flying at the end.'**
+  String f3kTaskDescriptionE(String time);
+
+  /// What F3K Task F asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to six launches in 10:00. The three longest attempts count, up to 3:00 each.'**
+  String get f3kTaskDescriptionF;
+
+  /// What F3K Task G asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. The five longest attempts count, up to 2:00 each.'**
+  String get f3kTaskDescriptionG;
+
+  /// What F3K Task H asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00, in any order. The four longest attempts count: the longest up to 4:00, the next up to 3:00, then 2:00 and 1:00.'**
+  String get f3kTaskDescriptionH;
+
+  /// What F3K Task I asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. The three longest attempts count, up to 3:20 each.'**
+  String get f3kTaskDescriptionI;
+
+  /// What F3K Task J asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. Only the last three attempts count, up to 3:00 each.'**
+  String get f3kTaskDescriptionJ;
+
+  /// What F3K Task K asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Five launches in 10:00, with targets of 1:00, 1:30, 2:00, 2:30 and 3:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.'**
+  String get f3kTaskDescriptionK;
+
+  /// What F3K Task L asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'One launch in {time}. It counts up to {max}.'**
+  String f3kTaskDescriptionL(String time, String max);
+
+  /// What F3K Task M asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Three launches in 15:00, with targets of 3:00, 5:00 and 7:00 in that order. Each attempt scores the time flown, up to its target. The target does not have to be reached.'**
+  String get f3kTaskDescriptionM;
+
+  /// What F3K Task N asks for. The wording is settled in plan/business-requirements/disciplines/f3k.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of launches in 10:00. Only the longest attempt counts, up to 9:59.'**
+  String get f3kTaskDescriptionN;
+
+  /// A task by its letter and name, such as "G: Five longest flights".
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}: {name}'**
+  String taskTitle(String letter, String name);
+
+  /// A task by its letter alone, where there is little room.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {letter}'**
+  String taskShort(String letter);
+
+  /// Screen reader label of the button that opens the description of a task. The task is its letter, or its letter and name.
+  ///
+  /// In en, this message translates to:
+  /// **'About Task {task}'**
+  String taskAbout(String task);
+
+  /// Chip beside a task that is meant for fly-off rounds (F3K Task M).
+  ///
+  /// In en, this message translates to:
+  /// **'For fly-offs'**
+  String get taskForFlyOffs;
+
+  /// Closes the description of a task.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get taskSheetClose;
+
+  /// Which attempts to type on the score entry form: the last ones flown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Enter the last attempt} other{Enter the last {count} attempts, in the order flown}}'**
+  String taskEnterLast(int count);
+
+  /// Which attempts to type on the score entry form: the longest ones.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Enter the longest attempt} other{Enter the {count} longest attempts, in any order}}'**
+  String taskEnterLongest(int count);
+
+  /// Which attempts to type on the score entry form: every one.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Enter the one attempt} =2{Enter both attempts, in the order flown} other{Enter all {count} attempts, in the order flown}}'**
+  String taskEnterAll(int count);
+
+  /// Which times to type for poker (F3K Task E).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one credited time for each target met'**
+  String get taskEnterTargets;
+
+  /// Label before the most that each attempt can score, such as 2:00.
+  ///
+  /// In en, this message translates to:
+  /// **'Most for each'**
+  String get taskMostEach;
+
+  /// Label before the most that the only attempt can score.
+  ///
+  /// In en, this message translates to:
+  /// **'Most it can score'**
+  String get taskMostOne;
+
+  /// Follows "Most for each" in poker: an attempt scores the target that was called.
+  ///
+  /// In en, this message translates to:
+  /// **'the target'**
+  String get taskMostTarget;
+
+  /// Label before the time in which the group may fly.
+  ///
+  /// In en, this message translates to:
+  /// **'Working time'**
+  String get taskWorkingTime;
+
+  /// Replaces the working time for F3K Task C, where the group launches together several times.
+  ///
+  /// In en, this message translates to:
+  /// **'No single working time: each launch has its own window'**
+  String get taskWorkingTimeNone;
+
+  /// What to type for poker (F3K Task E).
+  ///
+  /// In en, this message translates to:
+  /// **'Type the credited time: the target that was called and met, not the time flown. For a last call of \"end of working time\", type the time flown to the end.'**
+  String get taskCreditedHint;
+
+  /// Heading or line for a round whose task the contest director has not chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Task not set yet'**
+  String get taskNotSetTitle;
+
+  /// Why a round cannot be scored yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest director has not set the task for this round yet.'**
+  String get taskNotSetBody;
+
+  /// What to expect when a round has no task yet.
+  ///
+  /// In en, this message translates to:
+  /// **'You can enter the score here once it is set. Rounds open in order, so later rounds wait too.'**
+  String get taskNotSetNote;
+
+  /// Chip on the card of the next round to score while it has no task.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for task'**
+  String get taskWaitingChip;
+
+  /// The name of one attempt: one launch and landing.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt {number}'**
+  String attemptLabel(int number);
+
+  /// The name of one time in poker (F3K Task E).
+  ///
+  /// In en, this message translates to:
+  /// **'Credited time {number}'**
+  String creditedLabel(int number);
+
+  /// Beside an attempt that has a target of its own, such as 1:30.
+  ///
+  /// In en, this message translates to:
+  /// **'target {time}'**
+  String attemptTarget(String time);
+
+  /// Under an attempt while its time is typed: how the digits are read.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads {time}'**
+  String attemptReads(String time);
+
+  /// Under an attempt while a time over the most it can score is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads {time}, counts {most}'**
+  String attemptReadsCounts(String time, String most);
+
+  /// Under an attempt with a time over the most it can score.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts {most}'**
+  String attemptCounts(String most);
+
+  /// Under an attempt of F3K Task H: the target its time is matched to.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to {most}'**
+  String attemptMatched(String most);
+
+  /// Under an attempt of F3K Task H whose time is over its target.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to {most} · counts {most}'**
+  String attemptMatchedCounts(String most);
+
+  /// Under an attempt that was flown and scores nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored zero'**
+  String get attemptScoredZero;
+
+  /// Screen reader text for an empty attempt, after its name.
+  ///
+  /// In en, this message translates to:
+  /// **'not flown'**
+  String get attemptSaysNotFlown;
+
+  /// Screen reader text for an empty credited time, after its name.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get attemptSaysEmpty;
+
+  /// Screen reader text for an attempt that scores nothing, after its name.
+  ///
+  /// In en, this message translates to:
+  /// **'scored zero'**
+  String get attemptSaysZero;
+
+  /// An attempt over the most it can score: the time flown and what it counts for.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, counts {most}'**
+  String attemptSaysCounts(String time, String most);
+
+  /// Screen reader text for an attempt of F3K Task H, after its time.
+  ///
+  /// In en, this message translates to:
+  /// **'matched to {most}'**
+  String attemptSaysMatched(String most);
+
+  /// Under the attempts on the score entry form.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {digits} for {time}. {count, plural, one{Leave it empty if it was not flown.} other{Leave an attempt empty if it was not flown.}} Type 0 if it was flown but does not count.'**
+  String attemptsHint(String digits, String time, int count);
+
+  /// Under the credited times of poker on the score entry form.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {digits} for {time}. Leave a target that was not met empty. 0 is not accepted.'**
+  String creditedHint(String digits, String time);
+
+  /// Error under an attempt whose text is not a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Type minutes and seconds as digits, for example {digits} for {time}.'**
+  String attemptUnreadable(String digits, String time);
+
+  /// Error under an attempt longer than the working time.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer than the {limit} working time. Check the time.'**
+  String attemptTooLong(String limit);
+
+  /// Error under an attempt of F3K Task C that is longer than one launch can last.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer than {limit}, from the launch signal to the end of the landing window. Check the time.'**
+  String attemptTooLongLaunch(String limit);
+
+  /// Error under a credited time of 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Poker does not take 0. Leave a target that was not met empty.'**
+  String get creditedZeroRefused;
+
+  /// Error under an attempt left empty before a filled one.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty before a later attempt. Move the later times up, or type 0 if it was flown but does not count.'**
+  String get attemptGap;
+
+  /// Error under a credited time left empty before a filled one.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty before a later time. Move the later times up.'**
+  String get creditedGap;
+
+  /// Error when the attempts together are longer than the working time.
+  ///
+  /// In en, this message translates to:
+  /// **'The attempts add up to {total}, more than the {limit} working time. Check your times.'**
+  String attemptsOverTotal(String total, String limit);
+
+  /// Error when the credited times together are longer than the working time.
+  ///
+  /// In en, this message translates to:
+  /// **'The times add up to {total}, more than the {limit} working time. Check your times.'**
+  String creditedOverTotal(String total, String limit);
+
+  /// In the summary, while an attempt has an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the marked attempt to see the raw score.'**
+  String get attemptsFix;
+
+  /// In the summary, while a credited time has an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the marked time to see the raw score.'**
+  String get creditedFix;
+
+  /// Above Submit after it was pressed with an error in an attempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Fix the marked attempt, then submit.'**
+  String get attemptsNotSentFix;
+
+  /// Above Submit after it was pressed with an error in a credited time.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Fix the marked time, then submit.'**
+  String get creditedNotSentFix;
+
+  /// Above Submit after it was pressed with times that cannot be sent. The reason is a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. {reason}'**
+  String attemptsNotSent(String reason);
+
+  /// An attempt of zero in the list of how a score adds up.
+  ///
+  /// In en, this message translates to:
+  /// **'0, scored zero'**
+  String get attemptZeroLine;
+
+  /// An attempt without a time in a submitted score.
+  ///
+  /// In en, this message translates to:
+  /// **'Not flown'**
+  String get attemptNotFlownLine;
+
+  /// A score with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String scorePoints(String points);
+
+  /// Label before a raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw score'**
+  String get scoreRawLabel;
+
+  /// Label before a round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Round score'**
+  String get scoreRoundLabel;
+
+  /// Says that the limit on the total took points off a raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'{sum} counted, limited to {raw}'**
+  String attemptsLimited(String sum, String raw);
+
+  /// Explains the limit on the total of a raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'The {time} working time, less 1 second for {count, plural, one{the attempt} other{each of the {count} attempts}} that scored.'**
+  String attemptsLimitedWhy(String time, int count);
+
+  /// Explains the limit on the total of a raw score in poker.
+  ///
+  /// In en, this message translates to:
+  /// **'The {time} working time, less 1 second for {count, plural, one{the time} other{each of the {count} times}} that scored.'**
+  String creditedLimitedWhy(String time, int count);
+
+  /// In the summary, when some attempts are empty.
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} of {total} attempts entered. {missing, plural, one{The other one counts} other{The other {missing} count}} as not flown.'**
+  String attemptsFewer(int entered, int total, int missing);
+
+  /// In the summary of a form without attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'No attempts entered yet.'**
+  String get attemptsNone;
+
+  /// In the summary of a poker form without times.
+  ///
+  /// In en, this message translates to:
+  /// **'No credited time entered yet.'**
+  String get creditedNone;
+
+  /// Chip on a submitted score of zero without attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero recorded'**
+  String get attemptsZeroRecorded;
+
+  /// Beside the "Zero recorded" chip.
+  ///
+  /// In en, this message translates to:
+  /// **'No attempts entered'**
+  String get attemptsNoneEntered;
+
+  /// Beside the "Zero recorded" chip, for poker.
+  ///
+  /// In en, this message translates to:
+  /// **'No credited time entered'**
+  String get creditedNoneEntered;
+
+  /// Says that the raw score on the form is not the server's.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on this phone and not sent yet.'**
+  String get scoreWorkedOutHere;
+
+  /// Before the Submit button of a score with attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit is final. After you submit, this score is read-only.'**
+  String get scoreSubmitFinal;
+
+  /// On a submitted score with attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is read-only.'**
+  String get scoreReadOnly;
+
+  /// Asks for confirmation before a zero is submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'No attempts are entered. {pilot} scores zero for this round.'**
+  String scoreZeroNoAttempts(String pilot);
+
+  /// Asks for confirmation before a zero is submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Every attempt is a zero. {pilot} scores zero for this round.'**
+  String scoreZeroAllZeros(String pilot);
+
+  /// Asks for confirmation before a zero is submitted in poker.
+  ///
+  /// In en, this message translates to:
+  /// **'No credited time is entered. {pilot} scores zero for this round.'**
+  String scoreZeroNoCredited(String pilot);
+
+  /// Button that leaves the confirmation of a zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the attempts'**
+  String get scoreZeroBack;
+
+  /// The Submit button once it asks for confirmation of a zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit a zero'**
+  String get scoreZeroSubmit;
+
+  /// On the bar above the keyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw score {points} points'**
+  String typingRaw(String points);
+
+  /// On the bar above the keyboard, without a raw score.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw score –'**
+  String get typingRawNone;
+
+  /// On the bar above the keyboard, when the times are too long together.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds up to {total}, over the {limit} working time'**
+  String typingOver(String total, String limit);
+
+  /// Screen reader label of the button that goes to the next field.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {field}'**
+  String typingNext(String field);
+
+  /// Button above the keyboard, on the last field. Goes to the summary and never submits.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get typingCheck;
+
+  /// Screen reader label of the Check button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the check before you submit'**
+  String get typingCheckSays;
+
+  /// Heading of the notice that the round has another task than the times were typed for.
+  ///
+  /// In en, this message translates to:
+  /// **'The task has changed'**
+  String get taskChangedTitle;
+
+  /// Heading of the same notice when Submit had been pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'The task has changed. No score was sent.'**
+  String get taskChangedNotSentTitle;
+
+  /// Under the heading, for the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score for Task {task} was waiting on this phone. It did not reach the contest director.'**
+  String taskChangedNotSentYours(String task);
+
+  /// Under the heading, for a helper.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot}\'s score for Task {task} was waiting on this phone. It did not reach the contest director.'**
+  String taskChangedNotSentOther(String pilot, String task);
+
+  /// What changed. The tasks are letters.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} is now Task {now} (it was Task {was}).'**
+  String taskChangedNow(int round, String now, String was);
+
+  /// What changed, when the director took the task away.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} has no task now (it was Task {was}).'**
+  String taskChangedRemoved(int round, String was);
+
+  /// The times typed for the old task, for the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count, plural, one{time for Task {task} was} other{times for Task {task} were}} {times}.'**
+  String taskChangedTimesYours(int count, String task, String times);
+
+  /// The times typed for the old task, for a helper.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot}\'s {count, plural, one{time for Task {task} was} other{times for Task {task} were}} {times}.'**
+  String taskChangedTimesOther(
+    String pilot,
+    int count,
+    String task,
+    String times,
+  );
+
+  /// Replaces the old times, for a zero without attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'No times were entered for Task {task}.'**
+  String taskChangedNoTimes(String task);
+
+  /// What to do after the task changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the times for Task {task}.'**
+  String taskChangedEnter(String task);
+
+  /// Shown when the server refused a score for its task without naming the new one.
+  ///
+  /// In en, this message translates to:
+  /// **'The task has changed. No score was sent. Go back to all rounds and open this round again to see the new task.'**
+  String get taskChangedReopen;
+
+  /// Joins the last two items of a list; the first part can hold several, with commas.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String listAnd(String first, String last);
 }
 
 class _AppLocalizationsDelegate

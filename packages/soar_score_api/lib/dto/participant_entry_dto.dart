@@ -116,6 +116,7 @@ class ParticipantEntryContextDto {
     this.taskType,
     this.task,
     this.taskNotSet,
+    this.decimalPlaces,
     required this.matrixRevision,
     required this.scoreRevision,
     required this.rulesVersion,
@@ -159,6 +160,12 @@ class ParticipantEntryContextDto {
   /// none yet: [fields] is empty and no score can be sent. Absent otherwise.
   @JsonKey(includeIfNull: false)
   final bool? taskNotSet;
+
+  /// With a [task]: the decimals the contest gives a round score, so a stored
+  /// one reads `974.0` and not `974`. The decimals of a time are the
+  /// `precision` of its field. Absent otherwise.
+  @JsonKey(includeIfNull: false)
+  final int? decimalPlaces;
   final int matrixRevision;
   final int scoreRevision;
 

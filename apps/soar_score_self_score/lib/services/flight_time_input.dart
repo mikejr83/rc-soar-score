@@ -1,3 +1,5 @@
+import 'package:soar_score_core/soar_score_core.dart' show AttemptProblemKind;
+
 /// Reads the compact time a pilot types on the entry form.
 ///
 /// `630` is 6:30 and `630.4` is 6:30.4: the digits left of the point are
@@ -7,13 +9,16 @@
 /// decides [maxDecimals]; one place is the default for a flight that does not
 /// say.
 class FlightTimeInput {
-  const FlightTimeInput._(this.seconds, this.error);
+  const FlightTimeInput._(this.seconds, this.error, [this.problem]);
 
   /// The time in seconds, or null when the text is empty or rejected.
   final double? seconds;
 
   /// Why the text was rejected, or null when it is empty or valid.
   final String? error;
+
+  /// [error] as a kind, for a form with its own words.
+  final AttemptProblemKind? problem;
 
   bool get isValid => seconds != null;
 
@@ -28,6 +33,7 @@ class FlightTimeInput {
       return const FlightTimeInput._(
         null,
         'Type the time as digits, for example 630 for 6:30.',
+        AttemptProblemKind.unreadable,
       );
     }
     final fraction = match.group(2) ?? '';
@@ -38,6 +44,7 @@ class FlightTimeInput {
             ? 'This contest times whole seconds, so no decimals.'
             : 'This contest times to $decimals decimal '
                   '${decimals == 1 ? 'place' : 'places'} at most.',
+        AttemptProblemKind.tooPrecise,
       );
     }
     final whole = int.parse(match.group(1)!);
@@ -47,6 +54,7 @@ class FlightTimeInput {
       return const FlightTimeInput._(
         null,
         'The last two digits are seconds, so they must be 00 to 59.',
+        AttemptProblemKind.secondsTooHigh,
       );
     }
     final scale = _pow10(decimals);

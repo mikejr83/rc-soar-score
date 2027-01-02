@@ -7,11 +7,12 @@ import '../l10n/re_flight_labels.dart';
 import '../models/entry_context.dart';
 import '../router.dart';
 import '../widgets/entry/score_entry_form.dart';
+import '../widgets/entry/unsupported_flight.dart';
 import '../widgets/loadable_scaffold.dart';
 import '../widgets/self_score_app_bar.dart';
 
-/// F5J score entry for one flight: loads the flight's draw and the contest's
-/// landing table, then shows the form.
+/// Score entry for one flight: loads the flight's draw and what its form needs,
+/// then shows the form.
 class ScoreEntryPage extends StatelessWidget {
   const ScoreEntryPage({
     required this.contestId,
@@ -83,8 +84,8 @@ class ScoreEntryPage extends StatelessWidget {
       builder: (context, data) =>
           data.round != round || (flight != null && data.flight != flight)
           ? const Center(child: CircularProgressIndicator())
-          : !data.formSupported
-          ? const _UnsupportedFlight()
+          : !data.formSupported && !data.taskNotSet
+          ? const UnsupportedFlight()
           : ScoreEntryForm(
               key: ValueKey((contestId, pilotId, roundId, data.flight)),
               contestId: contestId,
@@ -93,22 +94,4 @@ class ScoreEntryPage extends StatelessWidget {
             ),
     );
   }
-}
-
-/// Shown when the server asks for scores this form cannot enter yet.
-class _UnsupportedFlight extends StatelessWidget {
-  const _UnsupportedFlight();
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Text(
-        'This kind of flight cannot be scored here yet. Give your score to '
-        'the contest director.',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
-    ),
-  );
 }

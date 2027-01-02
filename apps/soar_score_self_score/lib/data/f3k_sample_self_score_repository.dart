@@ -1,8 +1,7 @@
 import 'dart:math';
 
 import 'package:soar_score_api/soar_score_api.dart' show ParticipantErrorCodes;
-import 'package:soar_score_core/soar_score_core.dart'
-    show F3kAttempts, f3kTaskForCode;
+import 'package:soar_score_core/soar_score_core.dart' show F3kAttempts;
 
 import '../models/entry_context.dart';
 import '../models/group_result_row.dart';
@@ -42,6 +41,9 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
 
   bool _taskChanged = false;
 
+  /// Jane's round score in the brief; the sample does not calculate one.
+  static const _sampleRoundScore = 974.6;
+
   static const _codes = ['A10', 'D', 'H', 'G', 'K', null, 'C3', 'E10'];
   static const _groups = ['A', 'C', 'A', 'B', 'D', 'A', 'C', 'B'];
   static const _lanes = [3, 1, 2, 1, 4, 1, 2, 3];
@@ -59,16 +61,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
 
   RoundTask? _task(int round) {
     final code = round == 4 && _taskChanged ? 'I' : _codes[round - 1];
-    if (code == null) return null;
-    final task = f3kTaskForCode(code)!;
-    return RoundTask(
-      code: task.code,
-      name: task.definition.name,
-      workingTimeSeconds: task.definition.workingTimeSeconds,
-      attemptCount: task.attemptCount,
-      attemptMaxSeconds: task.attemptMaxSeconds,
-      selection: task.selection,
-    );
+    return RoundTask.ofCode(code);
   }
 
   static Map<String, Object?> _components(List<double> times) => {
@@ -84,7 +77,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
   /// Each attempt as it counts, under its own number: an attempt keeps its
   /// maximum when an earlier one is absent.
   static List<AttemptResult> _attempts(RoundTask task, Map<int, double> times) {
-    final breakdown = F3kAttempts(f3kTaskForCode(task.code)!)
+    final breakdown = F3kAttempts(task.rules!)
         .breakdown([for (var i = 1; i <= task.attemptCount; i++) times[i]]);
     return [
       for (final line in breakdown.lines)
@@ -111,8 +104,12 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
 
   ScoreDetails _details(RoundTask task, Map<int, double> times) {
     final attempts = _attempts(task, times);
+    final raw = _rawScore(task, attempts);
     return ScoreDetails(
-      rawScore: ScoreFormat.score(_rawScore(task, attempts)),
+      rawScore: ScoreFormat.score(raw),
+      rawValue: raw,
+      roundScore: ScoreFormat.score(_sampleRoundScore),
+      roundValue: _sampleRoundScore,
       enteredBy: SampleData.pilotName,
       attempts: attempts,
     );
@@ -184,6 +181,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
           RoundTask.attemptKey(i),
       ],
       timeDecimals: 1,
+      decimalPlaces: 1,
       // Task C has no working time: an attempt ends with its landing window.
       maxAttemptSeconds: task == null
           ? null

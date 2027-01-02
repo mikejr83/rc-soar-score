@@ -8,20 +8,65 @@ class PendingSubmission {
   const PendingSubmission({
     required this.mutationId,
     required this.matrixRevision,
+    this.taskCode,
+    this.components,
   });
 
   factory PendingSubmission.fromJson(Map<String, Object?> json) =>
       PendingSubmission(
         mutationId: json['mutationId']! as String,
         matrixRevision: json['matrixRevision']! as int,
+        taskCode: json['taskCode'] as String?,
+        components: (json['components'] as Map?)?.cast<String, Object?>(),
       );
 
   final String mutationId;
   final int matrixRevision;
 
+  /// The task the score was entered for, null without one. A retry keeps it,
+  /// whatever the round's task is by then, so the server can refuse the score.
+  final String? taskCode;
+
+  /// What a score with a [taskCode] sends, so a retry sends exactly the same
+  /// even when the contest's settings changed meanwhile.
+  final Map<String, Object?>? components;
+
   Map<String, Object?> toJson() => {
     'mutationId': mutationId,
     'matrixRevision': matrixRevision,
+    'taskCode': ?taskCode,
+    'components': ?components,
+  };
+}
+
+/// Attempts typed for a task the round no longer has, kept to be read until
+/// the score for the new task is in.
+class ReplacedAttempts {
+  const ReplacedAttempts({
+    required this.taskCode,
+    required this.attempts,
+    this.wasSent = false,
+  });
+
+  factory ReplacedAttempts.fromJson(Map<String, Object?> json) =>
+      ReplacedAttempts(
+        taskCode: json['taskCode']! as String,
+        attempts: (json['attempts']! as List).cast<String>(),
+        wasSent: json['wasSent'] as bool? ?? false,
+      );
+
+  final String taskCode;
+
+  /// As typed, by attempt; empty text was not flown.
+  final List<String> attempts;
+
+  /// Submit had been pressed, so the pilot may think the score was sent.
+  final bool wasSent;
+
+  Map<String, Object?> toJson() => {
+    'taskCode': taskCode,
+    'attempts': attempts,
+    'wasSent': wasSent,
   };
 }
 
@@ -41,6 +86,9 @@ class ScoreDraft {
     this.overflight = false,
     this.over30Late = false,
     this.limiterInvalid = false,
+    this.attempts = const [],
+    this.taskCode,
+    this.replaced,
     this.pending,
   });
 
@@ -57,6 +105,13 @@ class ScoreDraft {
     overflight: json['overflight'] as bool? ?? false,
     over30Late: json['over30Late'] as bool? ?? false,
     limiterInvalid: json['limiterInvalid'] as bool? ?? false,
+    attempts: (json['attempts'] as List?)?.cast<String>() ?? const [],
+    taskCode: json['taskCode'] as String?,
+    replaced: json['replaced'] == null
+        ? null
+        : ReplacedAttempts.fromJson(
+            (json['replaced']! as Map).cast<String, Object?>(),
+          ),
     pending: json['pending'] == null
         ? null
         : PendingSubmission.fromJson(
@@ -79,6 +134,15 @@ class ScoreDraft {
   final bool over30Late;
   final bool limiterInvalid;
 
+  /// The attempts as typed, in order; empty text was not flown.
+  final List<String> attempts;
+
+  /// The task [attempts] were typed for, null without one.
+  final String? taskCode;
+
+  /// What was typed for the task before this one.
+  final ReplacedAttempts? replaced;
+
   /// Set once the pilot has pressed Submit and until the server answers.
   final PendingSubmission? pending;
 
@@ -95,8 +159,48 @@ class ScoreDraft {
     'overflight': overflight,
     'over30Late': over30Late,
     'limiterInvalid': limiterInvalid,
+    if (attempts.isNotEmpty) 'attempts': attempts,
+    'taskCode': ?taskCode,
+    'replaced': ?replaced?.toJson(),
     'pending': pending?.toJson(),
   };
+
+  /// This draft with [replaced], which the form keeps and its fields do not.
+  ScoreDraft withReplaced(ReplacedAttempts? replaced) => replaced == null
+      ? this
+      : ScoreDraft(
+          attempts: attempts,
+          taskCode: taskCode,
+          replaced: replaced,
+          pending: pending,
+        );
+
+  /// This draft for a round that now has the task [code], null for none.
+  ///
+  /// Attempts belong to the task they were typed for, so they are never carried
+  /// over: they move to [replaced]. [wasSent] says Submit had been pressed for
+  /// them, and [wasShown] that the pilot has the old task on screen, so a
+  /// change is worth telling even when nothing was typed. A task that comes
+  /// back gets its attempts back.
+  ScoreDraft forTask(
+    String? code, {
+    bool wasSent = false,
+    bool wasShown = false,
+  }) {
+    if (code == taskCode) return this;
+    final isTyped = wasSent || attempts.any((a) => a.trim().isNotEmpty);
+    ReplacedAttempts? old() => taskCode == null
+        ? null
+        : ReplacedAttempts(
+            taskCode: taskCode!,
+            attempts: attempts,
+            wasSent: wasSent,
+          );
+    final kept = isTyped ? old() : replaced ?? (wasShown ? old() : null);
+    return kept != null && kept.taskCode == code
+        ? ScoreDraft(taskCode: code, attempts: kept.attempts)
+        : ScoreDraft(taskCode: code, replaced: kept);
+  }
 }
 
 /// Keeps one [ScoreDraft] per flight.

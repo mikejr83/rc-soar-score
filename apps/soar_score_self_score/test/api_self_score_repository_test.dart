@@ -124,7 +124,9 @@ void main() {
     expect(entry.task?.code, 'G');
     expect(entry.maxAttemptSeconds, 600);
     expect(entry.timeDecimals, 1);
-    expect(entry.formSupported, isFalse);
+    expect(entry.decimalPlaces, 1);
+    expect(entry.formSupported, isTrue);
+    expect(entry.reviewSupported, isFalse);
 
     final result = await repository.submitScore(
       const ScoreSubmission(

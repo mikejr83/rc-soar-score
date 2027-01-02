@@ -5,6 +5,7 @@ import '../l10n/re_flight_labels.dart';
 import '../models/pilot_round.dart';
 import '../services/entered_by_label.dart';
 import 'status_chip.dart';
+import 'tasks/task_name_button.dart';
 
 /// One round on the pilot overview: the draw, who entered the score, the
 /// status, and Enter (next round only) or View (scored rounds).
@@ -56,8 +57,13 @@ class PilotRoundCard extends StatelessWidget {
         round.replacedByReFlight && status == PilotRoundStatus.upcoming;
     // Another flight of the round is the one to score next.
     final isNext = status == PilotRoundStatus.nextToScore && !granted;
+    // Nothing can be entered for a round until its task is set.
+    final waitsForTask = isNext && round.taskNotSet;
+    final hasTasks = round.task != null || round.taskNotSet;
     final note = granted
         ? null
+        : waitsForTask
+        ? l10n.taskNotSetBody
         : switch (status) {
             PilotRoundStatus.upcoming =>
               'Score round $nextRound first. Rounds open in order.',
@@ -66,7 +72,9 @@ class PilotRoundCard extends StatelessWidget {
             PilotRoundStatus.retired => 'You retired from this round.',
             _ => null,
           };
-    final dimmed = note != null;
+    // The task name is read outdoors to prepare for a later round, so those
+    // cards keep their full contrast.
+    final dimmed = note != null && !hasTasks;
     // A score was entered for the group once the round is submitted or waits
     // for review.
     final hasScore =
@@ -78,6 +86,8 @@ class PilotRoundCard extends StatelessWidget {
             icon: Icons.replay,
             style: StatusChipStyle.tonal,
           )
+        : waitsForTask
+        ? StatusChip(label: l10n.taskWaitingChip, icon: Icons.hourglass_empty)
         : statusChipOf(status);
     final draw = [
       'Group ${round.group}',
@@ -115,7 +125,19 @@ class PilotRoundCard extends StatelessWidget {
                   chip,
                 ],
               ),
-              const SizedBox(height: 6),
+              if (round.task case final task?)
+                TaskNameButton(task: task)
+              else if (round.taskNotSet) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l10n.taskNotSetTitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+              ] else
+                const SizedBox(height: 6),
               Text(draw, style: theme.textTheme.bodyMedium),
               if (note != null) ...[
                 const SizedBox(height: 6),

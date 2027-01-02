@@ -64,7 +64,10 @@ void _tests(SliceBackend backend) {
     ],
   };
 
-  Future<void> configure(List<String?> tasks) async {
+  Future<void> configure(
+    List<String?> tasks, {
+    Map<String, Object?> extra = const {},
+  }) async {
     await api.expectOk(
       'POST',
       '/contests/$_contestId/configuration',
@@ -72,7 +75,10 @@ void _tests(SliceBackend backend) {
       body: {
         'base_revision_number': configRevision,
         'discipline_profile_id': core.SystemDisciplineProfiles.f3kId.value,
-        'config': {'core': core_(tasks), 'discipline': <String, Object?>{}},
+        'config': {
+          'core': {...core_(tasks), ...extra},
+          'discipline': <String, Object?>{},
+        },
       },
     );
     configRevision++;
@@ -338,11 +344,13 @@ void _tests(SliceBackend backend) {
     // The longest time accepted, not the 120 seconds that count.
     expect(fields.map((f) => f['max']).toSet(), {600});
     expect(fields.first['precision'], 1);
+    expect(entry['decimal_places'], 1);
 
     final next = await read('/rounds/2/entry');
     expect(next['fields'], isEmpty);
     expect(next['task_not_set'], isTrue);
     expect(next.containsKey('task'), isFalse);
+    expect(next.containsKey('decimal_places'), isFalse);
 
     final review = await read('/rounds/1/review');
     expect((review['task']! as Map)['code'], 'G');
@@ -367,6 +375,12 @@ void _tests(SliceBackend backend) {
         .singleWhere((p) => p['pilot_name'] == 'P1 Pilot1');
     expect(scored['next_task_not_set'], isTrue);
     expect(scored.containsKey('next_task'), isFalse);
+  });
+
+  test('the entry context says how precise the round scores are', () async {
+    await contest(['G']);
+    await configure(['G'], extra: {'decimal_places': 2});
+    expect((await read('/rounds/1/entry'))['decimal_places'], 2);
   });
 
   test('a score entered under another task is not stored', () async {

@@ -345,6 +345,8 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       official: score.state == ParticipantScoreState.official,
       rawScore: number(score.rawScore),
       roundScore: number(score.roundScore),
+      rawValue: score.rawScore,
+      roundValue: score.roundScore,
       cumulativePenalty: number(score.cumulativePenalty),
       enteredBy: score.enteredBy,
       enteredAt: _enteredAt(score.enteredAt),
@@ -946,6 +948,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       taskType: entry.taskType,
       task: _task(entry.task),
       taskNotSet: entry.taskNotSet ?? false,
+      decimalPlaces: entry.decimalPlaces,
       maxAttemptSeconds: [
         for (final field in entry.fields)
           if (field.key == RoundTask.attemptKey(1)) field.max?.toDouble(),

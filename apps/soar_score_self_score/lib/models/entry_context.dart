@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
+
 import 'landing_result.dart';
 import 'pilot_round.dart';
 import 'round_task.dart';
@@ -19,6 +21,7 @@ class EntryContext {
     this.maxAttemptSeconds,
     this.fieldKeys = const [],
     this.timeDecimals,
+    this.decimalPlaces,
     this.targetTime,
     this.workingTime,
     required this.landingTable,
@@ -43,8 +46,7 @@ class EntryContext {
   /// Null for disciplines that fly without lanes.
   final int? lane;
 
-  /// The task the server scores this flight as, when it says. The form scores
-  /// only flights without a named task.
+  /// The code of [task], when the server says.
   final String? taskType;
 
   /// The round's task; null when it has none. A score is sent with its code.
@@ -65,6 +67,10 @@ class EntryContext {
   /// The fractional digits the contest times a flight to, from the time
   /// field. Null when the server did not say; the form then allows one.
   final int? timeDecimals;
+
+  /// The decimals the contest gives a round score, for a round with a task.
+  /// Null when the server did not say.
+  final int? decimalPlaces;
 
   /// The maximum flight time in seconds, past which each second loses points.
   /// Null when the discipline has none, or the server does not name it.
@@ -107,13 +113,55 @@ class EntryContext {
       fieldKeys.isEmpty ? _f5jFieldKeys : fieldKeys.toSet();
 
   /// Whether the form can score this flight. A flight asking for a field it
-  /// does not know, or one with a named task, would be scored wrongly, so the
-  /// page says so instead.
-  bool get formSupported =>
-      taskType == null &&
-      task == null &&
-      !taskNotSet &&
-      _asked.every(knownFieldKeys.contains);
+  /// does not know, or one with a task this build has other rules for, would be
+  /// scored wrongly, so the page says so instead. A round without a task yet
+  /// is not scored at all.
+  bool get formSupported => switch (task) {
+    final task? => _takesAttemptsOf(task),
+    null =>
+      taskType == null && !taskNotSet && _asked.every(knownFieldKeys.contains),
+  };
+
+  /// Whether a review can be asked for here. The review form does not show
+  /// attempts yet.
+  bool get reviewSupported => formSupported && task == null;
+
+  bool _takesAttemptsOf(RoundTask task) {
+    final rules = task.rules;
+    return rules != null &&
+        timeDecimalPlaces <= 1 &&
+        task.workingTimeSeconds == rules.definition.workingTimeSeconds &&
+        listEquals(task.attemptMaxSeconds, rules.attemptMaxSeconds) &&
+        setEquals(fieldKeys.toSet(), _attemptKeys(rules.attemptCount).toSet());
+  }
+
+  static List<String> _attemptKeys(int count) => [
+    for (var i = 1; i <= count; i++) RoundTask.attemptKey(i),
+  ];
+
+  /// The same flight for another task, or for none yet.
+  EntryContext withTask(RoundTask? task) => EntryContext(
+    pilotName: pilotName,
+    pilotNumber: pilotNumber,
+    round: round,
+    roundCount: roundCount,
+    lastOpenRound: lastOpenRound,
+    group: group,
+    lane: lane,
+    taskType: task?.code,
+    task: task,
+    taskNotSet: task == null,
+    fieldKeys: _attemptKeys(task?.attemptCount ?? 0),
+    timeDecimals: timeDecimals,
+    decimalPlaces: decimalPlaces,
+    landingTable: landingTable,
+    allowsMotorRestart: allowsMotorRestart,
+    matrixRevision: matrixRevision,
+    alreadySubmitted: alreadySubmitted,
+    submittedScore: submittedScore,
+    flight: flight,
+    reFlight: reFlight,
+  );
 
   /// Whether the pilot records a launch height (F5J).
   bool get hasLaunchHeight => _asked.contains('launch_height');
