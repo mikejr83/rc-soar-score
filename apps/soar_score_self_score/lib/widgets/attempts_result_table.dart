@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
@@ -295,7 +297,8 @@ class AttemptsResultTile extends StatelessWidget {
   }
 }
 
-/// The attempts of one flight, each in its own fifth of the width.
+/// The attempts of one flight, each in its own fifth of the width, or on more
+/// lines where large text on a narrow screen does not fit in that.
 class _Attempts extends StatelessWidget {
   const _Attempts({
     required this.attempts,
@@ -307,21 +310,73 @@ class _Attempts extends StatelessWidget {
   final int count;
   final int decimals;
 
-  static const _columns = 5;
+  /// How many attempts a line can have, the first that fits.
+  static const _columnChoices = [5, 3, 2, 1];
+  static const _gap = 4.0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final byNumber = {for (final a in attempts) a.number: a};
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 1; i <= _columns; i++)
-          Expanded(
-            child: i > count ? const SizedBox() : _cell(l10n, i, byNumber[i]),
-          ),
-      ],
+    final cellWidth = _widestCell(context) + _gap;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = _columnChoices.firstWhere(
+          (columns) => cellWidth * columns <= constraints.maxWidth,
+          orElse: () => 1,
+        );
+        return Column(
+          children: [
+            for (var first = 1; first <= count; first += columns)
+              Padding(
+                padding: EdgeInsets.only(top: first == 1 ? 0 : 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var i = first; i < first + columns; i++)
+                      Expanded(
+                        child: i > count
+                            ? const SizedBox()
+                            : _cell(l10n, i, byNumber[i]),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
     );
+  }
+
+  /// The width of the widest attempt at the reader's text size. A usual time
+  /// is always measured, so that the pilots of a group line up.
+  double _widestCell(BuildContext context) {
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    final base = DefaultTextStyle.of(context).style;
+    double width(String text, TextStyle style) {
+      painter
+        ..text = TextSpan(text: text, style: base.merge(style))
+        ..layout();
+      return painter.width;
+    }
+
+    var widest = 0.0;
+    for (final (time, most) in [
+      (60, 60),
+      for (final a in attempts) (a.enteredSeconds, a.countedSeconds.round()),
+    ]) {
+      widest = [
+        widest,
+        width(fixedClock(time, decimals), AttemptMark.style),
+        width(wholeClock(most), AttemptMark.cappedStyle) +
+            AttemptMark.cappedIndent,
+      ].reduce(max);
+    }
+    painter.dispose();
+    return widest;
   }
 
   Widget _cell(AppLocalizations l10n, int number, AttemptResult? attempt) {
@@ -371,6 +426,13 @@ class AttemptMark extends StatelessWidget {
     fontSize: 15,
     height: 1.35,
   );
+  static final cappedStyle = style.copyWith(fontSize: 14);
+
+  static const _arrowSize = 14.0;
+  static const _arrowGap = 2.0;
+
+  /// How far the arrow moves a capped time in.
+  static const double cappedIndent = _arrowSize + _arrowGap;
 
   @override
   Widget build(BuildContext context) {
@@ -394,11 +456,15 @@ class AttemptMark extends StatelessWidget {
       2 => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.arrow_downward, size: 14, color: scheme.onSurfaceVariant),
-          const SizedBox(width: 2),
+          Icon(
+            Icons.arrow_downward,
+            size: _arrowSize,
+            color: scheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: _arrowGap),
           Text(
             _text,
-            style: style.copyWith(fontSize: 14, color: scheme.onSurfaceVariant),
+            style: cappedStyle.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

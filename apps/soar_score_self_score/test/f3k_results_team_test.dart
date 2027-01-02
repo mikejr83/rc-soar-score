@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,9 +40,10 @@ Future<void> _pump(
   Widget home, {
   F3kSampleSelfScoreRepository? repository,
   double textScale = 1,
+  double width = 390,
   ThemeData? theme,
 }) async {
-  tester.view.physicalSize = const Size(390, 2400);
+  tester.view.physicalSize = Size(width, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
@@ -214,6 +216,64 @@ void main() {
       expect(_in(_row('Claim'), find.text('1:10.0')), findsNothing);
       expect(_in(_row('Gone'), find.text('Retired')), findsOneWidget);
     });
+
+    for (final (width, textScale, columns) in [
+      (390.0, 1.0, 5),
+      (390.0, 1.3, 5),
+      (320.0, 1.0, 5),
+      (320.0, 1.3, 3),
+      (320.0, 1.5, 3),
+    ]) {
+      testWidgets('at ${width.round()} px and ${(textScale * 100).round()}% '
+          'text no time is broken or cut off', (tester) async {
+        final results = await F3kSampleSelfScoreRepository(nextRound: 5)
+            .groupResults(SampleData.contestId, '12', 4);
+        await _pump(
+          tester,
+          // As on the page, whose app bar has its own limits.
+          Scaffold(
+            body: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                AttemptsResultTable(results: results, task: results.task!),
+              ],
+            ),
+          ),
+          width: width,
+          textScale: textScale,
+        );
+        expect(tester.takeException(), isNull);
+
+        final li = _row('Li Wei');
+        final times = _in(li, find.textContaining(RegExp(r'^\d:\d\d')));
+        // Five as flown, and two of them as counted.
+        expect(times, findsNWidgets(7));
+        final flown = _in(li, find.textContaining(RegExp(r'^\d:\d\d\.\d')));
+        final top = tester.getTopLeft(flown.first).dy;
+        expect(
+          [for (var i = 0; i < 5; i++) tester.getTopLeft(flown.at(i)).dy]
+              .where((y) => y == top),
+          hasLength(columns),
+        );
+        final paragraphs = [
+          for (final text in _in(times, find.byType(RichText)).evaluate())
+            text.renderObject! as RenderParagraph,
+        ];
+        final boxes = [
+          for (final p in paragraphs) p.localToGlobal(Offset.zero) & p.size,
+        ];
+        for (final (i, p) in paragraphs.indexed) {
+          // On one line, and clear of the others.
+          expect(
+            p.size.width,
+            greaterThanOrEqualTo(p.getMaxIntrinsicWidth(double.infinity)),
+          );
+          for (final other in boxes.skip(i + 1)) {
+            expect(boxes[i].overlaps(other), isFalse);
+          }
+        }
+      });
+    }
 
     testWidgets('other disciplines keep their columns', (tester) async {
       await _pump(
