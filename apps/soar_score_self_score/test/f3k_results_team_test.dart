@@ -217,15 +217,17 @@ void main() {
       expect(_in(_row('Gone'), find.text('Retired')), findsOneWidget);
     });
 
-    for (final (width, textScale, columns) in [
-      (390.0, 1.0, 5),
-      (390.0, 1.3, 5),
-      (320.0, 1.0, 5),
-      (320.0, 1.3, 3),
-      (320.0, 1.5, 3),
+    for (final (width, textScale, columns, isStacked) in [
+      (390.0, 1.0, 5, false),
+      (390.0, 1.3, 5, false),
+      (390.0, 2.0, 3, true),
+      (320.0, 1.0, 5, false),
+      (320.0, 1.3, 3, true),
+      (320.0, 1.5, 3, true),
+      (320.0, 2.0, 2, true),
     ]) {
       testWidgets('at ${width.round()} px and ${(textScale * 100).round()}% '
-          'text no time is broken or cut off', (tester) async {
+          'text no name or time is broken or cut off', (tester) async {
         final results = await F3kSampleSelfScoreRepository(nextRound: 5)
             .groupResults(SampleData.contestId, '12', 4);
         await _pump(
@@ -243,6 +245,37 @@ void main() {
           textScale: textScale,
         );
         expect(tester.takeException(), isNull);
+
+        RenderParagraph paragraph(Finder text) =>
+            tester.renderObject(_in(text, find.byType(RichText)));
+        for (final text in [
+          'Pilot and attempts',
+          for (final row in results.rows) row.name,
+        ]) {
+          final name = paragraph(find.text(text));
+          expect(
+            name.size.width,
+            greaterThanOrEqualTo(name.getMinIntrinsicWidth(double.infinity)),
+            reason: 'a word of "$text" is broken',
+          );
+        }
+        // The heading and the pilots change together, and the scores stay
+        // under their headings.
+        for (final (name, score) in [
+          ('Pilot and attempts', 'Score'),
+          ('Tom Reid', '1000.0'),
+          ('Jane Smith', '974.6'),
+        ]) {
+          expect(
+            tester.getTopLeft(find.text(score)).dy >=
+                tester.getBottomLeft(find.text(name)).dy,
+            isStacked,
+          );
+          expect(
+            tester.getTopRight(find.text(score)).dx,
+            moreOrLessEquals(tester.getTopRight(find.text('Score')).dx),
+          );
+        }
 
         final li = _row('Li Wei');
         final times = _in(li, find.textContaining(RegExp(r'^\d:\d\d')));

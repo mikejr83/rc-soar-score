@@ -59,13 +59,26 @@ class AttemptsResultTable extends StatelessWidget {
   }
 }
 
-/// A name and the two scores, whose columns grow with the text.
+/// A name and the two scores, whose columns grow with the text. The name goes
+/// above the scores when they leave too little room for it. That depends only
+/// on the width and the text size, so the heading and every pilot change
+/// together and the columns stay in line.
 class _Columns extends StatelessWidget {
   const _Columns({required this.name, required this.raw, required this.score});
 
   final Widget name;
   final Widget raw;
   final Widget score;
+
+  /// Wide enough for "from 598.5".
+  static const _rawWidth = 68.0;
+
+  /// Has room for a re-flight indicator after the score.
+  static const _scoreWidth = 66.0;
+  static const _gap = 8.0;
+
+  /// The least a name gets beside the scores: about one long word.
+  static const _leastNameWidth = 80.0;
 
   @override
   Widget build(BuildContext context) {
@@ -75,16 +88,39 @@ class _Columns extends StatelessWidget {
       alignment: Alignment.topRight,
       child: child,
     );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: name),
-        const SizedBox(width: 8),
-        // Wide enough for "from 598.5".
-        number(68, raw),
-        // Room for a re-flight indicator after the score.
-        number(66, score),
-      ],
+    final rawColumn = number(_rawWidth, raw);
+    final scoreColumn = number(_scoreWidth, score);
+    final needed =
+        scaler.scale(_leastNameWidth) +
+        _gap +
+        scaler.scale(_rawWidth) +
+        scaler.scale(_scoreWidth);
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth >= needed
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: name),
+                const SizedBox(width: _gap),
+                rawColumn,
+                scoreColumn,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                name,
+                const SizedBox(height: 2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Flexible(child: rawColumn),
+                    Flexible(child: scoreColumn),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 }
