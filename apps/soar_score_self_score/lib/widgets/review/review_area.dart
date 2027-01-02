@@ -2,24 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../models/entry_context.dart';
+import '../entry/typing_bars.dart';
+import '../form_host.dart';
+import 'attempts_review_area.dart';
 import 'duration_review_area.dart';
 
-/// What a review area asks of the form around it.
-abstract interface class ReviewHost {
-  /// Whether the pilot can change values now.
-  bool get isEditable;
-
+/// What a review area asks of the form around it. Its [edit] takes the last
+/// refusal's message away too.
+abstract interface class ReviewHost implements FormHost {
   /// Whether a request is being sent, waits to be sent or was just sent.
   bool get isWaiting;
-
-  /// Whether the server refused [field] in the last send.
-  bool isRefused(String field);
-
-  /// Makes [change], shows it and takes the last refusal's message away.
-  void edit(VoidCallback change);
-
-  /// Takes the refusal of [field] away, for use inside [edit].
-  void clearRefusal(String field);
 }
 
 /// The values of a score under review, and the rules that follow from them.
@@ -33,7 +25,9 @@ abstract class ReviewArea {
     EntryContext data,
     ReviewHost host, {
     required Map<String, Object?> entered,
-  }) = DurationReviewArea;
+  }) => data.task != null
+      ? AttemptsReviewArea(data, host, entered: entered)
+      : DurationReviewArea(data, host, entered: entered);
 
   /// What the page loaded last.
   EntryContext data;
@@ -50,6 +44,15 @@ abstract class ReviewArea {
 
   /// Whether a value differs from the score as entered.
   bool get hasChange;
+
+  /// What to say under Send while nothing has changed.
+  String noChangeHint(AppLocalizations l10n) => l10n.reviewNoChangeHint;
+
+  /// Brings the field being typed in, and the one after it, into view.
+  void reveal() {}
+
+  /// What to keep in reach while a field is typed in; null when none is.
+  TypingAid? typingAid(BuildContext context) => null;
 
   /// The values as the API takes them.
   Map<String, Object?> get components;

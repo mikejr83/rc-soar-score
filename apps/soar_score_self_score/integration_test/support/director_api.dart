@@ -14,6 +14,7 @@ const alesProfileId = '019a3c4e-8f2a-7b1c-9d4e-6f5a3b2c1d01';
 const thermalProfileId = '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01';
 const f3lProfileId = '019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01';
 const f5lProfileId = '019a3c51-8f2a-7b1c-9d4e-6f5a3b2c1a01';
+const f3kProfileId = '019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01';
 const _pilotRoleId = '019c0000-0000-7000-8000-000000000030';
 const _helperRoleId = '019c0000-0000-7000-8000-000000000032';
 
@@ -316,6 +317,7 @@ String _uuid(int n) =>
 Future<SeededContest> seedContest({
   String disciplineProfileId = _f5jProfileId,
   Map<String, Object?> discipline = const {'working_time': 600},
+  List<String> roundTasks = const [],
   int idOffset = 0,
   String name = 'E2E Self-Scoring Open',
   List<String> pilots = const [
@@ -353,7 +355,16 @@ Future<SeededContest> seedContest({
       'discipline_profile_id': disciplineProfileId,
       'config': {
         // Two pilots count per team (#1123).
-        'core': <String, Object?>{'teams_enabled': true, 'team_pilot_count': 2},
+        'core': <String, Object?>{
+          'teams_enabled': true,
+          'team_pilot_count': 2,
+          // F3K: the task of each round, from the first.
+          if (roundTasks.isNotEmpty)
+            'round_tasks': [
+              for (final (i, task) in roundTasks.indexed)
+                {'round': i + 1, 'task': task},
+            ],
+        },
         'discipline': discipline,
       },
     },

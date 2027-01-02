@@ -122,10 +122,6 @@ class EntryContext {
       taskType == null && !taskNotSet && _asked.every(knownFieldKeys.contains),
   };
 
-  /// Whether a review can be asked for here. The review form does not show
-  /// attempts yet.
-  bool get reviewSupported => formSupported && task == null;
-
   bool _takesAttemptsOf(RoundTask task) {
     final rules = task.rules;
     return rules != null &&

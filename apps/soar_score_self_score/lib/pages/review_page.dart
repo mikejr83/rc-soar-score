@@ -13,7 +13,7 @@ import '../widgets/self_score_app_bar.dart';
 
 /// The review request of one flight (#1174): the stored score as a form the
 /// pilot or a helper can change and send to the director, or the request that
-/// was already sent and what became of it. Only an F5J flight has the form.
+/// was already sent and what became of it.
 class ReviewPage extends StatefulWidget {
   const ReviewPage({
     required this.contestId,
@@ -113,7 +113,7 @@ class _ReviewPageState extends State<ReviewPage> {
       ),
       builder: (context, data) {
         final (entry, review) = data;
-        if (!entry.reviewSupported) {
+        if (!entry.formSupported) {
           return Center(
             child: Padding(
               padding: const EdgeInsets.all(24),

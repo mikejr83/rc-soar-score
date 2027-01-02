@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_self_score/router.dart';
+import 'package:soar_score_self_score/widgets/entry/attempt_row.dart';
 
 import '../support/director_api.dart';
 import '../support/entry_form.dart';
@@ -125,7 +126,7 @@ const _disciplines = [
 /// Phase 10: the pilot enters a score and asks for a review in each of the
 /// other duration disciplines (F3J, ALES, Thermal Duration, F3L, F5L). Each has
 /// its own contest, set up through the API, and the form follows the contest's
-/// profile.
+/// profile. Last, an F3K contest, whose form follows the round's task.
 Future<void> phase10Disciplines(WidgetTester tester, Journey journey) async {
   await journey.phase(10, 'Other duration disciplines', () async {
     for (final discipline in _disciplines) {
@@ -265,5 +266,86 @@ Future<void> phase10Disciplines(WidgetTester tester, Journey journey) async {
         );
       }
     }
+    await _f3k(tester, journey);
+  });
+}
+
+/// F3K: one field for each attempt of the round's task.
+Future<void> _f3k(WidgetTester tester, Journey journey) async {
+  late SeededContest contest;
+  late String pilotId;
+  Finder attempt(int number) => find.descendant(
+    of: find.byType(AttemptRow).at(number - 1),
+    matching: find.byType(TextField),
+  );
+  Future<void> type(int number, String time) async {
+    await scrollTo(tester, attempt(number));
+    await tester.enterText(attempt(number), time);
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+
+  await journey.step('F3K: set up the contest (API)', () async {
+    contest = await seedContest(
+      name: 'E2E F3K Open',
+      pilots: ['Pia F3K', 'Quinn F3K'],
+      rounds: 2,
+      groups: 1,
+      disciplineProfileId: f3kProfileId,
+      discipline: const {},
+      roundTasks: const ['G', 'A10'],
+      idOffset: 0x60000,
+    );
+    pilotId = await signInAs(tester, contest, 'Pia F3K');
+  });
+  await journey.step('F3K: the overview names each task', () async {
+    await openPath(tester, pilotPath(contest.id, pilotId));
+    await pumpUntilFound(tester, find.text('G: Five longest flights'));
+    await scrollTo(tester, find.text('A: Last flight'));
+  });
+  await journey.step('F3K: enter and submit the attempts', () async {
+    await openPath(tester, scoreEntryPath(contest.id, pilotId, '1'));
+    await pumpUntilFound(
+      tester,
+      find.text('Enter the 5 longest attempts, in any order'),
+    );
+    expect(find.byType(AttemptRow), findsNWidgets(5));
+    // 2:01.4 counts 2:00, and the third was flown but scores zero.
+    await type(1, '201.4');
+    await type(2, '158.2');
+    await type(3, '0');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump(const Duration(milliseconds: 300));
+    await scrollTo(tester, find.text('238.2 points'));
+    await tapVisible(tester, find.text('Submit score'));
+    await pumpUntilFound(tester, find.text('This score is read-only.'));
+  });
+  await journey.step('F3K: the score reads back', () async {
+    await openPath(tester, resultsPath(contest.id));
+    await tester.pump(const Duration(milliseconds: 300));
+    await openPath(tester, scoreEntryPath(contest.id, pilotId, '1'));
+    await pumpUntilFound(tester, find.text('2:01.4, counts 2:00'));
+    expect(find.text('0, scored zero'), findsOneWidget);
+    expect(find.text('Not flown'), findsNWidgets(2));
+    expect(find.text('238.2 points'), findsOneWidget);
+    expect(find.text('Submit score'), findsNothing);
+  });
+  await journey.step('F3K: the group results list the attempts', () async {
+    await tapVisible(tester, find.text('See group results'));
+    await pumpUntilFound(tester, find.text('Pilot and attempts'));
+    expect(find.text('2:01.4'), findsOneWidget);
+    expect(find.text('238.2'), findsOneWidget);
+    expect(find.text('1000.0'), findsOneWidget);
+    expect(find.text('No score yet'), findsOneWidget);
+  });
+  await journey.step('F3K: ask for a review', () async {
+    await openPath(tester, reviewPath(contest.id, pilotId, '1'));
+    await pumpUntilFound(tester, find.text('Request a review'));
+    await type(3, '45');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump(const Duration(milliseconds: 300));
+    await scrollTo(tester, find.text('283.2 points'));
+    await tapVisible(tester, find.text('Send review request'));
+    await pumpUntilFound(tester, find.text('Review requested'));
+    await scrollTo(tester, find.text('Submitted: 0'));
   });
 }

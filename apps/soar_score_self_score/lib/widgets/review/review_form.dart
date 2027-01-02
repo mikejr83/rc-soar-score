@@ -15,6 +15,7 @@ import '../../models/entry_context.dart';
 import '../../models/score_review.dart';
 import '../../router.dart';
 import '../../session/guest_session_scope.dart';
+import '../entry/typing_bars.dart';
 import 'review_area.dart';
 import 'review_status_card.dart';
 
@@ -57,7 +58,9 @@ class ReviewForm extends StatefulWidget {
 
 enum _Phase { editing, sending, queued, sent }
 
-class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
+class _ReviewFormState extends State<ReviewForm>
+    with WidgetsBindingObserver
+    implements ReviewHost {
   final _message = TextEditingController();
 
   late final ReviewArea _area = ReviewArea.of(
@@ -102,6 +105,7 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _request = widget.review.request;
     final onView = _request;
     // The form starts from the score as entered; a request on view shows its
@@ -121,6 +125,10 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
       !(_request?.isOpen ?? false) &&
       _phase != _Phase.sent;
 
+  /// The keyboard opened or closed, which changes how much of the page shows.
+  @override
+  void didChangeMetrics() => _area.reveal();
+
   @override
   void didUpdateWidget(ReviewForm oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -129,6 +137,7 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _retryTimer?.cancel();
     _area.dispose();
     _message.dispose();
@@ -156,6 +165,19 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
     _refusal = null;
     change();
   });
+
+  @override
+  void refresh() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void showSummary() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    });
+  }
 
   bool get _noteTooLong => reviewNoteTooLong(_message.text);
 
@@ -349,6 +371,20 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
 
   @override
   Widget build(BuildContext context) {
+    final aid = _area.typingAid(context);
+    return Column(
+      children: [
+        if (aid != null) TypingStrip(aid),
+        Expanded(
+          key: const ValueKey('review-form'),
+          child: _buildForm(context),
+        ),
+        if (aid != null) TypingBar(aid),
+      ],
+    );
+  }
+
+  Widget _buildForm(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
@@ -356,6 +392,10 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
     final request = _request;
     return ListView(
       controller: _scroll,
+      // The way from the last attempt to Send has to be built to go there.
+      scrollCacheExtent: widget.data.task == null
+          ? null
+          : const ScrollCacheExtent.pixels(3000),
       padding: const EdgeInsets.all(16),
       children: [
         if (request != null)
@@ -519,7 +559,7 @@ class _ReviewFormState extends State<ReviewForm> implements ReviewHost {
           if (!_area.hasChange) ...[
             const SizedBox(height: 8),
             Text(
-              l10n.reviewNoChangeHint,
+              _area.noChangeHint(l10n),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,

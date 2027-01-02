@@ -83,3 +83,9 @@ String joinedList(AppLocalizations l10n, List<String> items) => items.length < 2
 /// "10:00", for a limit in whole seconds.
 String wholeClock(int seconds) =>
     '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
+/// `2:01.4`, always with [decimals] places.
+String fixedClock(num seconds, int decimals) {
+  final [whole, ...fraction] = seconds.toStringAsFixed(decimals).split('.');
+  return [wholeClock(int.parse(whole)), ...fraction].join('.');
+}

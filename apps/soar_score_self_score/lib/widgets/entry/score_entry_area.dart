@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/entry_context.dart';
 import '../../models/score_submission.dart';
 import '../../session/score_draft_store.dart';
+import '../form_host.dart';
 import 'attempts_entry_area.dart';
 import 'duration_entry_area.dart';
 import 'no_task_entry_area.dart';
@@ -11,31 +12,16 @@ import 'typing_bars.dart';
 
 export '../../models/score_submission.dart' show ScoreDetails;
 
-/// What an entry area asks of the form around it.
-abstract interface class ScoreEntryHost {
-  /// Whether the pilot can type; false while a score is sent or stored.
-  bool get isEditable;
-
+/// What an entry area asks of the form around it. Its [edit] keeps the draft
+/// on this phone too.
+abstract interface class ScoreEntryHost implements FormHost {
   /// Whether the server has the score.
   bool get isSubmitted;
 
-  /// Whether the server refused [field] in the last send.
-  bool isRefused(String field);
-
-  /// Makes [change], shows it and keeps the draft on this phone.
-  void edit(VoidCallback change);
-
-  /// Takes the refusal of [field] away, for use inside [edit]: the pilot has
-  /// acted on it. [withMessage] is for a refusal whose instruction is the
-  /// form's message. Other refusals stay.
+  /// [withMessage] is for a refusal whose instruction is the form's message.
+  /// Other refusals stay.
+  @override
   void clearRefusal(String field, {bool withMessage = false});
-
-  /// Shows a change that is not one of the score, such as another field being
-  /// typed in.
-  void refresh();
-
-  /// Leaves the field being typed in and goes to the summary.
-  void showSummary();
 }
 
 /// The fields a flight is scored with, and the rules that follow from them.

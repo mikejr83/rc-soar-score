@@ -280,6 +280,8 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
       group: _groups[round - 1],
       latestRound: max(1, nextRound - 1),
       task: task,
+      timeDecimals: 1,
+      scoreDecimals: 1,
       rows: showsBrief
           ? _briefGroup(task!)
           : [
@@ -312,7 +314,9 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
       pilotNumber: 3,
       kind: GroupRowKind.zero,
       rawScore: '0',
+      rawValue: 0,
       score: '0',
+      scoreValue: 0,
       attempts: [],
     ),
     const GroupResultRow(
@@ -336,7 +340,9 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
       pilotNumber: number,
       kind: GroupRowKind.scored,
       rawScore: ScoreFormat.score(_rawScore(task, attempts)),
+      rawValue: _rawScore(task, attempts),
       score: score,
+      scoreValue: num.parse(score.replaceAll(',', '')),
       isYou: name == SampleData.pilotName,
       reviewPending: reviewPending,
       attempts: attempts,

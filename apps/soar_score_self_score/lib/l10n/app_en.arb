@@ -494,6 +494,98 @@
   "@preliminaryNoteReviewHold": {
     "description": "Added to the preliminary note when a review is open, or may be opened."
   },
+  "groupTaskExplained": "Raw is the points from the attempts. Score is the round score that counts. A dash means no value yet.",
+  "@groupTaskExplained": {
+    "description": "On the group results of a round with a task, what the numbers are."
+  },
+  "groupPilotAndAttempts": "Pilot and attempts",
+  "@groupPilotAndAttempts": {
+    "description": "Column heading of the group results of a round with a task."
+  },
+  "groupRawColumn": "Raw",
+  "@groupRawColumn": {
+    "description": "Column heading for the raw score."
+  },
+  "groupScoreColumn": "Score",
+  "@groupScoreColumn": {
+    "description": "Column heading for the round score."
+  },
+  "groupYou": "(you)",
+  "@groupYou": {
+    "description": "After the reader's own name in the group results."
+  },
+  "groupRawFrom": "from {sum}",
+  "@groupRawFrom": {
+    "description": "Under a raw score the working time limits: what the attempts add up to.",
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRawSays": "Raw score {points} points",
+  "@groupRawSays": {
+    "description": "Screen reader text of a raw score in the group results.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScoreSays": "Score {score}",
+  "@groupScoreSays": {
+    "description": "Screen reader text of a round score in the group results.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "groupNoRaw": "No raw score yet",
+  "@groupNoRaw": {
+    "description": "Screen reader text of a missing raw score."
+  },
+  "groupNoScoreYet": "No score yet",
+  "@groupNoScoreYet": {
+    "description": "Chip of a pilot without a score in the group results."
+  },
+  "groupNoScoreNote": "Not in the standings for this round.",
+  "@groupNoScoreNote": {
+    "description": "Beside the No score yet chip."
+  },
+  "groupRetiredNote": "No flight expected after retirement.",
+  "@groupRetiredNote": {
+    "description": "Beside the Retired chip in the group results."
+  },
+  "groupReviewPending": "Pending review",
+  "@groupReviewPending": {
+    "description": "Chip of a pilot whose score is under review."
+  },
+  "groupReviewNote": "The review keeps the original entry.",
+  "@groupReviewNote": {
+    "description": "Beside the Pending review chip."
+  },
+  "groupKeyCapped": "The time was over the most an attempt can score, so this is what counts",
+  "@groupKeyCapped": {
+    "description": "Key of the group results: a time over the most."
+  },
+  "groupKeyZero": "Flown, scored zero",
+  "@groupKeyZero": {
+    "description": "Key of the group results: a zero."
+  },
+  "groupKeyNotFlown": "Not flown",
+  "@groupKeyNotFlown": {
+    "description": "Key of the group results: a dash."
+  },
+  "teamPilotOpens": "{details}. Open rounds.",
+  "@teamPilotOpens": {
+    "description": "Screen reader label of a pilot in the team overview, whose button opens the pilot's rounds.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
   "groupZeroRecorded": "Zero recorded",
   "@groupZeroRecorded": {
     "description": "Chip on a group results row whose flight scored zero with no reason code."
@@ -1239,6 +1331,31 @@
   "@reviewNoChangeHint": {
     "description": "Shown under the send button until a value is changed."
   },
+  "reviewReorderedHint": "The same times in a different order are not a change in this task. Change a value to send a request.",
+  "@reviewReorderedHint": {
+    "description": "Under Send in a review request, when the attempts were only put in another order and the task takes them in any order."
+  },
+  "reviewSubmittedValue": "Submitted: {value}",
+  "@reviewSubmittedValue": {
+    "description": "In a review request, what was entered where the value is changed.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAsSubmitted": "As submitted",
+  "@reviewAsSubmitted": {
+    "description": "In a review request, before the raw score of the score as entered."
+  },
+  "reviewAsRequested": "As requested",
+  "@reviewAsRequested": {
+    "description": "In a review request, before the raw score of the values asked for."
+  },
+  "reviewCheckSays": "Go to the raw score and Send",
+  "@reviewCheckSays": {
+    "description": "Screen reader label of the Check button above the keyboard, in a review request."
+  },
   "reviewQueuedTitle": "Not sent yet",
   "@reviewQueuedTitle": {
     "description": "Heading when a review request could not reach the server."
@@ -1900,6 +2017,15 @@
     "description": "Screen reader text for an attempt of F3K Task H, after its time.",
     "placeholders": {
       "most": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptSaysChanged": "changed, submitted as {value}",
+  "@attemptSaysChanged": {
+    "description": "Screen reader text of a changed attempt in a review request.",
+    "placeholders": {
+      "value": {
         "type": "String"
       }
     }
