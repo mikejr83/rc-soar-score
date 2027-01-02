@@ -21,3 +21,12 @@ List<String> issueCodes(void Function() run) {
   }
   return const [];
 }
+
+List<ScoringIssue> issues(void Function() run) {
+  try {
+    run();
+  } on ScoringValidationError catch (e) {
+    return e.issues;
+  }
+  return const [];
+}
