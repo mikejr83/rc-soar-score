@@ -38,6 +38,13 @@ class _Repository extends F3kSampleSelfScoreRepository {
   final sent = <ScoreSubmission>[];
   bool failsToLoad = false;
 
+  /// Holds back the next answer about the round, which then says what was true
+  /// when it was asked.
+  Completer<void>? slowLoad;
+
+  /// What the server holds for the flight once someone scored it.
+  SubmittedScore? stored;
+
   @override
   Future<EntryContext> entryContext(
     String contestId,
@@ -46,6 +53,11 @@ class _Repository extends F3kSampleSelfScoreRepository {
     int? flight,
   }) async {
     if (failsToLoad) throw _offline;
+    final code = this.code;
+    if (slowLoad case final slow?) {
+      slowLoad = null;
+      await slow.future;
+    }
     return EntryContext(
       pilotName: 'Jane Smith',
       pilotNumber: 12,
@@ -57,6 +69,8 @@ class _Repository extends F3kSampleSelfScoreRepository {
       matrixRevision: 3,
       timeDecimals: timeDecimals,
       decimalPlaces: 1,
+      alreadySubmitted: stored != null,
+      submittedScore: stored,
     ).withTask(RoundTask.ofCode(code));
   }
 
@@ -728,6 +742,123 @@ void main() {
       expect(find.text('Submitted score'), findsOneWidget);
       expect(repository.sent, hasLength(2));
     });
+
+    group('a score someone else sent first shows under its own task', () {
+      const attempts = [
+        AttemptResult(number: 1, enteredSeconds: 63, countedSeconds: 60),
+        AttemptResult(number: 2, enteredSeconds: 110, countedSeconds: 110),
+      ];
+      const details = ScoreDetails(
+        rawScore: '170',
+        rawValue: 170,
+        roundScore: '900',
+        roundValue: 900,
+        enteredBy: 'Sam Park',
+        attempts: attempts,
+      );
+      const first = ScoreAlreadySubmitted(flightScore: '900', details: details);
+      final stored = SubmittedScore(
+        components: _components([63, 110]),
+        flightScore: '900',
+        details: details,
+      );
+
+      void expectTaskH() {
+        expect(find.text('Submitted score'), findsOneWidget);
+        expect(find.text('H: One, two, three, four'), findsOneWidget);
+        expect(find.text('1:03.0, counts 1:00'), findsOneWidget);
+        expect(find.text('1:50.0'), findsOneWidget);
+        expect(find.text('Not flown'), findsNWidgets(2));
+        expect(find.text('Entered by Sam Park'), findsOneWidget);
+      }
+
+      for (final (name, opened) in [('another', 'A10'), ('no', null)]) {
+        for (final fails in [false, true]) {
+          testWidgets('opened with $name task, then changed'
+              '${fails ? ', and the round cannot be read' : ''}', (
+            tester,
+          ) async {
+            final repository = _Repository(opened, answers: [first]);
+            await _pump(tester, repository);
+            repository.code = 'H';
+            await _comeBack(tester);
+            await _type(tester, ['30']);
+            repository
+              ..stored = stored
+              ..failsToLoad = fails;
+            await _submit(tester);
+            expectTaskH();
+          });
+        }
+      }
+
+      testWidgets('a change this phone never saw', (tester) async {
+        final repository = _Repository('A10', answers: [first]);
+        final drafts = ScoreDraftStore(MemoryKeyValueStore());
+        await _pump(tester, repository, drafts: drafts);
+        await _type(tester, ['30']);
+        repository
+          ..code = 'H'
+          ..stored = stored;
+        await _submit(tester);
+        expect(repository.sent.single.taskCode, 'A10');
+        expectTaskH();
+        expect(drafts.read(SampleData.contestId, '12', 4), isNull);
+      });
+
+      testWidgets('a waiting score for the old task, and the round cannot be '
+          'read', (tester) async {
+        final repository = _Repository('A10', answers: [_offline]);
+        final drafts = ScoreDraftStore(MemoryKeyValueStore());
+        await _pump(tester, repository, drafts: drafts);
+        await _type(tester, ['30']);
+        await _submit(tester);
+        final answer = Completer<SubmitResult>();
+        repository
+          ..code = 'H'
+          ..answers.add(answer.future);
+        await _pump(tester, repository, drafts: drafts);
+        repository.failsToLoad = true;
+        answer.complete(first);
+        await tester.pumpAndSettle();
+        expectTaskH();
+      });
+    });
+
+    for (final isRefused in [false, true]) {
+      testWidgets('a late answer about the old task is ignored after '
+          '${isRefused ? 'a refused score' : 'a newer check'}', (tester) async {
+        final repository = _Repository(
+          'H',
+          answers: [
+            if (isRefused)
+              ScoreRejected(
+                code: 'task_changed',
+                message: '',
+                currentTask: RoundTask.ofCode('I'),
+              ),
+          ],
+        );
+        final drafts = ScoreDraftStore(MemoryKeyValueStore());
+        await _pump(tester, repository, drafts: drafts);
+        await _type(tester, typed);
+        final slow = repository.slowLoad = Completer<void>();
+        await _comeBack(tester);
+        repository.code = 'I';
+        isRefused ? await _submit(tester) : await _comeBack(tester);
+        await _type(tester, ['222']);
+
+        slow.complete();
+        await tester.pumpAndSettle();
+        expect(find.text(taskI), findsOneWidget);
+        expect(_text(tester, 1), '2:22.0');
+        expect(find.text(now), findsOneWidget);
+        final draft = drafts.read(SampleData.contestId, '12', 4)!;
+        expect(draft.taskCode, 'I');
+        expect(draft.attempts.first, '222');
+        expect(draft.replaced?.attempts, typed);
+      });
+    }
 
     testWidgets('a task taken away leaves the times readable', (tester) async {
       final repository = _Repository(

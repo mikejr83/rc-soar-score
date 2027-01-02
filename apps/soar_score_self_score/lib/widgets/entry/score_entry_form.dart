@@ -87,6 +87,14 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
   /// Checks the round's task when the pilot comes back to the page.
   late final AppLifecycleListener _lifecycle;
 
+  /// Counts the checks of the round's task and the changes to it, so that an
+  /// answer older than either is ignored.
+  int _taskVersion = 0;
+
+  /// The form shows the task a waiting score was entered for, in place of the
+  /// one the page loaded.
+  bool _showsWaitingTask = false;
+
   _Phase _phase = _Phase.editing;
   PendingSubmission? _pending;
 
@@ -160,6 +168,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     if (RoundTask.ofCode(draft.taskCode) case final task?
         when task.code != _data.task?.code) {
       _useTask(task);
+      _showsWaitingTask = true;
     }
     _show(draft);
     _phase = _Phase.sending;
@@ -173,6 +182,8 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
 
   /// Gives the form the fields of [task], or of a round without one.
   void _useTask(RoundTask? task) {
+    _taskVersion++;
+    _showsWaitingTask = false;
     final old = _area;
     _data = _data.withTask(task);
     _area = ScoreEntryArea.of(_data, this);
@@ -193,24 +204,34 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     _zeroQuestion = null;
   }
 
-  /// Asks the server for the round's task again, which the director can change
-  /// until the round has a score. Only for rounds that fly a task.
-  Future<void> _checkTask() async {
-    if (!isEditable || !(_data.task != null || _data.taskNotSet)) return;
-    final EntryContext latest;
+  /// The round flies a task, chosen or not.
+  bool get _hasTasks => _data.task != null || _data.taskNotSet;
+
+  /// The round as the server has it now, or null when it cannot be read.
+  Future<EntryContext?> _readRound() async {
     try {
-      latest = await context.repository.entryContext(
+      final latest = await context.repository.entryContext(
         widget.contestId,
         widget.pilotId,
         _data.round,
         flight: _data.flight,
       );
+      return latest.task != null || latest.taskNotSet ? latest : null;
     } on Object {
-      // The form goes on with what it has; Submit has the last word.
-      return;
+      return null;
     }
+  }
+
+  /// Asks the server for the round's task again, which the director can change
+  /// until the round has a score. Only for rounds that fly a task.
+  Future<void> _checkTask() async {
+    if (!isEditable || !_hasTasks) return;
+    final version = ++_taskVersion;
+    final latest = await _readRound();
+    // Without an answer the form goes on with what it has; Submit has the last
+    // word.
+    if (latest == null || version != _taskVersion) return;
     if (!mounted || !isEditable || latest.alreadySubmitted) return;
-    if (latest.task == null && !latest.taskNotSet) return;
     if (latest.task?.code == _data.task?.code) return;
     setState(() => _changeTask(latest.task, wasSent: false));
     _saveDraft();
@@ -371,7 +392,11 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
         case ScoreAccepted(:final flightScore, :final details):
           _accept(flightScore, details, alreadyThere: false);
         case ScoreAlreadySubmitted(:final flightScore, :final details):
-          _accept(flightScore, details, alreadyThere: true);
+          // The answer does not say which task the stored score is for, and
+          // this phone may not have seen the task change.
+          final latest = _hasTasks ? await _readRound() : null;
+          if (!mounted) return;
+          _accept(flightScore, details, alreadyThere: true, latest: latest);
         case ScoreRejected(code: 'task_not_set'):
           _taskRefused(null);
         case ScoreRejected(code: 'task_changed', :final currentTask?):
@@ -445,17 +470,25 @@ class _ScoreEntryFormState extends State<ScoreEntryForm>
     String? flightScore,
     ScoreDetails? details, {
     required bool alreadyThere,
+    EntryContext? latest,
   }) {
     setState(() {
       _phase = _Phase.accepted;
       _pending = null;
-      // Someone else's score is for the task the round has, not for the one a
-      // waiting score was entered for.
-      if (alreadyThere && _data.task?.code != widget.data.task?.code) {
-        _useTask(widget.data.task);
-      }
       _flightScore = flightScore;
       _details = details;
+      if (alreadyThere) {
+        // Someone else's score is for the task the round has. When that could
+        // not be read, the page's task is newer than a waiting score's, and
+        // older than any other the form shows.
+        final task = latest != null
+            ? latest.task
+            : _showsWaitingTask
+            ? widget.data.task
+            : _data.task;
+        if (task?.code != _data.task?.code) _useTask(task);
+        if (latest?.submittedScore case final stored?) _showStored(stored);
+      }
       _alreadyThere = alreadyThere;
       _rejection = null;
       _replaced = null;
